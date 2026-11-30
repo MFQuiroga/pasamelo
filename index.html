@@ -276,7 +276,7 @@ body.wide:not(.tb) header h1{flex:0 0 auto}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='21', SCHEMA=1,
+const APP_VERSION='22', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -304,7 +304,7 @@ COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
 COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas',
 COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles',
-COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones',
+COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones,id_concepto',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
 LOCALIDADES:'id_localidad,cp,localidad,provincia',
@@ -2203,7 +2203,7 @@ const catsCob=()=>[...new Set([...DB.list('COB_CATALOGO').map(c=>c.categoria),..
 const visC=c=>!/^(false|0)$/i.test(c.visible);
 function cobSync(id,cat){if(!id)return;const cc=DB.list('COB_CATALOGO').filter(c=>c.clase==='concepto'&&norm(c.categoria)===norm(cat)),vis=new Set(cc.filter(visC).map(c=>c.nombre)),its=DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id);
  for(const i of its)if(!si(i.incluido)&&!String(i.detalle||'').trim()&&!String(i.condiciones||'').trim()&&!vis.has(i.concepto)&&i.concepto!=='Otros')DB.del('COBERTURA_ITEMS',i.id);
- const ya=new Set(DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id).map(i=>i.concepto));for(const c of cc.filter(visC))if(!ya.has(c.nombre))DB.save('COBERTURA_ITEMS',{id_cobertura:id,concepto:c.nombre,incluido:'FALSE',detalle:'',orden:String(c.orden||5000)});
+ const ya=new Set(DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id).map(i=>i.concepto));for(const c of cc.filter(visC))if(!ya.has(c.nombre))DB.save('COBERTURA_ITEMS',{id_cobertura:id,concepto:c.nombre,id_concepto:c.id,incluido:'FALSE',detalle:'',orden:String(c.orden||5000)});
  const ord=Object.fromEntries(cc.map(c=>[c.nombre,c.orden||5000]));for(const i of DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id)){const o=String(i.concepto==='Otros'?9999:ord[i.concepto]??5000);if(String(i.orden)!==o)DB.save('COBERTURA_ITEMS',{...i,orden:o})}}
 const cobItems=id=>DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id).sort((a,b)=>(+a.orden||5000)-(+b.orden||5000)||String(a.concepto).localeCompare(b.concepto,'es'));
 function abrirCob(id,cia){COB=id||null;COBN=id?null:{id_compania:cia||COBC||'',categoria:'',tipo:'',nombre:''};COBC=(id&&DB.get('COBERTURAS',id)?.id_compania)||cia||COBC;if(id)cobSync(id,DB.get('COBERTURAS',id)?.categoria);vista('Coberturas',VCOB)}
@@ -2272,7 +2272,7 @@ function catEditar(cat,clase){const volver=()=>vista('Coberturas',VCOB);vista((c
  async change(e){const c=DB.get('COB_CATALOGO',e.dataset.id);if(!c)return;const f=e.dataset.c,v=f==='visible'?(e.checked?'TRUE':'FALSE'):e.value.trim();
   if(f==='nombre'){if(!v)return this.pinta();if(clase==='concepto'&&norm(c.nombre)==='otros')return toast('«Otros» no se puede renombrar.'),this.pinta();
    const fld=clase==='tipo'?null:'concepto';for(const x of clase==='tipo'?DB.list('COBERTURAS').filter(x=>norm(x.categoria)===norm(cat)&&x.tipo===c.nombre):[])DB.save('COBERTURAS',{...x,tipo:v});
-   if(fld){const S=new Set(DB.list('COBERTURAS').filter(x=>norm(x.categoria)===norm(cat)).map(x=>String(x.id_cobertura)));for(const i of DB.list('COBERTURA_ITEMS'))S.has(String(i.id_cobertura))&&i.concepto===c.nombre&&DB.save('COBERTURA_ITEMS',{...i,concepto:v})}}
+   if(fld){const S=new Set(DB.list('COBERTURAS').filter(x=>norm(x.categoria)===norm(cat)).map(x=>String(x.id_cobertura)));for(const i of DB.list('COBERTURA_ITEMS'))S.has(String(i.id_cobertura))&&(i.id_concepto?i.id_concepto===c.id:i.concepto===c.nombre)&&DB.save('COBERTURA_ITEMS',{...i,concepto:v,id_concepto:c.id})}}
   DB.save('COB_CATALOGO',{...c,[f]:v})},
  async click(a,id){if(a==='kvol'){COB&&cobSync(COB,DB.get('COBERTURAS',COB)?.categoria);return volver()}
   if(a==='kadd'){const v=$('#kNuevo').value.trim();if(!v)return;if(DB.list('COB_CATALOGO').some(c=>c.clase===clase&&norm(c.categoria)===norm(cat)&&norm(c.nombre)===norm(v)))return toast('Ya está.');
@@ -2826,6 +2826,25 @@ function cobRes(id,mig){const c=DB.get('COBERTURAS',id);if(!c)return;const t=cob
   const rs=R.querySelector('[data-c="resumen_msj"]');if(rs){rs.readOnly=true;rs.tabIndex=-1;rs.title='Se arma solo con lo que cubre: se actualiza al cambiar cada ítem';rs.removeAttribute('data-c')}};
  VCOB.change=async function(e){const r=await c0.call(this,e);if(COB&&/^_(inc|det|cond)$/.test(e.dataset.c||'')){cobRes(COB);const rs=$('#vB input[title^="Se arma solo"]');if(rs)rs.value=DB.get('COBERTURAS',COB)?.resumen_msj||''}return r}}
 {const _i=cobImagen;cobImagen=function(id){const c=DB.get('COBERTURAS',id);if(c&&lnSafe(c.detalles)&&!lnSafe(c.limites_condiciones)){const o=c.limites_condiciones;c.limites_condiciones=c.detalles;try{return _i(id)}finally{if(o===undefined)delete c.limites_condiciones;else c.limites_condiciones=o}}return _i(id)}}
+
+/* ==== v22: coberturas — ítems con id del concepto, sin ítems «no cubre» vacíos, detalles sin textos viejos ==== */
+const itVacio=i=>!si(i.incluido)&&!String(i.detalle||'').trim()&&!String(i.condiciones||'').trim();
+function cobPurga(id){for(const i of DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id&&itVacio(i)))DB.del('COBERTURA_ITEMS',i.id)}
+function cobIdC(id,cat,mig){const cc=DB.list('COB_CATALOGO').filter(c=>c.clase==='concepto'&&norm(c.categoria)===norm(cat));for(const i of DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id&&!i.id_concepto)){const c=cc.find(c=>norm(c.nombre)===norm(i.concepto));if(c){if(mig){i.id_concepto=c.id;mark('COBERTURA_ITEMS',i.id,'up')}else DB.save('COBERTURA_ITEMS',{...i,id_concepto:c.id})}}}
+/* saca de «detalles» las marcas «Importación …» y los renglones que ya están cargados en los ítems */
+function detLimpio(c){const d=String(c.detalles||'');if(!d.trim())return d;const its=DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==c.id_cobertura),N=x=>norm(String(x||'')).replace(/\s+/g,' ').trim(),tod=N(its.map(i=>[i.detalle,i.condiciones].join(' ')).join(' '));
+ let t=d.replace(/Importaci[oó]n \d{2}\/\d{2}\/\d{4}:[^\n]*?(?=\s\/\/\s|\n|$)/g,'');
+ const L=t.split('\n').map(x=>x.trim().replace(/^\/\/\s*/,'').trim()).filter(x=>{if(!x)return false;const m=x.match(/^•\s*([^:]+?)(?:\s*\(no incluido\))?\s*(?::\s*(.*))?$/);
+  if(m){const it=its.find(i=>N(i.concepto)===N(m[1]));if(it&&(!m[2]||tod.includes(N(m[2]))))return false;return true}
+  return!(N(x).length>=8&&tod.includes(N(x)))});
+ return L.join('\n').replace(/(\s\/\/\s*){2,}/g,' // ').trim()}
+{let mg=0;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&!mg){mg=1;
+  for(const c of DB.list('COBERTURAS')){cobIdC(c.id_cobertura,c.categoria,1);const d=detLimpio(c);if(d!==String(c.detalles||'')){c.detalles=d;mark('COBERTURAS',c.id_cobertura,'up')}}
+  for(const i of DB.list('COBERTURA_ITEMS'))if(itVacio(i))DB.del('COBERTURA_ITEMS',i.id)}return x}}
+/* el editor arma los renglones vacíos para tildar; al salir de la cobertura se borran los que quedaron vacíos */
+{let last=null;const p0=VCOB.pinta;VCOB.pinta=function(){if(last&&last!==COB)cobPurga(last);last=COB;const r=p0.call(this);if(COB)cobIdC(COB,DB.get('COBERTURAS',COB)?.categoria);return r};
+ document.getElementById('dV').addEventListener('close',()=>{if(last){cobPurga(last);last=null}})}
+for(const n of['cobImagen','cobProsa']){const f0=window[n];window[n]=function(id,...a){const r=f0(id,...a);if(!($('#dV').open&&COB===id))cobPurga(id);return r}}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
