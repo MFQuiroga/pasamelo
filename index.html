@@ -190,6 +190,9 @@ body.wide:not(.tb) #bIni{display:none!important}
 .c19t{table-layout:fixed;width:100%}.c19t th,.c19t td{padding:.2rem .2rem}.c19t input:not([type=checkbox]),.c19t select{width:100%;min-width:0;box-sizing:border-box;padding:.22rem .3rem;font:inherit}.c19t tr.c19f td{background:#f6f0df}
 .c19cb{display:flex;gap:.2rem;align-items:center}.c19cb select{flex:1}.c19t .nw .ib{margin:0 1px}.c19t th .lnk{white-space:nowrap}.c19a legend .ib{margin-left:.3rem}
 dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}dialog[data-k="cot"] .tw{overflow:visible}
+.c20h{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.4rem 0}.c20h h2{margin:0}.c20h .btn{width:auto!important;flex:none!important;display:inline-flex}.c20g .fld>span{white-space:normal!important;overflow:visible!important}.c20g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:.3rem .9rem}.c20g .fld{display:flex;align-items:center;gap:.3rem}.c20g .fld>span{flex:0 0 6.5rem}.c20g .fld>select,.c20g .fld>input,.c20g .fld>textarea{flex:1;min-width:0}.c20w{grid-column:1/-1}
+.c20aviso{margin:0;color:#7a4a08;background:#faf0d8;border-radius:6px;padding:.3rem .5rem}.c20t{table-layout:fixed;width:100%}.c20t input:not([type=checkbox]){width:100%;box-sizing:border-box;min-width:0}.c20t tr.c20no td:nth-child(2){color:var(--gris);text-decoration:line-through;text-decoration-color:#c9c4b6}.c20t tr.c20no input{opacity:.6}
+.c20sw{position:relative;display:inline-block;width:2.3rem;height:1.25rem;cursor:pointer}.c20sw input{opacity:0;width:0;height:0;position:absolute}.c20sw span{position:absolute;inset:0;background:#d9d3c2;border-radius:1rem;transition:.15s}.c20sw span:before{content:"";position:absolute;width:.95rem;height:.95rem;left:.15rem;top:.15rem;background:#fff;border-radius:50%;transition:.15s}.c20sw input:checked+span{background:#2e6b52}.c20sw input:checked+span:before{transform:translateX(1.05rem)}
 </style></head><body>
 <header><h1>PASamelo</h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -264,7 +267,7 @@ dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}d
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='19', SCHEMA=1,
+const APP_VERSION='20', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -292,7 +295,7 @@ COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
 COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas',
 COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,franquicia,limitrofes,resumen_msj,detalles,limites_condiciones',
-COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden',
+COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
 LOCALIDADES:'id_localidad,cp,localidad,provincia',
@@ -1642,7 +1645,7 @@ const CROD='#Cobertura incluida;Responsabilidad civil|RC|RC daños;Incendio tota
 function cotComparativa(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.mostrar)).sort((a,b)=>(+a.cuota||9e15)-(+b.cuota||9e15)).slice(0,4);if(!A.length)return toast('Tildá al menos una alternativa en la columna Ver.');
  const n=A.length,cor=(s,k)=>{s=String(s||'');return s.length>k?s.slice(0,k-1)+'…':s},mk=(ok,det)=>(ok?'<b class="si">✓</b>':'<span class="no">—</span>')+(String(det||'').trim()?` <small>${esc(cor(det,19))}</small>`:'');
  const IT={};for(const it of DB.list('COBERTURA_ITEMS'))(IT[it.id_cobertura]??=[]).push(it);
- const celda=(cob,cs)=>{const L=(IT[cob]||[]).filter(i=>cs.split('|').some(c=>norm(c)===norm(i.concepto))).sort((a,b)=>si(b.incluido)-si(a.incluido));return L.length?mk(si(L[0].incluido),L[0].detalle):''};
+ const celda=(cob,cs)=>{const L=(IT[cob]||[]).filter(i=>cs.split('|').some(c=>norm(c)===norm(i.concepto))).sort((a,b)=>si(b.incluido)-si(a.incluido));return L.length?mk(si(L[0].incluido),itCond(L[0])):''};
  let rec=A.findIndex(a=>si(a.recomendada)),min=rec>=0?rec:A.findIndex(a=>a.cuota);const p=DB.get('PERSONAS',r.id_persona)||{},ro=DB.get('RODADOS',r.id_objeto),o=DB.get('OBJETOS',r.id_objeto);
  const K=[['Asegurado',perName(p).replace(',','')],['DNI',p.dni],['Edad',edad(p.fecha_nacimiento)],['Localidad cotizada',[r.localidad,r.cp&&`(${r.cp})`].filter(Boolean).join(' ')],['Forma de pago',r.forma_pago]];
  if(ro)K.push(['Vehículo',[ro.marca,ro.modelo].filter(Boolean).join(' ')],['Patente',ro.patente],['Año',ro.anio],['Uso',ro.uso],['GNC',/gnc/i.test(ro.combustible||'')&&!/sin/i.test(ro.combustible)?'Sí':'No']);else K.push(['Objeto',o&&objName(o)],['Datos',r.obj_detalle||o?.detalles]);
@@ -2134,6 +2137,8 @@ function tarjeta(L){/* L: [{k:'T'|'N'|'C'|'H'|'I'|'D'|'F', a, b}] */return x=>{c
   else if(r.k==='H'){if(x){x.fillStyle='#1f4d3a';x.fillRect(M,y,W,32)}fnt(17,1,'#faf7ef');tx(r.a,M+12,y+22);y+=44}
   else if(r.k==='I'||r.k==='D'){meas.font='17px Georgia';const det=wrapT(meas,r.b||'',W-300);fnt(17,1,'#22302a');tx((r.k==='I'?'✓ ':'')+r.a,M+6,y+18);fnt(17,0,'#22302a');det.forEach((l,i)=>tx(l,M+300,y+18+i*24));
    const hh=Math.max(1,det.length)*24+8;if(x){x.strokeStyle='#e3ddcc';x.beginPath();x.moveTo(M,y+hh);x.lineTo(M+W,y+hh);x.stroke()}y+=hh+4}
+  else if(r.k==='X'){fnt(17,0,'#8f948c');tx('—  '+r.a,M+6,y+18);if(x){x.strokeStyle='#efe9da';x.beginPath();x.moveTo(M,y+28);x.lineTo(M+W,y+28);x.stroke()}y+=32}
+  else if(r.k==='P'){meas.font='17px Georgia';fnt(17,0,'#22302a');for(const l of wrapT(meas,r.a,W-12)){tx(l,M+6,y+18);y+=24}y+=8}
   else if(r.k==='F'){y+=10;meas.font='14px Georgia';fnt(14,0,'#6b726d');for(const l of wrapT(meas,r.a,W)){tx(l,M,y+14);y+=20}}}
  return y+M}}
 /* Excel (.xlsx) sin librerías: una hoja por lista */
@@ -2187,7 +2192,7 @@ let COB=null,COBC='',COBN=null;
 const catsCob=()=>[...new Set([...DB.list('COB_CATALOGO').map(c=>c.categoria),...DB.list('COBERTURAS').map(c=>c.categoria)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 const visC=c=>!/^(false|0)$/i.test(c.visible);
 function cobSync(id,cat){if(!id)return;const cc=DB.list('COB_CATALOGO').filter(c=>c.clase==='concepto'&&norm(c.categoria)===norm(cat)),vis=new Set(cc.filter(visC).map(c=>c.nombre)),its=DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id);
- for(const i of its)if(!si(i.incluido)&&!String(i.detalle||'').trim()&&!vis.has(i.concepto)&&i.concepto!=='Otros')DB.del('COBERTURA_ITEMS',i.id);
+ for(const i of its)if(!si(i.incluido)&&!String(i.detalle||'').trim()&&!String(i.condiciones||'').trim()&&!vis.has(i.concepto)&&i.concepto!=='Otros')DB.del('COBERTURA_ITEMS',i.id);
  const ya=new Set(DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id).map(i=>i.concepto));for(const c of cc.filter(visC))if(!ya.has(c.nombre))DB.save('COBERTURA_ITEMS',{id_cobertura:id,concepto:c.nombre,incluido:'FALSE',detalle:'',orden:String(c.orden||5000)});
  const ord=Object.fromEntries(cc.map(c=>[c.nombre,c.orden||5000]));for(const i of DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id)){const o=String(i.concepto==='Otros'?9999:ord[i.concepto]??5000);if(String(i.orden)!==o)DB.save('COBERTURA_ITEMS',{...i,orden:o})}}
 const cobItems=id=>DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==id).sort((a,b)=>(+a.orden||5000)-(+b.orden||5000)||String(a.concepto).localeCompare(b.concepto,'es'));
@@ -2239,7 +2244,7 @@ const VCOB={pinta(){const r=COB?DB.get('COBERTURAS',COB)||{}:COBN,cs=[...DB.list
    cobItems(COB).forEach(i=>DB.del('COBERTURA_ITEMS',i.id));DB.del('COBERTURAS',COB);COB=null;COBN={id_compania:COBC,categoria:'',tipo:'',nombre:''};toast('Cobertura eliminada');return this.pinta()}
   if(a==='btxt'){const t=cobProsa(COB);if(t)copiar(t);return}
   if(a==='bimg')return cobImagen(COB)}};
-function cobProsa(id,refa=''){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const its=cobItems(id).filter(i=>si(i.incluido)&&i.concepto!=='Otros').map(i=>lnSafe(i.concepto)+(lnSafe(i.detalle)?` (${lnSafe(i.detalle)})`:''));
+function cobProsa(id,refa=''){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const its=cobItems(id).filter(i=>si(i.incluido)&&i.concepto!=='Otros').map(i=>lnSafe(i.concepto)+(itCond(i)?` (${itCond(i)})`:''));
  const ot=lnSafe(cobItems(id).find(i=>i.concepto==='Otros')?.detalle);if(ot)its.push(ot);if(!its.length){toast('Esta cobertura no tiene ningún concepto tildado.');return''}
  return`Cobertura ${lnSafe(c.nombre)}${ciaN(c.id_compania)?' - '+ciaN(c.id_compania):''}${refa?' - refacturación '+String(refa).toUpperCase():''}\n> ${its.join(' + ')}`}
 function cobImagen(id){const c=DB.get('COBERTURAS',id);if(!c)return;cobSync(id,c.categoria);const its=cobItems(id).filter(i=>si(i.incluido)&&i.concepto!=='Otros'),ot=lnSafe(cobItems(id).find(i=>i.concepto==='Otros')?.detalle);
@@ -2683,7 +2688,7 @@ abrirG=async function(t,id,pre={}){if(t!=='COTIZACIONES'||id)return abrirG18(t,i
 cotComparativa=function(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.mostrar)).sort((a,b)=>(+a.cuota||9e15)-(+b.cuota||9e15)).slice(0,4);if(!A.length)return toast('Tildá ✓ en al menos una alternativa.');
  const n=A.length,mk=(ok,det)=>(ok?'<b class="si">✓</b>':'<span class="no">—</span>')+(String(det||'').trim()?`<small>${esc(String(det).trim())}</small>`:'');
  const IT={};for(const it of DB.list('COBERTURA_ITEMS'))(IT[it.id_cobertura]??=[]).push(it);
- const celda=(cob,cs)=>{const L=(IT[cob]||[]).filter(i=>cs.split('|').some(c=>norm(c)===norm(i.concepto))).sort((a,b)=>si(b.incluido)-si(a.incluido));return L.length?mk(si(L[0].incluido),L[0].detalle):''};
+ const celda=(cob,cs)=>{const L=(IT[cob]||[]).filter(i=>cs.split('|').some(c=>norm(c)===norm(i.concepto))).sort((a,b)=>si(b.incluido)-si(a.incluido));return L.length?mk(si(L[0].incluido),itCond(L[0])):''};
  const rec=A.findIndex(a=>si(a.recomendada)),min=rec>=0?rec:A.findIndex(a=>a.cuota),p=DB.get('PERSONAS',r.id_persona)||{},ro=DB.get('RODADOS',r.id_objeto),o=DB.get('OBJETOS',r.id_objeto);
  const prov=p.provincia||DB.list('LOCALIDADES').find(l=>norm(l.localidad)===norm(r.localidad))?.provincia||'';
  const K1=[['Asegurado',perName(p).replace(',','')],['DNI',p.dni],['Nacimiento',p.fecha_nacimiento&&fmtD(p.fecha_nacimiento)+(edad(p.fecha_nacimiento)?' ('+edad(p.fecha_nacimiento)+')':'')],['Localidad',[r.localidad,r.cp&&`(${r.cp})`,prov&&'· '+prov].filter(Boolean).join(' ')],['Forma de pago',r.forma_pago]];
@@ -2727,6 +2732,41 @@ cotComparativa=function(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.most
  <div class="pie"><p>* Refacturación: cada cuánto se actualizan la suma asegurada y la cuota (la cuota se paga todos los meses).<br>Documento comparativo, sin validez como cotización formal ni contrato. Sujeto a inspección y a las condiciones de cada compañía.</p><p style="text-align:right;white-space:nowrap">${pn?`<b>${esc(pn)}</b><br>`:''}${con2.map(esc).join('<br>')}</p></div></div>
  <script>addEventListener('load',()=>{const g=document.querySelector('.pg'),H=1040,h=g.scrollHeight;if(h>H)g.style.zoom=(H/h).toFixed(3)})<\/script></body></html>`);
  w.document.close();if(imprimir)setTimeout(()=>w.print(),500)};
+/* ===== v20: Cobertura = editor (alternativa C de Florencia, 30/11/2026). Franquicia y condiciones por ítem; conceptos según la categoría ===== */
+const itCond=i=>[lnSafe(i.detalle),lnSafe(i.condiciones)].filter(Boolean).join(' · ');
+VCOB.pinta=function(){const r=COB?DB.get('COBERTURAS',COB)||{}:COBN,cs=[...DB.list('COMPANIAS')].sort(byN('nombre')),lst=DB.list('COBERTURAS').filter(c=>!COBC||c.id_compania==COBC).sort(byN('nombre')),cat=r.categoria||'';
+ dlx('dlCobV').innerHTML=opts(lst.map(c=>`${c.nombre} · ${c.categoria||'?'}${COBC?'':' · '+ciaN(c.id_compania)}`));
+ dlx('dlCobT').innerHTML=opts(DB.list('COB_CATALOGO').filter(c=>c.clase==='tipo'&&visC(c)&&norm(c.categoria)===norm(cat)).sort((a,b)=>(+a.orden||0)-(+b.orden||0)).map(c=>c.nombre));
+ if(COB)cobSync(COB,cat);const nP=COB?DB.list('POLIZAS').filter(p=>p.id_cobertura==COB).length:0,its=COB?cobItems(COB):[];
+ const sel=(f,ops,ph)=>`<select data-c="${f}"><option value="">${ph}</option>${ops.map(([v,l])=>`<option value="${esc(v)}"${String(r[f]||'')===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ const fl=(lab,inp,b='')=>`<label class="fld"><span>${lab}</span>${inp}${b}</label>`;
+ $('#vB').innerHTML=`<div class="bar wrap"><select data-c="_cia" title="Filtrar por compañía"><option value="">Todas las compañías</option>${cs.map(c=>`<option value="${esc(c.id_compania)}"${c.id_compania==COBC?' selected':''}>${esc(c.nombre)}</option>`).join('')}</select><input list="dlCobV" data-c="_buscar" placeholder="Buscar cobertura (${lst.length})…" style="flex:1;min-width:200px">
+  <button class="btn sec" data-v="bnueva" title="Cargar una cobertura nueva">➕ Nueva</button>${COB?`<button class="btn sec" data-v="bdup" title="Hacer una copia para cambiarle lo que haga falta">Duplicar</button><span style="flex:0 0 1.5rem"></span><button class="btn sec warn2" data-v="bdel" title="Eliminar esta cobertura">🗑 Eliminar</button>`:''}</div>
+ <div class="c20h"><h2>${COB?esc(r.nombre||''):'Cobertura nueva'}</h2><span class="muted">${COB?`${esc(ciaN(r.id_compania))} · ${nP} póliza(s)`:'Elegí compañía y categoría y escribí el nombre: se guarda sola.'}</span>
+  ${COB?`<span style="flex:1"></span><button class="btn sec" data-v="btxt" title="Copiar un resumen en texto para mandar por mensaje">📋 Texto</button><button class="btn" data-v="bimg" title="Copiar una imagen con lo que cubre y lo que no, lista para pegar en WhatsApp">🖼 Copiar imagen para el cliente</button>`:''}</div>
+ <div class="fw c20"><fieldset><legend>Cobertura</legend><div class="c20g">
+  ${fl('Compañía *',sel('id_compania',cs.map(c=>[c.id_compania,c.nombre]),'Elegir…'),vb('bvercia','👁','Ver la compañía'))}${fl('Categoría *',sel('categoria',catsCob().map(c=>[c,c]),'Elegir…'))}
+  ${fl('Tipo',`<input data-c="tipo" list="dlCobT" value="${esc(r.tipo||'')}">`,vb('btipos','✏','Editar los tipos de esta categoría'))}${fl('Nombre *',`<input data-c="nombre" value="${esc(r.nombre||'')}">`)}
+  <label class="fld c20w"><span>Resumen p/ mensaje</span><input data-c="resumen_msj" value="${esc(r.resumen_msj||'')}"></label>
+  <label class="fld c20w"><span>Detalles</span><textarea data-c="detalles" rows="2">${esc(r.detalles||'')}</textarea></label>
+  <label class="fld c20w"><span>Condiciones generales</span><textarea data-c="limites_condiciones" rows="2" placeholder="Lo que vale para toda la cobertura (no la franquicia: esa va en cada ítem)">${esc(r.limites_condiciones||'')}</textarea></label>
+  ${lnSafe(r.franquicia)?`<p class="c20aviso c20w">Franquicia cargada como general: «${esc(r.franquicia)}». Pasala a la condición del ítem que corresponda. ${vb('bfrq','✕','Quitar la franquicia general')}</p>`:''}</div></fieldset>
+ ${COB?`<fieldset><legend>Qué cubre · conceptos de «${esc(cat||'sin categoría')}» ${vb('bcat','✏','Agregar, quitar, ordenar u ocultar los conceptos de esta categoría (valen para todas sus coberturas)')}</legend>
+  ${its.length?`<table class="tb c20t"><colgroup><col style="width:3.2rem"><col style="width:27%"><col style="width:33%"><col></colgroup><tr><th>Cubre</th><th>Concepto</th><th>Límite / detalle</th><th>Condiciones (franquicia, carencia…)</th></tr>
+  ${its.map(i=>`<tr class="${si(i.incluido)?'':'c20no'}"><td><label class="c20sw" title="${si(i.incluido)?'Cubre: tocá para que NO':'No cubre: tocá para que SÍ'}"><input type="checkbox" data-c="_inc" data-id="${esc(i.id)}"${si(i.incluido)?' checked':''}><span></span></label></td><td>${esc(i.concepto)}</td>
+   <td><input data-c="_det" data-id="${esc(i.id)}" value="${esc(i.detalle||'')}" placeholder="${si(i.incluido)?'Ej.: hasta $ 400.000.000':''}"></td><td><input data-c="_cond" data-id="${esc(i.id)}" value="${esc(i.condiciones||'')}" placeholder="${si(i.incluido)?'Ej.: franquicia 2 %':''}"></td></tr>`).join('')}</table>`
+  :`<p class="muted">«${esc(cat)}» todavía no tiene conceptos: cargalos con ✏.</p>`}</fieldset>`:''}</div>`};
+{const ch0=VCOB.change,ck0=VCOB.click;
+ VCOB.change=async function(e){if(e.dataset.c==='_cond'){const i=DB.get('COBERTURA_ITEMS',e.dataset.id);if(i)DB.save('COBERTURA_ITEMS',{...i,condiciones:e.value.trim()});return}
+  const r=await ch0.call(this,e);if(e.dataset.c==='_inc')this.pinta();return r};
+ VCOB.click=async function(a,id){if(a==='bfrq'){const r=DB.get('COBERTURAS',COB);if(r)DB.save('COBERTURAS',{...r,franquicia:''});return this.pinta()}return ck0.call(this,a,id)}}
+/* Imagen para el cliente: lo que cubre (con límites y condiciones), lo que NO cubre y condiciones generales */
+cobImagen=function(id){const c=DB.get('COBERTURAS',id);if(!c)return;cobSync(id,c.categoria);const all=cobItems(id),its=all.filter(i=>si(i.incluido)&&i.concepto!=='Otros'),no=all.filter(i=>!si(i.incluido)&&i.concepto!=='Otros'),ot=all.find(i=>i.concepto==='Otros');
+ if(!its.length&&!ot?.detalle)return toast('Esta cobertura no tiene ningún concepto tildado.');const cat=c.categoria?c.categoria[0].toUpperCase()+c.categoria.slice(1):'';
+ const L=[{k:'T',a:ciaN(c.id_compania)},{k:'N',a:lnSafe(c.nombre)},{k:'C',a:cat+(c.tipo?'  ·  Tipo '+c.tipo:'')},{k:'H',a:'LO QUE CUBRE'},...its.map(i=>({k:'I',a:lnSafe(i.concepto),b:itCond(i)})),...(ot&&itCond(ot)?[{k:'I',a:'Otros',b:itCond(ot)}]:[])];
+ if(no.length)L.push({k:'H',a:'NO CUBRE'},...no.map(i=>({k:'X',a:lnSafe(i.concepto)})));
+ if(lnSafe(c.limites_condiciones))L.push({k:'H',a:'CONDICIONES GENERALES'},{k:'P',a:lnSafe(c.limites_condiciones)});
+ L.push({k:'F',a:pieImg()+'Resumen orientativo; rigen las condiciones de la póliza.'});return pngDe(tarjeta(L),('Cobertura '+ciaN(c.id_compania)+' - '+c.nombre).replace(/[\\/:*?"<>|]/g,'-'))};
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
