@@ -193,6 +193,15 @@ dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}d
 .c20h{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.4rem 0}.c20h h2{margin:0}.c20h .btn{width:auto!important;flex:none!important;display:inline-flex}.c20g .fld>span{white-space:normal!important;overflow:visible!important}.c20g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:.3rem .9rem}.c20g .fld{display:flex;align-items:center;gap:.3rem}.c20g .fld>span{flex:0 0 6.5rem}.c20g .fld>select,.c20g .fld>input,.c20g .fld>textarea{flex:1;min-width:0}.c20w{grid-column:1/-1}
 .c20aviso{margin:0;color:#7a4a08;background:#faf0d8;border-radius:6px;padding:.3rem .5rem}.c20t{table-layout:fixed;width:100%}.c20t input:not([type=checkbox]){width:100%;box-sizing:border-box;min-width:0}.c20t tr.c20no td:nth-child(2){color:var(--gris);text-decoration:line-through;text-decoration-color:#c9c4b6}.c20t tr.c20no input{opacity:.6}
 .c20sw{position:relative;display:inline-block;width:2.3rem;height:1.25rem;cursor:pointer}.c20sw input{opacity:0;width:0;height:0;position:absolute}.c20sw span{position:absolute;inset:0;background:#d9d3c2;border-radius:1rem;transition:.15s}.c20sw span:before{content:"";position:absolute;width:.95rem;height:.95rem;left:.15rem;top:.15rem;background:#fff;border-radius:50%;transition:.15s}.c20sw input:checked+span{background:#2e6b52}.c20sw input:checked+span:before{transform:translateX(1.05rem)}
+
+/* v21 */
+body.wide:not(.tb) header h1{flex:0 0 auto}
+.fw .top{flex-wrap:nowrap!important;gap:.25rem}.fw .top h2{flex:1 1 0!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fw .top .acts{flex:none;display:flex}.fw .acts #fDesc,.fw .acts #pDesc,.fw .acts #gDesc{margin-left:.6rem}
+.fw .top2{display:none!important}
+.tbn{font-size:.8rem;padding:.1rem .4rem}.tbnh{padding:0}.tbnh .lnk{font-size:.8rem}.tbni{display:flex;align-items:center;gap:.2rem;padding:.1rem 0}.tbni .tbtx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.tbni .ib.mini{flex:none;padding:0 .25rem;line-height:1.3;font-size:.75rem}.tbni .okb{background:var(--verde);color:#fff}.tbde{color:var(--dorado)}
+#gB .par.pc{padding-left:1.5rem;gap:.1rem .9rem!important}
+.fw .asoc .grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.2rem .4rem!important}.fw .asoc .fld>span{display:none!important}
+.fw .par>.fld:is([data-f=p_este],[data-f=d_este])>input{flex:0 0 3.6rem!important}
 </style></head><body>
 <header><h1>PASamelo</h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -253,13 +262,13 @@ dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}d
  <div class="foot"><button class="btn" id="eOk" title="Guardar el endoso">Aceptar</button><button class="btn sec" id="eNot" title="Guardar y avisar por WhatsApp">Notificar</button><span style="flex:1"></span><button class="btn sec" id="eDel" title="Eliminar este endoso">Eliminar</button><button class="btn sec hide" id="eCan" title="Cerrar sin guardar">Cancelar</button></div></dialog>
 <dialog id="dX"><div class="top"><h2 id="xT"></h2></div><div id="xB"></div><p class="muted" id="xI"></p><div class="foot" id="xF"></div></dialog>
 <template id="tW">
-<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button></div></div><p class="muted sub" id="fS"></p><div class="top2"><span class="adds" id="fAdds"></span><button class="btn sec hide" id="fAdd" data-a="addobj"></button><span class="sp"></span><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="fS"></p><div class="top2"><span class="adds" id="fAdds"></span><button class="btn sec hide" id="fAdd" data-a="addobj"></button><span class="sp"></span><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="fDr">Borrador sin guardar · <button class="lnk" id="fDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="fB"></div></div></dialog>
-<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button></div></div><p class="muted sub" id="pS"></p><div class="top2"><span class="adds" id="pAdds"></span><span class="sp"></span><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button></div></div><p class="muted sub" id="pS"></p><div class="top2"><span class="adds" id="pAdds"></span><span class="sp"></span><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="pDr">Borrador sin guardar · <button class="lnk" id="pDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="pB"></div></div></dialog>
-<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button></div></div><p class="muted sub" id="gS"></p><div class="top2"><span class="adds" id="gAdds"></span><span class="sp"></span><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="gS"></p><div class="top2"><span class="adds" id="gAdds"></span><span class="sp"></span><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="gDr">Borrador sin guardar · <button class="lnk" id="gDrX" title="Descartar el borrador">Descartar</button></p><div id="gB"></div></div></dialog>
 </template><div id="wTask" class="hide"></div><div id="tbB" class="hide"></div>
 <dialog id="dV" class="big xl"><div class="top"><h2 id="vT"></h2><button class="ib" id="vX" title="Cerrar">✕</button></div><div id="vB"></div></dialog>
@@ -267,7 +276,7 @@ dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}d
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='20', SCHEMA=1,
+const APP_VERSION='21', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -294,7 +303,7 @@ COT_ALTERNATIVAS:'id,id_cotizacion,id_compania,id_cobertura,sa,cuota,refacturaci
 COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
 COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas',
-COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,franquicia,limitrofes,resumen_msj,detalles,limites_condiciones',
+COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles',
 COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
@@ -840,7 +849,7 @@ function secVinc(){const id=F.id,ea=F.r.id_enviar_a,L=[];
  if(ea&&DB.get('PERSONAS',ea))L.push({o:ea,rel:'Se le envía la documentación',k:'E1',x:ea});
  L.sort((a,b)=>pNom(a.o).localeCompare(pNom(b.o),'es'));
  return`<fieldset><legend>Vínculos y relaciones</legend>${L.map(v=>fila(`${esc(pNom(v.o))} · <span class="muted">${esc(v.rel||'—')}${v.inv?' <span title="Cargado desde la otra persona">↩</span>':''}</span>`,
-  verP(v.o)+(v.k==='V'?`<button class="ib" data-a="edv" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-n="${esc(pNom(v.o))}" title="Cambiar el vínculo">✏</button>`:'')+`<button class="ib" data-a="delv" data-k2="${v.k}" data-id="${esc(v.x)}" data-n="${esc(pNom(v.o))}" data-r="${esc(v.rel||'')}" title="Quitar">×</button>`)).join('')}
+  verP(v.o)+(v.k==='V'?`<button class="ib" data-a="edv" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-n="${esc(pNom(v.o))}" title="Cambiar el vínculo">✏️</button>`:'')+`<button class="ib" data-a="delv" data-k2="${v.k}" data-id="${esc(v.x)}" data-n="${esc(pNom(v.o))}" data-r="${esc(v.rel||'')}" title="Quitar">×</button>`)).join('')}
   ${alta('dl_vinculo','Vínculo (ej.: Referido/a)','addv','Agregar vínculo')}<div class="add"><button class="btn sec" data-a="addref" title="Crear o elegir a una persona que te recomendó esta">+ Agregar referido</button></div></fieldset>`}
 const perObjs=id=>[...new Set([...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>n.id_objeto),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>x.id_objeto))].map(String))];
 function secPerObj(){const id=F.id,rows=id?[...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>({o:n.id_objeto,rol:n.rol,fin:n.hasta})),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>({o:x.id_objeto,rol:'Titular registral'})))]:[];
@@ -1018,7 +1027,7 @@ function renderP(){const{r,id}=P;cobMap(r.id_compania);
   dt=f=>`<input type="date" data-p="${f}" value="${toIn(r[f])}">`,ex=f=>`<input data-e="${f}" inputmode="decimal" value="${esc(P.e0[f]||'')}">`,
   gb=(g,h)=>`<fieldset><legend>${g}</legend><div class="grid">${h}</div></fieldset>`,b=(a,ic,ti,ex='')=>`<button class="ib mini" data-a="${a}" title="${ti}"${ex}>${ic}</button>`;
  let h=`<fieldset><legend>Estado</legend><p><span class="pill" id="pPill"></span> <span class="muted" id="pDet2"></span> <span id="pSig"></span></p><p class="ley hide" id="pAEnv"></p><p class="ley hide" id="pADup"></p><p class="ley hide" id="pLey"></p><div class="add" id="pBt"><button class="btn sec" data-a="anu" title="Anular esta póliza">Anular</button><button class="btn sec" data-a="reh" title="Rehabilitar esta póliza anulada">Rehabilitar</button><button class="btn sec" data-a="ren" title="Renovar en la misma compañía">Renovar</button><button class="btn sec" data-a="pase" title="Renovar en otra compañía">Pase de cía</button></div></fieldset>`;
- h+=gb('Póliza',L('seguro_tipo','Tipo de seguro *',tx('seguro_tipo','dl_seguro_tipo'))+L('vendedor','Vendedor',tx('vendedor','dl_vendedor'),'',' '+b('edlis','✏','Editar la lista de vendedores',' data-l="vendedor"'))+L('id_compania','Compañía *',rf('id_compania','cia','dlCia','Elegir compañía'),'',' '+b('vcia','👁','Ver la compañía'))
+ h+=gb('Póliza',L('seguro_tipo','Tipo de seguro *',tx('seguro_tipo','dl_seguro_tipo'))+L('vendedor','Vendedor',tx('vendedor','dl_vendedor'),'',' '+b('edlis','✏️','Editar la lista de vendedores',' data-l="vendedor"'))+L('id_compania','Compañía *',rf('id_compania','cia','dlCia','Elegir compañía'),'',' '+b('vcia','👁','Ver la compañía'))
   +L('nro_poliza','Nº de póliza *',tx('nro_poliza'))+L('bonif_desc','Bonif. y desc.',tx('bonif_desc')));
  h+=gb('Vigencia y pago',L('duracion','Duración',`<select data-x="duracion">${[...DUR.map(d=>d[0]),'Por días'].map(v=>`<option${v===P.dur?' selected':''}>${v}</option>`).join('')}</select>`)
   +L('dias','Días',`<input data-x="dias" inputmode="numeric" value="${esc(P.dias)}">`)+L('inicio','Vigencia del *',dt('inicio'))+L('fin','al *',dt('fin'))
@@ -1425,7 +1434,7 @@ GS.SINIESTROS={k:'sin',
   h+=gset('Póliza',gx('id_poliza','Póliza',{t:'pol',req:1,b:gb('verpol','👁','Ver póliza','','id_poliza')})+gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas" style="grid-column:1/-1"></p><div class="add" style="grid-column:1/-1;margin:0"><button class="btn sec" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button></div>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('fecha_denuncia','F. denuncia')
    +gx('calle','Calle',{req:1})+gx('numero','Número',{req:1})+gx('entrecalle1','Entre calle 1')+gx('entrecalle2','Entre calle 2')+gx('sentido','Sentido circul.',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})
-   +gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})+gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
+   +gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})+gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
   const slot=(k,lab,obj)=>{const row=ppDe(SLOT[k==='tobj'?'ttit':k]),v=obj?row?.id_objeto:row?.id_persona;
    return`<label class="fld"><span>${lab} ${gb(obj?'verobjs':'verpers','👁','Ver o editar','',).replace('data-a','data-s="'+k+'" data-a')}${gb(obj?'newobjs':'newpers','➕','Agregar nuevo').replace('data-a','data-s="'+k+'" data-a')}</span><input data-slot="${k}" list="${obj?'dlObjG':'dlPer'}" value="${esc(obj?lblG('obj',v):lblG('per',v))}" placeholder="Buscar…"><small class="muted">${esc(v?(obj?fichaObj(v):fichaPer(v)):'')}</small></label>`};
   const lst=(rol,les)=>x.pp.filter(p=>norm(p.rol)===rol).map((p,i)=>fila(`${esc(pNom(p.id_persona))}${les?` · <input class="inl" data-les="${x.pp.indexOf(p)}" value="${esc(p.lesiones||'')}" placeholder="Lesión">`:''}`,gb('verper','👁','Ver persona',p.id_persona)+gb('delpp','×','Quitar',x.pp.indexOf(p)))).join('')||'<p class="muted">Ninguno.</p>';
@@ -1816,11 +1825,11 @@ function tbLay(){const c=document.getElementById('tbB');if(!c)return;const ab=tb
  const bF=$('#bForm');bF.classList.toggle('hide',!(ab.length&&TB.ini&&DESK()));bF.textContent=`Formularios (${ab.length}) ›`;$('#bCerT').classList.toggle('hide',!on);if(on)$('#bIni').classList.remove('hide');
  for(const k of TBK)W[k]&&W[k].el.classList.toggle('tbh',!on&&!!ab.length&&DESK()&&TB.ini);
  if(!on){c.classList.add('hide');c.innerHTML='';return}c.classList.remove('hide');
- TB.off=Math.max(0,Math.min(TB.off,ab.length-TB.n));const vis=ab.slice(TB.off,TB.off+TB.n),hd=document.querySelector('header').offsetHeight,H=innerHeight-hd,NH=Math.min(170,Math.round(H*.22)),GAP=6,TW=140;
+ TB.off=Math.max(0,Math.min(TB.off,ab.length-TB.n));const vis=ab.slice(TB.off,TB.off+TB.n),hd=document.querySelector('header').offsetHeight,H=innerHeight-hd,NH=Math.min(85,Math.round(H*.11)),GAP=6,TW=140;
  c.style.top=hd+'px';const seq=[];let g=[];for(const k of TBK){if(vis.includes(k)){g.length&&seq.push({g});g=[];seq.push({k})}else g.push(k)}g.length&&seq.push({g});
  const ng=seq.filter(x=>x.g).length,cu=(innerWidth-ng*(TW+GAP)-(TB.n+1)*GAP)/(TB.n+(vis.includes('pol')?.35:0)),cw=Math.floor(cu),src=[TB.last,...[...vis].reverse()].find(k=>k&&vis.includes(k)&&tbId(k))||vis.at(-1),sid=tbId(src),R=sid?rel2(src,sid):null;
- let x=GAP,h='';
- for(const q of seq){if(q.k){const el=W[q.k].el,ww=q.k==='pol'?Math.floor(cu*1.35):cw,qi=tbId(q.k),nh=qi&&notasDe(NF[q.k],qi).length?NH:30;el.classList.remove('min','max','tbh');Object.assign(el.style,{left:x+'px',top:(hd+GAP)+'px',width:ww+'px',height:(H-nh-3*GAP)+'px'});h+=tbNotas(q.k,x,ww,H,nh,GAP);x+=ww+GAP}
+ let x=GAP,h='';TBNA=tbAsig(vis);
+ for(const q of seq){if(q.k){const el=W[q.k].el,ww=q.k==='pol'?Math.floor(cu*1.35):cw,nh=TBNA[q.k]?.length?Math.min(NH,30+TBNA[q.k].length*22):30;el.classList.remove('min','max','tbh');Object.assign(el.style,{left:x+'px',top:(hd+GAP)+'px',width:ww+'px',height:(H-nh-3*GAP)+'px'});h+=tbNotas(q.k,x,ww,H,nh,GAP);x+=ww+GAP}
   else{h+=`<div class="tbg" style="left:${x}px;top:${GAP}px;width:${TW}px">${q.g.map(k=>ab.includes(k)?`<button class="tbt hid" data-ir="${k}" title="Abierto: tocá para verlo">${ITIT[k]} <span>›</span></button>`
    :`<button class="tbt" data-tp="${k}" title="${R?'Relacionados de '+esc(iniDesc(src,sid)):'Guardá o abrí un registro para ver sus relacionados'}">${ITIT[k]}${R?` <b>${R[k].size}</b>`:''}</button>${TB.pop===k?tbPop(k,R):''}`).join('')}</div>`;x+=TW+GAP}}
  for(let i=vis.length;i<TB.n;i++){h+=`<div class="tbl" style="left:${x}px;top:${GAP}px;width:${cw}px;height:${H-2*GAP}px">Espacio libre</div>`;x+=cw+GAP}
@@ -1834,10 +1843,11 @@ function tbPop(k,R){const a=R?[...R[k]]:[];return`<div class="tbp">${a.length?a.
 async function tbAuto(k,id){if(!DESK()||!id||!['pol','sin','rec'].includes(k)||!W.per?.el.open||W.obj?.el.open)return;const r=DB.get(KT[k],id);if(!r)return;
  const o=k==='pol'?r.id_objeto:k==='sin'?(r.id_objeto||DB.get('POLIZAS',r.id_poliza)?.id_objeto):r.id_objeto_cliente;if(!o||!DB.get('OBJETOS',o))return;await abrirF('OBJETOS',o);if(W[k]?.el.open){useW(k);wFront(W[k])}}
 document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.closest('button,[data-nota]');if(!b)return;const d=b.dataset;
+ if(d.nh){const n=DB.get('SEGUIMIENTO',d.nh);if(n){DB.save('SEGUIMIENTO',{...n,hecho:sy(n.hecho)?'No':'Sí'});tbLay()}return}if(d.ne)return abrirK('nota',d.ne);if(d.nota&&d.ok)return abrirK(d.ok,d.oid);
  if(d.tp){TB.pop=TB.pop===d.tp?null:d.tp;return tbLay()}
  if(d.ir){const ab=tbAb(),i=ab.indexOf(d.ir);TB.off=Math.max(0,Math.min(i,ab.length-TB.n));TB.last=d.ir;return tbLay()}
  if(d.ar){TB.off+=+d.ar;return tbLay()}
- if(d.ab){TB.pop=null;return abrirK(d.ab,d.id)}if(d.nv){TB.pop=null;return abrirK(d.nv,null,d.nv==='pol'&&tbId('per')?{id_tomador:tbId('per'),...(tbId('obj')?{id_objeto:tbId('obj')}:{})}:undefined)}
+ if(d.ab){TB.pop=null;return abrirK(d.ab,d.id)}if(d.nv){TB.pop=null;return tbNuevo(d.nv)}
  if(d.nota)return abrirK('nota',d.nota);
  if(d.nn){const pre={[NF[d.nn]]:tbId(d.nn)};segCompletar(pre);return abrirG('SEGUIMIENTO',null,pre)}});
 document.addEventListener('pointerdown',e=>{if(TB.pop&&!e.target.closest('.tbg')){TB.pop=null;tbLay()}},true);
@@ -2208,15 +2218,15 @@ const VCOB={pinta(){const r=COB?DB.get('COBERTURAS',COB)||{}:COBN,cs=[...DB.list
   <div class="fw"><fieldset><legend>Cobertura</legend><div class="grid">
    <label class="fld"><span>Compañía * ${vb('bvercia','👁','Ver la compañía')}</span>${sel('id_compania',cs.map(c=>[c.id_compania,c.nombre]),'Elegir…')}</label>
    <label class="fld"><span>Categoría *</span>${sel('categoria',catsCob().map(c=>[c,c]),'Elegir…')}</label>
-   <label class="fld"><span>Tipo ${vb('btipos','✏','Editar los tipos de esta categoría')}</span><input data-c="tipo" list="dlCobT" value="${esc(r.tipo||'')}"></label>
+   <label class="fld"><span>Tipo ${vb('btipos','✏️','Editar los tipos de esta categoría')}</span><input data-c="tipo" list="dlCobT" value="${esc(r.tipo||'')}"></label>
    <label class="fld w"><span>Nombre *</span><input data-c="nombre" value="${esc(r.nombre||'')}"></label>
    <label class="fld"><span>Franquicia</span><input data-c="franquicia" value="${esc(r.franquicia||'')}"></label>
    ${rod?`<label class="chk"><input type="checkbox" data-c="limitrofes"${si(r.limitrofes)?' checked':''}> Países limítrofes</label>`:''}
    <label class="fld w"><span>Resumen p/ mensaje</span><input data-c="resumen_msj" value="${esc(r.resumen_msj||'')}"></label>
    <label class="fld w"><span>Detalles</span><textarea data-c="detalles" rows="4">${esc(r.detalles||'')}</textarea></label>
    <label class="fld w"><span>Límites y condiciones</span><textarea data-c="limites_condiciones" rows="3">${esc(r.limites_condiciones||'')}</textarea></label></div></fieldset>
-  ${COB?`<fieldset><legend>Conceptos que cubre</legend><div class="add" style="margin:0 0 .4rem"><button class="btn sec" data-v="bcat" title="Agregar, ordenar u ocultar conceptos de la categoría">✏ Conceptos</button><button class="btn sec" data-v="btxt" title="Copiar un resumen para mandar por mensaje">📋 Texto</button><button class="btn sec" data-v="bimg" title="Tarjeta con lo que cubre, lista para WhatsApp">🖼 Imagen</button></div>
-   ${its.length?`<div class="tw"><table class="tb"><tr><th>Concepto</th><th>Incluye</th><th>Detalle</th></tr>${its.map(i=>`<tr><td>${esc(i.concepto)}</td><td><input type="checkbox" data-c="_inc" data-id="${esc(i.id)}"${si(i.incluido)?' checked':''}></td><td><input data-c="_det" data-id="${esc(i.id)}" value="${esc(i.detalle||'')}"></td></tr>`).join('')}</table></div>`:'<p class="muted">Esta categoría no tiene conceptos en el catálogo. Cargalos con ✏ Conceptos.</p>'}</fieldset>`:''}</div>`},
+  ${COB?`<fieldset><legend>Conceptos que cubre</legend><div class="add" style="margin:0 0 .4rem"><button class="btn sec" data-v="bcat" title="Agregar, ordenar u ocultar conceptos de la categoría">✏️ Conceptos</button><button class="btn sec" data-v="btxt" title="Copiar un resumen para mandar por mensaje">📋 Texto</button><button class="btn sec" data-v="bimg" title="Tarjeta con lo que cubre, lista para WhatsApp">🖼 Imagen</button></div>
+   ${its.length?`<div class="tw"><table class="tb"><tr><th>Concepto</th><th>Incluye</th><th>Detalle</th></tr>${its.map(i=>`<tr><td>${esc(i.concepto)}</td><td><input type="checkbox" data-c="_inc" data-id="${esc(i.id)}"${si(i.incluido)?' checked':''}></td><td><input data-c="_det" data-id="${esc(i.id)}" value="${esc(i.detalle||'')}"></td></tr>`).join('')}</table></div>`:'<p class="muted">Esta categoría no tiene conceptos en el catálogo. Cargalos con ✏️ Conceptos.</p>'}</fieldset>`:''}</div>`},
  async change(e){const f=e.dataset.c;if(!f)return;
   if(f==='_cia'){COBC=e.value;return this.pinta()}
   if(f==='_buscar'){const c=DB.list('COBERTURAS').find(c=>`${c.nombre} · ${c.categoria||'?'}${COBC?'':' · '+ciaN(c.id_compania)}`===e.value);if(c){COB=c.id_cobertura;COBN=null;cobSync(COB,c.categoria);this.pinta()}return}
@@ -2296,7 +2306,7 @@ function locDesdeF(){const k=ACT.k,set=(f,v)=>{const i=$(`#fB [data-k$=":${f}"]`
  abrirLoc(l=>{useW(k);const ed=!!$('#fB [data-k$=":inmueble_localidad"]')&&!$('#fB [data-k$=":localidad"]');if(ed){set('inmueble_localidad',l.localidad);set('inmueble_cp',l.cp)}else{set('localidad',l.localidad);set('cp',l.cp);set('provincia',l.provincia)}upVis()},$('#fB [data-k$=":localidad"]')?.value||'')}
 function locDesdeG(){const k=ACT.k;abrirLoc(l=>{useW(k);gLeer();const C=T[G.t].split(',');G.r.localidad=l.localidad;if(C.includes('cp'))G.r.cp=l.cp;if(C.includes('provincia'))G.r.provincia=l.provincia;renderG()},G.r.localidad||'')}
 
-/* ---- Listas desde el campo (✏ junto a Vendedor, Quién chocó…): abre F_LISTAS con esa lista ---- */
+/* ---- Listas desde el campo (✏️ junto a Vendedor, Quién chocó…): abre F_LISTAS con esa lista ---- */
 function listaEditar(l,cb){LSel=l;herListas();VW.alCerrar=cb}
 
 /* ---- Siniestro: evaluación CLEAS (EvalCleas) y Pasos a seguir (SinPasosTexto) ---- */
@@ -2438,7 +2448,7 @@ const PAR={per:[['dni','cuit'],['fecha_nacimiento','edad'],['hijos','estado_civi
  SINIESTROS:[['fecha_siniestro','hora'],['calle','numero'],['localidad','cp'],['quien_choco','circula'],['denuncia_nro','siniestro_nro']],
  RECLAMOS:[['fecha_hecho','hora_hecho'],['calle','numero'],['localidad','cp'],['monto_reclamar','monto_indemnizado'],['p_este','p_cia'],['d_este','d_cia'],['pagado','pas_cobro'],['rechazado','no_acepto']]};
 const fEl=(B,f)=>B.querySelector(`.fld[data-f="${f}"],.chk[data-f="${f}"]`)||B.querySelector(`[data-g="${f}"],[data-p="${f}"],[data-k$=":${f}"],#gr_${f}`)?.closest('label');
-function pares(B,L){for(const[a,b]of L||[]){const x=fEl(B,a),y=fEl(B,b);if(!x||!y||x.parentElement.classList.contains('par'))continue;const d=document.createElement('div');d.className='par'+(x.classList.contains('chk')&&y.classList.contains('chk')?' pc':y.classList.contains('chk')?' pk':'');x.before(d);d.append(x,y)}}
+function pares(B,L){for(const[a,b]of L||[]){const x=fEl(B,a),y=fEl(B,b);if(!x||!y||x.parentElement.classList.contains('par'))continue;x.dataset.f??=a;y.dataset.f??=b;const d=document.createElement('div');d.className='par'+(x.classList.contains('chk')&&y.classList.contains('chk')?' pc':y.classList.contains('chk')?' pk':'');x.before(d);d.append(x,y)}}
 /* ➕ para cargar una localidad nueva (provincia, localidad, CP) en todo campo Localidad */
 function locBtns(B){for(const i of B.querySelectorAll('[data-k$=":localidad"],[data-k$=":inmueble_localidad"],[data-g="localidad"]')){const s=i.closest('label')?.querySelector('span');if(s&&!s.querySelector('[data-a="locadd"]'))s.insertAdjacentHTML('beforeend',' <button class="ib mini" data-a="locadd" title="Agregar una localidad nueva con su CP">➕</button>')}}
 async function locAdd(b){const inp=b.closest('label').querySelector('input'),k=b.closest('dialog.fw')?.dataset.k;dl('provincia');
@@ -2469,7 +2479,7 @@ secVinc=function(){const id=F.id,ea=F.r.id_enviar_a,L=[];
  for(const v of L)if(v.g==null){const b=vBase(v.rel);v.g=b==='referente'?1:b==='referido'?3:2}
  L.sort((a,b)=>a.g-b.g||pNom(a.o).localeCompare(pNom(b.o),'es'));
  return`<fieldset><legend>Vínculos <button class="ib mini" data-a="vadd" title="Vincular a una persona">➕</button></legend>${L.map(v=>fila(`${esc(pNom(v.o))} · <span class="muted">${esc(v.rel||'—')}</span>`,
-  verP(v.o)+`<button class="ib" data-a="ved" data-k2="${v.k}" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-o="${esc(v.o)}" title="Editar el vínculo">✏</button>`)).join('')}</fieldset>`};
+  verP(v.o)+`<button class="ib" data-a="ved" data-k2="${v.k}" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-o="${esc(v.o)}" title="Editar el vínculo">✏️</button>`)).join('')}</fieldset>`};
 async function vAdd(){if(await guardarF(true)!==true)return;dl('vinculo');const yo=perName(F.r);
  const r=await dlgX('Agregar vínculo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx(`¿Qué es de ${esc(yo)}? (ej.: Tía, Referido)`,`<input data-v="v" list="dl_vinculo">`),{chk:v=>!v.p?'Elegí la persona.':''});useW('per');if(!r)return;
  let pid=PL[r.v.p];if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;perMap()}
@@ -2485,7 +2495,7 @@ async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom
 /* ---- Nómina (objetos de categoría Personas): lista con ver / registrar salida / editar; ➕ en el título ---- */
 secNomina=function(){const ns=F.id?nomina(F.id):[],rk=n=>/tomador/i.test(n.rol||'')?0:/asegurad/i.test(n.rol||'')?1:2;ns.sort((a,b)=>rk(a)-rk(b)||(!!a.hasta-!!b.hasta));
  return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${n.beneficiario&&!/herederos/i.test(n.beneficiario)?' · Benef.: '+esc(n.beneficiario):''}</span>`,
-  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏','Editar (o quitar)'),n.hasta?' fin':'')}).join('')||'<p class="muted">Sin personas.</p>'};
+  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')||'<p class="muted">Sin personas.</p>'};
 function nomHtml(n,p){return fx('Apellido y nombre',`<input data-v="ap" value="${esc(p?perName(p):'')}">`)+fx('DNI',`<input data-v="dni" inputmode="numeric" value="${esc(p?.dni||'')}">`)+fx('Fecha de nacimiento',`<input type="date" data-v="fn" value="${toIn(p?.fecha_nacimiento)}">`)
  +fx('Fecha de ingreso',`<input type="date" data-v="de" value="${toIn(n?n.desde:hoy())}">`)+fx('Fecha de salida',`<input type="date" data-v="ha" value="${toIn(n?.hasta)}">`)
  +fx('¿Usa moto?',`<select data-v="mo"><option>No</option><option${si(n?.uso_moto)?' selected':''}>Sí</option></select>`)+fx('Beneficiario designado',`<input data-v="be" value="${esc(n?.beneficiario||'Herederos legales')}">`)+fx('DNI del beneficiario',`<input data-v="bd" inputmode="numeric" value="${esc(n?.beneficiario_dni||'')}">`)}
@@ -2553,7 +2563,7 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
   h+=gset('Póliza',`<label class="fld"><span>Póliza *${gb('verpol','👁','Ver póliza','','id_poliza')}</span><input data-g="id_poliza" data-m="pol" list="dlPolS" value="${esc(PS.R[r.id_poliza]||'')}" placeholder="Nº, compañía, objeto o tomador"></label>`
    +gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador',{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p><div class="add"><button class="btn sec" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button><button class="btn sec" data-a="sinchk" title="Lo que hay que pedirle al cliente">☑ Checklist</button></div>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
-   +gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
+   +gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
    +gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
   const tit=titSin(r),cr=ppDe('conductor asegurado'),cid=cr?.id_persona,m=x.condM||(cid?(tit&&cid==tit?'tit':'otro'):'');
   let ch=`<div class="add">${m!=='otro'?`<button class="btn sec${m==='tit'?' on':''}" data-a="condtit" title="${m==='tit'?'Tocá para cambiar':'El conductor es el titular'}">${m==='tit'?'✓ ':''}Conductor = titular</button>`:''}${m!=='tit'?`<button class="btn sec${m==='otro'?' on':''}" data-a="condotro" title="${m==='otro'?'Tocá para cambiar':'Cargar otro conductor'}">${m==='otro'?'✓ ':''}Agregar conductor</button>`:''}</div>`;
@@ -2746,16 +2756,16 @@ VCOB.pinta=function(){const r=COB?DB.get('COBERTURAS',COB)||{}:COBN,cs=[...DB.li
   ${COB?`<span style="flex:1"></span><button class="btn sec" data-v="btxt" title="Copiar un resumen en texto para mandar por mensaje">📋 Texto</button><button class="btn" data-v="bimg" title="Copiar una imagen con lo que cubre y lo que no, lista para pegar en WhatsApp">🖼 Copiar imagen para el cliente</button>`:''}</div>
  <div class="fw c20"><fieldset><legend>Cobertura</legend><div class="c20g">
   ${fl('Compañía *',sel('id_compania',cs.map(c=>[c.id_compania,c.nombre]),'Elegir…'),vb('bvercia','👁','Ver la compañía'))}${fl('Categoría *',sel('categoria',catsCob().map(c=>[c,c]),'Elegir…'))}
-  ${fl('Tipo',`<input data-c="tipo" list="dlCobT" value="${esc(r.tipo||'')}">`,vb('btipos','✏','Editar los tipos de esta categoría'))}${fl('Nombre *',`<input data-c="nombre" value="${esc(r.nombre||'')}">`)}
+  ${fl('Tipo',`<input data-c="tipo" list="dlCobT" value="${esc(r.tipo||'')}">`,vb('btipos','✏️','Editar los tipos de esta categoría'))}${fl('Nombre *',`<input data-c="nombre" value="${esc(r.nombre||'')}">`)}
   <label class="fld c20w"><span>Resumen p/ mensaje</span><input data-c="resumen_msj" value="${esc(r.resumen_msj||'')}"></label>
   <label class="fld c20w"><span>Detalles</span><textarea data-c="detalles" rows="2">${esc(r.detalles||'')}</textarea></label>
   <label class="fld c20w"><span>Condiciones generales</span><textarea data-c="limites_condiciones" rows="2" placeholder="Lo que vale para toda la cobertura (no la franquicia: esa va en cada ítem)">${esc(r.limites_condiciones||'')}</textarea></label>
   ${lnSafe(r.franquicia)?`<p class="c20aviso c20w">Franquicia cargada como general: «${esc(r.franquicia)}». Pasala a la condición del ítem que corresponda. ${vb('bfrq','✕','Quitar la franquicia general')}</p>`:''}</div></fieldset>
- ${COB?`<fieldset><legend>Qué cubre · conceptos de «${esc(cat||'sin categoría')}» ${vb('bcat','✏','Agregar, quitar, ordenar u ocultar los conceptos de esta categoría (valen para todas sus coberturas)')}</legend>
+ ${COB?`<fieldset><legend>Qué cubre · conceptos de «${esc(cat||'sin categoría')}» ${vb('bcat','✏️','Agregar, quitar, ordenar u ocultar los conceptos de esta categoría (valen para todas sus coberturas)')}</legend>
   ${its.length?`<table class="tb c20t"><colgroup><col style="width:3.2rem"><col style="width:27%"><col style="width:33%"><col></colgroup><tr><th>Cubre</th><th>Concepto</th><th>Límite / detalle</th><th>Condiciones (franquicia, carencia…)</th></tr>
   ${its.map(i=>`<tr class="${si(i.incluido)?'':'c20no'}"><td><label class="c20sw" title="${si(i.incluido)?'Cubre: tocá para que NO':'No cubre: tocá para que SÍ'}"><input type="checkbox" data-c="_inc" data-id="${esc(i.id)}"${si(i.incluido)?' checked':''}><span></span></label></td><td>${esc(i.concepto)}</td>
    <td><input data-c="_det" data-id="${esc(i.id)}" value="${esc(i.detalle||'')}" placeholder="${si(i.incluido)?'Ej.: hasta $ 400.000.000':''}"></td><td><input data-c="_cond" data-id="${esc(i.id)}" value="${esc(i.condiciones||'')}" placeholder="${si(i.incluido)?'Ej.: franquicia 2 %':''}"></td></tr>`).join('')}</table>`
-  :`<p class="muted">«${esc(cat)}» todavía no tiene conceptos: cargalos con ✏.</p>`}</fieldset>`:''}</div>`};
+  :`<p class="muted">«${esc(cat)}» todavía no tiene conceptos: cargalos con ✏️.</p>`}</fieldset>`:''}</div>`};
 {const ch0=VCOB.change,ck0=VCOB.click;
  VCOB.change=async function(e){if(e.dataset.c==='_cond'){const i=DB.get('COBERTURA_ITEMS',e.dataset.id);if(i)DB.save('COBERTURA_ITEMS',{...i,condiciones:e.value.trim()});return}
   const r=await ch0.call(this,e);if(e.dataset.c==='_inc')this.pinta();return r};
@@ -2767,6 +2777,55 @@ cobImagen=function(id){const c=DB.get('COBERTURAS',id);if(!c)return;cobSync(id,c
  if(no.length)L.push({k:'H',a:'NO CUBRE'},...no.map(i=>({k:'X',a:lnSafe(i.concepto)})));
  if(lnSafe(c.limites_condiciones))L.push({k:'H',a:'CONDICIONES GENERALES'},{k:'P',a:lnSafe(c.limites_condiciones)});
  L.push({k:'F',a:pieImg()+'Resumen orientativo; rigen las condiciones de la póliza.'});return pngDe(tarjeta(L),('Cobertura '+ciaN(c.id_compania)+' - '+c.nombre).replace(/[\\/:*?"<>|]/g,'-'))};
+
+/* ==== v21: notas sin repetir en el tablero · agregar con lo abierto · anterior/siguiente por fechas · reclamo · coberturas ==== */
+var TBNA={};
+/* cada nota va abajo del formulario abierto MÁS A LA DERECHA que la tenga; si no es su dueño, se aclara de qué es */
+function tbAsig(vis){const A={},seen=new Set();for(const k of TBK)A[k]=[];const ab=TBK.filter(k=>vis.includes(k)&&tbId(k));
+ for(const k of ab)for(const n of notasDe(NF[k],tbId(k))){const id=n.id_seguimiento;if(seen.has(id))continue;seen.add(id);
+  const own=[...TBK].reverse().find(q=>String(n[NF[q]]||'').trim()),dk=[...ab].reverse().find(q=>String(n[NF[q]]||'')===String(tbId(q)));
+  if(dk)A[dk].push({n,own,oid:own&&n[NF[own]],otro:own&&own!==dk})}
+ for(const k of TBK)A[k].sort((p,q)=>sy(p.n.hecho)-sy(q.n.hecho)||String(q.n.fecha||'').localeCompare(String(p.n.fecha||'')));return A}
+const NOWN={per:'',obj:'',pol:'Póliza ',sin:'Siniestro ',rec:''};
+function tbNotas(k,x,cw,H,NH,GAP){const id=tbId(k),a=TBNA[k]||[];
+ return`<div class="tbn" style="left:${x}px;top:${H-NH-GAP}px;width:${cw}px;height:${NH}px"><div class="tbnh"><b>Notas</b><span class="muted">${a.length||''}</span><span class="sp"></span>${id?`<button class="lnk" data-nn="${k}" title="Nota nueva para este registro">+ Nota</button>`:''}</div>`
+  +a.map(({n,own,oid,otro})=>{const de=otro?NOWN[own]+iniDesc(own,oid):'';return`<div class="tbni${sy(n.hecho)?' fin':''}" data-nota="${esc(n.id_seguimiento)}"${otro?` data-ok="${own}" data-oid="${esc(oid)}"`:''} title="${esc((de?'De '+de+' (clic: abrirla) · ':'')+(n.texto||''))}"><span class="tbtx"><span>${esc(segEst(n))}</span> ${esc(String(n.texto||'').slice(0,160))}${de?` <small class="tbde">· ${esc(de)}</small>`:''}</span><button class="ib mini" data-ne="${esc(n.id_seguimiento)}" title="Ver / editar la nota">👁</button><button class="ib mini${sy(n.hecho)?' okb':''}" data-nh="${esc(n.id_seguimiento)}" title="${sy(n.hecho)?'Hecha: tocá para reabrirla':'Marcar como hecha'}">✓</button></div>`}).join('')+'</div>'}
+/* + Agregar desde el tablero: usa lo que está abierto */
+async function tbNuevo(k){const per=tbId('per'),obj=tbId('obj'),pol=tbId('pol'),sin=tbId('sin');
+ if(k==='obj'){const r=await abrirF('OBJETOS',null,per||undefined);tbLay();return r}
+ if(k==='pol'){const pre={};const t=per||(obj&&tomDe(obj));if(t)pre.id_tomador=t;if(obj)pre.id_objeto=obj;return abrirK('pol',null,pre)}
+ if(k==='sin')return abrirK('sin',null,pol?{id_poliza:pol}:{});
+ if(k==='rec'){if(sin)return abrirK('rec',null,{id_siniestro:sin});const p=pol&&DB.get('POLIZAS',pol),pre={};const pc=p?.id_tomador||per||(obj&&tomDe(obj)),oc=p?.id_objeto||obj;if(pc)pre.id_persona_cliente=pc;if(oc)pre.id_objeto_cliente=oc;return abrirK('rec',null,pre)}
+ return abrirK(k,null)}
+/* 🆚 desde el tablero: sale del tablero, abre la lista y ofrece la cotización con lo abierto */
+{const b=$('#iCot');b.onclick=async()=>{const on=document.body.classList.contains('tb'),per=tbId('per'),obj=tbId('obj');if(on){TB.ini=true;tbLay()}verLista('COTIZACIONES');if(on&&(per||obj))abrirK('cot',null)}}
+/* póliza anterior / siguiente: misma compañía, tomador y objeto; la anterior termina el día que empieza esta */
+const polKey=p=>[p.id_compania,p.id_tomador,p.id_objeto].join('|');
+function polAntC(r,id){if(!r?.inicio)return null;return DB.list('POLIZAS').filter(q=>q.id_poliza!=id&&q.fin===r.inicio&&polKey(q)===polKey(r)).sort((a,b)=>anul(a)-anul(b))[0]||null}
+function polSigC(r,id){if(!id)return null;return polSig(id)||(r?.fin?DB.list('POLIZAS').filter(q=>q.id_poliza!=id&&q.inicio===r.fin&&polKey(q)===polKey(r)).sort((a,b)=>anul(a)-anul(b))[0]:null)||null}
+{let mg=0;const _r=renderIni;renderIni=function(){if(D&&!mg){mg=1;
+  for(const p of DB.list('POLIZAS'))if(!String(p.id_poliza_anterior||'').trim()){const a=polAntC(p,p.id_poliza);if(a){p.id_poliza_anterior=a.id_poliza;mark('POLIZAS',p.id_poliza,'up')}}
+  for(const c of DB.list('COBERTURAS')){const lc=String(c.limites_condiciones||'').trim(),fr=String(c.franquicia||'').trim();if(!('limites_condiciones' in c)&&!('franquicia' in c))continue;
+   let d=String(c.detalles||'').trim();if(lc&&!d.includes(lc))d=[d,lc].filter(Boolean).join(' // ');if(fr&&!d.includes(fr))d=[d,/^(franq|fq)/i.test(fr)?fr:'Franquicia: '+fr].filter(Boolean).join(' // ');c.detalles=d;delete c.limites_condiciones;delete c.franquicia;mark('COBERTURAS',c.id_cobertura,'up')}
+  for(const c of DB.list('COBERTURAS'))cobRes(c.id_cobertura,1)}
+ return _r.apply(this,arguments)}}
+{const _a=autoAnt;autoAnt=function(){const r=P?.r;if(r&&!P.antM){const a=polAntC(r,P.id);if(a){a.id_poliza!=r.id_poliza_anterior&&setP('id_poliza_anterior',a.id_poliza);return}}return _a()}}
+{const _u=upP3;upP3=function(){_u();if(!P||!$('#pB'))return;const r=P.r;
+ if(!r.id_poliza_anterior){const a=polAntC(r,P.id);if(a)setP('id_poliza_anterior',a.id_poliza)}
+ const sg=polSigC(r,P.id),si=$('#pSigI');if(si){si.value=sg?polN(sg):'';$('#pSigB').dataset.id=sg?.id_poliza||'';$('#pSigB').classList.toggle('hide',!sg)}}}
+/* reclamo: «Rechazado» se va cuando hay ofrecimiento; «No aceptó» cuando hay cobro estimado */
+{const S=GS.RECLAMOS,_u=S.up;S.up=function(){_u.call(this);const r=G?.r||{},v=f=>String($(`#gB [data-g="${f}"]`)?.value??r[f]??'').trim(),hd=(f,h)=>{const e=$(`#gB [data-g="${f}"]`)?.closest('label');if(e)e.classList.toggle('hide',h&&!e.querySelector('input').checked)};
+ hd('rechazado',!!v('monto_indemnizado').replace(/[$.\s0,]/g,''));hd('no_acepto',!!v('fecha_pago'))}}
+/* nota: «Asociada a» en 2 columnas, sin etiquetas (van como texto de ayuda) */
+{const _r=renderG;renderG=function(){_r();if(G?.t!=='SEGUIMIENTO')return;const fs=[...$('#gB').querySelectorAll('fieldset')].find(x=>/Asociada a/.test(x.querySelector('legend')?.textContent||''));if(!fs)return;fs.classList.add('asoc');
+ for(const l of fs.querySelectorAll('label.fld')){const t=l.querySelector('span')?.childNodes[0]?.textContent.trim(),i=l.querySelector('input');if(i&&t){i.placeholder=t;i.title=t}}}}
+/* coberturas: resumen para mensajes automático (lo que cubre + detalle · condiciones) */
+function cobResTxt(id){const its=cobItems(id),inc=its.filter(i=>si(i.incluido)&&i.concepto!=='Otros').map(i=>lnSafe(i.concepto)+(itCond(i)?` (${itCond(i)})`:'')),ot=lnSafe(its.find(i=>i.concepto==='Otros')?.detalle);if(ot)inc.push(ot);return inc.join(' + ')}
+function cobRes(id,mig){const c=DB.get('COBERTURAS',id);if(!c)return;const t=cobResTxt(id);if(mig&&!t)return;if(t!==String(c.resumen_msj||'')){if(mig){c.resumen_msj=t;mark('COBERTURAS',id,'up')}else DB.save('COBERTURAS',{...c,resumen_msj:t})}}
+{const p0=VCOB.pinta,c0=VCOB.change;VCOB.pinta=function(){if(COB)cobRes(COB);p0.call(this);const R=$('#vB');R.querySelector('[data-c="limites_condiciones"]')?.closest('label')?.remove();R.querySelector('.c20aviso')?.remove();
+  const rs=R.querySelector('[data-c="resumen_msj"]');if(rs){rs.readOnly=true;rs.tabIndex=-1;rs.title='Se arma solo con lo que cubre: se actualiza al cambiar cada ítem';rs.removeAttribute('data-c')}};
+ VCOB.change=async function(e){const r=await c0.call(this,e);if(COB&&/^_(inc|det|cond)$/.test(e.dataset.c||'')){cobRes(COB);const rs=$('#vB input[title^="Se arma solo"]');if(rs)rs.value=DB.get('COBERTURAS',COB)?.resumen_msj||''}return r}}
+{const _i=cobImagen;cobImagen=function(id){const c=DB.get('COBERTURAS',id);if(c&&lnSafe(c.detalles)&&!lnSafe(c.limites_condiciones)){const o=c.limites_condiciones;c.limites_condiciones=c.detalles;try{return _i(id)}finally{if(o===undefined)delete c.limites_condiciones;else c.limites_condiciones=o}}return _i(id)}}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
