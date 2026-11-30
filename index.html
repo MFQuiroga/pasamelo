@@ -217,6 +217,9 @@ header{position:relative}header #who{display:inline!important;color:#fff;opacity
 body.wide:not(.tb) #hFecha{position:absolute;left:50%;transform:translateX(-50%);margin:0!important;white-space:nowrap;pointer-events:none}
 /* v26: logo «PASámelo» */
 header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,serif}header h1 .lgP{background:#faf7ef;color:#1f4d3a;padding:.05rem .4rem;border-radius:5px;letter-spacing:.03em}header h1 .lgA{color:#b8954a}
+/* v27: bienvenida */
+#vLogin.l27{max-width:430px;margin:8vh auto 0;text-align:center;padding:1.6rem 1.4rem}.l27logo{font:700 2.1rem Georgia,serif;display:inline-flex;gap:.15rem;margin-bottom:.6rem}.l27logo .lgP{background:#1f4d3a;color:#faf7ef;padding:.05rem .5rem;border-radius:7px}.l27logo .lgA{color:#b8954a}
+.l27t{font:600 1.05rem Georgia,serif;color:var(--verde)}.gbtn{display:inline-flex;align-items:center;gap:.7rem;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:999px;padding:.6rem 1.3rem;font:500 1rem Roboto,Arial,sans-serif;cursor:pointer;margin-top:.3rem}.gbtn:hover{background:#f6f8f6}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -228,9 +231,12 @@ header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,
   <button class="lnk" id="bOlvido" title="Entrar de nuevo con Google y quitar la contraseña">Olvidé la contraseña</button></section>
  <section id="vLista" class="card hide"><div class="bar"><input type="search" id="q" placeholder="Buscar (todas las palabras)…"><select id="qEst" class="hide" title="Filtrar por estado"><option value="">Todas</option><option value="pen">Pendientes</option><option value="ven">Vencidas</option><option value="hoy">Avisar hoy</option><option value="fut">Con aviso más adelante</option><option value="sin">Pendientes sin aviso</option><option value="hec">Hechas</option></select><button class="btn sec hide" id="bImpN" title="Importar notas pegadas de una planilla o de un CSV">Importar</button><button class="btn" id="bNuevo"></button></div>
   <div id="lista"></div><p class="muted" id="lInfo"></p></section>
- <section id="vLogin" class="card hide"><h2>Bienvenida/o</h2>
-  <p>Tus datos quedan en tu propio Google Drive. PASamelo solo ve la hoja que crea o que elegís.</p>
-  <button class="btn" id="bLogin" title="Ingresar con tu cuenta de Google">Ingresar con Google</button></section>
+ <section id="vLogin" class="card hide l27"><div class="l27logo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></div>
+  <p class="l27t">Tu oficina de Productor Asesor de Seguros, en el bolsillo.</p>
+  <p>Clientes, pólizas, siniestros, reclamos y cotizaciones en un solo lugar, con avisos de renovaciones, refacturaciones y cumpleaños. Lo mismo en la compu y en el celular.</p>
+  <p class="muted">Tus datos quedan en tu propio Google Drive: PASámelo solo ve la hoja que usa.</p>
+  <p><b>Iniciá sesión con Google para continuar.</b></p>
+  <button class="gbtn" id="bLogin" title="Iniciar sesión con tu cuenta de Google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>Continuar con Google</span></button></section>
  <section id="vHoja" class="card hide"><h2>Tu hoja de datos</h2>
   <p class="muted">Primera vez: creá una hoja nueva. Si ya tenés una, elegila de tu Drive.</p>
   <button class="btn" id="bCrear" title="Crear una hoja nueva en tu Drive">Crear hoja nueva</button>
@@ -291,7 +297,7 @@ header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='26', SCHEMA=1,
+const APP_VERSION='27', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2890,6 +2896,12 @@ function est24(){if(!G||!$('#gB'))return;const t=G.t,r=G.r;if(t!=='SINIESTROS'&&
 {const _u=gUp;gUp=function(){_u();est24()}}
 {const _r=renderF;renderF=function(){_r();const B=$('#fB');B&&F&&B.insertAdjacentHTML('beforeend',idFila(F.id))}}
 {const _r=renderP;renderP=function(){_r();const B=$('#pB');B&&P&&B.insertAdjacentHTML('beforeend',idFila(P.id))}}
+/* ==== v27: dispositivo nuevo → busca sola la hoja de PASamelo en el Drive (la que la app ya puede ver) ==== */
+{const _s=start;start=async function(){if(user&&!LS.get(sheetKey())&&navigator.onLine){busy(true);try{await token();
+  const q=encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and trashed=false"),r=await api(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=50`);
+  const f=(r.files||[]).filter(x=>/pas/i.test(x.name));if(f.length){busy(false);if(f.length===1){toast('Encontré tu hoja «'+f[0].name+'».');return conectar(f[0].id)}
+   const i=await ask('Encontré estas hojas de PASámelo en tu Drive. ¿Cuál abro?',[...f.slice(0,3).map(x=>x.name+' ('+fmtD(x.modifiedTime.slice(0,10).replace(/-/g,'/'))+')'),'Ninguna']);if(i<Math.min(3,f.length))return conectar(f[i].id)}
+ }catch(e){}busy(false)}return _s.apply(this,arguments)}}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
