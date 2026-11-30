@@ -300,7 +300,7 @@ body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='30', SCHEMA=1,
+const APP_VERSION='31', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1075,7 +1075,7 @@ function renderEnd(){const es=DB.list('ENDOSOS').filter(x=>x.id_poliza==P.id).so
  $('#pEnd').innerHTML=es.length?`<table class="tbe"><tr><th>Nº</th><th>Desde</th><th>Hasta</th><th class="r">SA</th><th class="r">Cuota</th><th>Vto.</th><th>Enviado</th><th></th></tr>${es.map(e=>`<tr data-id="${esc(e.id_endoso)}" title="${esc(e.detalle||'Doble clic: ver / editar')}"><td>${esc(e.nro_endoso)}</td><td>${fmtC(e.cubre_desde)}</td><td>${fmtC(e.cubre_hasta)}</td><td class="r">${fmtN(e.sa)}${e.gnc_sa?`<br><small class="muted">GNC ${fmtN(e.gnc_sa)}</small>`:''}</td><td class="r">${fmtN(e.cuota_monto)}</td><td>${fmtC(e.vto_cuota)}</td><td>${e.fecha_envio?'<span class="ok">✓</span> '+fmtC(e.fecha_envio):'<span class="warn">sin enviar</span>'} <button class="ib mini" data-a="wend" data-id="${esc(e.id_endoso)}" title="${e.fecha_envio?'Enviado el '+fmtD(e.fecha_envio)+' · volver a enviar por WhatsApp':'Sin enviar · enviar por WhatsApp'}">💬</button></td><td><button class="ib mini" data-a="vend" data-id="${esc(e.id_endoso)}" title="Ver / editar el endoso">👁</button></td></tr>`).join('')}</table>`:'<p class="muted">Sin endosos.</p>'}
 WB('#pB').addEventListener('dblclick',e=>{const t=e.target.closest('#pEnd tr[data-id]');if(t&&P)abrirE(t.dataset.id)});
 function leerP(){for(const e of $('#pB').querySelectorAll('[data-p],[data-e],[data-x]')){const v=e.type==='date'?fromIn(e.value):e.value.trim();
- if(e.dataset.p){const f=e.dataset.p;P.r[f]=e.dataset.m?readRef(e.dataset.m,v,P.r[f]):v}else if(e.dataset.e)P.e0[e.dataset.e]=v;else if(e.dataset.x==='modo')P.modo=v;else P[e.dataset.x]=v}}
+ if(e.dataset.p){const f=e.dataset.p;P.r[f]=e.dataset.m?readRef(e.dataset.m,v,P.r[f]):v}else if(e.dataset.e)P.e0[e.dataset.e]=v;else if(e.dataset.x==='modo')P.modo=v;else P[e.dataset.x==='duracion'?'dur':e.dataset.x]=v}}
 const setP=(f,v)=>{P.r[f]=v;const i=$(`#pB [data-p="${f}"]`);if(i)i.value=i.type==='date'?toIn(v):i.dataset.m?lblRef(i.dataset.m,v):v};
 function faltanP(){const r=P.r,a=[],e=(v,l)=>!String(v??'').trim()&&a.push(l);e(r.id_compania,'Compañía');e(r.nro_poliza,'Nº de póliza');e(r.seguro_tipo,'Tipo de seguro');e(r.id_tomador,'Tomador');e(r.id_objeto,'Objeto');e(r.id_cobertura,'Cobertura');e(r.inicio,'Inicio');e(r.fin,'Fin');return a}
 function alertEnv(){if(!P.id)return'';const r=P.r,a=[];let s=r.fecha_envio?'':'FALTA ENVIAR ESTA PÓLIZA';
