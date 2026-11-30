@@ -212,6 +212,9 @@ body.wide:not(.tb) header h1{flex:0 0 auto}
 /* v24 */
 .st24{text-align:center;margin:.1rem 0 .3rem}.id24{margin-top:.6rem;opacity:.75}.id24 .fld{display:flex;align-items:center;gap:.4rem;font-size:.78rem}.id24 input{flex:1;background:transparent;border:1px dashed var(--borde);color:var(--gris);font-size:.78rem;padding:.15rem .4rem}
 .h24 .card h2{font-size:1.05rem;margin:0 0 .1rem}.h24 .card p.muted{margin:0 0 .5rem;font-size:.82rem}.h24 .card .btn{text-align:left}.h24p{margin-bottom:.6rem}
+/* v25: encabezado */
+header{position:relative}header #who{display:inline!important;color:#fff;opacity:.8;font-size:.8rem;margin-left:.7rem;white-space:nowrap}
+body.wide:not(.tb) #hFecha{position:absolute;left:50%;transform:translateX(-50%);margin:0!important;white-space:nowrap;pointer-events:none}
 </style></head><body>
 <header><h1>PASamelo</h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -286,7 +289,7 @@ body.wide:not(.tb) header h1{flex:0 0 auto}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='24', SCHEMA=1,
+const APP_VERSION='25', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2419,6 +2422,7 @@ function iniLay(){localStorage.removeItem('pas_b2');const hd=document.querySelec
  for(const e of [...r2.children])if(e.matches('label.chk')||e.matches('span.muted')&&/^(Compañía|Vendedor)$/.test(e.textContent.trim())||['iCia','iCiaV','iVen','iVenV'].includes(e.id))r1.append(e);
  r2.prepend(hint);hint.textContent+=' · ';$('#hoy').after($('#iSel'));document.body.classList.add('ini2')}
 iniLay();
+{const h=document.querySelector('header h1');h&&h.after($('#who'))}
 /* la lista tocada queda congelada (IS.fix) hasta que cambie la búsqueda o un filtro */
 document.addEventListener('input',e=>{if(e.target.id==='iq')IS.fix=null},true);document.addEventListener('change',e=>{if(/^(iVigC|iCia|iVen)$/.test(e.target.id))IS.fix=null},true);document.addEventListener('click',e=>{if(/^(iLimp|iUn)$/.test(e.target.id))IS.fix=null},true);
 /* ==== v17 (30/11/2026): pedido de Florencia — botonera común, etiqueta al lado, campos de a pares, listas desplegables propias, fechas vacías en blanco,
