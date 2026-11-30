@@ -300,7 +300,7 @@ body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='29', SCHEMA=1,
+const APP_VERSION='30', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1322,10 +1322,10 @@ async function waBoton(tipo,idE){if(!P.id)return toast('Primero guardá la póli
   if(M.length)v.meses=M.join(', ');if(M.length>1)v.cupones='cupones'}
  const ml=t(DB.get('PERSONAS',f.id_tomador)?.email);v.email=ml;v.sin_email=ml?null:'';
  const ds=DB.get('PERSONAS',f.id_enviar_a||f.id_tomador)||{},tel=waTel(ds.telefono);v.nombre=String(ds.nombre||'').trim();v.apodo=String(ds.apodo||'').trim()||v.nombre;v.PAS=t(W.nombre_pas);
- const r=await dlgX('Mensaje de WhatsApp',`<p class="muted">Para: ${esc(ds.tomador||pNom(ds.id_persona)||'?')}${tel?' · +'+tel:' · (sin teléfono válido: elegís el contacto en WhatsApp)'}</p>`+fx('Vista previa · podés corregir el texto antes de enviarlo',`<textarea data-v="t" rows="12">${esc(waFill(tpl,v))}</textarea>`),{no:'Cerrar',extra:['Copiar'],ok:'Abrir WhatsApp'});
- if(!r)return;const tx=r.v.t,cp=()=>navigator.clipboard?.writeText(tx).catch(()=>{});cp();if(r.b==='Copiar')return toast('Mensaje copiado. Pegalo donde quieras.');
- window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(tx),'_blank');
- if(!await yes('¿Lo marco como enviado hoy?'))return;
+ const r=await dlgX('Mensaje de WhatsApp',`<p class="muted">Para: ${esc(ds.tomador||pNom(ds.id_persona)||'?')}${tel?' · +'+tel:' · (sin teléfono válido: elegís el contacto en WhatsApp)'}</p>`+fx('Vista previa · podés corregir el texto antes de enviarlo',`<textarea data-v="t" rows="12">${esc(waFill(tpl,v))}</textarea>`),{no:'Cerrar',extra:['Copiar','✓ Marcar como enviado'],ok:'Abrir WhatsApp'});
+ if(!r)return;useW('pol');const tx=r.v.t,cp=()=>navigator.clipboard?.writeText(tx).catch(()=>{}),mk=/Marcar/.test(r.b||'');if(!mk)cp();if(r.b==='Copiar')return toast('Mensaje copiado. Pegalo donde quieras.');
+ if(!mk){window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(tx),'_blank');
+ if(!await yes('¿Lo marco como enviado hoy?'))return;useW('pol')}
  if(e&&!e.fecha_envio)DB.save('ENDOSOS',{...e,fecha_envio:hoy()});if(tipo==='nueva'&&!P.r.fecha_envio)setP('fecha_envio',hoy());await guardarP(true);renderEnd();upP()}
 function waEnd(id){const e=DB.get('ENDOSOS',id);if(!e)return;const mn=Math.min(...DB.list('ENDOSOS').filter(x=>x.id_poliza==P.id).map(x=>+x.nro_endoso)),fp=norm(P.r.forma_pago).trim();
  return waBoton(+e.nro_endoso===0||+e.nro_endoso===mn?'nueva':/^efectivo/.test(fp)||/cup/.test(fp)?'cupones':'notif',id)}
@@ -1949,7 +1949,7 @@ function msjCumple(p){const nom=lindo(String(p.nombre||'').trim().split(/\s+/)[0
 $('#hTabs').onclick=e=>{const b=e.target.closest('button');if(b){IS.tab=b.dataset.t;renderHoy()}};
 $('#hL').onclick=e=>{const r=e.target.closest('tr[data-id]');if(!r)return;const t=IS.tab,x=HL[t].find(y=>y.id==r.dataset.id);IS.hs[t]=x.id;if(e.detail===2)return t==='cum'?cumFicha(x.id):abrirK(t==='not'?'nota':'pol',x.id);
  if(t==='cum'&&e.target.closest('td')?.cellIndex===5){if(x.ok)return cumRev(x.id);return cumTarjeta(x.id)}
- if(t==='ren'||t==='ref'||t==='env'){IS.m.delete('pol');IS.m.set('pol',String(x.id));return renderIni()}renderHoy()};
+ if(t==='ren'||t==='ref'||t==='env'){IS.m.delete('pol');IS.m.set('pol',String(x.id));IS.fix={k:'pol',ids:[String(x.id)]};return renderIni()}renderHoy()};
 
 $('#hB').onclick=async e=>{const b=e.target.closest('[data-h]');if(!b)return;const t=IS.tab,id=IS.hs[t],a=b.dataset.h;
  if(a==='nnota'){const m=[...IS.m.keys()].at(-1),v=m&&IS.m.get(m),pre={};if(m==='per')pre.id_persona=v;if(m==='obj')pre.id_objeto=v;if(m==='pol')pre.id_poliza=v;if(m==='sin')pre.id_siniestro=v;if(m==='rec')pre.id_reclamo=v;segCompletar(pre);return abrirG('SEGUIMIENTO',null,pre)}
