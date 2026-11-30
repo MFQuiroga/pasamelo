@@ -129,6 +129,29 @@ body.tb dialog.fw .fld>span{flex-basis:6.6rem}body.tb dialog.fw .chk,body.tb dia
 body.tb .fw .rl{display:none}
 #hIc{display:inline-flex;gap:.25rem;margin-left:auto}header .btn.ic{padding:.3rem .55rem;font-size:1rem}body.ini2 #vInicio .ihint{margin:0;display:inline}body.ini2 #iSel{margin:.4rem 0}
 .fw fieldset .btn{padding:.25rem .6rem;font-size:.85rem;min-height:0;line-height:1.2}.fw input,.fw select,.fw textarea{padding:.25rem .45rem;font-size:.86rem}.fw .top h2{font-size:.98rem}.fw .pill{padding:.2rem .6rem}
+
+/* v17: etiqueta al lado del campo, una columna con pares elegidos, botonera común, listas propias */
+.fw .grid{grid-template-columns:1fr!important;gap:.25rem .6rem}
+.fw .fld,body.tb dialog.fw .fld{flex-direction:row!important;align-items:center!important;flex-wrap:wrap;gap:.1rem .45rem!important;font-size:.8rem}
+.fw .fld>span,body.tb dialog.fw .fld>span{flex:0 0 auto!important;min-width:6.4rem;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gris)}
+.fw .fld>input,.fw .fld>select,.fw .fld>textarea{flex:1 1 7rem;min-width:0;width:auto}.fw .fld>small{flex-basis:100%}
+.fw .par{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .6rem;grid-column:1/-1;align-items:center}.fw .par>.fld:nth-child(2)>span{min-width:0}
+.fw .chk,body.tb dialog.fw .chk{align-self:center;padding:.1rem 0!important}
+.fw .wb{overflow-x:hidden}
+.fw .top2{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;margin:0 0 .35rem}.fw .top2 .sp{flex:1}.fw .top2 .adds{display:flex;gap:.3rem;flex-wrap:wrap}.fw .top2 .btn{padding:.15rem .5rem;font-size:.85rem}
+.fw .top2 #fDesc,.fw .top2 #pDesc,.fw .top2 #gDesc{margin-left:1.2rem}
+.fw .wb .ib,dialog:not(.fw) .ib,main .ib{border:1px solid var(--borde);background:#fff;border-radius:6px}.fw .wb .ib.mini{padding:0 .3rem;line-height:1.35}
+.fw .btn.sec.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+#pBt{flex-wrap:nowrap!important}#pBt .btn{flex:1 1 0;padding:.15rem .4rem;min-width:0}#pPill{display:inline-block;line-height:1.25}#pPill small{font-weight:400}#pPill .lnk{color:inherit;text-decoration:underline}
+.tbe{width:100%}.tbe td,.tbe th{padding:.15rem .3rem;white-space:nowrap}.tbe .okb{color:var(--verde);font-weight:700}
+.cleas{background:#e3f1e8;border:1px solid #2e6b52;color:#1f4d3a;border-radius:6px;padding:.35rem .6rem;margin:.2rem 0 .4rem;font-weight:600}
+input[type=date].vac:not(:focus)::-webkit-datetime-edit{color:transparent}
+input[data-dl]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23888'/></svg>");background-repeat:no-repeat;background-position:right .45rem center;padding-right:1.4rem!important}
+.cbx{position:fixed;z-index:9999;background:#fff;border:1px solid var(--verde2);border-radius:6px;box-shadow:0 6px 18px #0003;max-height:260px;overflow:auto;font-size:.86rem;color:var(--tinta)}.cbx div{padding:.3rem .55rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbx div.on,.cbx div:hover{background:#1f4d3a17}
+#i_pol .ir>span:first-child{white-space:nowrap!important}
+body.wide:not(.tb) #bIni{display:none!important}
+#fLu,#pLu,#gLu{display:none!important}
+.fw fieldset{min-width:0}.fw .grid>*,.fw .par>*{min-width:0}.fw .top2 .btn{display:inline-block;width:auto;margin:0}.fw .par{grid-template-columns:6.4rem minmax(0,1fr) auto minmax(0,1fr);gap:.25rem .45rem}.fw .par>.fld{display:contents}.fw .par>.fld>span{min-width:0!important;max-width:none}.fw .par>.fld>input,.fw .par>.fld>select{width:100%}.fw .par.pc{grid-template-columns:1fr 1fr}.fw .par.pk{grid-template-columns:6.4rem minmax(0,1fr) auto}.fw .par>.fld>span{overflow:visible!important}.fw .chk{justify-content:flex-start}.fw .chk input{flex:none;width:auto;padding:0;margin:0 .15rem 0 0}.fw .chk,body.tb dialog.fw .chk{white-space:nowrap;flex-wrap:nowrap;overflow:hidden}
 </style></head><body>
 <header><h1>PASamelo</h1><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -186,16 +209,16 @@ body.tb .fw .rl{display:none}
 <dialog id="dAsk"><p id="askT"></p><div id="askB"></div></dialog>
 <dialog id="dPick"><p id="pkT"></p><input id="pkI"><div class="foot"><button class="btn sec" id="pkNo">Cancelar</button><button class="btn" id="pkOk">Aceptar</button></div></dialog>
 <dialog id="dE"><div class="top"><h2 id="eT"></h2></div><div class="grid" id="eB"></div>
- <div class="foot"><button class="btn sec" id="eDel" title="Eliminar este endoso">Eliminar</button><button class="btn sec" id="eCan" title="Cerrar sin guardar">Cancelar</button><button class="btn" id="eOk" title="Guardar el endoso">Aceptar</button></div></dialog>
+ <div class="foot"><button class="btn" id="eOk" title="Guardar el endoso">Aceptar</button><button class="btn sec" id="eNot" title="Guardar y avisar por WhatsApp">Notificar</button><span style="flex:1"></span><button class="btn sec" id="eDel" title="Eliminar este endoso">Eliminar</button><button class="btn sec hide" id="eCan" title="Cerrar sin guardar">Cancelar</button></div></dialog>
 <dialog id="dX"><div class="top"><h2 id="xT"></h2></div><div id="xB"></div><p class="muted" id="xI"></p><div class="foot" id="xF"></div></dialog>
 <template id="tW">
-<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button><button class="btn sec" id="fAdd" data-a="addobj"></button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div></div><p class="muted sub" id="fS"></p>
+<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button></div></div><p class="muted sub" id="fS"></p><div class="top2"><span class="adds" id="fAdds"></span><button class="btn sec hide" id="fAdd" data-a="addobj"></button><span class="sp"></span><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="fDr">Borrador sin guardar · <button class="lnk" id="fDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="fB"></div></div></dialog>
-<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div></div><p class="muted sub" id="pS"></p>
+<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button></div></div><p class="muted sub" id="pS"></p><div class="top2"><span class="adds" id="pAdds"></span><span class="sp"></span><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="pDr">Borrador sin guardar · <button class="lnk" id="pDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="pB"></div></div></dialog>
-<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div></div><p class="muted sub" id="gS"></p>
+<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button></div></div><p class="muted sub" id="gS"></p><div class="top2"><span class="adds" id="gAdds"></span><span class="sp"></span><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="gDr">Borrador sin guardar · <button class="lnk" id="gDrX" title="Descartar el borrador">Descartar</button></p><div id="gB"></div></div></dialog>
 </template><div id="wTask" class="hide"></div><div id="tbB" class="hide"></div>
 <dialog id="dV" class="big xl"><div class="top"><h2 id="vT"></h2><button class="ib" id="vX" title="Cerrar">✕</button></div><div id="vB"></div></dialog>
@@ -203,7 +226,7 @@ body.tb .fw .rl{display:none}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='16', SCHEMA=1,
+const APP_VERSION='17', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -214,14 +237,14 @@ const T={
 PERSONAS:'id_persona,fecha_creacion,estado_relacion,apellido,nombre,apodo,tutear,dni,cuit,fecha_nacimiento,calle,numero,dto,barrio,cp,localidad,provincia,actividad,email,telefono,id_enviar_a,estado_civil,licencia_tipo,licencia_vto,saludar_cumple,ultimo_saludo_anio,historial,fecha_modificacion,tomador,hijos,condicion_fiscal,ultimo_saludo_fecha',
 VINCULOS:'id_vinculo,id_persona,id_vinculado,vinculo',
 OBJETOS:'id_objeto,fecha_creacion,categoria,descripcion,actividad,uso_moto,detalles,nombre_referencia,fecha_modificacion,id_enviar_a',
-OBJETO_PERSONA:'id,id_objeto,id_persona,rol,desde,hasta',
+OBJETO_PERSONA:'id,id_objeto,id_persona,rol,desde,hasta,uso_moto,beneficiario,beneficiario_dni',
 RODADOS:'id_objeto,denominacion,origen,uso,marca,modelo,patente,anio,motor,chasis,color,km,combustible,rastreo_satelital,id_titular_registral,id_flota,flota_desde,flota_hasta',
 EDIFICIOS:'id_objeto,denominacion,calle,numero,localidad,provincia,cp,id_titular_registral,m2_cubiertos,cantidad_pisos,tipo_construccion,rejas,cerradura_doble_paleta,linderos_riesgo,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,comunicacion_vivienda,condicion_fiscal_titular',
 BIENES:'id_objeto,denominacion,marca,modelo,anio_fabricacion,serie,suma_asegurada',
 CAUCIONES:'id_objeto,tipo_caucion,monto,moneda,documento_origen,nro_documento,fecha_documento,objeto_contrato,domicilio_riesgo,ref1,ref2,ref3,vigencia_requerida,tipo_alquiler,alquiler_monto,deposito_incluye,deposito_monto,contrato_anios,contrato_inicio,contrato_fin,inmueble_localidad,inmueble_cp,doc_respaldo',
 POLIZAS:'id_poliza,id_compania,nro_poliza,seguro_tipo,id_tomador,id_objeto,id_cobertura,inicio,fin,refacturacion,forma_pago,enviar_refacturaciones,informar_refacturaciones,tipo_emision,id_poliza_anterior,causa_fin,estado_manual,vendedor,fecha_envio,comentarios,fecha_modificacion,bonif_desc,id_enviar_a',
 ENDOSOS:'id_endoso,id_poliza,nro_endoso,cubre_desde,cubre_hasta,sa,gnc_sa,cuota_monto,vto_cuota,detalle,fecha_envio',
-SINIESTROS:'id_siniestro,id_poliza,id_objeto,fecha_denuncia,fecha_siniestro,hora,calle,numero,entrecalle1,entrecalle2,localidad,cp,sentido,relato_cliente,danos_asegurado,quien_choco,circula,denuncia_nro,siniestro_nro,tramitador,fecha_pago_estimada,pagado,estado,tercero_compania,tercero_poliza,tercero_danos,recordatorio,fecha_modificacion,provincia',
+SINIESTROS:'id_siniestro,id_poliza,id_objeto,fecha_denuncia,fecha_siniestro,hora,calle,numero,entrecalle1,entrecalle2,localidad,cp,sentido,relato_cliente,danos_asegurado,quien_choco,circula,denuncia_nro,siniestro_nro,tramitador,fecha_pago_estimada,pagado,estado,tercero_compania,tercero_poliza,tercero_danos,recordatorio,fecha_modificacion,provincia,checklist',
 SINIESTRO_PARTICIPANTES:'id,id_siniestro,id_persona,rol,id_objeto,compania_tercero,poliza_tercero,danos,lesiones',
 RECLAMOS:'id_reclamo,id_siniestro,tipo,id_persona_contraria,compania_contraria,fecha_ingreso,gestor,monto_reclamar,monto_indemnizado,porcentaje_acordado,monto_esperado,fecha_pago,pagado,cerrado,poliza_contraria,pas_cobro,id_persona_cliente,id_objeto_cliente,id_objeto_contrario,fecha_hecho,hora_hecho,relato,danos_reclamante,calle,numero,localidad,cp,id_conductor,reclamo_nro,rechazado,no_acepto',
 SEGUIMIENTO:'id_seguimiento,fecha,id_persona,id_poliza,id_siniestro,texto,fecha_aviso,hecho,fecha_modificacion,id_reclamo,id_objeto',
@@ -611,7 +634,7 @@ const TSUB={rodado:'RODADOS',edificio:'EDIFICIOS',bien:'BIENES',caucion:'CAUCION
 const CATN=['Rodado','Edificio','Bien','Caución','Personas','Flota','Otro'],CATT=['rodado','edificio','bien','caucion','personas','flota','otro'];
 const catVal=tp=>{for(const r of DB.list('LISTAS'))if(r.lista=='categoria'&&TIPO(r.valor)===tp)return r.valor;return DB.list('OBJETOS').find(o=>TIPO(o.categoria)===tp)?.categoria||tp};
 const FORM={
- PERSONAS:[['Datos personales','leyenda,apellido,nombre,apodo,dni,cuit,condicion_fiscal,fecha_nacimiento,edad,estado_civil,hijos,actividad,licencia_tipo,licencia_vto'],['Contacto','telefono,email,tutear,saludar_cumple'],['Domicilio','calle,numero,dto,barrio,localidad,cp,provincia'],['Referencias','estado_relacion,id_enviar_a']],
+ PERSONAS:[['Datos personales','leyenda,apellido,nombre,apodo,dni,cuit,condicion_fiscal,fecha_nacimiento,edad,estado_civil,hijos,actividad,licencia_tipo,licencia_vto'],['Contacto','telefono,email,id_enviar_a,tutear,saludar_cumple'],['Domicilio','calle,numero,dto,barrio,localidad,cp,provincia']],
  OBJETOS:[['Datos generales','leyenda,categoria,nombre_referencia,actividad,uso_moto']],
  RODADOS:'denominacion,marca,modelo,anio,combustible,uso,origen,patente,color,motor,chasis,km,rastreo_satelital,id_flota,flota_desde,flota_hasta',
  EDIFICIOS:'denominacion,tipo_construccion,calle,numero,localidad,cp,provincia,m2_cubiertos,cantidad_pisos,rejas,cerradura_doble_paleta,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,linderos_riesgo,comunicacion_vivienda',
@@ -626,7 +649,7 @@ const LST=sset('estado_civil,condicion_fiscal,licencia_tipo,provincia,actividad,
 const PER=sset('id_enviar_a,id_titular_registral'),LOC=sset('localidad,inmueble_localidad'),AREA=sset('historial,detalles,objeto_contrato');
 const REQ={PERSONAS:sset('apellido,dni,localidad,cp'),OBJETOS:sset('categoria'),RODADOS:sset('marca,modelo,anio,combustible'),EDIFICIOS:sset('id_titular_registral,localidad,m2_cubiertos,cantidad_pisos'),BIENES:sset('denominacion'),CAUCIONES:sset('tipo_caucion,monto')};
 const isDate=f=>/^fecha_|_vto$|^contrato_(inicio|fin)$|^flota_/.test(f);
-const LBL={categoria:'Categoría',dni:'DNI',cuit:'CUIT',cp:'CP',dto:'Dto / Piso',anio:'Año',anio_fabricacion:'Año fabric.',telefono:'Teléfono',id_enviar_a:'Enviar docum. a',id_titular_registral:'Titular registral',numero:'Número',m2_cubiertos:'m² cubiertos',km:'Km',uso_moto:'Usa moto',denominacion:'Denominación',condicion_fiscal:'Condición fiscal',licencia_tipo:'Tipo de licencia',licencia_vto:'Vto. licencia',fecha_nacimiento:'Nacimiento',estado_relacion:'Relación (auto)',saludar_cumple:'Saludar en el cumpleaños',nombre_referencia:'Nombre de ref.',rastreo_satelital:'Rastreo satelital',cerradura_doble_paleta:'Cerradura doble paleta',deteccion_humo_calor:'Detección de humo/calor',comunicacion_vivienda:'Comunica con vivienda',linderos_riesgo:'Linderos de riesgo',red_hidrantes:'Red de hidrantes',alarma_monitoreo:'Alarma con monitoreo',tipo_construccion:'Construcción',cantidad_pisos:'Pisos',serie:'N° de serie',doc_respaldo:'Docum. respaldatoria',inmueble_cp:'CP del inmueble',inmueble_localidad:'Localidad del inmueble',tipo_caucion:'Tipo',nro_documento:'Nº / expediente',fecha_documento:'Fecha del doc.',documento_origen:'Doc. origen',objeto_contrato:'Objeto contrato',domicilio_riesgo:'Dom. del riesgo',alquiler_monto:'Alquiler',deposito_incluye:'Incluye depósito',deposito_monto:'Depósito',contrato_anios:'Años de contrato',contrato_inicio:'Inicio del contrato',contrato_fin:'Fin del contrato',vigencia_requerida:'Vigencia requerida',tipo_alquiler:'Tipo de alquiler',suma_asegurada:'Suma asegurada',estado_civil:'Estado civil',id_flota:'Flota',flota_desde:'En la flota desde',flota_hasta:'En la flota hasta'};
+const LBL={categoria:'Categoría',dni:'DNI',cuit:'CUIT',cp:'CP',dto:'Dto / Piso',hijos:'Hijos',anio:'Año',anio_fabricacion:'Año fabric.',telefono:'Teléfono',id_enviar_a:'Enviar docum. a',id_titular_registral:'Titular registral',numero:'Altura',m2_cubiertos:'m² cubiertos',km:'Km',uso_moto:'Usa moto',denominacion:'Denominación',condicion_fiscal:'Condición fiscal',licencia_tipo:'Tipo de licencia',licencia_vto:'Vto. licencia',fecha_nacimiento:'Nacimiento',estado_relacion:'Relación (auto)',saludar_cumple:'Saludar en el cumpleaños',nombre_referencia:'Nombre de ref.',rastreo_satelital:'Rastreo satelital',cerradura_doble_paleta:'Cerradura doble paleta',deteccion_humo_calor:'Detección de humo/calor',comunicacion_vivienda:'Comunica con vivienda',linderos_riesgo:'Linderos de riesgo',red_hidrantes:'Red de hidrantes',alarma_monitoreo:'Alarma con monitoreo',tipo_construccion:'Construcción',cantidad_pisos:'Pisos',serie:'N° de serie',doc_respaldo:'Docum. respaldatoria',inmueble_cp:'CP del inmueble',inmueble_localidad:'Localidad del inmueble',tipo_caucion:'Tipo',nro_documento:'Nº / expediente',fecha_documento:'Fecha del doc.',documento_origen:'Doc. origen',objeto_contrato:'Objeto contrato',domicilio_riesgo:'Dom. del riesgo',alquiler_monto:'Alquiler',deposito_incluye:'Incluye depósito',deposito_monto:'Depósito',contrato_anios:'Años de contrato',contrato_inicio:'Inicio del contrato',contrato_fin:'Fin del contrato',vigencia_requerida:'Vigencia requerida',tipo_alquiler:'Tipo de alquiler',suma_asegurada:'Suma asegurada',estado_civil:'Estado civil',id_flota:'Flota',flota_desde:'En la flota desde',flota_hasta:'En la flota hasta'};
 const lbl=f=>LBL[f]||(f[0].toUpperCase()+f.slice(1)).replace(/_/g,' ');
 const dig=s=>String(s??'').replace(/\D/g,''),fmtD=v=>v?String(v).slice(0,10).split('/').reverse().join('/'):'';
 const edad=f=>{if(!f)return'';const[y,m,d]=String(f).split('/').map(Number),n=new Date(),e=n.getFullYear()-y-((n.getMonth()+1)*100+n.getDate()<m*100+d?1:0);return e>=0&&e<150?e+' años':''};
@@ -634,7 +657,7 @@ const unir=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const usaComb=d=>/^(auto|camioneta|camion)$/.test(norm(d).trim());
 const etiqRef=t=>{t=norm(t);return/alquiler/.test(t)?['Inmobiliaria','Propietario / locador','Referencia']:/servicio/.test(t)?['Nº de cliente','Nº de contrato','Empresa']:/oferta|cumplimiento|anticipo|reparo/.test(t)?['Nº licitación / compra','Organismo','Obra o servicio']:/aduan/.test(t)?['Nº de destinación','Aduana','Despachante']:/judicial/.test(t)?['Expediente','Juzgado','Carátula']:/director/.test(t)?['Sociedad','Cargo','Período del mandato']:['Referencia 1','Referencia 2','Referencia 3']};
 const VINV={'hijo/a':'Padre / Madre','padre / madre':'Hijo/a','abuelo/a':'Nieto/a','nieto/a':'Abuelo/a','tío/a':'Sobrino/a','sobrino/a':'Tío/a','suegro/a':'Yerno / Nuera','yerno / nuera':'Suegro/a','empleador/a':'Empleado/a','empleado/a':'Empleador/a','referente':'Referido/a','referido/a':'Referente'};
-const vincInv=v=>VINV[String(v??'').trim().toLowerCase()]||String(v??'').trim();
+const vincInv=(v,p)=>vInv2(v,p);
 /* Mayúscula inicial (NomPropio de modCompartido) */
 const NPU=sset('sa,srl,sas,sau,sh,sgr');
 function nomPropio(v){let prev='';return String(v??'').replace(/\t/g,' ').replace(/ +/g,' ').trim().split(' ').map((p,i)=>{const lo=p.toLowerCase(),up=p.toUpperCase();let r;
@@ -712,7 +735,7 @@ function renderF(){const{t,r,st}=F,P=t==='PERSONAS',tp=TIPO(r.categoria);REL=P?r
  let h=FORM[t].map(([g,fs])=>grupo(g,'m',fs,r)).join('');
  if(P)h+=secVinc()+secPerObj()+(F.id?relList(perObjs(F.id),F.id)+secNotas('id_persona'):'')+area('Historial','historial',r);
  else{const C=CAP[tp]||CAP[''];if(st==='RODADOS')flotas();
-  h+=`<fieldset><legend>${C[1]}</legend>${secPer(tp,C)}</fieldset><fieldset><legend>${C[0]}</legend>${secFic(tp,C)}</fieldset>`+area('Detalles','detalles',r)+(F.id?relList([F.id])+secNotas('id_objeto'):'')}
+  {const a=secPer(tp,C),b=secFic(tp,C),txt=x=>/^<p class="muted">[^<]*<\/p>$/.test(x.trim());h+=(txt(a)?'':`<fieldset><legend>${C[1]}</legend>${a}</fieldset>`)+(txt(b)&&tp!=='personas'?'':`<fieldset><legend>${tp==='personas'?'Nómina <button class="ib mini" data-a="nomadd" title="Agregar una persona a la nómina">➕</button>':C[0]}</legend>${b}</fieldset>`)}+area('Detalles','detalles',r)+(F.id?relList([F.id])+secNotas('id_objeto'):'')}
  if(F.id)h+=`<p class="muted">Creado: ${fmtD(r.fecha_creacion)||'—'} · Modificado: ${fmtD(r.fecha_modificacion)||'—'}</p>`;
  $('#fB').innerHTML=h;for(const e of $('#fB').querySelectorAll('[list^="dl_"]'))dl(e.getAttribute('list').slice(3));
  titInfo();upVis();$('#fDel').classList.toggle('hide',!F.id)}
@@ -931,7 +954,7 @@ function objsTom(tom){const s=new Set(),a=v=>v&&s.add(String(v));
 const tomDe=id=>['RODADOS','EDIFICIOS'].map(t=>DB.get(t,id)?.id_titular_registral).find(Boolean)||opsDe(id).find(n=>/^(tomador|titular)$/i.test(n.rol||'')&&!n.hasta)?.id_persona||'';
 let P=null,PM={},CB={L:{},R:{}};
 function polMaps(){perMap();const mk=(rows,k,lab)=>{const L={},R={};for(const x of rows){let l=lab(x);if(L[l])l+=' · '+String(x[k]).slice(-4);L[l]=x[k];R[x[k]]=l}return{L,R}};
- PM.obj=mk(DB.list('OBJETOS'),'id_objeto',x=>`${objName(x)} [${x.categoria||'?'}]`);
+ PM.obj=mk(DB.list('OBJETOS'),'id_objeto',x=>objName(x));
  PM.cia=mk([...DB.list('COMPANIAS')].sort((a,b)=>String(a.nombre).localeCompare(b.nombre,'es')),'id_compania',x=>x.nombre||x.id_compania);
  PM.pol=mk(DB.list('POLIZAS'),'id_poliza',x=>`${polN(x)} · ${objName(DB.get('OBJETOS',x.id_objeto))} · ${fmtD(x.inicio)}–${fmtD(x.fin)}`);
  dlx('dlCia').innerHTML=opts(Object.keys(PM.cia.L))}
@@ -956,18 +979,18 @@ function renderP(){const{r,id}=P;cobMap(r.id_compania);
  let h=`<fieldset><legend>Estado</legend><p><span class="pill" id="pPill"></span> <span class="muted" id="pDet2"></span> <span id="pSig"></span></p><p class="ley hide" id="pAEnv"></p><p class="ley hide" id="pADup"></p><p class="ley hide" id="pLey"></p><div class="add" id="pBt"><button class="btn sec" data-a="anu" title="Anular esta póliza">Anular</button><button class="btn sec" data-a="reh" title="Rehabilitar esta póliza anulada">Rehabilitar</button><button class="btn sec" data-a="ren" title="Renovar en la misma compañía">Renovar</button><button class="btn sec" data-a="pase" title="Renovar en otra compañía">Pase de cía</button></div></fieldset>`;
  h+=gb('Póliza',L('seguro_tipo','Tipo de seguro *',tx('seguro_tipo','dl_seguro_tipo'))+L('vendedor','Vendedor',tx('vendedor','dl_vendedor'),'',' '+b('edlis','✏','Editar la lista de vendedores',' data-l="vendedor"'))+L('id_compania','Compañía *',rf('id_compania','cia','dlCia','Elegir compañía'),'',' '+b('vcia','👁','Ver la compañía'))
   +L('nro_poliza','Nº de póliza *',tx('nro_poliza'))+L('bonif_desc','Bonif. y desc.',tx('bonif_desc')));
- h+=gb('Vigencia y pago',L('duracion','Vigencia',`<select data-x="duracion">${[...DUR.map(d=>d[0]),'Por días'].map(v=>`<option${v===P.dur?' selected':''}>${v}</option>`).join('')}</select>`)
-  +L('dias','Días',`<input data-x="dias" inputmode="numeric" value="${esc(P.dias)}">`)+L('inicio','Inicio *',dt('inicio'))+L('fin','Fin *',dt('fin'))
-  +L('refacturacion','Refacturación',tx('refacturacion','dl_refacturacion'))+L('modo','Avisos refact.',`<select data-x="modo">${MODOS.map(v=>`<option${v===P.modo?' selected':''}>${v}</option>`).join('')}</select>`)
-  +L('forma_pago','Forma de pago',tx('forma_pago','dl_forma_pago')));
+ h+=gb('Vigencia y pago',L('duracion','Duración',`<select data-x="duracion">${[...DUR.map(d=>d[0]),'Por días'].map(v=>`<option${v===P.dur?' selected':''}>${v}</option>`).join('')}</select>`)
+  +L('dias','Días',`<input data-x="dias" inputmode="numeric" value="${esc(P.dias)}">`)+L('inicio','Vigencia del *',dt('inicio'))+L('fin','al *',dt('fin'))
+  +L('refacturacion','Refacturación',tx('refacturacion','dl_refacturacion'))+L('forma_pago','Forma de pago',tx('forma_pago','dl_forma_pago'))
+  +L('modo','Notificaciones',`<select data-x="modo">${MODOS.map(v=>`<option${v===P.modo?' selected':''}>${v}</option>`).join('')}</select>`));
  h+=gb('Tomador y objeto',L('id_tomador','Tomador *',rf('id_tomador','per','dlPer','Buscar persona'),' w',' '+b('vtom','👁','Ver el tomador (o crear una persona)'))
   +L('id_objeto','Objeto *',rf('id_objeto','obj','dlPO','Elegir objeto'),' w',' '+b('addobj','➕','Agregar un objeto nuevo para este tomador',' id="pBObj"'))+'<p class="muted fld w" id="pHO"></p>'
   +L('det_rodado','GNC / uso','<input readonly tabindex="-1" id="pDet">')+L('id_cobertura','Cobertura *',rf('id_cobertura','cob','dlCob','Elegir cobertura'),' w',' '+b('vcob','👁','Ver la cobertura'))+'<p class="muted fld w" id="pHC"></p>');
  if(!id)h+=gb('Endoso 0 (se crea al guardar)',L('e_sa','Suma asegurada',ex('e_sa'))+L('e_gnc_sa','SA GNC',ex('e_gnc_sa'))+L('e_cuota_monto','Cuota',ex('e_cuota_monto'))
   +L('e_vto_cuota','Vto. 1ª cuota',`<input type="date" data-e="e_vto_cuota" value="${toIn(P.e0.e_vto_cuota)}">`)+L('e_detalle','Detalle',`<input data-e="e_detalle" value="${esc(P.e0.e_detalle||'')}">`,' w'));
- else h+=`<fieldset><legend>Endosos <span class="muted" style="font:400 .8rem system-ui">(doble clic en uno para verlo)</span></legend><div class="add" style="margin:0 0 .3rem"><button class="btn sec" data-a="adde" title="Agregar un endoso" style="flex:1">+ Agregar endoso</button></div><div id="pEnd" class="tw"></div></fieldset>`;
+ else h+=`<fieldset><legend>Endosos <button class="ib mini" data-a="adde" title="Agregar un endoso">➕</button></legend><div id="pEnd" class="tw"></div></fieldset>`;
  h+=gb('Envío',L('id_enviar_a','Enviar a',rf('id_enviar_a','per','dlPer','Buscar persona'))+L('fecha_envio','Fecha de envío',dt('fecha_envio'),'',' '+b('env','✈','Marcar como enviada'))
-  +L('id_poliza_anterior','Póliza anterior',rf('id_poliza_anterior','pol','dlPol','Ninguna'),' w',' '+b('vant','👁','Abrir la póliza anterior'))+L('causa_fin','Causa de fin',tx('causa_fin','dl_causa_fin'))).replace(/<\/fieldset>$/,`<div class="add" id="pWa"><button class="btn sec" data-a="wa" data-t="nueva" title="WhatsApp: póliza nueva (endoso 0)">💬 Nueva</button><button class="btn sec" data-a="wa" data-t="docum" title="WhatsApp: refacturación con documentación (último endoso)">💬 Ref-Docum.</button><button class="btn sec" data-a="wa" data-t="cupones" title="WhatsApp: refacturación con cupones (último endoso)">💬 Ref-Cupones</button><button class="btn sec" data-a="wa" data-t="notif" title="WhatsApp: aviso de refacturación (último endoso)">💬 Ref-Notificación</button></div></fieldset>`);
+  +L('id_poliza_anterior','Póliza anterior',rf('id_poliza_anterior','pol','dlPol','Ninguna'),' w',' '+b('vant','👁','Abrir la póliza anterior'))+L('causa_fin','Causa de fin',tx('causa_fin','dl_causa_fin'))).replace(/<\/fieldset>$/,`<div class="add" id="pWa"><button class="btn sec" data-a="wa" data-t="nueva" title="WhatsApp: póliza nueva (endoso 0)">📄 Nueva</button><button class="btn sec" data-a="wa" data-t="docum" title="WhatsApp: refacturación con documentación (último endoso)">📑 Refacturación</button><button class="btn sec" data-a="wa" data-t="cupones" title="WhatsApp: refacturación con cupones (último endoso)">💵 Cupón</button><button class="btn sec" data-a="wa" data-t="notif" title="WhatsApp: aviso de refacturación (último endoso)">ℹ️ Notificar</button></div></fieldset>`);
  h+=`<fieldset><legend>Comentarios y notas</legend><div class="grid"><label class="fld w"><span>Comentarios</span><textarea data-p="comentarios" rows="3">${esc(r.comentarios||'')}</textarea></label></div>${id?'<div class="rl">'+secPolRel()+'</div>':''}</fieldset>`;
  if(id)h+=`<p class="muted">Creada: ${fmtD(r.fecha_creacion)||'—'} · Modificada: ${fmtD(r.fecha_modificacion)||'—'}</p>`;
  $('#pB').innerHTML=h;for(const f of['seguro_tipo','vendedor','refacturacion','forma_pago','causa_fin'])dl(f);
@@ -1348,7 +1371,7 @@ const secNotasG=(f,add)=>{const N=notasDe(f,G.id);return`<fieldset class="rl"><l
 /* ---- Paso 7: Siniestros (F_SINIESTROS: RecetaSiniestros + SinBeforeUpdate + participantes de modCambios10) ---- */
 const SLOT={cond:'conductor asegurado',ttit:'tercero titular',tcon:'tercero conductor'};
 const fichaPer=id=>{const p=DB.get('PERSONAS',id);if(!p)return'';const d=[p.calle,p.numero,p.dto].filter(Boolean).join(' ');
- return`DNI: ${p.dni||'—'} · Nac.: ${fmtD(p.fecha_nacimiento)||'—'} · Domicilio: ${d||'—'} · ${p.localidad||'—'} · Licencia: ${p.licencia_tipo||'—'} · Vto.: ${fmtD(p.licencia_vto)||'—'}${p.licencia_vto&&p.licencia_vto<hoy()?' (VENCIDA)':''}`};
+ return`Nac.: ${fmtD(p.fecha_nacimiento)||'—'} · Domicilio: ${d||'—'} · ${p.localidad||'—'} · Licencia: ${p.licencia_tipo||'—'} · Vto.: ${fmtD(p.licencia_vto)||'—'}${p.licencia_vto&&p.licencia_vto<hoy()?' (VENCIDA)':''}`};
 const fichaObj=id=>{const r=DB.get('RODADOS',id);if(!r)return objName(DB.get('OBJETOS',id));return`Marca: ${r.marca||'—'} · Modelo: ${r.modelo||'—'} · Año: ${r.anio||'—'} · Color: ${r.color||'—'} · Patente: ${r.patente||'—'}`};
 const ppDe=x=>G.x.pp.find(p=>norm(p.rol)===x);
 GS.SINIESTROS={k:'sin',
@@ -1668,7 +1691,7 @@ function iniCalc(){const h=hoy(),w=norm($('#iq').value).split(/\s+/).filter(Bool
  const out={};for(const k of IK){const pkk=pk(KT[k]);let a;
   if(k===manda)a=base(k,w);else if(manda)a=base(k,[]).filter(r=>rels[k].has(String(r[pkk])));
   else if(w.length){const m=new Set(base(k,w).map(r=>String(r[pkk])));a=DB.list(KT[k]).filter(r=>filt[k](r)&&(m.has(String(r[pkk]))||ex[k].has(String(r[pkk]))))}else a=base(k,[]);
-  out[k]=iniOrd(k,a);if(k===manda&&IS.fix?.k===k){const L=new Map(DB.list(KT[k]).map(r=>[String(r[pkk]),r]));out[k]=IS.fix.ids.map(i=>L.get(i)).filter(Boolean)}if(R2&&k!==manda&&manda==='pol'&&k==='per'){const o=[...R2.per.keys()];out[k].sort((x,y)=>o.indexOf(String(x.id_persona))-o.indexOf(String(y.id_persona)))}}
+  out[k]=iniOrd(k,a);if(k===manda&&IS.fix?.k===k){const L=new Map(DB.list(KT[k]).map(r=>[String(r[pkk]),r]));out[k]=IS.fix.ids.map(i=>L.get(i)).filter(Boolean)}if(k==='per'&&!(k===manda&&IS.fix?.k===k)){const rk=p=>{const s=M.per.get(String(p.id_persona))||p.estado_relacion||'';return/tomador/i.test(s)?0:/titular/i.test(s)?1:/asegurad/i.test(s)?2:3},o=R2&&manda==='pol'?[...R2.per.keys()]:null;out[k]=out[k].map((r,i)=>[r,o?(o.indexOf(String(r.id_persona))+1||999):i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])}}
  for(const[k,id]of[...marcas])if(!out[k].some(r=>String(r[pk(KT[k])])===id))marcas.delete(k);
  return{out,M,w,manda,rels,dir,md}}
 function iniOrd(k,a){const c=(x,y)=>String(y||'').localeCompare(String(x||''));a=[...a];
@@ -1754,9 +1777,9 @@ function tbLay(){const c=document.getElementById('tbB');if(!c)return;const ab=tb
  if(!on){c.classList.add('hide');c.innerHTML='';return}c.classList.remove('hide');
  TB.off=Math.max(0,Math.min(TB.off,ab.length-TB.n));const vis=ab.slice(TB.off,TB.off+TB.n),hd=document.querySelector('header').offsetHeight,H=innerHeight-hd,NH=Math.min(170,Math.round(H*.22)),GAP=6,TW=140;
  c.style.top=hd+'px';const seq=[];let g=[];for(const k of TBK){if(vis.includes(k)){g.length&&seq.push({g});g=[];seq.push({k})}else g.push(k)}g.length&&seq.push({g});
- const ng=seq.filter(x=>x.g).length,cw=Math.floor((innerWidth-ng*(TW+GAP)-(TB.n+1)*GAP)/TB.n),src=[TB.last,...[...vis].reverse()].find(k=>k&&vis.includes(k)&&tbId(k))||vis.at(-1),sid=tbId(src),R=sid?rel2(src,sid):null;
+ const ng=seq.filter(x=>x.g).length,cu=(innerWidth-ng*(TW+GAP)-(TB.n+1)*GAP)/(TB.n+(vis.includes('pol')?.35:0)),cw=Math.floor(cu),src=[TB.last,...[...vis].reverse()].find(k=>k&&vis.includes(k)&&tbId(k))||vis.at(-1),sid=tbId(src),R=sid?rel2(src,sid):null;
  let x=GAP,h='';
- for(const q of seq){if(q.k){const el=W[q.k].el;el.classList.remove('min','max','tbh');Object.assign(el.style,{left:x+'px',top:(hd+GAP)+'px',width:cw+'px',height:(H-NH-3*GAP)+'px'});h+=tbNotas(q.k,x,cw,H,NH,GAP);x+=cw+GAP}
+ for(const q of seq){if(q.k){const el=W[q.k].el,ww=q.k==='pol'?Math.floor(cu*1.35):cw;el.classList.remove('min','max','tbh');Object.assign(el.style,{left:x+'px',top:(hd+GAP)+'px',width:ww+'px',height:(H-NH-3*GAP)+'px'});h+=tbNotas(q.k,x,ww,H,NH,GAP);x+=ww+GAP}
   else{h+=`<div class="tbg" style="left:${x}px;top:${GAP}px;width:${TW}px">${q.g.map(k=>ab.includes(k)?`<button class="tbt hid" data-ir="${k}" title="Abierto: tocá para verlo">${ITIT[k]} <span>›</span></button>`
    :`<button class="tbt" data-tp="${k}" title="${R?'Relacionados de '+esc(iniDesc(src,sid)):'Guardá o abrí un registro para ver sus relacionados'}">${ITIT[k]}${R?` <b>${R[k].size}</b>`:''}</button>${TB.pop===k?tbPop(k,R):''}`).join('')}</div>`;x+=TW+GAP}}
  for(let i=vis.length;i<TB.n;i++){h+=`<div class="tbl" style="left:${x}px;top:${GAP}px;width:${cw}px;height:${H-2*GAP}px">Espacio libre</div>`;x+=cw+GAP}
@@ -2318,7 +2341,7 @@ $('#bCfgX').onclick=()=>dCfg.close();
 $('#bHer').onclick=()=>{dCfg.close();herAbrir()};$('#bMsj').onclick=()=>{dCfg.close();herCfg()};
 /* v15: Inicio (sin B2) como el Whiteboard de Florencia */
 function iniLay(){localStorage.removeItem('pas_b2');const hd=document.querySelector('header'),ic=document.createElement('span');ic.id='hIc';ic.className='hide';
- const L={iEst:['📈','Estadísticas'],iCom:['$','Comisiones de vendedores'],iCot:['🪙','Cotizaciones'],iHer:['⌛','Herramientas: respaldo, revisar, listas, compañías, coberturas, localidades']};for(const i in L){const b=$('#'+i);b.textContent=L[i][0];b.title=L[i][1];ic.append(b)}
+ const L={iEst:['📈','Estadísticas'],iCom:['$','Comisiones de vendedores'],iCot:['🆚','Cotizaciones'],iHer:['⌛','Herramientas: respaldo, revisar, listas, compañías, coberturas, localidades']};for(const i in L){const b=$('#'+i);b.textContent=L[i][0];b.title=L[i][1];ic.append(b)}
  hd.insertBefore(ic,$('#bCfg'));const bi=$('#bIni');bi.textContent='🏠';bi.title='Ir al Inicio';bi.classList.add('ic');$('#bCfg').after(bi);$('#iCfg').classList.add('hide');
  const r1=$('#iq').closest('.tool'),r2=document.querySelector('#vInicio .tool.f2'),hint=document.querySelector('#vInicio .ihint');r1.prepend($('#iNuevo').parentElement);
  for(const e of [...r2.children])if(e.matches('label.chk')||e.matches('span.muted')&&/^(Compañía|Vendedor)$/.test(e.textContent.trim())||['iCia','iCiaV','iVen','iVenV'].includes(e.id))r1.append(e);
@@ -2326,6 +2349,233 @@ function iniLay(){localStorage.removeItem('pas_b2');const hd=document.querySelec
 iniLay();
 /* la lista tocada queda congelada (IS.fix) hasta que cambie la búsqueda o un filtro */
 document.addEventListener('input',e=>{if(e.target.id==='iq')IS.fix=null},true);document.addEventListener('change',e=>{if(/^(iVigC|iCia|iVen)$/.test(e.target.id))IS.fix=null},true);document.addEventListener('click',e=>{if(/^(iLimp|iUn)$/.test(e.target.id))IS.fix=null},true);
+/* ==== v17 (30/11/2026): pedido de Florencia — botonera común, etiqueta al lado, campos de a pares, listas desplegables propias, fechas vacías en blanco,
+   vínculos en lista, nómina en lista, póliza/endosos/siniestro/reclamo rehechos. Ver PASAMELO_PLAN.md «v17». ==== */
+$('#iHer').classList.add('hide');{const b=$('#bCfg');b.textContent='⚙️ Ajustes';b.title='Ajustes y herramientas'}
+/* ---- Plata: $1.234.567 (decimales solo si los hay) ---- */
+const m$=v=>{const t=String(v??'').trim(),s=/^-?\d+(\.\d+)?$/.test(t)?t:numS(t);if(s===''||isNaN(s))return t;const n=+s;return'$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const MONEY='[data-q="sa"],[data-q="gnc_sa"],[data-q="cuota_monto"],[data-e="e_sa"],[data-e="e_gnc_sa"],[data-e="e_cuota_monto"],[data-g="monto_reclamar"],[data-g="monto_indemnizado"]';
+document.addEventListener('focusout',e=>{const i=e.target;if(i.matches?.(MONEY)&&i.value.trim())i.value=m$(i.value)},true);
+/* ---- Fechas vacías en blanco: la clase .vac se mantiene también cuando el código cambia .value ---- */
+{const vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get(){return vd.get.call(this)},set(v){vd.set.call(this,v);if(this.type==='date')this.classList.toggle('vac',!vd.get.call(this))}})}
+document.addEventListener('input',e=>{const i=e.target;if(i.type==='date')i.classList.toggle('vac',!i.value)},true);
+/* ---- Listas desplegables propias (sin el autocompletar del navegador): muestran todo al abrir; al escribir filtran por cualquier palabra ---- */
+const CBX={el:null,inp:null,i:-1,typed:false};
+function cbPrep(i){if(i.tagName!=='INPUT')return;if(i.hasAttribute('list')){i.dataset.dl=i.getAttribute('list');i.removeAttribute('list')}i.setAttribute('autocomplete','off');
+ if(i.type==='date')i.classList.toggle('vac',!i.value);if(i.matches(MONEY)&&i.value.trim())i.value=m$(i.value)}
+function cbScan(n){if(n.nodeType!==1)return;if(n.tagName==='INPUT')cbPrep(n);else for(const i of n.querySelectorAll('input'))cbPrep(i)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')cbPrep(m.target);else for(const n of m.addedNodes)cbScan(n)}if(CBX.inp&&!CBX.inp.isConnected)cbHide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['list']});
+cbScan(document.body);
+function cbOpts(i){const d=document.getElementById(i.dataset.dl);if(!d)return[];const w=CBX.typed?norm(i.value).split(/\s+/).filter(Boolean):[],r=[];
+ for(const o of d.options){if(w.every(p=>norm(o.dataset.s||o.value).includes(p)))r.push(o.value);if(r.length>=400)break}return r}
+function cbHide(){CBX.el?.classList.add('hide');CBX.inp=null;CBX.i=-1}
+function cbShow(i){let el=CBX.el;if(!el){el=document.createElement('div');el.className='cbx hide';el.addEventListener('mousedown',e=>{e.preventDefault();const it=e.target.closest('[data-v]');if(it&&CBX.inp)cbPick(CBX.inp,it.dataset.v)});CBX.el=el}
+ const host=i.closest('dialog')||document.body;if(el.parentNode!==host)host.append(el);CBX.inp=i;const a=cbOpts(i);if(!a.length){el.classList.add('hide');return}
+ CBX.i=CBX.typed?0:a.indexOf(i.value);el.innerHTML=a.map((v,k)=>`<div data-v="${esc(v)}"${k===CBX.i?' class="on"':''}>${esc(v)}</div>`).join('');
+ const r=i.getBoundingClientRect(),up=r.bottom+250>innerHeight&&r.top>260;Object.assign(el.style,{left:Math.max(4,Math.min(r.left,innerWidth-Math.max(r.width,240)-4))+'px',width:Math.max(r.width,240)+'px',top:up?'':r.bottom+2+'px',bottom:up?(innerHeight-r.top+2)+'px':''});
+ el.classList.remove('hide');el.querySelector('.on')?.scrollIntoView({block:'nearest'})}
+function cbPick(i,v){i.value=v;cbHide();i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
+document.addEventListener('focusin',e=>{const i=e.target;if(i.dataset?.dl){CBX.typed=false;cbShow(i)}},true);
+document.addEventListener('click',e=>{const i=e.target;if(i.dataset?.dl&&CBX.inp!==i){CBX.typed=false;cbShow(i)}},true);
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset?.dl&&e.isTrusted){CBX.typed=true;cbShow(i)}},true);
+document.addEventListener('focusout',e=>{if(e.target===CBX.inp)setTimeout(()=>{if(CBX.inp&&document.activeElement!==CBX.inp)cbHide()},120)},true);
+document.addEventListener('scroll',e=>{if(CBX.inp&&!CBX.el.contains(e.target))cbHide()},true);
+addEventListener('keydown',e=>{const el=CBX.el;if(!CBX.inp||e.target!==CBX.inp||el.classList.contains('hide'))return;const it=[...el.children];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();CBX.i=Math.max(0,Math.min(it.length-1,CBX.i+(e.key==='ArrowDown'?1:-1)));it.forEach((d,k)=>d.classList.toggle('on',k===CBX.i));it[CBX.i]?.scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&CBX.i>=0&&it[CBX.i]){e.preventDefault();e.stopPropagation();cbPick(CBX.inp,it[CBX.i].dataset.v)}
+ else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cbHide()}else if(e.key==='Tab')cbHide()},true);
+/* Personas en orden alfabético en las listas */
+{const _pm=perMap;perMap=function(){_pm();$('#dlPer').innerHTML=Object.keys(PL).sort((a,b)=>a.localeCompare(b,'es')).map(l=>`<option value="${esc(l)}">`).join('')}}
+
+/* ---- Campos de a pares (en la misma fila) ---- */
+const PAR={per:[['dni','cuit'],['fecha_nacimiento','edad'],['hijos','estado_civil'],['licencia_tipo','licencia_vto'],['calle','numero'],['dto','barrio'],['localidad','cp'],['tutear','saludar_cumple']],
+ obj:[['categoria','nombre_referencia'],['uso','origen'],['km','rastreo_satelital'],['calle','numero'],['localidad','cp']],pol:[['inicio','fin']],
+ SINIESTROS:[['fecha_siniestro','hora'],['calle','numero'],['localidad','cp'],['quien_choco','circula'],['denuncia_nro','siniestro_nro']],
+ RECLAMOS:[['fecha_hecho','hora_hecho'],['calle','numero'],['localidad','cp'],['monto_reclamar','monto_indemnizado'],['p_este','p_cia'],['d_este','d_cia'],['pagado','pas_cobro'],['rechazado','no_acepto']]};
+const fEl=(B,f)=>B.querySelector(`.fld[data-f="${f}"],.chk[data-f="${f}"]`)||B.querySelector(`[data-g="${f}"],[data-p="${f}"],[data-k$=":${f}"],#gr_${f}`)?.closest('label');
+function pares(B,L){for(const[a,b]of L||[]){const x=fEl(B,a),y=fEl(B,b);if(!x||!y||x.parentElement.classList.contains('par'))continue;const d=document.createElement('div');d.className='par'+(x.classList.contains('chk')&&y.classList.contains('chk')?' pc':y.classList.contains('chk')?' pk':'');x.before(d);d.append(x,y)}}
+/* ➕ para cargar una localidad nueva (provincia, localidad, CP) en todo campo Localidad */
+function locBtns(B){for(const i of B.querySelectorAll('[data-k$=":localidad"],[data-k$=":inmueble_localidad"],[data-g="localidad"]')){const s=i.closest('label')?.querySelector('span');if(s&&!s.querySelector('[data-a="locadd"]'))s.insertAdjacentHTML('beforeend',' <button class="ib mini" data-a="locadd" title="Agregar una localidad nueva con su CP">➕</button>')}}
+async function locAdd(b){const inp=b.closest('label').querySelector('input'),k=b.closest('dialog.fw')?.dataset.k;dl('provincia');
+ const r=await dlgX('Agregar localidad',fx('Provincia',`<input data-v="p" list="dl_provincia" value="Córdoba">`)+fx('Localidad',`<input data-v="l" value="${esc(inp.value)}">`)+fx('Código postal',`<input data-v="c" inputmode="numeric">`),{chk:v=>!v.l||!v.c?'Completá localidad y CP.':''});
+ k&&useW(k);if(!r)return;const v=r.v,L=nomPropio(v.l);if(!DB.list('LOCALIDADES').some(x=>norm(x.localidad)===norm(L)&&String(x.cp)===v.c))DB.save('LOCALIDADES',{localidad:L,cp:v.c,provincia:v.p});
+ if(inp.dataset.g&&G){gLeer();G.r.localidad=L;G.r.cp=v.c;if(T[G.t].split(',').includes('provincia'))G.r.provincia=v.p;return renderG()}
+ inp.value=L;inp.dispatchEvent(new Event('change',{bubbles:true}));const[kk,f]=(inp.dataset.k||'').split(':'),cp=document.querySelector(`[data-k="${kk}:${f==='inmueble_localidad'?'inmueble_cp':'cp'}"]`);
+ const sc=inp.closest('#fB');const c2=sc?.querySelector(`[data-k="${kk}:${f==='inmueble_localidad'?'inmueble_cp':'cp'}"]`)||cp;if(c2&&!c2.value)c2.value=v.c;const pr=sc?.querySelector(`[data-k="${kk}:provincia"]`);if(pr&&!pr.value&&f==='localidad')pr.value=v.p}
+
+/* ---- Vínculos: inverso con género (si Juan Carlos es Tío de Florencia, Florencia es Sobrina de Juan Carlos) ---- */
+const VB={padre:['Padre','Madre','hijo'],hijo:['Hijo','Hija','padre'],abuelo:['Abuelo','Abuela','nieto'],nieto:['Nieto','Nieta','abuelo'],bisabuelo:['Bisabuelo','Bisabuela','bisnieto'],bisnieto:['Bisnieto','Bisnieta','bisabuelo'],
+ tio:['Tío','Tía','sobrino'],sobrino:['Sobrino','Sobrina','tio'],suegro:['Suegro','Suegra','yerno'],yerno:['Yerno','Nuera','suegro'],primo:['Primo','Prima','primo'],hermano:['Hermano','Hermana','hermano'],cunado:['Cuñado','Cuñada','cunado'],
+ concunado:['Concuñado','Concuñada','concunado'],esposo:['Esposo','Esposa','esposo'],pareja:['Pareja','Pareja','pareja'],novio:['Novio','Novia','novio'],amigo:['Amigo','Amiga','amigo'],companero:['Compañero','Compañera','companero'],
+ empleador:['Empleador','Empleadora','empleado'],empleado:['Empleado','Empleada','empleador'],jefe:['Jefe','Jefa','empleado'],referente:['Referente','Referente','referido'],referido:['Referido','Referida','referente'],
+ padrino:['Padrino','Madrina','ahijado'],ahijado:['Ahijado','Ahijada','padrino'],padrastro:['Padrastro','Madrastra','hijastro'],hijastro:['Hijastro','Hijastra','padrastro'],socio:['Socio','Socia','socio'],vecino:['Vecino','Vecina','vecino'],conocido:['Conocido','Conocida','conocido']};
+const VAL={madre:'padre',nuera:'yerno',madrina:'padrino',madrastra:'padrastro',mujer:'esposo',marido:'esposo',conyuge:'esposo',jefa:'jefe'};
+function vBase(v){let s=norm(v).replace(/\s*\/.*$/,'').trim().split(/\s+/)[0]||'';if(VB[s])return s;if(VAL[s])return VAL[s];const t=s.replace(/[ao]$/,'');return VB[t+'o']?t+'o':VB[t]?t:''}
+const FEM=new Set('raquel isabel carmen beatriz ines mercedes luz pilar belen abigail ruth ester esther miriam rocio consuelo amparo maribel noemi nahir abril sol flor lourdes dolores soledad trinidad milagros rosario montserrat ivonne ailen ayelen jazmin evelyn karen yasmin maite itati'.split(' ')),MASA=new Set('luca bautista nicola joshua jona elia'.split(' '));
+function gen(id){const n=norm(String(DB.get('PERSONAS',id)?.nombre||'').trim().split(/\s+/)[0]);if(!n)return'';return FEM.has(n)||(/a$/.test(n)&&!MASA.has(n))?'F':'M'}
+const vPal=(b,g)=>{const[m,f]=VB[b];return g==='F'?f:g==='M'?m:m===f?m:f.slice(0,-1)===m.slice(0,-1)?m+'/a':m+' / '+f};
+const vShow=(v,p)=>{const b=vBase(v);return b?vPal(b,gen(p)):String(v??'').trim()};
+function vInv2(v,p){const b=vBase(v);return b?vPal(VB[b][2],p?gen(p):''):String(v??'').trim()}
+/* Lista de vínculos: primero a quién se le envía la documentación, después el referente, los vínculos y los referidos */
+secVinc=function(){const id=F.id,ea=F.r.id_enviar_a,L=[];
+ if(ea&&DB.get('PERSONAS',ea))L.push({o:ea,rel:'Enviar documentación a',k:'E1',x:ea,g:0});
+ if(id){for(const v of DB.list('VINCULOS')){if(v.id_persona==id)L.push({o:v.id_vinculado,rel:vShow(v.vinculo,v.id_vinculado),k:'V',x:v.id_vinculo});else if(v.id_vinculado==id)L.push({o:v.id_persona,rel:vincInv(v.vinculo,v.id_persona),k:'V',x:v.id_vinculo,inv:1})}
+  for(const p of DB.list('PERSONAS'))if(p.id_enviar_a==id)L.push({o:p.id_persona,rel:'Le envía su documentación',k:'E2',x:p.id_persona})}
+ for(const v of L)if(v.g==null){const b=vBase(v.rel);v.g=b==='referente'?1:b==='referido'?3:2}
+ L.sort((a,b)=>a.g-b.g||pNom(a.o).localeCompare(pNom(b.o),'es'));
+ return`<fieldset><legend>Vínculos <button class="ib mini" data-a="vadd" title="Vincular a una persona">➕</button></legend>${L.map(v=>fila(`${esc(pNom(v.o))} · <span class="muted">${esc(v.rel||'—')}</span>`,
+  verP(v.o)+`<button class="ib" data-a="ved" data-k2="${v.k}" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-o="${esc(v.o)}" title="Editar el vínculo">✏</button>`)).join('')}</fieldset>`};
+async function vAdd(){if(await guardarF(true)!==true)return;dl('vinculo');const yo=perName(F.r);
+ const r=await dlgX('Agregar vínculo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx(`¿Qué es de ${esc(yo)}? (ej.: Tía, Referido)`,`<input data-v="v" list="dl_vinculo">`),{chk:v=>!v.p?'Elegí la persona.':''});useW('per');if(!r)return;
+ let pid=PL[r.v.p];if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;perMap()}
+ if(pid==F.id)return toast('No se puede vincular consigo misma');leerF();DB.save('VINCULOS',{id_persona:F.id,id_vinculado:pid,vinculo:vShow(r.v.v,pid)});relSync();renderF()}
+async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom(o);
+ if(k2==='V'){const v=DB.get('VINCULOS',id);if(!v)return;const inv=b.dataset.inv==='1',cur=inv?vincInv(v.vinculo,v.id_persona):vShow(v.vinculo,v.id_vinculado);dl('vinculo');
+  const r=await dlgX('Vínculo',fx(`¿Qué es ${esc(n)} de ${esc(perName(F.r))}?`,`<input data-v="v" list="dl_vinculo" value="${esc(cur)}">`),{extra:['Quitar el vínculo']});useW('per');if(!r)return;leerF();
+  if(r.b!=='ok'){if(await yes(`¿Quitar el vínculo con ${n}?`,['Quitar','No'])){useW('per');DB.del('VINCULOS',id)}else return useW('per')}
+  else DB.save('VINCULOS',{...v,vinculo:inv?vincInv(r.v.v,v.id_vinculado):vShow(r.v.v,v.id_vinculado)});relSync();return renderF()}
+ if(k2==='E1'){const r=await dlgX('Enviar documentación a',fx('Persona',`<input data-v="p" list="dlPer" value="${esc(PLR[o]||'')}">`),{extra:['Quitar']});useW('per');if(!r)return;leerF();F.r.id_enviar_a=r.b==='ok'?(PL[r.v.p]||F.r.id_enviar_a):'';return renderF()}
+ if(await yes(`¿${n} deja de enviarle su documentación a esta persona?`,['Sí, quitar','No'])){useW('per');DB.save('PERSONAS',{...DB.get('PERSONAS',o),id_enviar_a:''});renderF()}}
+
+/* ---- Nómina (objetos de categoría Personas): lista con ver / registrar salida / editar; ➕ en el título ---- */
+secNomina=function(){const ns=F.id?nomina(F.id):[],rk=n=>/tomador/i.test(n.rol||'')?0:/asegurad/i.test(n.rol||'')?1:2;ns.sort((a,b)=>rk(a)-rk(b)||(!!a.hasta-!!b.hasta));
+ return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${n.beneficiario&&!/herederos/i.test(n.beneficiario)?' · Benef.: '+esc(n.beneficiario):''}</span>`,
+  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏','Editar (o quitar)'),n.hasta?' fin':'')}).join('')||'<p class="muted">Sin personas.</p>'};
+function nomHtml(n,p){return fx('Apellido y nombre',`<input data-v="ap" value="${esc(p?perName(p):'')}">`)+fx('DNI',`<input data-v="dni" inputmode="numeric" value="${esc(p?.dni||'')}">`)+fx('Fecha de nacimiento',`<input type="date" data-v="fn" value="${toIn(p?.fecha_nacimiento)}">`)
+ +fx('Fecha de ingreso',`<input type="date" data-v="de" value="${toIn(n?n.desde:hoy())}">`)+fx('Fecha de salida',`<input type="date" data-v="ha" value="${toIn(n?.hasta)}">`)
+ +fx('¿Usa moto?',`<select data-v="mo"><option>No</option><option${si(n?.uso_moto)?' selected':''}>Sí</option></select>`)+fx('Beneficiario designado',`<input data-v="be" value="${esc(n?.beneficiario||'Herederos legales')}">`)+fx('DNI del beneficiario',`<input data-v="bd" inputmode="numeric" value="${esc(n?.beneficiario_dni||'')}">`)}
+async function nomGuardar(v,n){const d=dig(v.dni);let p=n?DB.get('PERSONAS',n.id_persona):(d.length>=7&&DB.list('PERSONAS').find(x=>x.dni==d));const[ap,...no]=v.ap.trim().split(/\s+/);
+ if(!p)p=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d,fecha_nacimiento:v.fn});
+ else{const u={};if(n&&v.ap&&norm(v.ap)!==norm(perName(p))){u.apellido=nomPropio(ap||'');u.nombre=nomPropio(no.join(' '))}if(d&&d!==p.dni)u.dni=d;if(v.fn&&v.fn!==p.fecha_nacimiento)u.fecha_nacimiento=v.fn;if(Object.keys(u).length)p=DB.save('PERSONAS',{...p,...u})}
+ DB.save('OBJETO_PERSONA',{...(n||{id_objeto:F.id,rol:'Asegurado'}),id_persona:p.id_persona,desde:v.de||hoy(),hasta:v.ha,uso_moto:v.mo==='Sí'?'TRUE':'FALSE',beneficiario:v.be,beneficiario_dni:dig(v.bd)})}
+async function nomAdd(){if(await guardarF(true)!==true)return;const r=await dlgX('Agregar a la nómina',nomHtml(null,null),{chk:v=>!v.ap&&!v.dni?'Escribí el nombre o el DNI.':v.dni&&(dig(v.dni).length<7||dig(v.dni).length>8)?'El DNI debe tener 7 u 8 números.':''});useW('obj');if(!r)return;
+ leerF();await nomGuardar(r.v,null);descFor(F.id);relSync();renderF()}
+async function nomEd(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const r=await dlgX('Persona de la nómina',nomHtml(n,DB.get('PERSONAS',n.id_persona)),{extra:['Quitar de la nómina']});useW('obj');if(!r)return;leerF();
+ if(r.b!=='ok'){if(!await yes(`¿Quitar a ${pNom(n.id_persona)} de la nómina? (si salió, mejor usá ⏏)`,['Quitar','No']))return useW('obj');useW('obj');DB.del('OBJETO_PERSONA',id)}else await nomGuardar(r.v,n);descFor(F.id);relSync();renderF()}
+async function nomSal(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const f=await pFec('Registrar salida',`Fecha de salida de ${pNom(n.id_persona)}`,hoy());useW('obj');if(!f)return;leerF();DB.save('OBJETO_PERSONA',{...n,hasta:f});descFor(F.id);renderF()}
+
+/* ---- Fichas: después de dibujar (pares, ➕ localidad, botones de agregar) ---- */
+{const _r=renderF;renderF=function(){_r();const Pe=F.t==='PERSONAS',B=$('#fB');pares(B,Pe?PAR.per:PAR.obj);locBtns(B);$('#fLu').classList.toggle('hide',Pe||!F.id);$('#fAdd').classList.add('hide');
+ $('#fAdds').innerHTML=Pe?'<button class="btn sec" data-a="addobj" title="Agregar un objeto a esta persona">➕🚗 Objeto</button>'
+  :'<button class="btn sec" data-a="addcot" title="Agregar una cotización para este objeto">➕ Cotización</button><button class="btn sec" data-a="addpol" title="Agregar una póliza para este objeto">➕ Póliza</button>'}}
+
+/* ---- Póliza ---- */
+function modoAuto(){if(!P||P.modoM)return;const r=P.r,fp=norm(r.forma_pago).trim();P.modo=mesesR(r.refacturacion)===1?MODOS[2]:/^efectivo|cup/.test(fp)?MODOS[0]:MODOS[1];const s=$('#pB [data-x="modo"]');if(s)s.value=P.modo}
+reglaRef=modoAuto;avisosP=async()=>true;
+{const _l=leerP;leerP=function(){_l();if(P)for(const k of['e_sa','e_gnc_sa','e_cuota_monto'])if(P.e0[k])P.e0[k]=numS(P.e0[k])}}
+{const _r=renderP;renderP=function(){_r();const B=$('#pB');pares(B,PAR.pol);
+ const fe=B.querySelector('[data-f="fecha_envio"]'),wa=$('#pWa');if(fe&&wa)fe.after(wa);
+ const ea=B.querySelector('[data-f="id_enviar_a"]');if(ea&&!$('#pEnvB'))ea.insertAdjacentHTML('beforebegin','<div class="add" id="pEnvB"><button class="btn sec" data-a="envdoc" title="Mandarle la documentación a otra persona">📨 Enviar documentación a…</button></div>');
+ const pi=$('#pPill');if(pi&&!$('#pGnc'))pi.closest('p').insertAdjacentHTML('beforebegin','<p class="ley hide" id="pGnc"></p>');
+ $('#pAdds').innerHTML=P.id?'<button class="btn sec" data-a="addsin" title="Cargar un siniestro de esta póliza">➕ Siniestro</button>':'';upP2()}}
+{const _u=upP;upP=function(){_u();upP2()}}
+function upP2(){if(!P||!$('#pT'))return;const r=P.r,v=vigPol(r);
+ $('#pT').textContent=r.nro_poliza?r.nro_poliza+(r.id_compania?` (${ciaN(r.id_compania)})`:''):P.id?'Póliza sin número':'Nueva póliza';
+ $('#pS').textContent=[P.id||'Nueva',r.seguro_tipo,r.tipo_emision,P.id&&v].filter(Boolean).join(' · ');
+ const pi=$('#pPill');if(pi&&P.id){const sg=polSig(P.id),d=/Vencida/.test(v)&&r.fin?'Desde el '+fmtD(r.fin):/Próx|Programada/.test(v)&&r.inicio?'Inicia el '+fmtD(r.inicio):v==='Anulación programada'?'Se anula el '+fmtD(r.fin):'';
+  pi.innerHTML=`<b>${esc(v)}</b>${d||sg?`<br><small>${esc(d)}${sg?`${d?' - ':''}Renovada por: <button class="lnk" data-a="vsig" data-id="${esc(sg.id_poliza)}" title="Ver la póliza siguiente">${esc(polN(sg))}</button>`:''}</small>`:''}`}
+ for(const i of['#pDet2','#pSig'])if($(i))$(i).innerHTML='';for(const i of['#pHO','#pHC'])$(i)?.classList.add('hide');
+ const rd=DB.get('RODADOS',r.id_objeto),g=$('#pGnc');if(g){const m=rd&&usaComb(rd.denominacion)&&(!String(rd.combustible||'').trim()||/sin dato/i.test(rd.combustible))?'⚠ Falta cargar si el vehículo tiene GNC (está «sin dato»).':'';g.textContent=m;g.classList.toggle('hide',!m)}
+ const hid=!r.id_enviar_a||r.id_enviar_a==r.id_tomador;$('#pB [data-f="id_enviar_a"]')?.classList.toggle('hide',hid);$('#pEnvB')?.classList.toggle('hide',!hid)}
+async function envDoc(){leerP();const r=P.r,tom=DB.get('PERSONAS',r.id_tomador),ob=DB.get('OBJETOS',r.id_objeto);
+ const x=await dlgX('Enviar documentación a',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx('Asociarla a',`<select data-v="a"><option value="o">Solo este objeto${ob?' ('+esc(objName(ob))+')':''}</option>${tom?`<option value="t">Toda la documentación de ${esc(perName(tom))}</option>`:''}</select>`),{chk:v=>!PL[v.p]?'Elegí la persona de la lista.':''});
+ useW('pol');if(!x)return;const pid=PL[x.v.p];setP('id_enviar_a',pid);if(ob)DB.save('OBJETOS',{...ob,id_enviar_a:pid});if(x.v.a==='t'&&tom)DB.save('PERSONAS',{...tom,id_enviar_a:pid});upP();toast('Listo: la documentación va a '+pNom(pid))}
+/* vendedor: siempre se pregunta en una póliza nueva; se puede dejar uno por defecto */
+{const _a=abrirP;abrirP=async function(id,pre={},ext=null){const r=await _a(id,pre,ext);if(!P||P.id||!$('#pDr').classList.contains('hide'))return r;
+ if(norm(P.r.tipo_emision)==='nueva'){const def=P.r.vendedor||cfgV('vendedor_def','');dl('vendedor');
+  const x=await dlgX('Vendedor',fx('¿Quién es el vendedor de esta póliza?',`<input data-v="v" list="dl_vendedor" value="${esc(def)}">`),{ok:'Aceptar',extra:['Aceptar y dejarlo por defecto'],no:'Sin vendedor'});useW('pol');
+  if(x){setP('vendedor',x.v.v);if(x.b!=='ok'&&D){D.cfg.whatsapp??={};D.cfg.whatsapp.vendedor_def=x.v.v;cfgDirty()}}}
+ modoAuto();if(P.o!=='*')P.o=JSON.stringify([P.r,P.e0,P.modo]);return r}}
+/* Endosos: Nº · Hasta · SA · Cuota · Vto · ✈ · 👁 */
+renderEnd=function(){const es=DB.list('ENDOSOS').filter(x=>x.id_poliza==P.id).sort((a,b)=>b.nro_endoso-a.nro_endoso);
+ $('#pEnd').innerHTML=es.length?`<table class="tbe"><tr><th>Nº</th><th>Hasta</th><th class="r">SA</th><th class="r">Cuota</th><th>Vto.</th><th title="Enviado">✈</th><th></th></tr>${es.map(e=>`<tr data-id="${esc(e.id_endoso)}" title="${esc(e.detalle||'Doble clic: ver / editar')}"><td>${esc(e.nro_endoso)}</td><td>${fmtC(e.cubre_hasta)}</td><td class="r">${m$(e.sa)}${e.gnc_sa?`<br><small class="muted">+${m$(e.gnc_sa)}</small>`:''}</td><td class="r">${m$(e.cuota_monto)}</td><td>${fmtC(e.vto_cuota)}</td><td>${e.fecha_envio?`<button class="ib mini okb" data-a="endno" data-id="${esc(e.id_endoso)}" title="Enviado el ${fmtD(e.fecha_envio)}">✓</button>`:`<button class="ib mini" data-a="wend" data-id="${esc(e.id_endoso)}" title="Sin enviar: avisar por WhatsApp">✈</button>`}</td><td><button class="ib mini" data-a="vend" data-id="${esc(e.id_endoso)}" title="Ver / editar el endoso">👁</button></td></tr>`).join('')}</table>`:'<p class="muted">Sin endosos.</p>'};
+async function endNo(id){const e=DB.get('ENDOSOS',id);if(!e)return;if(!await yes(`¿En realidad NO enviaste la notificación del endoso Nº ${e.nro_endoso}?`,['No la envié','Cancelar']))return useW('pol');useW('pol');
+ DB.save('ENDOSOS',{...e,fecha_envio:''});const mn=Math.min(...DB.list('ENDOSOS').filter(x=>x.id_poliza==P.id).map(x=>+x.nro_endoso));if(+e.nro_endoso===mn&&P.r.fecha_envio){leerP();setP('fecha_envio','');await guardarP(true)}renderEnd();upP()}
+$('#eNot').onclick=async()=>{const id=E?.e.id_endoso;await okE();if(E||!id)return;useW('pol');waEnd(id)};
+
+/* ---- Siniestro ---- */
+let PS={L:{},R:{}};
+{const _g=polMaps;polMaps=function(){_g();PS={L:{},R:{}};const o=[];for(const p of[...DB.list('POLIZAS')].sort((x,y)=>String(y.inicio||'').localeCompare(String(x.inicio||'')))){let l=polN(p);if(PS.L[l])l+=' · '+fmtC(p.inicio);if(PS.L[l])l+=' · '+String(p.id_poliza).slice(-4);
+ PS.L[l]=p.id_poliza;PS.R[p.id_poliza]=l;PM.pol.L[l]??=p.id_poliza;o.push(`<option value="${esc(l)}" data-s="${esc([l,objName(DB.get('OBJETOS',p.id_objeto)),pNom(p.id_tomador)].join(' '))}">`)}dlx('dlPolS').innerHTML=o.join('')}}
+const titSin=r=>{const p=DB.get('POLIZAS',r.id_poliza);return p?titObj(p.id_objeto)||p.id_tomador||'':''};
+Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
+ tit(){const r=G.r;return String(r.siniestro_nro||r.denuncia_nro||'').trim()||(G.id?'Siniestro '+G.id:'Nuevo siniestro')},
+ sub(){const r=G.r,e=String(r.estado||'').replace(/^\s*cerrado\s*[-–:·]?\s*/i,'').trim();return[G.id,e,r.fecha_siniestro&&fmtD(r.fecha_siniestro)].filter(Boolean).join(' · ')},
+ render(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),x=G.x;if(String(r.entrecalle2||'').trim()){r.entrecalle1=[r.entrecalle1,r.entrecalle2].map(v=>String(v||'').trim()).filter(Boolean).join(' / ');r.entrecalle2=''}
+  const slot=(k,lab,obj)=>{const row=ppDe(SLOT[k==='tobj'?'ttit':k]),v=obj?row?.id_objeto:row?.id_persona;
+   return`<label class="fld"><span>${lab} ${gb(obj?'verobjs':'verpers','👁','Ver o editar').replace('data-a','data-s="'+k+'" data-a')}${gb(obj?'newobjs':'newpers','➕','Agregar nuevo').replace('data-a','data-s="'+k+'" data-a')}</span><input data-slot="${k}" list="${obj?'dlObjG':'dlPer'}" value="${esc(obj?lblG('obj',v):lblG('per',v))}" placeholder="${obj?'Patente o nombre…':'Buscar por nombre…'}"><small class="muted">${esc(v?(obj?fichaObj(v):fichaPer(v)):'')}</small></label>`};
+  let h='<p class="ley hide" id="gLey"></p><p class="cleas hide" id="gCl2"></p>'+`<div class="grid">${gx('fecha_denuncia','Fecha de la denuncia')}</div>`;
+  h+=gset('Póliza',`<label class="fld"><span>Póliza *${gb('verpol','👁','Ver póliza','','id_poliza')}</span><input data-g="id_poliza" data-m="pol" list="dlPolS" value="${esc(PS.R[r.id_poliza]||'')}" placeholder="Nº, compañía, objeto o tomador"></label>`
+   +gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador',{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p><div class="add"><button class="btn sec" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button><button class="btn sec" data-a="sinchk" title="Lo que hay que pedirle al cliente">☑ Checklist</button></div>');
+  h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
+   +gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
+   +gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
+  const tit=titSin(r),cr=ppDe('conductor asegurado'),cid=cr?.id_persona,m=x.condM||(cid?(tit&&cid==tit?'tit':'otro'):'');
+  let ch=`<div class="add">${m!=='otro'?`<button class="btn sec${m==='tit'?' on':''}" data-a="condtit" title="${m==='tit'?'Tocá para cambiar':'El conductor es el titular'}">${m==='tit'?'✓ ':''}Conductor = titular</button>`:''}${m!=='tit'?`<button class="btn sec${m==='otro'?' on':''}" data-a="condotro" title="${m==='otro'?'Tocá para cambiar':'Cargar otro conductor'}">${m==='otro'?'✓ ':''}Agregar conductor</button>`:''}</div>`;
+  if(m==='tit')ch+=`<p class="muted">${esc(pNom(cid||tit))} · ${esc(fichaPer(cid||tit))}</p>`;if(m==='otro')ch+=`<div class="grid">${slot('cond','Conductor')}</div>`;
+  h+=`<fieldset><legend>Conductor (nuestro)</legend>${ch}</fieldset>`;
+  h+=`<fieldset><legend>Tercero</legend><div class="grid">${slot('tobj','Vehículo',1)}${slot('ttit','Titular')}${slot('tcon','Conductor')}${gx('tercero_compania','Compañía',{dl:'dlCia'})}${gx('tercero_poliza','Póliza')}${gx('tercero_danos','Daños',{t:'area'})}</div></fieldset>`;
+  const lst=(rol,les)=>x.pp.filter(q=>norm(q.rol)===rol).map(q=>fila(`${esc(pNom(q.id_persona))}${les?` · <input class="inl" data-les="${x.pp.indexOf(q)}" value="${esc(q.lesiones||'')}" placeholder="Lesión">`:''}`,gb('verper','👁','Ver persona',q.id_persona)+gb('delpp','×','Quitar',x.pp.indexOf(q)))).join('');
+  const otros=x.pp.filter(q=>!['conductor asegurado','tercero titular','tercero conductor','testigo','lesionado'].includes(norm(q.rol)));
+  h+=`<fieldset><legend>Testigos ${gb('addtes2','➕','Agregar testigo')}</legend>${lst('testigo')}</fieldset><fieldset><legend>Lesionados ${gb('addles2','➕','Agregar lesionado')}</legend>${lst('lesionado',1)}</fieldset>`
+   +(otros.length?'<fieldset><legend>Otros</legend>'+otros.map(q=>fila(`${esc(pNom(q.id_persona)||objName(DB.get('OBJETOS',q.id_objeto)))} <span class="muted">${esc(q.rol||'')}</span>`,gb('delpp','×','Quitar',x.pp.indexOf(q)))).join('')+'</fieldset>':'');
+  h+=gset('Gestión',gx('estado','Estado',{l:1})+gx('tramitador','Tramitador',{l:1})+gx('denuncia_nro','Nº de denuncia')+gx('siniestro_nro','Nº de siniestro')+gx('fecha_pago_estimada','Pago estimado'));
+  const R=G.id?DB.list('RECLAMOS').filter(q=>q.id_siniestro==G.id):[];
+  h+=`<fieldset class="rl"><legend>Reclamos (${R.length})</legend>${R.map(q=>fila(`${esc(recN(q))} · ${esc(pNom(q.id_persona_contraria)||q.compania_contraria||'')} · ${pesos(q.monto_reclamar)} <span class="muted">${recC(q)?'Cerrado':'Abierto'}</span>`,gb('verrec','👁','Ver reclamo',q.id_reclamo))).join('')||'<p class="muted">Ninguno.</p>'}</fieldset>`;
+  return h+secNotasG('id_siniestro','addnota')+(G.id?`<p class="muted">Modificado: ${fmtD(r.fecha_modificacion)||'—'}</p>`:'')}});
+{const S=GS.SINIESTROS,_up=S.up,_cx=S.cambioX,_ck=S.click;
+ S.up=function(){_up.call(this);const c=$('#gCleas');if(c&&/^ESTE/.test(c.textContent))c.classList.add('hide');const b=$('#gCl2');if(!b)return;const r=G.r,p=DB.get('POLIZAS',r.id_poliza),mi=p&&DB.get('COMPANIAS',p.id_compania),
+  su=String(r.tercero_compania||'').trim()&&DB.list('COMPANIAS').find(x=>norm(x.nombre)===norm(r.tercero_compania)),ok=mi&&su&&si(mi.adherida_cleas)&&si(su.adherida_cleas);b.textContent=ok?`Tanto ${mi.nombre} como ${su.nombre} están adheridas a CLEAS`:'';b.classList.toggle('hide',!ok)};
+ S.cambioX=async function(el){const k=el.dataset.slot;if(!k)return false;
+  if(k==='tobj'&&el.value.trim()&&!readG('obj',el.value,'')){const pat=el.value.trim().toUpperCase().replace(/\s+/g,'');if(!await yes(`«${pat}» no está. ¿Agrego ese vehículo (patente ${pat})?`,['Agregar','No'])){useW('sin');el.value='';return true}useW('sin');
+   const o=DB.save('OBJETOS',{categoria:catVal('rodado')});DB.save('RODADOS',{id_objeto:o.id_objeto,patente:pat});descFor(o.id_objeto);gMaps();await slotSet('tobj',o.id_objeto);toast('Vehículo agregado. Completá marca y modelo con 👁.');return true}
+  const r=await _cx.call(this,el);if(k==='tobj'){const v=ppDe('tercero titular')?.id_objeto;if(v){const t=titObj(v),c=opsDe(v).find(n=>/conductor/i.test(n.rol||'')&&!n.hasta)?.id_persona;if(t&&!ppDe('tercero titular')?.id_persona)await slotSet('ttit',t);if(c&&!ppDe('tercero conductor')?.id_persona)await slotSet('tcon',c)}}return r};
+ S.click=async function(a,id,b){const x=G.x,r=G.r;
+  if(a==='condtit'){if(x.condM==='tit'||(!x.condM&&ppDe('conductor asegurado'))){x.condM='';const c=ppDe('conductor asegurado');c&&x.pp.splice(x.pp.indexOf(c),1);return true}const t=titSin(r);if(!t){toast('Elegí primero la póliza.');return}await slotSet('cond',t);useW('sin');G.x.condM='tit';return true}
+  if(a==='condotro'){if(x.condM==='otro'){x.condM='';const c=ppDe('conductor asegurado');c&&x.pp.splice(x.pp.indexOf(c),1);return true}x.condM='otro';const c=ppDe('conductor asegurado');if(c&&c.id_persona==titSin(r))x.pp.splice(x.pp.indexOf(c),1);return true}
+  if(a==='addtes2')return ppAdd('testigo');if(a==='addles2')return ppAdd('lesionado');if(a==='sinchk')return sinChk();return _ck.call(this,a,id,b)}}
+async function ppAdd(rol){const les=rol==='lesionado',r=await dlgX(les?'Agregar lesionado':'Agregar testigo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar por nombre…">`)+(les?fx('Lesión',`<input data-v="l">`):''));useW('sin');if(!r||!r.v.p)return;
+ let id=PL[r.v.p];if(!id){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('sin');useW('sin');id=DB.save('PERSONAS',{apellido:nomPropio(r.v.p)}).id_persona;perMap()}
+ gLeer();G.x.pp.push({rol,id_persona:id,lesiones:les?r.v.l:''});renderG()}
+/* Checklist de lo que hay que pedirle al cliente: se tilda solo lo que ya está cargado; el resto se marca a mano (queda en SINIESTROS.checklist) */
+async function sinChk(){gLeer();const r=G.r,tt=DB.get('PERSONAS',ppDe('tercero titular')?.id_persona),tc=DB.get('PERSONAS',ppDe('tercero conductor')?.id_persona),rv=DB.get('RODADOS',ppDe('tercero titular')?.id_objeto),
+ ok=(...a)=>a.every(v=>String(v??'').trim()),man=new Set(String(r.checklist||'').split('|').filter(Boolean));
+ const I=[['Datos del siniestro',[['fh','Fecha y hora',ok(r.fecha_siniestro,r.hora)],['ca','Calle y altura',ok(r.calle,r.numero)],['lo','Provincia, localidad y CP',ok(r.provincia,r.localidad,r.cp)],['re','Relato',ok(r.relato_cliente)],['da','Daños a reclamar',ok(r.danos_asegurado)],
+  ['f1','Foto de los daños a reclamar'],['f2','Foto donde se vea la patente + los daños'],['f3','Foto de la licencia (2 lados)'],['f4','Foto de la tarjeta verde (2 lados)'],['f5','Foto del título'],['f6','Foto del DNI del titular (frente y dorso)']]],
+  ['Datos del tercero',[['tt','Teléfono',ok((tc||tt)?.telefono)],['tc','Compañía aseguradora',ok(r.tercero_compania)],['tp','Nº de póliza',ok(r.tercero_poliza)],['ts','Nº de siniestro'],['td','Qué daños tiene',ok(r.tercero_danos)],
+  ['co','Datos del conductor: nombre, apellido, DNI, nacimiento, domicilio (calle y altura), localidad, CP, provincia, tipo y vto. de licencia',!!tc&&ok(tc.apellido,tc.nombre,tc.dni,tc.fecha_nacimiento,tc.calle,tc.numero,tc.localidad,tc.cp,tc.provincia,tc.licencia_tipo,tc.licencia_vto)],
+  ['ve','Marca y modelo del vehículo, año y color',!!rv&&ok(rv.marca,rv.modelo,rv.anio,rv.color)],['ti','Datos del titular',!!tt&&ok(tt.apellido,tt.dni)]]]];
+ const h=I.map(([t,a])=>`<h3>${t}</h3>`+a.map(([k,l,au])=>`<label class="chk"><input type="checkbox" data-ck="${k}"${au||man.has(k)?' checked':''}${au?' disabled':''}> ${esc(l)}${au?' <small class="muted">(cargado)</small>':''}</label>`).join('')).join('');
+ const x=await dlgX('Checklist del siniestro',h,{ok:'Guardar',extra:['Copiar lo que falta']});const B=document.getElementById('xB'),on=new Set([...B.querySelectorAll('[data-ck]')].filter(i=>i.checked&&!i.disabled).map(i=>i.dataset.ck));useW('sin');if(!x)return;
+ gLeer();G.r.checklist=[...on].join('|');if(x.b!=='ok'){const f=I.map(([t,a])=>{const q=a.filter(([k,,au])=>!au&&!on.has(k)).map(([,l])=>'- '+l);return q.length?t+':\n'+q.join('\n'):''}).filter(Boolean).join('\n\n');copiar(f||'Está todo.')}gUp()}
+
+/* ---- Reclamo ---- */
+Object.assign(GS.RECLAMOS,{tit(){const r=G.r;return r.compania_contraria?`Reclamo a ${r.compania_contraria}${r.id_persona_cliente?' ('+pNom(r.id_persona_cliente)+')':''}`:(G.id?'Reclamo '+recN(r):'Nuevo reclamo')},
+ render(){const r=G.r,s=DB.get('SINIESTROS',r.id_siniestro);dlObjs('dlObjCli',r.id_persona_cliente,r.id_objeto_cliente);dlObjs('dlObjTer',r.id_persona_contraria,r.id_objeto_contrario);
+  dlx('dlGes').innerHTML=opts([...new Set([...DB.list('GESTORES').filter(g=>!/^(false|0)$/i.test(g.activo)).map(g=>g.nombre),...DB.list('LISTAS').filter(l=>l.lista==='gestor').map(l=>l.valor),...DB.list('RECLAMOS').map(q=>q.gestor)].filter(Boolean))]);
+  const pb=f=>gb('verper','👁','Ver persona','',f)+gb('newper','➕','Persona nueva','',f),ob=(f,p)=>gb('verobj','👁','Ver objeto','',f)+`<button class="ib mini" data-a="newobj" data-f="${f}" data-p="${p}" title="Agregar un objeto a esa persona">➕</button>`;
+  let h='<p class="ley hide" id="gLey"></p>';
+  h+=gset('Cliente',gx('id_persona_cliente','Persona',{t:'per',req:1,b:pb('id_persona_cliente')})+gx('id_objeto_cliente','Objeto',{t:'obj',dl:'dlObjCli',req:1,b:ob('id_objeto_cliente','id_persona_cliente')})+gx('id_siniestro','Siniestro',{t:'sin',b:gb('versin2','👁','Abrir el siniestro','','id_siniestro')}));
+  const tit=titObj(r.id_objeto_cliente),hecho=s?`<p class="muted pre">Datos del siniestro ${esc(sinN(s))} (se editan en el siniestro).\nFecha: ${fmtD(s.fecha_siniestro)} · Hora: ${esc(s.hora||'-')}\nLugar: ${esc([[s.calle,s.numero].filter(Boolean).join(' '),s.localidad,s.cp&&'(CP '+s.cp+')'].filter(Boolean).join(', ')||'-')}\nRelato: ${esc(s.relato_cliente||'-')}\nDaños: ${esc(s.danos_asegurado||'-')}</p>`
+   :`<div class="grid">${gx('fecha_hecho','Fecha',{req:1})+gx('hora_hecho','Hora',{t:'time',req:1})+gx('calle','Calle')+gx('numero','Altura')+gx('localidad','Localidad',{l:1})+gx('cp','CP')+gx('relato','Relato',{t:'area',req:1})+gx('danos_reclamante','Daños',{t:'area',req:1})}</div>`;
+  h+=`<fieldset><legend>Datos del hecho</legend>${hecho}<div class="grid">${gx('id_conductor','Conductor',{t:'per',b:pb('id_conductor')})}${gx('tit_info','Titular registral',{t:'ro',v:tit?pNom(tit):esRod(r.id_objeto_cliente)?'(sin titular registral cargado)':''})}</div></fieldset>`;
+  h+=gset('Tercero',gx('compania_contraria','Compañía',{req:1,dl:'dlCia'})+gx('poliza_contraria','Póliza',{req:1})+gx('id_persona_contraria','Tercero',{t:'per',req:1,b:pb('id_persona_contraria')})+gx('id_objeto_contrario','Objeto',{t:'obj',dl:'dlObjTer',req:1,b:ob('id_objeto_contrario','id_persona_contraria')}));
+  h+=gset('Gestión',gx('fecha_ingreso','Envío reclamo',{req:1})+gx('gestor','Gestor',{req:1,dl:'dlGes'})+gx('porcentaje_acordado','% del gestor',{t:'num',req:1})+gx('reclamo_nro','Nº de reclamo')+'<p class="muted" id="gPct"></p>');
+  h+=gset('Montos y cobro',gx('monto_reclamar','A reclamar',{t:'num'})+gx('monto_indemnizado','Ofrecido',{t:'num'})+gx('p_este','% ofrecido',{t:'ro'})+gx('p_cia','Suele pagar la cía.',{t:'ro'})+gx('d_este','Días (este)',{t:'ro'})+gx('d_cia','Suele tardar',{t:'ro'})
+   +gx('fecha_pago','Cobro estimado')+'<p class="muted" id="gNPago"></p>'+gx('pagado','Cliente cobró',{t:'bool'})+gx('pas_cobro','PAS cobró',{t:'bool'})+gx('rechazado','Rechazado por la cía.',{t:'bool'})+gx('no_acepto','Cliente no acepta',{t:'bool'})+'<p class="ley" id="gCie"></p>'+gx('m_esp','Esperando PAS',{t:'ro'}));
+  return h+secNotasG('id_reclamo','addnota')}});
+{const S=GS.RECLAMOS,_c=S.cambio,_u=S.up;S.cambio=async function(f,el,prev){const x=await _c.call(this,f,el,prev),R=G.r;if((f==='id_objeto_cliente'||f==='id_persona_cliente')&&!R.id_conductor){const c=titObj(R.id_objeto_cliente)||R.id_persona_cliente;if(c){R.id_conductor=c;return true}}return x};
+ S.up=function(){_u.call(this);const e=$('#gr_m_esp');if(e&&e.value)e.value=m$(e.value)}}
+{const _l=gLeer;gLeer=function(){_l();if(G)for(const f of['monto_reclamar','monto_indemnizado'])if(G.r[f])G.r[f]=numS(G.r[f])}}
+{const _r=renderG;renderG=function(){_r();const B=$('#gB');pares(B,PAR[G.t]);locBtns(B);$('#gAdds').innerHTML=G.t==='SINIESTROS'&&G.id?'<button class="btn sec" data-a="addrec" title="Crear un reclamo para este siniestro">➕ Reclamo</button>':''}}
+WB('#gAdds').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||!G)return;gLeer();if(await G.S.click?.(b.dataset.a,null,b))renderG()};
+WB('#pAdds').onclick=async e=>{const b=e.target.closest('[data-a]');if(b&&P)await gHook(b.dataset.a,null,'P')};
+/* entre calles en un solo campo: pasa los registros viejos una sola vez */
+{let mig=0;const _r=renderIni;renderIni=function(){if(D&&!mig){mig=1;for(const s of DB.list('SINIESTROS'))if(String(s.entrecalle2||'').trim()){s.entrecalle1=[s.entrecalle1,s.entrecalle2].map(v=>String(v||'').trim()).filter(Boolean).join(' / ');s.entrecalle2='';mark('SINIESTROS',s.id_siniestro,'up')}}return _r.apply(this,arguments)}}
+/* acciones nuevas de las fichas (antes que los manejadores viejos) */
+const ACTS={locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
+
 $('#bHoja2').onclick=()=>{dCfg.close();show('vHoja')};
 $('#bUpd').onclick=async()=>{try{for(const r of await navigator.serviceWorker?.getRegistrations()||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch{}location.reload()};
 $('#bSalir').onclick=async()=>{dCfg.close();const n=pendientes(),i=await ask((n?`Hay ${n} cambios sin subir. `:'')+'¿Borro también la copia de este dispositivo?',['Cerrar y borrar la copia','Cerrar y dejar la copia','Cancelar']);
