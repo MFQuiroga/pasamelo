@@ -220,6 +220,7 @@ header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,
 /* v27: bienvenida */
 #vLogin.l27{max-width:430px;margin:8vh auto 0;text-align:center;padding:1.6rem 1.4rem}.l27logo{font:700 2.1rem Georgia,serif;display:inline-flex;gap:.15rem;margin-bottom:.6rem}.l27logo .lgP{background:#1f4d3a;color:#faf7ef;padding:.05rem .5rem;border-radius:7px}.l27logo .lgA{color:#b8954a}
 .l27t{font:600 1.05rem Georgia,serif;color:var(--verde)}.gbtn{display:inline-flex;align-items:center;gap:.7rem;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:999px;padding:.6rem 1.3rem;font:500 1rem Roboto,Arial,sans-serif;cursor:pointer;margin-top:.3rem}.gbtn:hover{background:#f6f8f6}
+body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -297,7 +298,7 @@ header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='27', SCHEMA=1,
+const APP_VERSION='28', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -390,7 +391,7 @@ const sheetKey=()=>'pas_sheet_'+(user?.email||'');
 
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
 let LT='PERSONAS';
-function show(v){document.getElementById('hIc')?.classList.toggle('hide',/^v(Login|Hoja|Lock)$/.test(v));document.body.classList.toggle('wide',v==='vInicio');for(const id of['vLogin','vHoja','vInicio','vLock','vLista'])$('#'+id).classList.toggle('hide',id!==v);
+function show(v){document.getElementById('hIc')?.classList.toggle('hide',/^v(Login|Hoja|Lock)$/.test(v));document.body.classList.toggle('nolog',v==='vLogin');document.body.classList.toggle('wide',v==='vInicio');for(const id of['vLogin','vHoja','vInicio','vLock','vLista'])$('#'+id).classList.toggle('hide',id!==v);
  $('#nav').classList.add('hide');$('#bIni').classList.toggle('hide',v!=='vInicio'&&v!=='vLista');
  for(const b of document.querySelectorAll('#nav button'))b.classList.toggle('on',b.dataset.t===(v==='vLista'?LT:'INICIO'));v==='vInicio'&&D&&iniT()}
 function busy(b){for(const id of['bCrear','bElegir','bLogin'])$('#'+id).disabled=b}
