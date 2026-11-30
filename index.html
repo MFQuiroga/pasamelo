@@ -300,7 +300,7 @@ body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='31', SCHEMA=1,
+const APP_VERSION='32', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1191,7 +1191,7 @@ function abrirE(id){const p=DB.get('POLIZAS',P.id);let e;
  E={id,e,p,o:''};$('#eT').textContent=`Endoso Nº ${e.nro_endoso} · ${polN(p)}`;const g=!!e.gnc_sa||conGnc(p.id_objeto);
  $('#eB').innerHTML=[['cubre_desde','Cubre desde','d'],['cubre_hasta',`Hasta (refact. ${p.refacturacion||'-'})`,'d'],['sa','Suma asegurada'],g&&['gnc_sa','SA GNC'],['cuota_monto','Cuota'],['vto_cuota','Vto. cuota','d'],['fecha_envio','Fecha de envío','d'],['detalle','Detalle','a']].filter(Boolean)
   .map(([f,l,t])=>`<label class="fld${t==='a'?' w':''}"><span>${l}${f==='fecha_envio'?' <button class="ib mini" data-a="eenv" title="Marcar como enviado">✈</button>':''}</span>${t==='d'?`<input type="date" data-q="${f}" value="${toIn(e[f])}">`:t==='a'?`<textarea data-q="${f}" rows="2">${esc(e[f]||'')}</textarea>`:`<input data-q="${f}" inputmode="decimal" value="${esc(e[f]??'')}">`}</label>`).join('');
- leerE();E.o=JSON.stringify(E.e);$('#eDel').classList.toggle('hide',!id);$('#dE').showModal()}
+ leerE();E.o=JSON.stringify(E.e);$('#eDel').classList.toggle('hide',!id);$('#dE').showModal();if(!id){const q=$('#eB [data-q="sa"]');q&&setTimeout(()=>{q.focus();q.select()},0)}}
 function leerE(){for(const i of $('#eB').querySelectorAll('[data-q]')){const f=i.dataset.q,v=i.type==='date'?fromIn(i.value):i.value.trim();E.e[f]=['sa','gnc_sa','cuota_monto'].includes(f)?numS(v):v}}
 $('#eB').addEventListener('change',e=>{if(e.target.dataset.q==='cubre_desde'){leerE();$('#eB [data-q="cubre_hasta"]').value=toIn(hastaE(E.e.cubre_desde,E.p.refacturacion,E.p.fin))}});
 $('#eB').onclick=e=>{const b=e.target.closest('[data-a="eenv"]');if(b){e.preventDefault();envio($('#eB [data-q="fecha_envio"]'))}};
