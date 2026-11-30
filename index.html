@@ -215,8 +215,10 @@ body.wide:not(.tb) header h1{flex:0 0 auto}
 /* v25: encabezado */
 header{position:relative}header #who{display:inline!important;color:#fff;opacity:.8;font-size:.8rem;margin-left:.7rem;white-space:nowrap}
 body.wide:not(.tb) #hFecha{position:absolute;left:50%;transform:translateX(-50%);margin:0!important;white-space:nowrap;pointer-events:none}
+/* v26: logo «PASámelo» */
+header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,serif}header h1 .lgP{background:#faf7ef;color:#1f4d3a;padding:.05rem .4rem;border-radius:5px;letter-spacing:.03em}header h1 .lgA{color:#b8954a}
 </style></head><body>
-<header><h1>PASamelo</h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
+<header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
 <main>
  <section id="vLock" class="card hide"><h2>Desbloquear</h2><p class="muted" id="lockMsg"></p>
@@ -289,7 +291,7 @@ body.wide:not(.tb) #hFecha{position:absolute;left:50%;transform:translateX(-50%)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='25', SCHEMA=1,
+const APP_VERSION='26', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,

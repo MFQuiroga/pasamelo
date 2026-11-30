@@ -1,7 +1,7 @@
 {
   "id": "/pasamelo/",
   "name": "PASamelo",
-  "short_name": "PASamelo",
+  "short_name": "PAS",
   "description": "CRM para Productores Asesores de Seguros",
   "start_url": "./",
   "scope": "./",
