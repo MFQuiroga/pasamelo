@@ -113,7 +113,7 @@ input[list]::-webkit-calendar-picker-indicator{display:block!important;opacity:.
 @media(min-width:900px){#wTask{display:none!important}body.wo{padding-bottom:0!important}}header .btn.sec{background:#ffffff1a;color:var(--marfil);border-color:#ffffff55;margin:0 0 0 .3rem}body.wide main{max-width:none}body.tb main,body.tb #wTask{display:none!important}body.tb{padding-bottom:0!important}
 #tbB{position:fixed;left:0;right:0;bottom:0;background:var(--marfil);z-index:6}#tbB>*{position:absolute}
 .tbg{display:flex;flex-direction:column;gap:.3rem}.tbt{background:var(--papel);border:1px solid var(--borde);border-radius:7px;padding:.45rem .6rem;font:inherit;font-size:.88rem;color:var(--tinta);cursor:pointer;display:flex;justify-content:space-between;gap:.3rem;text-align:left}
-.tbt:hover{border-color:var(--verde2);background:#1f4d3a0d}.tbt b{background:var(--dorado);color:#fff;border-radius:9px;padding:0 .45rem;font-size:.78rem;font-weight:600}.tbt.hid{border-style:dashed;color:var(--verde2)}.tbt.hid{flex-wrap:wrap}.tbt.hid b{flex:1 1 100%;white-space:normal;line-height:1.25;padding:.1rem .45rem;overflow-wrap:anywhere}
+.tbt:hover{border-color:var(--verde2);background:#1f4d3a0d}.tbt b{background:var(--dorado);color:#fff;border-radius:9px;padding:0 .45rem;font-size:.78rem;font-weight:600}.tbt.hid{border-style:dashed;color:var(--verde2)}.h36{cursor:pointer;text-decoration:underline dotted;color:inherit}.h36:hover{color:var(--verde2)}.c36{max-height:60vh;overflow:auto;min-width:min(520px,85vw)}.c36 p{margin:.25rem 0;font-size:.9rem}.tbt.hid{flex-wrap:wrap}.tbt.hid b{flex:1 1 100%;white-space:normal;line-height:1.25;padding:.1rem .45rem;overflow-wrap:anywhere}
 .tbp{position:relative;width:280px;max-height:55vh;overflow:auto;background:#fff;border:1px solid var(--verde2);border-radius:8px;padding:.25rem;box-shadow:0 6px 18px #0002;z-index:3;display:flex;flex-direction:column}
 .tbp button{background:none;border:0;text-align:left;padding:.4rem .55rem;font:inherit;font-size:.86rem;border-radius:5px;cursor:pointer;color:var(--tinta)}.tbp button:hover{background:#1f4d3a12}.tbp small{color:var(--gris)}.tbp .nv{color:var(--verde);border-top:1px solid var(--borde);border-radius:0}.tbp p{margin:.4rem .55rem}
 .tbl{border:1px dashed var(--borde);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gris)}
@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='36', SCHEMA=1,
+const APP_VERSION='37', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2916,7 +2916,7 @@ for(const n of['cobImagen','cobProsa']){const f0=window[n];window[n]=function(id
 {const _u=upP;upP=function(){_u();const d=$('#pDet');if(d&&P)d.classList.toggle('hide',!esRod(P.r.id_objeto))}}
 /* ==== v24 (30/11/2026): estado de siniestro y reclamo · datos del hecho editables en el reclamo (sincronizados con el siniestro) · ID abajo de cada formulario ==== */
 const SR24=[['fecha_hecho','fecha_siniestro'],['hora_hecho','hora'],['calle','calle'],['numero','numero'],['localidad','localidad'],['cp','cp'],['relato','relato_cliente'],['danos_reclamante','danos_asegurado']];
-const idFila=(id,r)=>`<p class="id24">${id?`ID <b>${esc(id)}</b> / Creada ${fmtD(r?.fecha_creacion)||'—'} / Modificada ${fmtD(r?.fecha_modificacion)||'—'}`:'ID (nuevo, sin guardar)'}</p>`;
+const idFila=(id,r)=>`<p class="id24">${id?`ID <b>${esc(id)}</b> / Creada ${fmtD(r?.fecha_creacion)||'—'} / <a class="h36" data-h36="${esc(id)}" title="Ver qué se cambió y cuándo">Modificada ${fmtD(r?.fecha_modificacion)||'—'}</a>`:'ID (nuevo, sin guardar)'}</p>`;
 function est24(){if(!G||!$('#gB'))return;const t=G.t,r=G.r;if(t!=='SINIESTROS'&&t!=='RECLAMOS')return;let p=$('#gB .st24');if(!p){$('#gB').insertAdjacentHTML('afterbegin','<p class="st24"><span class="pill"></span></p>');p=$('#gB .st24')}
  const v=t==='RECLAMOS'?recEst(r):String(r.estado||'').trim()||(G.id?'Sin estado':'Nuevo'),n=norm(v),i=p.firstChild;i.textContent=v;i.className='pill'+(/rechaz|no acept|desist|anulad/.test(n)?' off':/cerr|cobr|pagad|finaliz/.test(n)?'':' fut')}
 {const S=GS.RECLAMOS,R0=S.render,D0=S.despues;
@@ -3061,6 +3061,27 @@ async function cumBiz(id){const p=DB.get('PERSONAS',id),img=LS.get('pas_tarjeta'
  const i=await ask(`Abrí el chat de ${nomPer(p)} en WhatsApp Business.\n`+(cp?'La tarjeta está copiada: mantené apretado el cuadro de texto › Pegar.':'Tu celular no deja copiar imágenes: usá «Compartir tarjeta» y elegí WhatsApp Business › '+nomPer(p)+'.'),['✓ Ya la envié','📤 Compartir tarjeta','Cerrar']);
  if(i===1){try{await navigator.share({files:[new File([blob],'feliz-cumple.png',{type:'image/png'})]})}catch{}if(await yes('¿La enviaste?',['Sí, marcar saludado','No'])){marcarSaludo(id,1);renderIni()}return}
  if(i===0){marcarSaludo(id,1);renderIni()}}
+/* v36 (pedido de Florencia 01/12/2026): historial de cambios. Cada guardado de un formulario anota en la pestaña CAMBIOS
+ qué campo cambió (antes > después). «Modificada …» abajo de cada formulario lo muestra. Solo cambios hechos por la persona (DB.save), no migraciones. */
+T.CAMBIOS='id_cambio,fecha,hora,tabla,id_registro,campo,antes,despues';PREF.CAMBIOS='cam';
+const HC36={PERSONAS:'id_persona',OBJETOS:'id_objeto',RODADOS:'id_objeto',EDIFICIOS:'id_objeto',BIENES:'id_objeto',CAUCIONES:'id_objeto',POLIZAS:'id_poliza',ENDOSOS:'id_poliza',SINIESTROS:'id_siniestro',RECLAMOS:'id_reclamo'},
+ NO36=new Set(['fecha_creacion','fecha_modificacion','estado_relacion','id_vinculo','descripcion','resumen_msj']);
+const n36=v=>String(v??'').trim();
+function v36(f,v){v=n36(v);if(!v)return'—';if(/^id_/.test(f)){for(const t of['PERSONAS','OBJETOS','POLIZAS','COMPANIAS','SINIESTROS']){const r=DB.get(t,v);if(r)return t==='PERSONAS'?perName(r):t==='OBJETOS'?objName(r):t==='POLIZAS'?polN(r):t==='COMPANIAS'?r.nombre:(r.siniestro_nro||r.denuncia_nro||v)}}
+ if(/^\d{4}\/\d\d\/\d\d/.test(v))return fmtD(v);if(/^(true|false)$/i.test(v))return /true/i.test(v)?'Sí':'No';return v.length>80?v.slice(0,80)+'…':v}
+{const s0=DB.save;DB.save=function(t,r){const kf=HC36[t],k=pk(t),old=kf&&r?.[k]?DB.get(t,r[k]):null,o={...(old||{})},out=s0.call(DB,t,r);
+ if(old&&document.querySelector('dialog[data-k][open],#dE[open]')){const own=out[kf]||out[k],pre=t==='ENDOSOS'?`Endoso ${out.nro_endoso??out.endoso??''} · `:'';
+  for(const f of new Set([...Object.keys(o),...Object.keys(out)])){if(f===k||NO36.has(f))continue;if(n36(o[f])===n36(out[f]))continue;if(!(f in out))continue;
+   s0.call(DB,'CAMBIOS',{fecha:hoy(),hora:hhmm(),tabla:t,id_registro:own,campo:pre+lbl(f),antes:v36(f,o[f]),despues:v36(f,out[f])})}}
+ return out}}
+/* La pestaña CAMBIOS se crea sola en la hoja la primera vez (antes de subir o bajar) */
+let OK36='';async function tab36(){if(OK36===sid)return;const m=await meta();if(!m.CAMBIOS){await api(`${SH}/${sid}:batchUpdate`,{method:'POST',body:JSON.stringify({requests:[{addSheet:{properties:{title:'CAMBIOS',gridProperties:{frozenRowCount:1,columnCount:12}}}}]})});
+ await api(`${SH}/${sid}/values:batchUpdate`,{method:'POST',body:JSON.stringify({valueInputOption:'RAW',data:[{range:"'CAMBIOS'!A1",values:[cols('CAMBIOS')]}]})})}OK36=sid}
+{const p0=push,q0=pull;push=async function(){await tab36();return p0.apply(this,arguments)};pull=async function(){await tab36();return q0.apply(this,arguments)}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(!a)return;e.preventDefault();e.stopPropagation();const id=a.dataset.h36;
+ const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
+ dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
+  :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
