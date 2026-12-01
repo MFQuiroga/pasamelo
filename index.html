@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='38', SCHEMA=1,
+const APP_VERSION='39', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3089,6 +3089,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
  const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
  dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
   :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
+/* v39: pestaña COTIZACIONES en el tablero cuando hay persona + uno de sus objetos abiertos y ninguno de los dos tiene pólizas */
+function cot39(){const p=tbId('per'),o=tbId('obj');if(!p||!o||!DB.get('PERSONAS',p)||!DB.get('OBJETOS',o)||!objsDe(p).includes(String(o)))return null;
+ if(DB.list('POLIZAS').some(x=>x.id_tomador==p||x.id_objeto==o))return null;
+ return{p,o,L:DB.list('COTIZACIONES').filter(c=>c.id_persona==p&&c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))}}
+{const _t=tbLay;tbLay=function(){_t();if(!document.body.classList.contains('tb')){if(TB.pop==='cot')TB.pop=null;return}const c=document.getElementById('tbB'),q=cot39(),g=[...c.querySelectorAll('.tbg')].at(-1);if(!q||!g){if(TB.pop==='cot')TB.pop=null;return}
+ g.insertAdjacentHTML('beforeend',`<button class="tbt" data-tc39="1" title="Cotizaciones de esta persona y este objeto">Cotizaciones <b>${q.L.length}</b></button>`+(TB.pop==='cot'?`<div class="tbp">${q.L.map(x=>`<button data-cot39="${esc(x.id_cotizacion)}">${esc(fmtD(x.fecha))}${x.hora?' · '+esc(x.hora)+' h':''}${x.forma_pago?` <small>· ${esc(x.forma_pago)}</small>`:''}</button>`).join('')||'<p class="muted">Sin cotizaciones.</p>'}<button class="nv" data-cnv39="1">+ Agregar cotización</button></div>`:''))}}
+document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.closest('[data-tc39],[data-cot39],[data-cnv39]');if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
+ if(d.tc39){TB.pop=TB.pop==='cot'?null:'cot';return tbLay()}
+ const q=cot39();TB.pop=null;TB.ini=true;tbLay();
+ if(d.cot39)return abrirG18('COTIZACIONES',d.cot39);if(q)return abrirG18('COTIZACIONES',null,{id_persona:q.p,id_objeto:q.o})},true);
 /* v38: patente siempre en mayúsculas */
 {const _s38=DB.save;DB.save=function(t,r){if(t==='RODADOS'&&r&&r.patente)r.patente=String(r.patente).toUpperCase().trim();return _s38.call(this,t,r)}}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),ved38:b=>vEd38(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
