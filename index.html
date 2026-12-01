@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='42', SCHEMA=1,
+const APP_VERSION='43', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3114,9 +3114,9 @@ function rk40(s){s=String(s||'');const ex=/ex-cliente/i.test(s)&&!/(^|·\s*)clie
  const a=DB.list('COTIZACIONES').filter(c=>(per&&c.id_persona==per)||O.has(String(c.id_objeto))).sort((x,y)=>(String(y.fecha)+(y.hora||'')).localeCompare(String(x.fecha)+(x.hora||'')));
  return`<fieldset class="rl"><legend>Cotizaciones (${a.length}) <button class="ib mini" data-a="addcot" title="Agregar una cotización">➕</button></legend>${a.slice(0,30).map(x=>fila(`${fmtD(x.fecha)}${x.hora?' · '+esc(x.hora)+' h':''} · ${esc(objName(DB.get('OBJETOS',x.id_objeto)))} <span class="muted">${esc(x.forma_pago||'')}</span>`,bt('vercot',x.id_cotizacion,'👁','Ver cotización'))).join('')||'<p class="muted">Ninguna.</p>'}</fieldset>`+h}}
 /* v39: pestaña COTIZACIONES en el tablero cuando hay persona + uno de sus objetos abiertos y ninguno de los dos tiene pólizas */
-function cot39(){const p=tbId('per'),o=tbId('obj');if(!p||!o||!DB.get('PERSONAS',p)||!DB.get('OBJETOS',o)||!objsDe(p).includes(String(o)))return null;
- if(DB.list('POLIZAS').some(x=>x.id_tomador==p||x.id_objeto==o))return null;
- return{p,o,L:DB.list('COTIZACIONES').filter(c=>c.id_persona==p&&c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))}}
+function cot39(){/* v43: basta un objeto abierto y guardado sin pólizas (la persona puede no estar abierta) */const o=tbId('obj');if(!o||!DB.get('OBJETOS',o))return null;
+ if(DB.list('POLIZAS').some(x=>x.id_objeto==o))return null;let p=tbId('per');if(!p||!DB.get('PERSONAS',p)||!objsDe(p).includes(String(o)))p=(typeof tomDe==='function'&&tomDe(o))||DB.list('OBJETO_PERSONA').find(x=>x.id_objeto==o)?.id_persona||'';
+ return{p,o,L:DB.list('COTIZACIONES').filter(c=>c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))}}
 {const _t=tbLay;tbLay=function(){_t();if(!document.body.classList.contains('tb')){if(TB.pop==='cot')TB.pop=null;return}const c=document.getElementById('tbB'),q=cot39(),pa=c.querySelector('.tbg [data-tp="pol"],.tbg [data-ir="pol"]'),g=[...c.querySelectorAll('.tbg')].at(-1);if(!q||!g){if(TB.pop==='cot')TB.pop=null;return}
  /* v40: justo antes de Pólizas */(pa||g).insertAdjacentHTML(pa?'beforebegin':'beforeend',`<button class="tbt" data-tc39="1" title="Cotizaciones de esta persona y este objeto">Cotizaciones <b>${q.L.length}</b></button>`+(TB.pop==='cot'?`<div class="tbp">${q.L.map(x=>`<button data-cot39="${esc(x.id_cotizacion)}">${esc(fmtD(x.fecha))}${x.hora?' · '+esc(x.hora)+' h':''}${x.forma_pago?` <small>· ${esc(x.forma_pago)}</small>`:''}</button>`).join('')||'<p class="muted">Sin cotizaciones.</p>'}<button class="nv" data-cnv39="1">+ Agregar cotización</button></div>`:''))}}
 document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.closest('[data-tc39],[data-cot39],[data-cnv39]');if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
