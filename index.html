@@ -174,7 +174,7 @@ body.wide:not(.tb) #bIni{display:none!important}
 .fw .par>.fld:is([data-f=cp],[data-f=numero],[data-f=altura],[data-f=dto],[data-f=hijos],[data-f=inmueble_cp],[data-f=inmueble_numero],[data-f=hora])>input{flex:0 0 4.2rem!important}
 .fw .par.pc{display:flex!important;flex-wrap:wrap;gap:.1rem 1.2rem!important;padding-left:6.55rem}
 .fw .par.pc>.chk{overflow:visible!important;flex:none;white-space:nowrap}
-.fw [data-k$=":patente"]{font-weight:700}
+.fw [data-k$=":patente"]{font-weight:700;text-transform:uppercase}
 #pB fieldset:first-of-type>legend{display:none}#pB fieldset:first-of-type{padding-top:.3rem!important;text-align:center}#pB fieldset:first-of-type>p{margin:.1rem 0}#pB fieldset:first-of-type .add{justify-content:center;margin-top:.2rem}
 #pPill{margin:0!important;padding:.2rem .8rem!important}
 .envv>input{display:none!important}.fw .fld[data-f=fecha_envio]{justify-content:flex-start}.fw .fld[data-f=fecha_envio]>input{flex:0 1 9rem!important}#pEnvA{margin-left:auto!important;padding:.1rem .5rem;font-size:.82rem}
@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='37', SCHEMA=1,
+const APP_VERSION='38', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -736,7 +736,7 @@ const catVal=tp=>{for(const r of DB.list('LISTAS'))if(r.lista=='categoria'&&TIPO
 const FORM={
  PERSONAS:[['Datos personales','leyenda,apellido,nombre,apodo,dni,cuit,condicion_fiscal,fecha_nacimiento,edad,estado_civil,hijos,actividad,licencia_tipo,licencia_vto'],['Contacto','telefono,email,id_enviar_a,tutear,saludar_cumple'],['Domicilio','calle,numero,dto,barrio,localidad,cp,provincia']],
  OBJETOS:[['Datos generales','leyenda,categoria,nombre_referencia,actividad,uso_moto']],
- RODADOS:'denominacion,marca,modelo,anio,combustible,uso,origen,patente,color,motor,chasis,km,rastreo_satelital,id_flota,flota_desde,flota_hasta',
+ RODADOS:'denominacion,patente,marca,modelo,anio,combustible,uso,origen,color,motor,chasis,km,rastreo_satelital,id_flota,flota_desde,flota_hasta',
  EDIFICIOS:'denominacion,tipo_construccion,calle,numero,localidad,cp,provincia,m2_cubiertos,cantidad_pisos,rejas,cerradura_doble_paleta,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,linderos_riesgo,comunicacion_vivienda',
  BIENES:'denominacion,marca,modelo,serie,anio_fabricacion,suma_asegurada',
  CAUCIONES:'tipo_caucion,monto,moneda,documento_origen,nro_documento,fecha_documento,objeto_contrato,domicilio_riesgo,ref1,ref2,ref3,vigencia_requerida,tipo_alquiler,alquiler_monto,deposito_incluye,deposito_monto,contrato_anios,contrato_inicio,contrato_fin,inmueble_localidad,inmueble_cp,doc_respaldo'};
@@ -820,7 +820,7 @@ function dl(f){let e=document.getElementById('dl_'+f);if(!e){e=document.createEl
 let F=null,FLO={},FLOR={},FLR={};
 const drK=(t,id)=>'pas_dr_'+sid+'_'+t+'_'+(id||'nuevo');
 async function abrirF(t,id,per){if(!await wAbrir(t==='PERSONAS'?'per':'obj'))return;perMap();let r=id?{...DB.get(t,id)}:{},st='',s={};const dr=LS.get(drK(t,id));
- if(t==='PERSONAS')delete r.estado_relacion;
+ if(t==='PERSONAS'){delete r.estado_relacion;/* v38: persona nueva (prospecto, no tercero) → tutear y saludar en el cumpleaños */if(!id&&!dr&&!perTer38())Object.assign(r,{tutear:'TRUE',saludar_cumple:'TRUE'})}
  if(t==='OBJETOS'){if(id)st=sub(r);else if(!dr){const i=await ask('¿Qué querés agregar?',[...CATN,'Cancelar']);if(i===CATN.length)return;const tp=CATT[i];r.categoria=catVal(tp);st=TSUB[tp]||'';
    if(per&&tp==='rodado')s={id_titular_registral:per,combustible:'SIN GNC'};
    if(per&&tp==='edificio')s={id_titular_registral:per,cantidad_pisos:'0',tipo_construccion:'Mampostería - techo de hormigón',provincia:'Córdoba'}}
@@ -942,7 +942,7 @@ WB('#dF').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.
  if(a==='addref'){if(await guardarF(true)!==true)return;const t=(await pTxt('Agregar referido',`Nombre del referido de ${perName(F.r)} (Apellido Nombre; podés sumar el DNI):`)||'').trim();if(!t)return;
   const d=dig(t),nm=t.replace(/\d[\d.]*/g,'').trim(),o=(d.length>=7&&DB.list('PERSONAS').find(p=>p.dni==d))||DB.list('PERSONAS').find(p=>norm(perName(p).replace(',',''))===norm(nm)||norm(p.tomador)===norm(nm));let pid;
   if(o){if(await ask(`«${perName(o)}» ya está en Personas. ¿Lo marco como referido de ${perName(F.r)}?`,['Marcar','No']))return;pid=o.id_persona}
-  else{const[ap,...no]=nm.split(' ');pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;toast('Se agregó a Personas como referido. Completá sus datos desde su ficha.')}
+  else{const[ap,...no]=nm.split(' ');pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:'',tutear:'TRUE',saludar_cumple:'TRUE'}).id_persona;toast('Se agregó a Personas como referido. Completá sus datos desde su ficha.')}
   DB.save('VINCULOS',{id_persona:F.id,id_vinculado:pid,vinculo:'Referido/a'});relSync();return renderF()}
  if(a==='wsp'){let t=dig($('#fB [data-k="m:telefono"]')?.value);if(t.length<8)return toast('No hay un teléfono válido.');if(t.length<=8)t='351'+t;if(!t.startsWith('54'))t='549'+t;return window.open('https://wa.me/'+t,'_blank')}
  if(a==='ver'){if(!await guardarF())return;return abrirF(b.dataset.t,id)}
@@ -2520,26 +2520,33 @@ const VB={padre:['Padre','Madre','hijo'],hijo:['Hijo','Hija','padre'],abuelo:['A
  tio:['Tío','Tía','sobrino'],sobrino:['Sobrino','Sobrina','tio'],suegro:['Suegro','Suegra','yerno'],yerno:['Yerno','Nuera','suegro'],primo:['Primo','Prima','primo'],hermano:['Hermano','Hermana','hermano'],cunado:['Cuñado','Cuñada','cunado'],
  concunado:['Concuñado','Concuñada','concunado'],esposo:['Esposo','Esposa','esposo'],pareja:['Pareja','Pareja','pareja'],novio:['Novio','Novia','novio'],amigo:['Amigo','Amiga','amigo'],companero:['Compañero','Compañera','companero'],
  empleador:['Empleador','Empleadora','empleado'],empleado:['Empleado','Empleada','empleador'],jefe:['Jefe','Jefa','empleado'],referente:['Referente','Referente','referido'],referido:['Referido','Referida','referente'],
- padrino:['Padrino','Madrina','ahijado'],ahijado:['Ahijado','Ahijada','padrino'],padrastro:['Padrastro','Madrastra','hijastro'],hijastro:['Hijastro','Hijastra','padrastro'],socio:['Socio','Socia','socio'],vecino:['Vecino','Vecina','vecino'],conocido:['Conocido','Conocida','conocido']};
+ padrino:['Padrino','Madrina','ahijado'],ahijado:['Ahijado','Ahijada','padrino'],padrastro:['Padrastro','Madrastra','hijastro'],hijastro:['Hijastro','Hijastra','padrastro'],socio:['Socio','Socia','socio'],vecino:['Vecino','Vecina','vecino'],conocido:['Conocido','Conocida','conocido'],exesposo:['Ex esposo','Ex esposa','exesposo'],expareja:['Ex pareja','Ex pareja','expareja'],exnovio:['Ex novio','Ex novia','exnovio']};
 const VAL={madre:'padre',nuera:'yerno',madrina:'padrino',madrastra:'padrastro',mujer:'esposo',marido:'esposo',conyuge:'esposo',jefa:'jefe'};
-function vBase(v){let s=norm(v).replace(/\s*\/.*$/,'').trim().split(/\s+/)[0]||'';if(VB[s])return s;if(VAL[s])return VAL[s];const t=s.replace(/[ao]$/,'');return VB[t+'o']?t+'o':VB[t]?t:''}
+function vBase(v){let s=norm(v).replace(/\s*\/.*$/,'').trim().replace(/^ex[\s-]+/,'ex').split(/\s+/)[0]||'';if(/^ex./.test(s)&&!VB[s]){const t=vBase(s.slice(2));return t==='esposo'||t==='pareja'||t==='novio'?'ex'+t:''}if(VB[s])return s;if(VAL[s])return VAL[s];const t=s.replace(/[ao]$/,'');return VB[t+'o']?t+'o':VB[t]?t:''}
 const FEM=new Set('raquel isabel carmen beatriz ines mercedes luz pilar belen abigail ruth ester esther miriam rocio consuelo amparo maribel noemi nahir abril sol flor lourdes dolores soledad trinidad milagros rosario montserrat ivonne ailen ayelen jazmin evelyn karen yasmin maite itati'.split(' ')),MASA=new Set('luca bautista nicola joshua jona elia'.split(' '));
 function gen(id){const n=norm(String(DB.get('PERSONAS',id)?.nombre||'').trim().split(/\s+/)[0]);if(!n)return'';return FEM.has(n)||(/a$/.test(n)&&!MASA.has(n))?'F':'M'}
 const vPal=(b,g)=>{const[m,f]=VB[b];return g==='F'?f:g==='M'?m:m===f?m:f.slice(0,-1)===m.slice(0,-1)?m+'/a':m+' / '+f};
 const vShow=(v,p)=>{const b=vBase(v);return b?vPal(b,gen(p)):String(v??'').trim()};
 function vInv2(v,p){const b=vBase(v);return b?vPal(VB[b][2],p?gen(p):''):String(v??'').trim()}
 /* Lista de vínculos: primero a quién se le envía la documentación, después el referente, los vínculos y los referidos */
-secVinc=function(){const id=F.id,ea=F.r.id_enviar_a,L=[];
- if(ea&&DB.get('PERSONAS',ea))L.push({o:ea,rel:'Enviar documentación a',k:'E1',x:ea,g:0});
+secVinc=function(){const id=F.id,L=[];
+ /* v38: sin «Enviar documentación a» (ya tiene su campo). Una fila por persona con todos sus vínculos; Referente primero en negrita; después pareja, padres, hijos, hermanos, tíos, el resto y ex pareja; «Referido» siempre al final */
  if(id){for(const v of DB.list('VINCULOS')){if(v.id_persona==id)L.push({o:v.id_vinculado,rel:vShow(v.vinculo,v.id_vinculado),k:'V',x:v.id_vinculo});else if(v.id_vinculado==id)L.push({o:v.id_persona,rel:vincInv(v.vinculo,v.id_persona),k:'V',x:v.id_vinculo,inv:1})}
   for(const p of DB.list('PERSONAS'))if(p.id_enviar_a==id)L.push({o:p.id_persona,rel:'Le envía su documentación',k:'E2',x:p.id_persona})}
- for(const v of L)if(v.g==null){const b=vBase(v.rel);v.g=b==='referente'?1:b==='referido'?3:2}
- L.sort((a,b)=>a.g-b.g||pNom(a.o).localeCompare(pNom(b.o),'es'));
- return`<fieldset><legend>Vínculos <button class="ib mini" data-a="vadd" title="Vincular a una persona">➕</button></legend>${L.map(v=>fila(`${esc(pNom(v.o))} · <span class="muted">${esc(v.rel||'—')}</span>`,
-  verP(v.o)+`<button class="ib" data-a="ved" data-k2="${v.k}" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-o="${esc(v.o)}" title="Editar el vínculo">✏️</button>`)).join('')}</fieldset>`};
+ const rk=v=>{const b=vBase(v.rel);return b==='referente'?0:/^(esposo|pareja|novio)$/.test(b)?1:/^(padre|padrastro)$/.test(b)?2:/^(hijo|hijastro)$/.test(b)?3:b==='hermano'?4:b==='tio'?5:/^ex/.test(b)?7:b==='referido'?8:6};
+ const M=new Map();for(const v of L){v.r=rk(v);const o=String(v.o);M.has(o)||M.set(o,[]);M.get(o).push(v)}
+ const R=[...M.entries()].map(([o,vs])=>{vs.sort((a,b)=>a.r-b.r||String(a.rel).localeCompare(String(b.rel),'es'));return{o,vs,r:vs[0].r,ref:vs[0].r===0}});
+ R.sort((a,b)=>a.r-b.r||pNom(a.o).localeCompare(pNom(b.o),'es'));VIN38=R;
+ return`<fieldset><legend>Vínculos <button class="ib mini" data-a="vadd" title="Vincular a una persona">➕</button></legend>${R.map((g,i)=>fila(`${g.ref?'<b>':''}${esc(pNom(g.o))}${g.ref?'</b>':''} · <span class="muted">${esc(g.vs.map(v=>v.rel||'—').join(', '))}</span>`,
+  verP(g.o)+`<button class="ib" data-a="ved38" data-id="${i}" title="Editar el vínculo">✏️</button>`)).join('')}</fieldset>`};
+let VIN38=[];
+function perTer38(){try{return!!(G&&(G.slotWait==='tcon'||G.slotWait==='ttit'||G.wait?.t==='PERSONAS'&&G.wait.f==='id_persona_contraria'))}catch{return false}}
+async function vEd38(b){const g=VIN38[+b.dataset.id];if(!g)return;let v=g.vs[0];
+ if(g.vs.length>1){const i=await ask(`¿Qué vínculo con ${pNom(g.o)} querés editar?`,[...g.vs.map(x=>x.rel||'—'),'Cancelar']);useW('per');if(i==null||i>=g.vs.length)return;v=g.vs[i]}
+ return vEd({dataset:{k2:v.k,id:String(v.x),inv:v.inv?'1':'0',o:String(g.o)}})}
 async function vAdd(){if(await guardarF(true)!==true)return;dl('vinculo');const yo=perName(F.r);
  const r=await dlgX('Agregar vínculo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx(`¿Qué es de ${esc(yo)}? (uno o varios: Referido, Hermano)`,`<input data-v="v" list="dl_vinculo">`),{chk:v=>!v.p?'Elegí la persona.':''});useW('per');if(!r)return;
- let pid=PL[r.v.p],nueva=false;if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');nueva=true;const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;perMap()}
+ let pid=PL[r.v.p],nueva=false;if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');nueva=true;const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:'',tutear:'TRUE',saludar_cumple:'TRUE'}).id_persona;perMap()}
  if(pid==F.id)return toast('No se puede vincular consigo misma');leerF();
  /* v36: varios vínculos con la misma persona («Referente y hermano», «Referido, Primo»); no repite los que ya están */
  const ya=new Set(DB.list('VINCULOS').filter(v=>v.id_persona==F.id&&v.id_vinculado==pid).map(v=>vBase(v.vinculo)||norm(v.vinculo))),vs=String(r.v.v||'').split(/\s*(?:[,;+]|\s(?:y|e)\s)\s*/i).map(x=>x.trim()).filter(Boolean);
@@ -3082,7 +3089,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
  const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
  dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
   :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
-const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
+/* v38: patente siempre en mayúsculas */
+{const _s38=DB.save;DB.save=function(t,r){if(t==='RODADOS'&&r&&r.patente)r.patente=String(r.patente).toUpperCase().trim();return _s38.call(this,t,r)}}
+const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),ved38:b=>vEd38(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
 $('#bHoja2').onclick=()=>{dCfg.close();show('vHoja')};
