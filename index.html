@@ -113,7 +113,7 @@ input[list]::-webkit-calendar-picker-indicator{display:block!important;opacity:.
 @media(min-width:900px){#wTask{display:none!important}body.wo{padding-bottom:0!important}}header .btn.sec{background:#ffffff1a;color:var(--marfil);border-color:#ffffff55;margin:0 0 0 .3rem}body.wide main{max-width:none}body.tb main,body.tb #wTask{display:none!important}body.tb{padding-bottom:0!important}
 #tbB{position:fixed;left:0;right:0;bottom:0;background:var(--marfil);z-index:6}#tbB>*{position:absolute}
 .tbg{display:flex;flex-direction:column;gap:.3rem}.tbt{background:var(--papel);border:1px solid var(--borde);border-radius:7px;padding:.45rem .6rem;font:inherit;font-size:.88rem;color:var(--tinta);cursor:pointer;display:flex;justify-content:space-between;gap:.3rem;text-align:left}
-.tbt:hover{border-color:var(--verde2);background:#1f4d3a0d}.tbt b{background:var(--dorado);color:#fff;border-radius:9px;padding:0 .45rem;font-size:.78rem;font-weight:600}.tbt.hid{border-style:dashed;color:var(--verde2)}
+.tbt:hover{border-color:var(--verde2);background:#1f4d3a0d}.tbt b{background:var(--dorado);color:#fff;border-radius:9px;padding:0 .45rem;font-size:.78rem;font-weight:600}.tbt.hid{border-style:dashed;color:var(--verde2)}.tbt.hid{flex-wrap:wrap}.tbt.hid b{flex:1 1 100%;white-space:normal;line-height:1.25;padding:.1rem .45rem;overflow-wrap:anywhere}
 .tbp{position:relative;width:280px;max-height:55vh;overflow:auto;background:#fff;border:1px solid var(--verde2);border-radius:8px;padding:.25rem;box-shadow:0 6px 18px #0002;z-index:3;display:flex;flex-direction:column}
 .tbp button{background:none;border:0;text-align:left;padding:.4rem .55rem;font:inherit;font-size:.86rem;border-radius:5px;cursor:pointer;color:var(--tinta)}.tbp button:hover{background:#1f4d3a12}.tbp small{color:var(--gris)}.tbp .nv{color:var(--verde);border-top:1px solid var(--borde);border-radius:0}.tbp p{margin:.4rem .55rem}
 .tbl{border:1px dashed var(--borde);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gris)}
@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='35', SCHEMA=1,
+const APP_VERSION='36', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1878,11 +1878,12 @@ function tbLay(){const c=document.getElementById('tbB');if(!c)return;const ab=tb
  const ng=seq.filter(x=>x.g).length,cu=(innerWidth-ng*(TW+GAP)-(TB.n+1)*GAP)/(TB.n+(vis.includes('pol')?.35:0)),cw=Math.floor(cu),src=[TB.last,...[...vis].reverse()].find(k=>k&&vis.includes(k)&&tbId(k))||vis.at(-1),sid=tbId(src),R=sid?rel2(src,sid):null;
  let x=GAP,h='';TBNA=tbAsig(vis);
  for(const q of seq){if(q.k){const el=W[q.k].el,ww=q.k==='pol'?Math.floor(cu*1.35):cw,nh=TBNA[q.k]?.length?Math.min(NH,30+TBNA[q.k].length*22):30;el.classList.remove('min','max','tbh');Object.assign(el.style,{left:x+'px',top:(hd+GAP)+'px',width:ww+'px',height:(H-nh-3*GAP)+'px'});h+=tbNotas(q.k,x,ww,H,nh,GAP);x+=ww+GAP}
-  else{h+=`<div class="tbg" style="left:${x}px;top:${GAP}px;width:${TW}px">${q.g.map(k=>ab.includes(k)?`<button class="tbt hid" data-ir="${k}" title="Abierto: tocá para verlo">${ITIT[k]} <span>›</span></button>`
+  else{h+=`<div class="tbg" style="left:${x}px;top:${GAP}px;width:${TW}px">${q.g.map(k=>ab.includes(k)?`<button class="tbt hid" data-ir="${k}" title="Abierto: tocá para verlo">${ITIT[k]} <span>›</span><b>${esc(tbNom(k))}</b></button>`
    :`<button class="tbt" data-tp="${k}" title="${R?'Relacionados de '+esc(iniDesc(src,sid)):'Guardá o abrí un registro para ver sus relacionados'}">${ITIT[k]}${R?` <b>${R[k].size}</b>`:''}</button>${TB.pop===k?tbPop(k,R):''}`).join('')}</div>`;x+=TW+GAP}}
  for(let i=vis.length;i<TB.n;i++){h+=`<div class="tbl" style="left:${x}px;top:${GAP}px;width:${cw}px;height:${H-2*GAP}px">Espacio libre</div>`;x+=cw+GAP}
  if(TB.off>0)h+=`<button class="tba" style="left:2px" data-ar="-1" title="Ver el formulario anterior">‹</button>`;if(TB.off+TB.n<ab.length)h+=`<button class="tba" style="right:2px" data-ar="1" title="Ver el formulario siguiente">›</button>`;
  for(const k of ab)vis.includes(k)||W[k].el.classList.add('tbh');c.innerHTML=h}
+function tbNom(k){const id=tbId(k);if(!id)return'(nuevo)';const r=DB.get(KT[k],id);return !r?'(nuevo)':k==='per'?perName(r):cpDe(k,id)||iniDesc(k,id)}
 function tbNotas(k,x,cw,H,NH,GAP){const id=tbId(k),a=id?notasDe(NF[k],id).sort((p,q)=>sy(p.hecho)-sy(q.hecho)||String(q.fecha||'').localeCompare(String(p.fecha||''))):[];
  return`<div class="tbn" style="left:${x}px;top:${H-NH-GAP}px;width:${cw}px;height:${NH}px"><div class="tbnh"><b>Notas</b><span class="muted">${a.length||''}</span><span class="sp"></span>${id?`<button class="lnk" data-nn="${k}" title="Nota nueva para este registro">+ Nota</button>`:''}</div>`
   +(a.map(n=>`<div class="tbni${sy(n.hecho)?' fin':''}" data-nota="${esc(n.id_seguimiento)}" title="${esc(notaA(n)+' · '+(n.texto||''))}"><span>${esc(segEst(n))}</span> ${esc(String(n.texto||'').slice(0,160))}</div>`).join('')||'')+'</div>'}
@@ -2537,9 +2538,13 @@ secVinc=function(){const id=F.id,ea=F.r.id_enviar_a,L=[];
  return`<fieldset><legend>Vínculos <button class="ib mini" data-a="vadd" title="Vincular a una persona">➕</button></legend>${L.map(v=>fila(`${esc(pNom(v.o))} · <span class="muted">${esc(v.rel||'—')}</span>`,
   verP(v.o)+`<button class="ib" data-a="ved" data-k2="${v.k}" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-o="${esc(v.o)}" title="Editar el vínculo">✏️</button>`)).join('')}</fieldset>`};
 async function vAdd(){if(await guardarF(true)!==true)return;dl('vinculo');const yo=perName(F.r);
- const r=await dlgX('Agregar vínculo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx(`¿Qué es de ${esc(yo)}? (ej.: Tía, Referido)`,`<input data-v="v" list="dl_vinculo">`),{chk:v=>!v.p?'Elegí la persona.':''});useW('per');if(!r)return;
- let pid=PL[r.v.p];if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;perMap()}
- if(pid==F.id)return toast('No se puede vincular consigo misma');leerF();DB.save('VINCULOS',{id_persona:F.id,id_vinculado:pid,vinculo:vShow(r.v.v,pid)});relSync();renderF()}
+ const r=await dlgX('Agregar vínculo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar persona">`)+fx(`¿Qué es de ${esc(yo)}? (uno o varios: Referido, Hermano)`,`<input data-v="v" list="dl_vinculo">`),{chk:v=>!v.p?'Elegí la persona.':''});useW('per');if(!r)return;
+ let pid=PL[r.v.p],nueva=false;if(!pid){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('per');useW('per');nueva=true;const[ap,...no]=r.v.p.replace(/\d[\d.]*/g,'').trim().split(' '),d=dig(r.v.p);pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:''}).id_persona;perMap()}
+ if(pid==F.id)return toast('No se puede vincular consigo misma');leerF();
+ /* v36: varios vínculos con la misma persona («Referente y hermano», «Referido, Primo»); no repite los que ya están */
+ const ya=new Set(DB.list('VINCULOS').filter(v=>v.id_persona==F.id&&v.id_vinculado==pid).map(v=>vBase(v.vinculo)||norm(v.vinculo))),vs=String(r.v.v||'').split(/\s*(?:[,;+]|\s(?:y|e)\s)\s*/i).map(x=>x.trim()).filter(Boolean);
+ for(const x of vs.length?vs:['']){const v=vShow(x,pid),b=vBase(v)||norm(v);if(ya.has(b))continue;ya.add(b);DB.save('VINCULOS',{id_persona:F.id,id_vinculado:pid,vinculo:v})}relSync();renderF();
+ if(nueva){if(await guardarF(true)!==true)return;abrirK('per',pid);toast('Persona creada: completá sus datos')}}
 async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom(o);
  if(k2==='V'){const v=DB.get('VINCULOS',id);if(!v)return;const inv=b.dataset.inv==='1',cur=inv?vincInv(v.vinculo,v.id_persona):vShow(v.vinculo,v.id_vinculado);dl('vinculo');
   const r=await dlgX('Vínculo',fx(`¿Qué es ${esc(n)} de ${esc(perName(F.r))}?`,`<input data-v="v" list="dl_vinculo" value="${esc(cur)}">`),{extra:['Quitar el vínculo']});useW('per');if(!r)return;leerF();
