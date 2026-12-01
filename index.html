@@ -223,6 +223,15 @@ header h1{display:inline-flex;align-items:center;gap:.12rem;font-family:Georgia,
 body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 
 /* v29 */.id24{margin:.4rem 0 0;font-size:.74rem;color:var(--gris);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pEnd .tbe th,#pEnd .tbe td{text-align:center!important;white-space:nowrap;vertical-align:middle}.fw input.fin29,.fw select.fin29{background:#f3e7c4!important;border-color:var(--dorado,#b8954a)!important}
+/* v25 */.s25{position:relative}.cp25{position:absolute;right:.1rem;top:50%;transform:translateY(-50%);cursor:pointer;font-size:.78rem;line-height:1;padding:.12rem .14rem;border:1px solid var(--borde,#e3ddcc);border-radius:4px;background:var(--papel,#fffdf8)}.cp25:hover{border-color:var(--verde2,#2e6b52)}
+.n25 .grid{display:block}.n25b{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}.n25h{flex:1 1 16rem;font-size:1.05rem;padding:.7rem 1rem;font-weight:700;letter-spacing:.02em}.n25p{display:inline-flex;gap:.3rem;align-items:center;white-space:nowrap}.n25p input{width:3.6rem;text-align:center}
+.n25s .n25r{display:flex;align-items:center;gap:.35rem;min-height:2rem;border-bottom:1px solid var(--borde,#e3ddcc);padding:.1rem 0}.n25s .n25r:last-child{border-bottom:0}.n25l{flex:0 0 5.2rem;color:var(--gris,#777);font-size:.85rem}.n25v{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.n25s .n25r>.fld{flex:1 1 auto;margin:0}
+.m25d,#m25{display:none}
+body.m25 header{flex-wrap:nowrap}body.m25 header>*:not(h1):not(.m25d){display:none!important}body.m25 header .m25d{display:inline-block;margin-left:auto;position:relative}body.m25 #mMenu{right:0;left:auto;min-width:12rem}body.m25 #mMenu button{display:block;width:100%;text-align:left;padding:.6rem .8rem;font-size:1rem}
+body.m25 #vInicio .i5,body.m25 #vInicio .ihint,body.m25 #vInicio .tool.f2>.muted,body.m25 #vInicio .tool.f2>.sp,body.m25 #iSel,body.m25 #vInicio .tool>.ic:not(#iLimp){display:none!important}
+body.m25 #vInicio .tool{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}body.m25 #vInicio .tool>.muted{display:none!important}body.m25 #iq{flex:1 1 0;min-width:0}body.m25 #vInicio .tool>.chk{flex:1 0 100%}body.m25 dialog.fw[open]{margin:0!important;left:0!important;right:0!important;top:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0}
+body.m25 #vInicio .tool.f2{flex-wrap:wrap;margin-top:.4rem}body.m25 #vInicio .tool.f2>.chk{flex:1 0 100%}body.m25 #iCia,body.m25 #iVen{flex:1 1 0;min-width:0;font-size:.78rem;padding-left:.3rem;padding-right:1.1rem}body.m25 #iCpD{flex:1 0 100%}
+body.m25 #m25{display:block;margin:.5rem 0}.m25r{display:flex;gap:.5rem;align-items:center;width:100%;text-align:left;background:var(--papel,#fffdf8);border:0;border-bottom:1px solid var(--borde,#e3ddcc);padding:.55rem .4rem;font:inherit;color:inherit;cursor:pointer}.m25r:active{background:#f3e7c4}.m25i{flex:0 0 1.5rem;font-size:1.1rem}.m25t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m25t small{color:var(--gris,#777)}.v25.ok{color:var(--verde2,#2e6b52);font-weight:600}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -300,7 +309,7 @@ body.nolog #bCfg,body.nolog #who,body.nolog #bSync{display:none!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='33', SCHEMA=1,
+const APP_VERSION='34', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2908,6 +2917,93 @@ function fin29(){const m=$('#pB [data-x="modo"]');if(m&&P)m.classList.toggle('fi
 {const _u=upP;upP=function(){_u();fin29()}}
 WB('#pB').addEventListener('input',e=>{if(e.target.matches?.('[data-p="fin"]'))fin29()});
 {const _t=tbLay;let was=false;tbLay=function(){_t();const on=document.body.classList.contains('tb');if(was&&!on&&typeof renderIni==='function')setTimeout(()=>renderIni(),0);was=on}}
+/* v25 (pedido de Florencia 30/11/2026): copiar nombre/objeto, agregar con confirmación, ojitos de la nota al tablero, nota rehecha, orden de reclamos, bici, celular */
+/* listas desplegables sin repetidos (mayúsculas/acentos) + «bici» y «bicicleta» = «bicicleta» */
+{const _dl=dl;dl=function(f){_dl(f);const e=document.getElementById('dl_'+f);if(!e)return;const L=new Set(DB.list('LISTAS').filter(r=>r.lista==f).map(r=>String(r.valor))),vis=new Map();
+ for(const o of[...e.options]){const k=norm(o.value).trim(),p=vis.get(k);if(!p){vis.set(k,o);continue}if(L.has(o.value)&&!L.has(p.value)){p.remove();vis.set(k,o)}else o.remove()}}}
+const BICI=/^bici(cleta)?s?$/i;
+{let mg=0;const _r=renderIni;renderIni=function(){if(D&&!mg){mg=1;
+  for(const t of['RODADOS','BIENES'])for(const r of DB.list(t))if(BICI.test(String(r.denominacion||'').trim())&&r.denominacion!=='bicicleta'){r.denominacion='bicicleta';mark(t,r.id_objeto,'up')}
+  const LB=DB.list('LISTAS').filter(l=>l.lista==='denominacion'&&BICI.test(String(l.valor||'').trim()));LB.forEach((l,i)=>{if(i){DB.del('LISTAS',l.id);return}if(l.valor!=='bicicleta'){l.valor='bicicleta';mark('LISTAS',l.id,'up')}});ixv++}
+ return _r.apply(this,arguments)}}
+/* Reclamos del Inicio: sin enviar › enviados › esperando indemnización › esperando cobrar PAS › cerrados y rechazados; dentro de cada estado, fecha del siniestro (más nueva primero) */
+const rec25=r=>si(r.rechazado)||si(r.no_acepto)||recC(r)?4:!r.fecha_ingreso?0:sy(r.pagado)?3:(numS(r.monto_indemnizado)>0||r.fecha_pago)?2:1;
+const recF25=r=>String(r.fecha_hecho||DB.get('SINIESTROS',r.id_siniestro)?.fecha_siniestro||'');
+{const _o=iniOrd;iniOrd=function(k,a){a=_o(k,a);if(k==='rec')a.sort((x,y)=>rec25(x)-rec25(y)||recF25(y).localeCompare(recF25(x))||String(y.id_reclamo).localeCompare(String(x.id_reclamo)));return a}}
+{const _c=iniCol;iniCol=function(k,r){const c=_c(k,r);if(k==='rec'&&rec25(r)===2)c[2]='Esperando indemn.';if(k==='rec'&&rec25(r)===3&&!sy(r.pas_cobro))c[2]='Esperando PAS';return c}}
+/* 📋 entre la etiqueta y el campo de toda persona u objeto (copia solo el nombre, sin DNI) */
+function cp25(){for(const l of document.querySelectorAll('dialog.fw[open] label.fld')){const i=l.querySelector(':scope>input[data-m="per"],:scope>input[data-m="obj"]'),s=l.querySelector(':scope>span');
+ if(!i||!s||s.querySelector('.cp25'))continue;s.classList.add('s25');s.insertAdjacentHTML('beforeend','<span class="cp25" data-c25="1" role="button" title="Copiar">📋</span>')}}
+{let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;cp25()})}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})}
+document.addEventListener('click',e=>{const c=e.target.closest?.('[data-c25]');if(!c)return;e.preventDefault();e.stopPropagation();const i=c.closest('label.fld').querySelector('input[data-m]'),v=i.value.trim();if(!v)return toast('Está vacío.');
+ if(i.dataset.m==='per'){const id=readG('per',v,'');return copiar(id?perName(DB.get('PERSONAS',id)):v.replace(/\s·\s.*$/,''))}copiar(v)},true);
+/* Agregar con lo abierto (tablero) o lo marcado (Inicio): pregunta antes de usarlo */
+async function nuevo25(k,c){c={...c};const N=(kk,id)=>kk==='per'?perName(DB.get('PERSONAS',id)):iniDesc(kk,id);let pre={},L=[];
+ if(k==='obj'&&c.per)L.push(['Titular',N('per',c.per)]);
+ if(k==='pol'){const t=c.per||(c.obj&&tomDe(c.obj));if(t){pre.id_tomador=t;L.push(['Tomador',N('per',t)])}if(c.obj){pre.id_objeto=c.obj;L.push(['Objeto',N('obj',c.obj)])}}
+ if(k==='sin'&&c.pol){pre.id_poliza=c.pol;L.push(['Póliza',N('pol',c.pol)])}
+ if(k==='rec'){if(c.sin){pre.id_siniestro=c.sin;L.push(['Siniestro',N('sin',c.sin)])}else{const p=c.pol&&DB.get('POLIZAS',c.pol),pc=p?.id_tomador||c.per||(c.obj&&tomDe(c.obj)),oc=p?.id_objeto||c.obj;
+  if(pc){pre.id_persona_cliente=pc;L.push(['Cliente',N('per',pc)])}if(oc){pre.id_objeto_cliente=oc;L.push(['Objeto',N('obj',oc)])}}}
+ if(k==='nota'){const F={per:'id_persona',obj:'id_objeto',pol:'id_poliza',sin:'id_siniestro',rec:'id_reclamo'},kk=['rec','sin','pol','obj','per'].find(x=>c[x]);if(kk){pre[F[kk]]=c[kk];segCompletar(pre);L.push(['Asociada a',N(kk,c[kk])])}}
+ if(L.length){const i=await ask(`¿Agregar ${(WNOM[k]||"registro").toLowerCase()} con estos datos?\n`+L.map(([a,b])=>a+': '+b).join('\n'),['Sí, usarlos','No, en blanco','Cancelar']);if(i===2)return;if(i===1){pre={};c={}}}
+ if(k==='obj'){const r=await abrirF('OBJETOS',null,c.per||undefined);tbLay();return r}return abrirK(k,null,pre)}
+{const _t=tbNuevo;tbNuevo=async function(k){if(!['obj','pol','sin','rec'].includes(k))return _t(k);return nuevo25(k,{per:tbId('per'),obj:tbId('obj'),pol:tbId('pol'),sin:tbId('sin')})}}
+{const m=$('#iNm'),_o=m.onclick;m.onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!IS.m.size||!['obj','pol','sin','rec','nota'].includes(b.dataset.n))return _o(e);ddCerrar();nuevo25(b.dataset.n,Object.fromEntries(IS.m))}}
+/* Nota: «Nota» una sola vez; Creada · Texto · Recordatorio · REALIZADO / Posponer · Asociada a (solo el dato que sirve) */
+{const S=GS.SEGUIMIENTO,_r=S.render,_ca=S.cambio;
+ const AS=[['id_persona','Persona','per','verper',v=>perName(DB.get('PERSONAS',v))],['id_objeto','Objeto','obj','verobj',v=>objName(DB.get('OBJETOS',v))],
+  ['id_poliza','Póliza','pol','verpol',v=>{const p=DB.get('POLIZAS',v);return p?(p.nro_poliza||'s/n')+' ('+(ciaN(p.id_compania)||'¿cía?')+')':''}],
+  ['id_siniestro','Siniestro','sin','vsin',v=>{const s=DB.get('SINIESTROS',v);return s?String(s.siniestro_nro||s.denuncia_nro||s.id_siniestro)+(s.fecha_siniestro?' · '+fmtD(s.fecha_siniestro):''):''}],
+  ['id_reclamo','Reclamo','rec','vrec',v=>{const q=DB.get('RECLAMOS',v),f=q&&recF25(q);return q?'a '+(q.compania_contraria||'¿cía?')+(f?' · siniestro del '+fmtD(f):''):''}]];
+ const DL={id_objeto:'dlObjN',id_poliza:'dlPolN',id_siniestro:'dlSinN',id_reclamo:'dlRecN'};
+ S.tit=()=>'';S.sub=()=>'';
+ S.render=function(){_r.call(this);const r=G.r,ed=G.x.n25e;
+  const fil=([f,l,t,a,fn])=>{const v=r[f],tx=v?fn(v):'';return`<div class="n25r"><span class="n25l">${l}</span>`+(v&&ed!==f?`<span class="n25v" title="${esc(tx)}">${esc(tx||v)}</span>${gb(a,'👁','Abrir '+l.toLowerCase()+' en el tablero','',f)}<button class="ib mini" data-a="n25e" data-f="${f}" title="Cambiar">✏️</button>`
+   :gx(f,l,{t,...(DL[f]?{dl:DL[f]}:{})}))+'</div>'};
+  return`<fieldset class="n25"><div class="grid">${gx('fecha','Creada',{t:'date'})}${gx('texto','Texto',{t:'area',req:1,rows:4})}${gx('fecha_aviso','Recordatorio')}</div>`
+   +(G.id?`<div class="n25b"><button class="btn n25h${sy(r.hecho)?' sec':''}" data-a="hecho" title="${sy(r.hecho)?'Volver a dejarla pendiente':'Marcarla como hecha'}">${sy(r.hecho)?'✓ Realizada · Reabrir':'✓ MARCAR COMO REALIZADO'}</button><span class="n25p"><button class="btn sec" data-a="posp" title="Correr el recordatorio esos días">⏰ Posponer</button><input id="gDias" inputmode="numeric" value="30" title="Días"> días</span></div>`:'')
+   +`</fieldset><fieldset class="n25s"><legend>Asociada a</legend>${AS.map(fil).join('')}</fieldset>`};
+ S.cambio=async function(f){if(G.x.n25e===f)delete G.x.n25e;return _ca.call(this,f)}}
+/* ojitos de la nota: guardan, cierran todo y abren ese registro en el tablero de formularios */
+document.addEventListener('click',async e=>{const b=e.target.closest?.('dialog[data-k="nota"] [data-a]');if(!b)return;const a=b.dataset.a,MP={verper:['per','id_persona'],verobj:['obj','id_objeto'],verpol:['pol','id_poliza'],vsin:['sin','id_siniestro'],vrec:['rec','id_reclamo']};
+ if(a!=='n25e'&&!MP[a])return;e.preventDefault();e.stopPropagation();useW('nota');gLeer();
+ if(a==='n25e'){G.x.n25e=b.dataset.f;renderG();return}
+ const[k,f]=MP[a],id=G.r[f];if(!id)return toast('No tiene.');if(await guardarG(true)!==true)return;if(await cerrarTodo()===false)return;
+ if($('#vInicio').classList.contains('hide')){show('vInicio');renderIni()}TB.ini=false;TB.pop=null;abrirK(k,id)},true);
+/* ===== Celular ===== */
+const MOB=()=>!DESK();
+function mobLay(){const m=MOB();document.body.classList.toggle('m25',m);if(!m||$('#bMenu'))return;
+ const hd=document.querySelector('header');hd.insertAdjacentHTML('beforeend',`<span class="dd m25d"><button class="ib" id="bMenu" title="Menú">☰</button><span class="ddm hide" id="mMenu"><button data-mm="ini">🏠 Inicio</button><button data-mm="est">📈 Estadísticas</button><button data-mm="cot">🆚 Cotización</button><button data-mm="com">$ Comisiones</button><button data-mm="cfg">⚙️ Ajustes</button></span></span>`);
+ $('#bMenu').onclick=()=>{const o=$('#mMenu').classList.contains('hide');ddCerrar();$('#mMenu').classList.toggle('hide',!o)};
+ $('#mMenu').onclick=async e=>{const b=e.target.closest('[data-mm]');if(!b)return;ddCerrar();const a=b.dataset.mm;
+  if(a==='ini'){if(await cerrarTodo()===false)return;$('#dV')?.open&&$('#dV').close();show('vInicio');return renderIni()}
+  if(a==='est')return estAbrir();if(a==='com')return comAbrir();if(a==='cot')return $('#iCot').click();$('#bCfg').click()};
+ const f2=document.querySelector('#vInicio .tool.f2');f2.insertAdjacentHTML('afterend','<div id="m25"></div>')}
+{let vg=0;const _p=paint2;paint2=function(){if(MOB()&&!vg){vg=1;IS.vig='vig'}_p();if(!MOB())return;const c=$('#iCia').options[0],v=$('#iVen').options[0];if(c)c.textContent='COMPAÑÍAS: TODAS';if(v)v.textContent='VENDEDORES: TODOS';$('#iVigC').checked=!!IS.vig}}
+const MIC={per:'👥',obj:'🚗',pol:'📄',sin:'💥',rec:'🤝'};
+const dni25=d=>{d=String(d||'').replace(/\D/g,'');return d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
+function mobTxt(k,r,rol){rol=rol?` <small>(${esc(String(rol).toLowerCase())})</small>`:'';
+ if(k==='per'){const n=[r.apellido,r.nombre].filter(Boolean).join(', ')||'(sin nombre)',d=dni25(r.dni);return esc(n)+(d?` <small>(${d})</small>`:'')+rol}
+ if(k==='obj')return esc(objName(r))+rol;
+ if(k==='pol'){const v=vigL(r);return`<b>${esc(r.nro_poliza||'s/n')}</b> <small>(${esc(ciaN(r.id_compania)||'¿cía?')})</small>${v?` <small class="v25${v==='Vigente'?' ok':''}">${esc(v.toLowerCase())}</small>`:''}`+rol}
+ if(k==='sin')return esc(sinN(r))+(r.fecha_siniestro?` <small>(${esc(fmtD(r.fecha_siniestro).slice(0,5))})</small>`:'')+rol;
+ return esc(r.compania_contraria||'¿cía?')+(rol||` <small>(${esc(recEst(r).toLowerCase())})</small>`)}
+function mobList(){const e=$('#m25');if(!e||!MOB())return;const{out,M}=IL;if(!out)return;let h='',n=0,tot=0;
+ for(const k of IK){const a=out[k]||[];tot+=a.length;for(const r of a){if(n>=150)break;const id=String(r[pk(KT[k])]);n++;h+=`<button class="m25r" data-k="${k}" data-id="${esc(id)}"><span class="m25i">${MIC[k]}</span><span class="m25t">${mobTxt(k,r,M[k]?.get(id))}</span></button>`}}
+ e.innerHTML=(h||'<p class="muted">Nada.</p>')+(tot>n?`<p class="muted">… y ${tot-n} más: afiná la búsqueda.</p>`:'')}
+{const _r=renderIni;renderIni=function(){mobLay();const x=_r.apply(this,arguments);mobList();return x}}
+$('#vInicio').addEventListener('click',async e=>{const b=e.target.closest('.m25r');if(!b)return;e.stopPropagation();if(await cerrarTodo()===false)return;abrirK(b.dataset.k,b.dataset.id)},true);
+addEventListener('resize',()=>{const m=MOB();if(m!==document.body.classList.contains('m25')){mobLay();renderIni()}});
+/* Deslizar en un formulario (celular): a la derecha aparece el formulario de la izquierda y al revés; pregunta cuál abrir o si crear uno nuevo */
+const ORD25=['per','obj','pol','sin','rec'];
+async function mobVecino(k,id,d){const nk=ORD25[ORD25.indexOf(k)+d];if(!nk)return;if(!id)return toast('Guardá primero este registro.');const R=rel2(k,id)[nk]||new Map(),A=[...R].slice(0,12);
+ const N=(kk,x)=>kk==='per'?perName(DB.get('PERSONAS',x)):iniDesc(kk,x);
+ const i=await ask(`${ITIT[nk]} de ${N(k,id)}:`,[...A.map(([x,rol])=>MIC[nk]+' '+N(nk,x)+(rol?' ('+String(rol).toLowerCase()+')':'')),'➕ Nuevo','Cancelar']);
+ if(i==null||i===A.length+1)return;if(await cerrarTodo()===false)return;if(i<A.length)return abrirK(nk,A[i][0]);
+ const c={[k]:id};if(k==='pol'){const p=DB.get('POLIZAS',id);c.per=p?.id_tomador;c.obj=p?.id_objeto}if(k==='obj')c.per=tomDe(id);return nuevo25(nk,c)}
+{let sx=0,sy0=0,sd=null;document.addEventListener('touchstart',e=>{const d=e.target.closest?.('dialog.fw[open]');sd=MOB()&&d&&!e.target.closest('input,textarea,select')?d:null;if(sd){sx=e.touches[0].clientX;sy0=e.touches[0].clientY}},{passive:true});
+ document.addEventListener('touchend',e=>{if(!sd)return;const d=sd;sd=null;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy0;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
+  const k=d.dataset.k;if(!ORD25.includes(k))return;useW(k);const id=k==='per'||k==='obj'?F?.id:k==='pol'?P?.id:G?.id;mobVecino(k,id,dx>0?-1:1)},{passive:true})}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
 
