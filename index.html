@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='39', SCHEMA=1,
+const APP_VERSION='40', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1789,12 +1789,13 @@ function iniCalc(){const h=hoy(),w=norm($('#iq').value).split(/\s+/).filter(Bool
  const out={};for(const k of IK){const pkk=pk(KT[k]);let a;
   if(k===manda)a=base(k,w);else if(manda)a=base(k,[]).filter(r=>rels[k].has(String(r[pkk])));
   else if(w.length){const m=new Set(base(k,w).map(r=>String(r[pkk])));a=DB.list(KT[k]).filter(r=>filt[k](r)&&(m.has(String(r[pkk]))||ex[k].has(String(r[pkk]))))}else a=base(k,[]);
-  out[k]=iniOrd(k,a);if(k===manda&&IS.fix?.k===k){const L=new Map(DB.list(KT[k]).map(r=>[String(r[pkk]),r]));out[k]=IS.fix.ids.map(i=>L.get(i)).filter(Boolean)}if(k==='per'&&!(k===manda&&IS.fix?.k===k)){const rk=p=>{const s=M.per.get(String(p.id_persona))||p.estado_relacion||'';return/tomador/i.test(s)?0:/titular/i.test(s)?1:/asegurad/i.test(s)?2:3},o=R2&&manda==='pol'?[...R2.per.keys()]:null;out[k]=out[k].map((r,i)=>[r,o?(o.indexOf(String(r.id_persona))+1||999):i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])}}
+  out[k]=iniOrd(k,a);if(k===manda&&IS.fix?.k===k){const L=new Map(DB.list(KT[k]).map(r=>[String(r[pkk]),r]));out[k]=IS.fix.ids.map(i=>L.get(i)).filter(Boolean)}if(k==='per'&&!(k===manda&&IS.fix?.k===k)){const rk=p=>rk40(M.per.get(String(p.id_persona))||relC40().get(String(p.id_persona))||p.estado_relacion||''),o=R2&&manda==='pol'?[...R2.per.keys()]:null;out[k]=out[k].map((r,i)=>[r,o?(o.indexOf(String(r.id_persona))+1||999):i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])}}
  for(const[k,id]of[...marcas])if(!out[k].some(r=>String(r[pk(KT[k])])===id))marcas.delete(k);
  return{out,M,w,manda,rels,dir,md}}
 function iniOrd(k,a){const c=(x,y)=>String(y||'').localeCompare(String(x||''));a=[...a];
- if(k==='per'){const t=p=>/tomador/i.test(p.estado_relacion||'')?0:/asegurado/i.test(p.estado_relacion||'')?1:2;a.sort((x,y)=>c(String(x.fecha_creacion||'').slice(0,10),String(y.fecha_creacion||'').slice(0,10))||t(x)-t(y)||c(x.fecha_creacion,y.fecha_creacion)||c(x.id_persona,y.id_persona))}
- if(k==='obj')a.sort((x,y)=>c(x.fecha_creacion,y.fecha_creacion)||c(x.id_objeto,y.id_objeto));
+ /* v40: personas y objetos de la última modificación a la más antigua (el rango por importancia de personas se aplica después) */
+ if(k==='per')a.sort((x,y)=>c(fm40(x),fm40(y))||c(x.id_persona,y.id_persona));
+ if(k==='obj'){const f=o=>{const t=sub(o),s=t&&DB.get(t,o.id_objeto);const a=fm40(o),b=s?fm40(s):'';return a>b?a:b};a.sort((x,y)=>c(f(x),f(y))||c(x.id_objeto,y.id_objeto))}
  if(k==='pol')a.sort((x,y)=>c(x.inicio,y.inicio)||c(x.fin,y.fin)||c(x.id_poliza,y.id_poliza));
  if(k==='sin')a.sort((x,y)=>sinC(x)-sinC(y)||c(x.fecha_siniestro,y.fecha_siniestro)||c(x.id_siniestro,y.id_siniestro));
  if(k==='rec')a.sort((x,y)=>recC(x)-recC(y)||c(x.fecha_ingreso||x.fecha_hecho,y.fecha_ingreso||y.fecha_hecho)||c(x.id_reclamo,y.id_reclamo));return a}
@@ -3089,12 +3090,20 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
  const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
  dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
   :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
+/* v40: importancia de una persona en las listas: tomador › titular › asegurado › prospecto › ex-cliente › otros › tercero */
+function relC40(){if(relC40.v!==ixv){relC40.m=relAll();relC40.v=ixv}return relC40.m}
+function fm40(r){return String(r?.fecha_modificacion||r?.fecha_creacion||'')}
+function rk40(s){s=String(s||'');const ex=/ex-cliente/i.test(s)&&!/(^|·\s*)cliente/i.test(s);if(!ex){if(/tomador/i.test(s))return 0;if(/titular/i.test(s))return 1;if(/asegurad/i.test(s))return 2}if(/prospecto/i.test(s))return 3;if(ex)return 4;if(/tercero/i.test(s))return 6;return 5}
+/* v40 (celular): sección Cotizaciones justo antes de Pólizas en persona / objeto sin pólizas */
+{const _r=relList;relList=function(objs,per){const h=_r(objs,per),O=new Set(objs.map(String));if(DB.list('POLIZAS').some(p=>(per&&p.id_tomador==per)||O.has(String(p.id_objeto))))return h;
+ const a=DB.list('COTIZACIONES').filter(c=>(per&&c.id_persona==per)||O.has(String(c.id_objeto))).sort((x,y)=>(String(y.fecha)+(y.hora||'')).localeCompare(String(x.fecha)+(x.hora||'')));
+ return`<fieldset class="rl"><legend>Cotizaciones (${a.length}) <button class="ib mini" data-a="addcot" title="Agregar una cotización">➕</button></legend>${a.slice(0,30).map(x=>fila(`${fmtD(x.fecha)}${x.hora?' · '+esc(x.hora)+' h':''} · ${esc(objName(DB.get('OBJETOS',x.id_objeto)))} <span class="muted">${esc(x.forma_pago||'')}</span>`,bt('vercot',x.id_cotizacion,'👁','Ver cotización'))).join('')||'<p class="muted">Ninguna.</p>'}</fieldset>`+h}}
 /* v39: pestaña COTIZACIONES en el tablero cuando hay persona + uno de sus objetos abiertos y ninguno de los dos tiene pólizas */
 function cot39(){const p=tbId('per'),o=tbId('obj');if(!p||!o||!DB.get('PERSONAS',p)||!DB.get('OBJETOS',o)||!objsDe(p).includes(String(o)))return null;
  if(DB.list('POLIZAS').some(x=>x.id_tomador==p||x.id_objeto==o))return null;
  return{p,o,L:DB.list('COTIZACIONES').filter(c=>c.id_persona==p&&c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))}}
-{const _t=tbLay;tbLay=function(){_t();if(!document.body.classList.contains('tb')){if(TB.pop==='cot')TB.pop=null;return}const c=document.getElementById('tbB'),q=cot39(),g=[...c.querySelectorAll('.tbg')].at(-1);if(!q||!g){if(TB.pop==='cot')TB.pop=null;return}
- g.insertAdjacentHTML('beforeend',`<button class="tbt" data-tc39="1" title="Cotizaciones de esta persona y este objeto">Cotizaciones <b>${q.L.length}</b></button>`+(TB.pop==='cot'?`<div class="tbp">${q.L.map(x=>`<button data-cot39="${esc(x.id_cotizacion)}">${esc(fmtD(x.fecha))}${x.hora?' · '+esc(x.hora)+' h':''}${x.forma_pago?` <small>· ${esc(x.forma_pago)}</small>`:''}</button>`).join('')||'<p class="muted">Sin cotizaciones.</p>'}<button class="nv" data-cnv39="1">+ Agregar cotización</button></div>`:''))}}
+{const _t=tbLay;tbLay=function(){_t();if(!document.body.classList.contains('tb')){if(TB.pop==='cot')TB.pop=null;return}const c=document.getElementById('tbB'),q=cot39(),pa=c.querySelector('.tbg [data-tp="pol"],.tbg [data-ir="pol"]'),g=[...c.querySelectorAll('.tbg')].at(-1);if(!q||!g){if(TB.pop==='cot')TB.pop=null;return}
+ /* v40: justo antes de Pólizas */(pa||g).insertAdjacentHTML(pa?'beforebegin':'beforeend',`<button class="tbt" data-tc39="1" title="Cotizaciones de esta persona y este objeto">Cotizaciones <b>${q.L.length}</b></button>`+(TB.pop==='cot'?`<div class="tbp">${q.L.map(x=>`<button data-cot39="${esc(x.id_cotizacion)}">${esc(fmtD(x.fecha))}${x.hora?' · '+esc(x.hora)+' h':''}${x.forma_pago?` <small>· ${esc(x.forma_pago)}</small>`:''}</button>`).join('')||'<p class="muted">Sin cotizaciones.</p>'}<button class="nv" data-cnv39="1">+ Agregar cotización</button></div>`:''))}}
 document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.closest('[data-tc39],[data-cot39],[data-cnv39]');if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
  if(d.tc39){TB.pop=TB.pop==='cot'?null:'cot';return tbLay()}
  const q=cot39();TB.pop=null;TB.ini=true;tbLay();
