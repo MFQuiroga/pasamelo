@@ -258,6 +258,9 @@ body.c44v:not(.tb) #bIni{display:inline-flex!important}
 #i_cot44{margin-bottom:.4rem}#i_cot44 .c44n{color:#fff;background:var(--verde2,#2e6b52);border-radius:6px;font-weight:600}#i_cot44 .ir small{color:var(--gris)}#i_cot44 .ir>span:first-child{white-space:normal!important}
 #i_pol.c44 .il{max-height:calc((100vh - 600px)/2);min-height:85px}body.hoyoff #i_pol.c44 .il{max-height:calc((100vh - 370px)/2)}
 .rq44g{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.rq44g label{display:flex;gap:.4rem;align-items:center;padding:.12rem 0;font-size:.92rem}
+
+/* v45: casilla «incluir en la comparativa» visible */
+.c19t input[type=checkbox]{width:18px!important;height:18px!important;min-width:0!important;margin:0 auto!important;display:block;accent-color:var(--verde,#1f4d3a);cursor:pointer}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -335,7 +338,7 @@ body.c44v:not(.tb) #bIni{display:inline-flex!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='44', SCHEMA=1,
+const APP_VERSION='45', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
