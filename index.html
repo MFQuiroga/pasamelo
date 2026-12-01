@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='40', SCHEMA=1,
+const APP_VERSION='41', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -734,10 +734,10 @@ const TSUB={rodado:'RODADOS',edificio:'EDIFICIOS',bien:'BIENES',caucion:'CAUCION
 const CATN=['Rodado','Edificio','Bien','Caución','Personas','Flota','Otro'],CATT=['rodado','edificio','bien','caucion','personas','flota','otro'];
 const catVal=tp=>{for(const r of DB.list('LISTAS'))if(r.lista=='categoria'&&TIPO(r.valor)===tp)return r.valor;return DB.list('OBJETOS').find(o=>TIPO(o.categoria)===tp)?.categoria||tp};
 const FORM={
- PERSONAS:[['Datos personales','leyenda,apellido,nombre,apodo,dni,cuit,condicion_fiscal,fecha_nacimiento,edad,estado_civil,hijos,actividad,licencia_tipo,licencia_vto'],['Contacto','telefono,email,id_enviar_a,tutear,saludar_cumple'],['Domicilio','calle,numero,dto,barrio,localidad,cp,provincia']],
+ PERSONAS:[['Datos personales','leyenda,apellido,nombre,apodo,dni,cuit,condicion_fiscal,fecha_nacimiento,edad,estado_civil,hijos,actividad,licencia_tipo,licencia_vto'],['Contacto','telefono,email,id_enviar_a,tutear,saludar_cumple'],['Domicilio','calle,numero,dto,barrio,provincia,localidad,cp']],
  OBJETOS:[['Datos generales','leyenda,categoria,nombre_referencia,actividad,uso_moto']],
  RODADOS:'denominacion,patente,marca,modelo,anio,combustible,uso,origen,color,motor,chasis,km,rastreo_satelital,id_flota,flota_desde,flota_hasta',
- EDIFICIOS:'denominacion,tipo_construccion,calle,numero,localidad,cp,provincia,m2_cubiertos,cantidad_pisos,rejas,cerradura_doble_paleta,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,linderos_riesgo,comunicacion_vivienda',
+ EDIFICIOS:'denominacion,tipo_construccion,calle,numero,provincia,localidad,cp,m2_cubiertos,cantidad_pisos,rejas,cerradura_doble_paleta,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,linderos_riesgo,comunicacion_vivienda',
  BIENES:'denominacion,marca,modelo,serie,anio_fabricacion,suma_asegurada',
  CAUCIONES:'tipo_caucion,monto,moneda,documento_origen,nro_documento,fecha_documento,objeto_contrato,domicilio_riesgo,ref1,ref2,ref3,vigencia_requerida,tipo_alquiler,alquiler_monto,deposito_incluye,deposito_monto,contrato_anios,contrato_inicio,contrato_fin,inmueble_localidad,inmueble_cp,doc_respaldo'};
 const CAP={rodado:['Datos del rodado','Personas asociadas'],edificio:['Datos del edificio','Titular registral'],bien:['Datos del bien','Personas vinculadas (titular)'],caucion:['Datos de la caución','Tomador y asegurado / beneficiario'],
@@ -1253,7 +1253,7 @@ async function e0Pedir(f,tit,msgSa,vtoDef){const U=ultEnd(P.id),e={};
  e.e_sa=await pNum(tit,msgSa+'\n(vacío = la cargás después)',U?.sa||'');
  e.e_gnc_sa=conGnc(f.id_objeto)?await pNum(tit,'Endoso 0 · SUMA ASEGURADA del GNC:',U?.gnc_sa||''):'';
  e.e_cuota_monto=await pNum(tit,'Endoso 0 · CUOTA:','');e.e_vto_cuota=await pFec(tit,'Endoso 0 · VENCIMIENTO de la 1ª cuota:',vtoDef)||'';return e}
-function nuevaDe(pre,ext){wDrop('pol');abrirP(null,pre,{antM:true,finM:!!pre.fin,modo:modoDe(pre),...ext})}
+async function nuevaDe(pre,ext){/* v41: si hay una póliza abierta, primero se guarda */if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');abrirP(null,pre,{antM:true,finM:!!pre.fin,modo:modoDe(pre),...ext})}
 /* PolRenovar */
 async function polRenovar(){if(await guardarP(true)!==true)return;const f={...P.r},id=P.id,tit='Renovar '+(f.nro_poliza||id),ren=polSig(id);
  if(ren&&!await yes(`Esta póliza ya fue renovada por ${polN(ren)}. ¿Renovar igual?`,['Renovar igual','No']))return;
@@ -1481,7 +1481,7 @@ GS.SINIESTROS={k:'sin',
   let h='<p class="ley hide" id="gLey"></p>'+(c&&si(c.adherida_cleas)?`<p class="muted">✔ ${esc(c.nombre)} está adherida al sistema CLEAS.</p>`:'');
   h+=gset('Póliza',gx('id_poliza','Póliza',{t:'pol',req:1,b:gb('verpol','👁','Ver póliza','','id_poliza')})+gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas" style="grid-column:1/-1"></p><div class="add" style="grid-column:1/-1;margin:0"><button class="btn sec" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button></div>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('fecha_denuncia','F. denuncia')
-   +gx('calle','Calle',{req:1})+gx('numero','Número',{req:1})+gx('entrecalle1','Entre calle 1')+gx('entrecalle2','Entre calle 2')+gx('sentido','Sentido circul.',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})
+   +gx('calle','Calle',{req:1})+gx('numero','Número',{req:1})+gx('entrecalle1','Entre calle 1')+gx('entrecalle2','Entre calle 2')+gx('sentido','Sentido circul.',{l:1})+gx('provincia','Provincia',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})
    +gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})+gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
   const slot=(k,lab,obj)=>{const row=ppDe(SLOT[k==='tobj'?'ttit':k]),v=obj?row?.id_objeto:row?.id_persona;
    return`<label class="fld"><span>${lab} ${gb(obj?'verobjs':'verpers','👁','Ver o editar','',).replace('data-a','data-s="'+k+'" data-a')}${gb(obj?'newobjs':'newpers','➕','Agregar nuevo').replace('data-a','data-s="'+k+'" data-a')}</span><input data-slot="${k}" list="${obj?'dlObjG':'dlPer'}" value="${esc(obj?lblG('obj',v):lblG('per',v))}" placeholder="Buscar…"><small class="muted">${esc(v?(obj?fichaObj(v):fichaPer(v)):'')}</small></label>`};
@@ -2632,7 +2632,7 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
   h+=gset('Póliza',`<label class="fld"><span>Póliza *${gb('verpol','👁','Ver póliza','','id_poliza')}</span><input data-g="id_poliza" data-m="pol" list="dlPolS" value="${esc(PS.R[r.id_poliza]||'')}" placeholder="Nº, compañía, objeto o tomador"></label>`
    +gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador',{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p><div class="add"><button class="btn sec" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button><button class="btn sec" data-a="sinchk" title="Lo que hay que pedirle al cliente">☑ Checklist</button></div>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
-   +gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('provincia','Provincia',{l:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
+   +gx('provincia','Provincia',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
    +gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
   const tit=titSin(r),cr=ppDe('conductor asegurado'),cid=cr?.id_persona,m=x.condM||(cid?(tit&&cid==tit?'tit':'otro'):'');
   let ch=`<div class="add">${m!=='otro'?`<button class="btn sec${m==='tit'?' on':''}" data-a="condtit" title="${m==='tit'?'Tocá para cambiar':'El conductor es el titular'}">${m==='tit'?'✓ ':''}Conductor = titular</button>`:''}${m!=='tit'?`<button class="btn sec${m==='otro'?' on':''}" data-a="condotro" title="${m==='otro'?'Tocá para cambiar':'Cargar otro conductor'}">${m==='otro'?'✓ ':''}Agregar conductor</button>`:''}</div>`;
@@ -3090,6 +3090,20 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
  const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
  dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
   :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
+/* v41: cerrar un formulario SIEMPRE guarda: al cerrar (✕, Escape, abrir otro, Cerrar todo) las preguntas «¿Guardar igual?» se contestan solas con Guardar y se avisa con un mensaje */
+let CIE41=0;const cie41=()=>{CIE41=Date.now()};
+document.addEventListener('click',e=>{if(e.target.closest('#fX,#pX,#gX,#fOk,#pOk,#gOk,#bCerT,[data-k="_cer"]'))cie41()},true);
+document.addEventListener('cancel',e=>{if(e.target.matches?.('dialog.fw,dialog[data-k]'))cie41()},true);
+{const _a=ask;ask=function(m,b){if(Date.now()-CIE41<5000&&Array.isArray(b)&&b[0]==='Guardar igual'){toast('Guardado. '+String(m).split('\n')[0]);return Promise.resolve(0)}return _a.apply(this,arguments)}}
+{const _w=wAbrir;wAbrir=async function(k){cie41();return _w.apply(this,arguments)}}
+{const _t=wTodas;wTodas=async function(){cie41();return _t.apply(this,arguments)}}
+/* v41: si la app se cierra o pasa a segundo plano con formularios abiertos, lo cargado queda como borrador (vuelve al reabrir ese registro) */
+function bor41(){try{const a=ACT;for(const w of Object.values(W)){if(!w.el.open)continue;useW(w.k);
+  if(w.e==='F'&&F){leerF();if(JSON.stringify([F.r,F.s])!==F.o)LS.set(drK(F.t,F.id),{r:F.r,s:F.s,st:F.st})}
+  else if(w.e==='P'&&P){leerP();if(JSON.stringify([P.r,P.e0,P.modo])!==P.o)LS.set(drK('POLIZAS',P.id),{r:P.r,e0:P.e0,modo:P.modo})}
+  else if(w.e==='G'&&G){gLeer();if(JSON.stringify([G.r,G.x])!==G.o)LS.set(drK(G.t,G.id),{r:G.r,x:G.x})}}
+ a?.k&&useW(a.k)}catch(e){console.warn('bor41',e)}}
+addEventListener('pagehide',bor41);document.addEventListener('visibilitychange',()=>{document.visibilityState==='hidden'&&bor41()});
 /* v40: importancia de una persona en las listas: tomador › titular › asegurado › prospecto › ex-cliente › otros › tercero */
 function relC40(){if(relC40.v!==ixv){relC40.m=relAll();relC40.v=ixv}return relC40.m}
 function fm40(r){return String(r?.fecha_modificacion||r?.fecha_creacion||'')}
