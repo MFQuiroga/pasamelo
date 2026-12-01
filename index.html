@@ -326,7 +326,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='41', SCHEMA=1,
+const APP_VERSION='42', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2480,7 +2480,8 @@ function cbScan(n){if(n.nodeType!==1)return;if(n.tagName==='INPUT')cbPrep(n);els
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')cbPrep(m.target);else for(const n of m.addedNodes)cbScan(n)}if(CBX.inp&&!CBX.inp.isConnected)cbHide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['list']});
 cbScan(document.body);
 function cbOpts(i){const d=document.getElementById(i.dataset.dl);if(!d)return[];const w=CBX.typed?norm(i.value).split(/\s+/).filter(Boolean):[],r=[];
- for(const o of d.options){if(w.every(p=>norm(o.dataset.s||o.value).includes(p)))r.push(o.value);if(r.length>=400)break}return r}
+ for(const o of d.options){if(w.every(p=>norm(o.dataset.s||o.value).includes(p)))r.push(o.value);if(r.length>=400)break}
+ /* v42: la opción ya elegida va primero */if(!CBX.typed&&i.value){const k=r.indexOf(i.value);if(k>0){r.splice(k,1);r.unshift(i.value)}}return r}
 function cbHide(){CBX.el?.classList.add('hide');CBX.inp=null;CBX.i=-1}
 function cbShow(i){let el=CBX.el;if(!el){el=document.createElement('div');el.className='cbx hide';el.addEventListener('mousedown',e=>{e.preventDefault();const it=e.target.closest('[data-v]');if(it&&CBX.inp)cbPick(CBX.inp,it.dataset.v)});CBX.el=el}
  const host=i.closest('dialog')||document.body;if(el.parentNode!==host)host.append(el);CBX.inp=i;const a=cbOpts(i);if(!a.length){el.classList.add('hide');return}
@@ -2496,7 +2497,7 @@ document.addEventListener('scroll',e=>{if(CBX.inp&&!CBX.el.contains(e.target))cb
 addEventListener('keydown',e=>{const el=CBX.el;if(!CBX.inp||e.target!==CBX.inp||el.classList.contains('hide'))return;const it=[...el.children];
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();CBX.i=Math.max(0,Math.min(it.length-1,CBX.i+(e.key==='ArrowDown'?1:-1)));it.forEach((d,k)=>d.classList.toggle('on',k===CBX.i));it[CBX.i]?.scrollIntoView({block:'nearest'})}
  else if(e.key==='Enter'&&CBX.i>=0&&it[CBX.i]){e.preventDefault();e.stopPropagation();cbPick(CBX.inp,it[CBX.i].dataset.v)}
- else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cbHide()}else if(e.key==='Tab')cbHide()},true);
+ else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cbHide()}else if(e.key==='Tab'){/* v42: Tab deja cargado lo elegido con las flechas (si es otro valor) y pasa al campo siguiente */const v=CBX.i>=0&&it[CBX.i]?.dataset.v;if(v!=null&&v!==false&&v!==CBX.inp.value)cbPick(CBX.inp,v);else cbHide()}},true);
 /* Personas en orden alfabético en las listas */
 {const _pm=perMap;perMap=function(){_pm();$('#dlPer').innerHTML=Object.keys(PL).sort((a,b)=>a.localeCompare(b,'es')).map(l=>`<option value="${esc(l)}">`).join('')}}
 
