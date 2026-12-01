@@ -249,8 +249,17 @@ body.m25 dialog.fw .par>.fld+.fld>span{flex:0 1 auto!important;width:auto!import
 body.m25 dialog.fw label[data-f=edad]>input,body.m25 dialog.fw label[data-f=hijos]>input{flex:0 0 2.6rem!important;width:2.6rem!important;min-width:0!important}body.m25 dialog.fw label[data-f=licencia_tipo]>input{flex:0 0 3.6rem!important;width:3.6rem!important;min-width:0!important}
 body.m25 dialog.fw label[data-f=numero]>input,body.m25 dialog.fw label[data-f=dto]>input,body.m25 dialog.fw label[data-f=cp]>input{flex:0 0 3.4rem!important;width:3.4rem!important;min-width:0!important}
 body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
+
+/* v44: tablero cotizaciones a pantalla completa, lista Cotizaciones del Inicio, requisitos */
+@media(min-width:900px){body.c44v dialog.fw.c44f[data-k="cot"]:not(:modal){max-width:none!important;max-height:none!important;left:0!important;top:var(--hh,52px)!important;width:100vw!important;height:calc(100vh - var(--hh,52px))!important;resize:none;border-radius:0;box-shadow:none}}
+body.c44v:not(.tb) #bIni{display:inline-flex!important}
+.g44{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem .9rem;padding:.25rem .1rem .35rem;font-size:.9rem}.g44 b{grid-column:1/-1;font-size:1rem;color:var(--verde)}.g44 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g44 i{font-style:normal;color:var(--gris);margin-right:.3rem}.g44 .f44{color:#b5473a;font-weight:700}
+.rq44{border:2px solid #b5473a;background:#b5473a12;color:#8a2f25;border-radius:8px;padding:.45rem .6rem;margin:.2rem 0 .5rem;font-size:.92rem}
+#i_cot44{margin-bottom:.4rem}#i_cot44 .c44n{color:#fff;background:var(--verde2,#2e6b52);border-radius:6px;font-weight:600}#i_cot44 .ir small{color:var(--gris)}#i_cot44 .ir>span:first-child{white-space:normal!important}
+#i_pol.c44 .il{max-height:calc((100vh - 600px)/2);min-height:85px}body.hoyoff #i_pol.c44 .il{max-height:calc((100vh - 370px)/2)}
+.rq44g{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.rq44g label{display:flex;gap:.4rem;align-items:center;padding:.12rem 0;font-size:.92rem}
 </style></head><body>
-<header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
+<header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
 <main>
  <section id="vLock" class="card hide"><h2>Desbloquear</h2><p class="muted" id="lockMsg"></p>
@@ -326,7 +335,7 @@ body.m25 .s25{padding-right:1.25rem}body.m25 .cp25{font-size:.7rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='43', SCHEMA=1,
+const APP_VERSION='44', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2178,13 +2187,13 @@ const tablaCat=(t,g,F,H)=>`<fieldset><legend>${g}</legend><div class="tw"><table
 /* Ventana de Herramientas */
 function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||{}).length:0,B=(a,t,ti,c='sec')=>`<button class="btn ${c}" data-v="${a}" title="${ti}">${t}</button>`;$('#vB').innerHTML=`
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
-  <div class="cards h24"><div class="card"><h2>📚 Tablas</h2><p class="muted">Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago, vendedores…')}</div>
+  <div class="cards h24"><div class="card"><h2>📚 Tablas</h2><p class="muted">Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago, vendedores…')}</div>
   <div class="card"><h2>🔎 Revisar</h2><p class="muted">Encontrá errores en tus datos.</p>${B('rev','Revisar datos','Duplicados, registros sueltos y datos que faltan')}</div>
   <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
   <div class="card"><h2>💾 Copias de seguridad</h2><p class="muted">Guardá todo en tu compu.</p>${B('bak','⬇ Descargar copia','Un solo archivo con todo (para restaurar)','')}${B('exp','⬇ Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}</div>
   <div class="card"><h2>📥 Cargar datos</h2><p class="muted">Para empezar o pasar datos de otro lado.</p>${B('imp','Importar archivos CSV…','CSV exportados del Access o de esta app')}${B('pla','Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('pru','Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</div></div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0])},
- click(a){if(a==='seg'){cfgUI();$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
+ click(a){if(a==='req')return req44Abrir();if(a==='seg'){cfgUI();$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
 
 
 /* ==== v11: Compañías · Coberturas · Localidades · Listas desde el campo · Pasos del siniestro · Unir duplicados · Vínculos · Notas · Excel · Plantilla · Prueba · Imágenes ==== */
@@ -3091,6 +3100,88 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
  const L=DB.list('CAMBIOS').filter(c=>c.id_registro==id).sort((x,y)=>(y.fecha+y.hora).localeCompare(x.fecha+x.hora));
  dlgX('Cambios',L.length?`<div class="c36">${L.map(c=>`<p><b>${fmtD(c.fecha)}</b> ${esc(c.hora||'')} - actualizó ${esc(c.campo)}: ${esc(c.antes)} &gt; <b>${esc(c.despues)}</b></p>`).join('')}</div>`
   :'<p class="muted">Sin cambios registrados. (Se anotan desde el 01/12/2026.)</p>',{ok:'Cerrar'});const c=$('#xF').firstChild;if(c)c.style.display='none'},true);
+/* ==== v44 (pedido de Florencia 01/12/2026): tablero cotizaciones · lista Cotizaciones del Inicio · requisitos para cotizar ==== */
+const cotVis=()=>!!(W.cot?.el.open&&!W.cot.el.classList.contains('min'));
+/* guarda y cierra los formularios del tablero (no los que están encima como modales) */
+async function cerrarTB44(){cie41();for(const k of TBK){const w=W[k];if(!w?.el.open||w.el.matches(':modal'))continue;useW(k);const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok&&!(w.e==='G'&&G?.tirar))return false;w.el.close();w.st=null;setS(w.e,null)}TB.ini=true;TB.pop=null;tbLay();return true}
+async function cot44Abrir(id,pre){if(DESK()&&!await cerrarTB44())return;return abrirG18('COTIZACIONES',id||null,pre||{})}
+{const _g=abrirG;abrirG=async function(t){if(t==='COTIZACIONES'&&DESK()&&!cotVis()&&!await cerrarTB44())return;return _g.apply(this,arguments)}}
+function cot44Ui(){const op=!!W.cot?.el.open,b=document.getElementById('bCot44');document.body.classList.toggle('c44v',DESK()&&cotVis());b&&b.classList.toggle('hide',!(op&&!cotVis()));
+ document.documentElement.style.setProperty('--hh',(document.querySelector('header')?.offsetHeight||52)+'px');if(!op){REQB=null;RQ44={k:'',sh:{}}}}
+{const _w=wShow;wShow=function(k){
+ if(DESK()&&k!=='cot'&&cotVis()){/* encima de la cotización: modal */const w=useW(k),el=w.el;el.classList.remove('min');if(el.open&&!el.matches(':modal'))el.close();if(!el.open)el.showModal();el.querySelector('.wk').textContent=WNOM[k];wFront(w);return cot44Ui()}
+ if(DESK()&&TBK.includes(k)&&W.cot?.el.open)W.cot.el.classList.add('min');
+ const x=_w.apply(this,arguments);
+ if(DESK()&&k==='cot'){const el=W.cot.el;if(el.matches(':modal')&&![...document.querySelectorAll('dialog[open]')].some(d=>d!==el&&d.matches(':modal'))){el.close();el.show()}el.classList.add('c44f');el.classList.remove('min');wFront(W.cot)}
+ cot44Ui();return x}}
+{const _t=wTask;wTask=function(){const x=_t.apply(this,arguments);cot44Ui();return x}}
+document.addEventListener('click',e=>{if(e.target.closest('#bIni,#bForm')&&W.cot?.el.open){W.cot.el.classList.add('min');cot44Ui()}},true);
+document.getElementById('bCot44').onclick=async()=>{if(!W.cot?.el.open)return cot44Ui();if(!await cerrarTB44())return;W.cot.el.classList.remove('min');useW('cot');wFront(W.cot);cot44Ui()};
+addEventListener('resize',()=>cot44Ui());
+
+/* Requisitos para cotizar: por categoría, qué datos de la persona y del objeto hacen falta */
+const PER44=['dni','cuit','fecha_nacimiento','estado_civil','actividad','condicion_fiscal','licencia_tipo','calle','localidad','cp','provincia','telefono','email'];
+const TT44={rodado:'RODADOS',edificio:'EDIFICIOS',bien:'BIENES',caucion:'CAUCIONES'};
+function tp44(cat,O){const inv={RODADOS:'rodado',EDIFICIOS:'edificio',BIENES:'bien',CAUCIONES:'caucion'};O=O||DB.list('OBJETOS').find(o=>o.categoria===cat);const t=O&&sub(O);return inv[t]||TIPO(cat)}
+function objF44(cat){const t=TT44[tp44(cat)],a=t?String(FORM[t]).split(',').filter(f=>!/^id_|flota/.test(f)):[];return[...new Set([...a,'nombre_referencia','actividad'])]}
+function def44(cat,O){const n=norm(cat||''),tp=tp44(cat,O),b=['dni','fecha_nacimiento','cp'];
+ if(tp==='rodado')return{per:b,obj:/moto/.test(n)?['marca','modelo','anio','uso','patente']:['marca','modelo','anio','combustible','uso','patente']};
+ if(tp==='edificio')return/comerc|integral|consorc|industr|oficina|local/.test(n)?{per:['cuit','condicion_fiscal','cp'],obj:['actividad','calle','numero','localidad','cp','tipo_construccion','m2_cubiertos','alarma_monitoreo','deteccion_humo_calor']}
+  :{per:b,obj:['calle','numero','localidad','cp','tipo_construccion','m2_cubiertos','rejas','alarma_monitoreo']};
+ if(tp==='bien')return{per:['dni','cp'],obj:['denominacion','marca','modelo','anio_fabricacion','suma_asegurada']};
+ if(tp==='caucion')return/alquil/.test(n)?{per:['dni','cuit','condicion_fiscal'],obj:['tipo_caucion','alquiler_monto','contrato_anios','contrato_inicio','inmueble_localidad']}:{per:['cuit','condicion_fiscal'],obj:['tipo_caucion','monto','moneda','objeto_contrato','contrato_inicio','contrato_fin']};
+ if(tp==='personas')return{per:['dni','fecha_nacimiento','actividad'],obj:['actividad']};
+ return{per:b,obj:[]}}
+function cfg44(){try{return JSON.parse(cfgV('req_cot','')||'{}')||{}}catch{return{}}}
+function reqDe44(cat,O){return cfg44()[cat]||def44(cat,O)}
+const vac44=v=>v==null||String(v).trim()==='';
+function falta44(p,o){const r={per:[],obj:[]},P=DB.get('PERSONAS',p),O=DB.get('OBJETOS',o);if(!O)return r;const q=reqDe44(O.categoria,O),t=sub(O),S=t?DB.get(t,o)||{}:{};
+ if(P)r.per=q.per.filter(f=>vac44(P[f]));r.obj=q.obj.filter(f=>vac44(S[f]??O[f])&&vac44(O[f]));return r}
+function cats44(){return[...new Set([...DB.list('LISTAS').filter(l=>l.lista=='categoria').map(l=>l.valor),...DB.list('OBJETOS').map(o=>o.categoria)].filter(Boolean))].sort((a,b)=>String(a).localeCompare(b,'es'))}
+let RQC='';
+function req44Abrir(){RQC=RQC||cats44()[0]||'';vista('Requisitos para cotizar',{pinta(){const c=RQC,q=reqDe44(c),ch=(g,f)=>`<label><input type="checkbox" data-c="${g}" value="${f}"${q[g].includes(f)?' checked':''} onchange="VW.change(this)"> ${esc(lbl(f))}</label>`;
+  $('#vB').innerHTML=`<p class="muted">Lo que tildes es lo mínimo para poder cotizar ese tipo de seguro. Al abrir una cotización, si falta algo te abro la ficha de la persona o del objeto con un aviso en rojo (podés cerrarla y seguir igual).</p>
+  <div class="bar"><label>Tipo de seguro (categoría) <select data-c="_cat" onchange="VW.change(this)">${cats44().map(x=>`<option${x===c?' selected':''}>${esc(x)}</option>`).join('')}</select></label><span class="sp"></span>${vb('def','↺ Lo sugerido','Volver a lo sugerido para esta categoría')}</div>
+  <div class="rq44g"><fieldset><legend>Persona (tomador)</legend>${PER44.map(f=>ch('per',f)).join('')}<p class="muted">La edad sale de la fecha de nacimiento.</p></fieldset><fieldset><legend>Objeto · ${esc(c)}</legend>${objF44(c).map(f=>ch('obj',f)).join('')||'<p class="muted">Sin datos propios.</p>'}</fieldset></div>`;
+  const d=$('#vB [data-v="def"]');d&&(d.textContent='↺ Lo sugerido')},
+ click(a){if(a==='def'){const m=cfg44();delete m[RQC];D.cfg.whatsapp.req_cot=JSON.stringify(m);cfgDirty();this.pinta()}},
+ change(el){if(el.dataset.c==='_cat'){RQC=el.value;return this.pinta()}const m=cfg44(),q=m[RQC]||JSON.parse(JSON.stringify(def44(RQC))),g=el.dataset.c;q[g]=el.checked?[...new Set([...q[g],el.value])]:q[g].filter(f=>f!==el.value);m[RQC]=q;D.cfg.whatsapp.req_cot=JSON.stringify(m);cfgDirty()}})}
+
+/* Cotización: datos de persona y objeto en 3 columnas, con los faltantes en rojo; si falta algo abre la ficha con aviso */
+let REQB=null,RQ44={k:'',sh:{}};
+function g44(items){return items.map(([l,v,f])=>`<span${f?' class="f44"':''} title="${esc(l+': '+(v||'falta'))}"><i>${esc(l)}</i>${esc(v||(f?'falta':'—'))}</span>`).join('')}
+{const _r=renderG;renderG=function(){const x=_r.apply(this,arguments);if(G?.t!=='COTIZACIONES')return x;try{
+ const r=G.r,p=DB.get('PERSONAS',r.id_persona),o=DB.get('OBJETOS',r.id_objeto),fa=falta44(r.id_persona,r.id_objeto);const W2=CW.G||document;
+ const cs=[...W2.querySelectorAll('.c19c')],dP=cs[0]?.querySelector('.c19d'),dO=cs[1]?.querySelector('.c19d');
+ if(p&&dP){const q=reqDe44(o?.categoria,o),it=[['DNI',p.dni,fa.per.includes('dni')],['Nacimiento',fmtD(p.fecha_nacimiento),fa.per.includes('fecha_nacimiento')],['Edad',p.fecha_nacimiento?String(edad(p.fecha_nacimiento)):'',fa.per.includes('fecha_nacimiento')],['CP',p.cp,fa.per.includes('cp')],['Localidad',p.localidad,fa.per.includes('localidad')],['Provincia',p.provincia,fa.per.includes('provincia')]];
+  for(const f of q.per)if(!['dni','fecha_nacimiento','cp','localidad','provincia'].includes(f))it.push([lbl(f),p[f],fa.per.includes(f)]);
+  dP.className='g44';dP.innerHTML=`<b>${esc(perName(p).replace(',',''))}</b>`+g44(it)}
+ if(o&&dO){const q=reqDe44(o.categoria,o),t=sub(o),S=t?DB.get(t,o.id_objeto)||{}:{},ro=DB.get('RODADOS',o.id_objeto),it=[];
+  if(ro){const gnc=/gnc/i.test(ro.combustible||'')&&!/sin/i.test(ro.combustible)?'Sí':ro.combustible?'No':'';it.push(['Marca',ro.marca,fa.obj.includes('marca')],['Modelo',ro.modelo,fa.obj.includes('modelo')],['Año',ro.anio,fa.obj.includes('anio')],['GNC',gnc,fa.obj.includes('combustible')],['Uso',ro.uso,fa.obj.includes('uso')],['Patente',ro.patente,fa.obj.includes('patente')])}
+  else it.push(['Categoría',o.categoria,false]);
+  for(const f of q.obj)if(!(ro&&['marca','modelo','anio','combustible','uso','patente'].includes(f)))it.push([lbl(f),vac44(S[f])?o[f]:(isDate(f)?fmtD(S[f]):S[f]),fa.obj.includes(f)]);
+  dO.className='g44';dO.innerHTML=`<b>${esc(ro?[ro.marca,ro.modelo].filter(Boolean).join(' ')||objName(o):objName(o))}</b>`+g44(it)}
+ /* abrir la ficha que tiene faltantes (una vez por cotización) */
+ const key=(G.id||'nueva')+'|'+r.id_persona+'|'+r.id_objeto;if(RQ44.k!==key)RQ44={k:key,sh:{}};
+ const go=fa.per.length&&!RQ44.sh.per?['per','PERSONAS',r.id_persona]:fa.obj.length&&!RQ44.sh.obj?['obj','OBJETOS',r.id_objeto]:null;
+ if(go)setTimeout(()=>{const cw=W.cot?.el;if(!cw?.open||cw.classList.contains('min')||RQ44.k!==key||RQ44.sh[go[0]])return;if([...document.querySelectorAll('dialog[open]')].some(d=>d.matches(':modal')&&d!==cw))return;useW('cot');if(G?.t!=='COTIZACIONES'||G.wait)return;RQ44.sh[go[0]]=1;REQB={t:go[1],id:String(go[2])};encima(go[1],go[2])},300)
+ }catch(e){console.warn('v44',e)}return x}}
+{const _r=renderF;renderF=function(){const x=_r.apply(this,arguments);try{if(REQB&&F&&F.t===REQB.t&&String(F.id)===REQB.id&&W.cot?.el.open){const B=$('#fB');B.querySelector('.rq44')?.remove();
+ const r={...F.r,...(F.s||{})},O=F.t==='OBJETOS'?F.r:DB.get('OBJETOS',G?.r?.id_objeto),q=reqDe44(O?.categoria,O),fs=(F.t==='PERSONAS'?q.per:q.obj).filter(f=>vac44(r[f]));
+ if(fs.length)B.insertAdjacentHTML('afterbegin',`<div class="rq44">⚠ Para poder cotizar falta: <b>${esc(fs.map(lbl).join(', '))}</b>. Completalo y cerrá, o cerrá igual y seguí con la cotización.</div>`)}}catch(e){console.warn('v44f',e)}return x}}
+
+/* al cerrar la ficha de persona/objeto abierta encima, la cotización se actualiza (y sigue con el próximo faltante) */
+document.addEventListener('close',e=>{const d=e.target;if(!d.matches?.('dialog[data-k="per"],dialog[data-k="obj"]')||!W.cot?.el.open)return;setTimeout(()=>{if(!W.cot?.el.open||[...document.querySelectorAll('dialog[open]')].some(x=>x.matches(':modal')))return;useW('cot');if(G?.t!=='COTIZACIONES')return;try{gLeer();if(G.wait)volverG();else renderG()}catch(x){console.warn('v44c',x)}},120)},true);
+/* Inicio: con un objeto marcado sin pólizas, lista Cotizaciones arriba de Pólizas (mitad y mitad) */
+function ini44(){const c=document.getElementById('i_pol');if(!c)return;document.getElementById('i_cot44')?.remove();c.classList.remove('c44');
+ const o=IS?.m?.get('obj');if(!o||!DB.get('OBJETOS',o)||DB.list('POLIZAS').some(x=>x.id_objeto==o))return;
+ const L=DB.list('COTIZACIONES').filter(x=>x.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||''))),A=DB.list('COT_ALTERNATIVAS');
+ const rows=L.map(x=>{const al=A.filter(a=>a.id_cotizacion==x.id_cotizacion),cs=[...new Set(al.map(a=>ciaN(a.id_compania)).filter(Boolean))];return`<div class="ir" data-cot44="${esc(x.id_cotizacion)}" title="Abrir la cotización"><span>${fmtD(x.fecha)} · ${al.length} alternativa${al.length===1?'':'s'}${cs.length?` <small>· ${esc(cs.join(', '))}</small>`:''}</span></div>`}).join('');
+ c.insertAdjacentHTML('afterbegin',`<div id="i_cot44"><h3>Cotizaciones <span>${L.length||''}</span></h3><div class="il" style="--gc:minmax(0,1fr)"><div class="ir c44n" data-cnv44="1" title="Nueva cotización para este objeto"><span>➕ Agregar cotización</span></div>${rows}</div></div>`);c.classList.add('c44')}
+{const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);try{ini44()}catch(e){console.warn('ini44',e)}return x}}
+document.getElementById('vInicio').addEventListener('click',e=>{const b=e.target.closest('[data-cot44],[data-cnv44]');if(!b)return;e.stopPropagation();e.preventDefault();
+ if(b.dataset.cot44)return cot44Abrir(b.dataset.cot44);const o=IS.m.get('obj');let p=IS.m.get('per');if(!p||!objsDe(p).includes(String(o)))p=tomDe(o)||DB.list('OBJETO_PERSONA').find(x=>x.id_objeto==o)?.id_persona||'';
+ return cot44Abrir(null,{id_persona:p,id_objeto:o})},true);
 /* v41: cerrar un formulario SIEMPRE guarda: al cerrar (✕, Escape, abrir otro, Cerrar todo) las preguntas «¿Guardar igual?» se contestan solas con Guardar y se avisa con un mensaje */
 let CIE41=0;const cie41=()=>{CIE41=Date.now()};
 document.addEventListener('click',e=>{if(e.target.closest('#fX,#pX,#gX,#fOk,#pOk,#gOk,#bCerT,[data-k="_cer"]'))cie41()},true);
@@ -3122,7 +3213,7 @@ function cot39(){/* v43: basta un objeto abierto y guardado sin pólizas (la per
 document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.closest('[data-tc39],[data-cot39],[data-cnv39]');if(!b)return;e.stopPropagation();e.preventDefault();const d=b.dataset;
  if(d.tc39){TB.pop=TB.pop==='cot'?null:'cot';return tbLay()}
  const q=cot39();TB.pop=null;TB.ini=true;tbLay();
- if(d.cot39)return abrirG18('COTIZACIONES',d.cot39);if(q)return abrirG18('COTIZACIONES',null,{id_persona:q.p,id_objeto:q.o})},true);
+ if(d.cot39)return cot44Abrir(d.cot39);if(q)return cot44Abrir(null,{id_persona:q.p,id_objeto:q.o})},true);
 /* v38: patente siempre en mayúsculas */
 {const _s38=DB.save;DB.save=function(t,r){if(t==='RODADOS'&&r&&r.patente)r.patente=String(r.patente).toUpperCase().trim();return _s38.call(this,t,r)}}
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),ved38:b=>vEd38(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
