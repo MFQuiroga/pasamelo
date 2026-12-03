@@ -276,6 +276,18 @@ body.c44v dialog.fw:is([data-k=per],[data-k=obj]):modal{width:min(27rem,96vw)!im
 .m46s{background:var(--c1);color:var(--c4);padding:.15rem .4rem;font-size:.7rem;letter-spacing:.05em}.m46r{display:flex;justify-content:space-between;padding:.2rem .4rem;border-bottom:1px solid #e3ddcc}.m46r span{color:var(--c2);font-weight:700}
 dialog.d46{width:min(820px,96vw);max-width:96vw;padding:.6rem;border:1px solid var(--borde);border-radius:10px}.d46h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}.d46 img{display:block;max-width:100%;max-height:70vh;margin:0 auto;border:1px solid var(--borde)}.d46 .add{justify-content:flex-end;align-items:center;margin-top:.5rem}
 .rq44g{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))!important;justify-items:start;align-items:start}.rq44g fieldset{width:100%;text-align:left}.rq44g fieldset{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;align-content:start}.rq44g fieldset>legend,.rq44g fieldset>p{grid-column:1/-1}.rq44g label{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;text-align:left!important;width:100%;gap:.45rem!important}.rq44g label>input{flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important}#vB .bar:has([data-c=_cat]){justify-content:flex-start}
+/* v48 */body:not(.m25) #vInicio .i5 .il{height:var(--il48,auto);max-height:var(--il48,calc(100vh - 560px))!important;min-height:0!important}
+body:not(.m25) #vInicio #i_pol.c44 .il{height:var(--il48b,auto);max-height:var(--il48b,170px)!important;min-height:0!important}
+body:not(.m25) #vInicio>p.muted{font-size:.72rem;line-height:1.2;margin:.15rem 0 0}#conteo:empty{display:none}body:not(.m25) #vInicio #iSel{margin:.2rem 0 0!important;font-size:.82rem;min-height:1.1em}
+.fw .id24,.fw .ley{font-size:.72rem!important;line-height:1.2;margin:.1rem 0!important}.fw .id24 input{font-size:.72rem!important;padding:.05rem .3rem!important}.fw p.muted{font-size:.78rem;margin:.1rem 0;line-height:1.25}
+body:not(.m25) .fw .par>.fld:is([data-f=fecha_nacimiento],[data-f=licencia_vto])>input{flex:0 0 7.3rem!important;width:7.3rem!important;max-width:7.3rem;min-width:0!important}
+body:not(.m25) .fw .par>.fld[data-f=licencia_tipo]>:is(input,select){flex:0 0 7rem!important;width:7rem!important}
+.ok48{font-size:1.05rem;line-height:1}.ok48.on{color:var(--verde)}td.c48{text-align:center}
+body.w48 #hoy{pointer-events:none;opacity:.6}#w48{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--verde);color:#fff;padding:.6rem 1.1rem;border-radius:999px;z-index:9999;font-weight:600;box-shadow:0 4px 16px #0004}body:not(.w48) #w48{display:none}
+.t48,.m48{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start}.t48p{width:100%;border-radius:8px;border:1px solid var(--borde);aspect-ratio:1;background:var(--marfil);margin-top:.5rem}.t48i{max-width:100%;max-height:220px;border-radius:6px}
+.m48c{display:flex;align-items:center;gap:.4rem;margin:.2rem 0}.m48c input[type=color]{width:2.2rem;height:1.9rem;padding:0;border:1px solid var(--borde)}.m48h{width:6.2rem!important;font-family:monospace}.m48l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}.m48l img{max-height:56px;max-width:160px}
+.b48{position:relative;background:#fff;border:1px solid #e3a59c!important;color:#b5473a}.b48 span{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:999px;font:700 .68rem/1 system-ui;padding:.15rem .32rem;min-width:1.1rem}
+@media(max-width:899px){.t48,.m48{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -353,7 +365,7 @@ dialog.d46{width:min(820px,96vw);max-width:96vw;padding:.6rem;border:1px solid v
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='47', SCHEMA=1,
+const APP_VERSION='48', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2209,7 +2221,7 @@ function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
   <div class="cards h24"><div class="card"><h2>📚 Tablas</h2><p class="muted">Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago, vendedores…')}</div>
   <div class="card"><h2>🔎 Revisar</h2><p class="muted">Encontrá errores en tus datos.</p>${B('rev','Revisar datos','Duplicados, registros sueltos y datos que faltan')}</div>
-  <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('marca','🎨 Mi marca','Logo y colores de las comparativas y de las imágenes para clientes')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
+  <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
   <div class="card"><h2>💾 Copias de seguridad</h2><p class="muted">Guardá todo en tu compu.</p>${B('bak','⬇ Descargar copia','Un solo archivo con todo (para restaurar)','')}${B('exp','⬇ Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}</div>
   <div class="card"><h2>📥 Cargar datos</h2><p class="muted">Para empezar o pasar datos de otro lado.</p>${B('imp','Importar archivos CSV…','CSV exportados del Access o de esta app')}${B('pla','Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('pru','Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</div></div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0])},
@@ -3455,6 +3467,177 @@ function mig46b(){const w=D?.cfg?.whatsapp;if(!w||!sid)return;let ch=0;
   for(const cid of['COB-00046','COB-00049','COB-00079'])try{cobRes(cid)}catch{}w.mig46_acc='1';ch=1}
  if(ch)cfgDirty()}
 {const _r=renderIni;renderIni=function(){try{mig46b()}catch(e){console.warn('mig46b',e)}return _r.apply(this,arguments)}}
+
+/* v48 (pedidos de Florencia 03/12/2026): Inicio sin barra vertical, textos chicos, Persona con fechas angostas,
+ tarjeta de cumpleaños rápida (un envío por toque, ✓ Enviado fijo en la fila), tarjeta generada (3 diseños), Manual de marca, 🔔 de alertas */
+/* 1) Inicio: el alto de las listas se calcula para que todo entre en la ventana (sin barra vertical; scroll solo dentro de cada lista) */
+let FIT48=0;
+function fit48(){const v=$('#vInicio'),R=document.documentElement;
+ if(!v||v.classList.contains('hide')||!v.offsetHeight||MOB()){R.style.removeProperty('--il48');R.style.removeProperty('--il48b');return}
+ const cur=parseFloat(R.style.getPropertyValue('--il48'))||Math.max(...[...v.querySelectorAll('.i5>div>.il')].map(e=>e.offsetHeight),200);
+ const H=Math.ceil(document.body.getBoundingClientRect().height),x=Math.max(90,Math.floor(cur+innerHeight-H-1));
+ const h3=$('#i_cot44>h3');let hh=0;if(h3){const s=getComputedStyle(h3);hh=h3.getBoundingClientRect().height+parseFloat(s.marginTop)+parseFloat(s.marginBottom)}
+ R.style.setProperty('--il48b',Math.max(40,Math.floor((x-hh)/2))+'px');
+ if(Math.abs(x-cur)>=1&&FIT48<4){FIT48++;R.style.setProperty('--il48',x+'px');requestAnimationFrame(fit48)}else FIT48=0}
+const fitYa48=()=>requestAnimationFrame(()=>{FIT48=0;fit48()});
+{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitYa48,120)})}
+$('#hoy').addEventListener('click',()=>setTimeout(fitYa48,30));
+
+/* 7) MANUAL DE MARCA: claves de v46 (marca_c1..c4) + nuevas; aplicado a comparativa, cobertura y tarjeta */
+MARCA46.c1[0]='Principal';MARCA46.c2[0]='Secundario';MARCA46.c3[0]='Acento';MARCA46.c4[0]='Fondo claro (recuadros y fondos)';
+MARCA46.c5=['Complementario','#4f8a6f'];MARCA46.c6=['Crema (textos sobre color)','#f4ead0'];MARCA46.c7=['Texto','#22302a'];
+const FT48=['Bodoni Moda','Playfair Display','Cormorant Garamond','Lora','Georgia'],FX48=['Montserrat','Open Sans','Raleway','Poppins','Nunito'];
+const ft48=()=>cfgV('marca_ft','')||'Bodoni Moda',fx48=()=>cfgV('marca_fx','')||'Montserrat';
+const fontUrl48=f=>'https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;500;600&display=swap';
+const FL48={};
+function fonts48(){const a=[ft48(),fx48()].filter(f=>f!=='Georgia');return Promise.all(a.map(f=>FL48[f]??=(async()=>{
+ const l=document.createElement('link');l.rel='stylesheet';l.href=fontUrl48(f);document.head.append(l);await new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,4000)});
+ await Promise.race([Promise.all(['400','500'].map(w=>document.fonts.load(`${w} 40px "${f}"`))),new Promise(r=>setTimeout(r,4000))])})().catch(()=>{})))}
+const firma48=()=>cfgV('marca_firma','')||[cfgV('marca_nombre',''),cfgV('marca_bajada','')].filter(Boolean).join(' · ')||cfgV('pas_nombre',cfgV('nombre_pas'))||'Tu Productor Asesor de Seguros';
+{const _c=colorea46;colorea46=function(h){h=_c(h).replace(/#22302a/gi,col46('c7'));const f=ft48();
+ if(f!=='Georgia')h=h.replace(/Georgia,\s*serif/g,`"${f}",Georgia,serif`).replace('<head>',`<head><link rel="stylesheet" href="${fontUrl48(f)}">`);return h}}
+htmlPng46=async function(html){const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-10000px;top:0;width:800px;height:1400px;border:0';document.body.append(f);
+ try{await new Promise(r=>{f.onload=r;f.srcdoc=html});try{await Promise.race([f.contentDocument.fonts.ready,new Promise(r=>setTimeout(r,2500))])}catch{}
+  await new Promise(r=>setTimeout(r,120));const h=await h2c(),g=f.contentDocument.querySelector('.pg');const c=await h(g,{scale:2,backgroundColor:'#ffffff',logging:false});return await new Promise(r=>c.toBlob(r,'image/png'))}finally{f.remove()}};
+/* Precarga de la marca de Florencia (una vez; solo en su cuenta) */
+function mig48(){const w=D?.cfg?.whatsapp;if(!w||w.mig48)return;
+ if(/mariflor|quiroga|mfq/i.test([typeof user!=='undefined'&&user?.email,w.pas_nombre,w.nombre_pas].join(' '))){
+  const F={c1:'#061F45',c2:'#0C3466',c3:'#8FE6EF',c4:'#FBF8F1',c5:'#3A7FC4',c6:'#F4EAD0',c7:'#061F45'},todo=!w.marca_c1;for(const k in F)if(todo||!w['marca_'+k])w['marca_'+k]=F[k];
+  w.marca_nombre??='MFQ';w.marca_bajada??='Productora Asesora de Seguros';w.marca_firma??='MFQ · tu Productora Asesora de Seguros';w.marca_ft??='Bodoni Moda';w.marca_fx??='Montserrat'}
+ w.mig48='1';cfgDirty()}
+function manual48(){vista('Manual de marca',{pinta(){const lg=LS.get('pas_logo'),pn=cfgV('marca_nombre','')||cfgV('pas_nombre',cfgV('nombre_pas'))||'Tu nombre',ini=String(pn).split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+  const inp=(k,d='')=>`<input data-c="${k}" value="${esc(cfgV(k,'')||d)}">`,sel=(k,L,v)=>`<select data-c="${k}">${L.map(f=>`<option${f===v?' selected':''}>${esc(f)}</option>`).join('')}</select>`;
+  const cols=Object.entries(MARCA46).map(([k,[l]])=>{const v=col46(k);return`<div class="m48c"><input type="color" data-k="${k}" value="${v.toLowerCase()}" title="Elegir color"><input data-k="${k}" class="m48h" value="${v.toUpperCase()}" maxlength="7" title="Código hex (#RRGGBB)"><span>${esc(l)}</span></div>`}).join('');
+  $('#vB').innerHTML=`<p class="muted">Tu marca para todo lo que genera la app: comparativa (PDF e imagen), imagen de cada cobertura y tarjeta de cumpleaños. Se guarda en tu hoja; el logo en tu Drive.</p>
+  <div class="m48"><div><fieldset><legend>Marca</legend>${fx('Marca',inp('marca_nombre'))}${fx('Bajada',inp('marca_bajada'))}${fx('Firma',`<input data-c="marca_firma" value="${esc(firma48())}">`)}
+   <div class="m48l">${lg?`<img src="${lg}" alt="Logo">`:'<span class="muted">Sin logo: se usan tus iniciales.</span>'}${vb('mlogo',lg?'Cambiar logo':'Elegir logo','Elegir el logo (se guarda en tu Drive)')}${lg?vb('mldel','Quitar','Quitar el logo'):''}</div></fieldset>
+   <fieldset><legend>Letras</legend>${fx('Títulos',sel('marca_ft',FT48,ft48()))}${fx('Textos',sel('marca_fx',FX48,fx48()))}</fieldset>
+   <fieldset><legend>Colores</legend>${cols}<div class="add">${vb('mdef','↺ Volver a los colores de PASamelo','Volver a los colores de la app')}</div></fieldset>
+   <div class="add">${vb('taj','🎂 Tarjeta de cumpleaños…','Tipo de tarjeta, diseño y textos')}</div></div>
+  <div><p class="muted">Vista previa</p><div class="m46v" style="--c1:${col46('c1')};--c2:${col46('c2')};--c3:${col46('c3')};--c4:${col46('c4')};color:${col46('c7')}"><div class="m46h">${lg?`<img src="${lg}" alt="">`:`<span class="m46i">${esc(ini)}</span>`}<b style="font-family:'${esc(ft48())}',Georgia,serif">${esc(pn)}</b><i>Comparativa de seguros cotizados</i></div><div class="m46g"></div><div class="m46b"><b>TOMADOR</b> Juan Pérez</div><div class="m46s">COBERTURA INCLUIDA</div><div class="m46r">Responsabilidad civil <span>✓</span></div></div>
+   <img id="t48p" class="t48p" alt="Tarjeta de cumpleaños"></div></div>`;fonts48();prev48(true)},
+ click(a){if(a==='mlogo'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const d=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(f)});LS.set('pas_logo',await achica46(d,600));this.pinta()};return i.click()}
+  if(a==='mldel'){LS.del('pas_logo');return this.pinta()}if(a==='taj')return tarj48();
+  if(a==='mdef'){for(const k in MARCA46)delete D.cfg.whatsapp['marca_'+k];cfgDirty();return this.pinta()}},
+ change(el){const w=(D.cfg.whatsapp??={});if(el.dataset.k){const v=String(el.value).trim();if(!/^#[0-9a-f]{6}$/i.test(v)){toast('El color va como código hex: #RRGGBB');return this.pinta()}w['marca_'+el.dataset.k]=v.toUpperCase();cfgDirty();return this.pinta()}
+  if(el.dataset.c){w[el.dataset.c]=el.value.trim();cfgDirty();if(el.tagName==='SELECT')return fonts48().then(()=>this.pinta());prev48(true)}}})}
+marca46=manual48;
+
+/* 6) TARJETA DE CUMPLEAÑOS GENERADA (canvas 1080×1080: rápido también en el celular) */
+const MSJ48='Un brindis por tu día, por lo que lograste y por todo lo que viene. Gracias por permitirme acompañarte en cada etapa.';
+const DIS48=[['5','5 · Dividida invertida'],['3','3 · Marco elegante'],['4','4 · Marfil luminosa']];
+const cumTipo48=()=>cfgV('cum_tipo','');
+const nom48=p=>String(p?.apodo||'').trim()||lindo(String(p?.nombre||'').trim().split(/\s+/)[0]||'')||lindo(nomPer(p));
+function fecha48(d){const[y,m,dd]=String(d).split(/[\/-]/);return`${+dd} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de ${y}`}
+function rng48(s){return()=>(s=s*16807%2147483647)/2147483647}
+function fitS48(x,t,F,max,w){let s=max;x.font=F(s);while(s>18&&x.measureText(t).width>w){s-=2;x.font=F(s)}return s}
+function wrap48(x,t,max){const L=[];let l='';for(const p of String(t).split(/\s+/).filter(Boolean)){const q=l?l+' '+p:p;if(l&&x.measureText(q).width>max){L.push(l);l=p}else l=q}l&&L.push(l);return L}
+function globo48(x,cx,cy,r,col){x.save();x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy+r*1.3);x.bezierCurveTo(cx-r*.4,cy+r*1.9,cx+r*.4,cy+r*2.4,cx-r*.1,cy+r*3.1);x.stroke();
+ x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,r,r*1.2,0,0,7);x.fill();x.beginPath();x.moveTo(cx,cy+r*1.17);x.lineTo(cx-r*.15,cy+r*1.34);x.lineTo(cx+r*.15,cy+r*1.34);x.closePath();x.fill();
+ x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(cx-r*.38,cy-r*.45,r*.17,r*.32,-.5,0,7);x.fill();x.restore()}
+function copa48(x,cx,by,s,ang,cg,cl){x.save();x.translate(cx,by);x.rotate(ang);x.scale(s,s);x.strokeStyle=cg;x.lineWidth=4;x.lineCap='round';
+ x.beginPath();x.ellipse(0,0,34,8,0,0,7);x.stroke();x.beginPath();x.moveTo(0,-2);x.lineTo(0,-92);x.stroke();
+ const b=()=>{x.beginPath();x.moveTo(-28,-262);x.bezierCurveTo(-31,-170,-14,-100,0,-92);x.bezierCurveTo(14,-100,31,-170,28,-262);x.closePath()};
+ x.save();b();x.clip();x.globalAlpha=.85;x.fillStyle=cl;x.fillRect(-40,-210,80,125);x.globalAlpha=1;x.fillStyle='rgba(255,255,255,.75)';
+ for(const[a,c,r]of[[-8,-122,3],[6,-150,2.5],[-4,-176,2],[9,-192,3]]){x.beginPath();x.arc(a,c,r,0,7);x.fill()}x.restore();b();x.stroke();x.restore()}
+function chispa48(x,cx,cy,r,col){x.save();x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,q=i%2?r*.28:r;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.closePath();x.fill();x.restore()}
+function copas48(x,cx,by,s,cg,cl,ch){const d=68*s;copa48(x,cx-d,by,s,.18,cg,cl);copa48(x,cx+d,by,s,-.18,cg,cl);const ty=by-258*s;
+ chispa48(x,cx,ty-30*s,24*s,ch);chispa48(x,cx-70*s,ty+10*s,13*s,ch);chispa48(x,cx+72*s,ty-4*s,15*s,ch)}
+function confeti48(x,X,Y,W,H,n,cols,seed){const R=rng48(seed);for(let i=0;i<n;i++){const c=cols[i%cols.length],t=R();x.save();x.translate(X+R()*W,Y+R()*H);x.rotate(R()*6.28);x.globalAlpha=.85;x.fillStyle=x.strokeStyle=c;
+ if(t<.45)x.fillRect(-8,-3,16,6);else if(t<.8){x.beginPath();x.arc(0,0,5,0,7);x.fill()}else{x.lineWidth=3;x.beginPath();x.moveTo(-10,0);x.quadraticCurveTo(0,-9,10,0);x.stroke()}x.restore()}}
+async function logo48(){const d=LS.get('pas_logo');if(!d)return null;const im=new Image();im.src=d;try{await im.decode();return im}catch{return null}}
+async function tarjeta48(nombre,dis,fecha){await fonts48();const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),C=col46,ft=ft48(),fxx=fx48();
+ const FT=s=>`500 ${s}px "${ft}", Georgia, serif`,FX=(s,w=400)=>`${w} ${s}px "${fxx}", system-ui, sans-serif`;
+ const sal=String(cfgV('cum_saludo','')||'Feliz cumpleaños').trim(),sp=sal.split(/\s+/),s1=sp[0],s2=(sp.slice(1).join(' ')||'')+',';
+ const msj=cfgV('cum_msj','')||MSJ48,fir=firma48(),fe=fecha48(fecha),lg=await logo48();nombre=String(nombre||'').trim()||'¡Feliz día!';x.textBaseline='alphabetic';
+ const msjL=(w,max,n)=>{let s=max,L;do{x.font=FX(s);L=wrap48(x,msj,w);s--}while(L.length>n&&s>16);return[s+1,L.slice(0,n)]};
+ if(dis==='3'){x.fillStyle=C('c2');x.fillRect(0,0,1080,1080);x.strokeStyle=C('c6');x.lineWidth=3;x.strokeRect(26,26,1028,1028);x.lineWidth=1.5;x.strokeRect(34,34,1012,1012);
+  globo48(x,150,175,58,C('c6'));globo48(x,255,135,46,C('c3'));globo48(x,930,175,58,C('c3'));globo48(x,825,135,46,C('c6'));copas48(x,540,430,.8,C('c6'),C('c3'),C('c3'));
+  x.textAlign='center';x.fillStyle='#fff';const s=fitS48(x,sal,FT,100,880);x.fillText(sal,540,565);const sn=Math.min(s,fitS48(x,nombre,FT,100,880));x.font=FT(sn);x.fillText(nombre,540,565+sn*1.1);
+  const fy=565+sn*1.1+48;x.fillStyle=C('c3');x.fillRect(450,fy,70,2);x.fillRect(560,fy,70,2);x.beginPath();x.arc(540,fy+1,5,0,7);x.fill();
+  const[ms,L]=msjL(760,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,540,fy+66+i*ms*1.5));
+  x.textAlign='right';x.fillStyle='#fff';fitS48(x,fir,s=>FX(s,500),30,640);x.fillText(fir,1005,972);x.fillStyle=C('c3');x.font=FX(24,500);x.fillText(fe,1005,1012)}
+ else if(dis==='4'){x.fillStyle=C('c4');x.fillRect(0,0,1080,1080);confeti48(x,30,30,1020,240,80,[C('c3'),C('c5'),C('c1'),C('c2')],11);
+  globo48(x,850,245,55,C('c3'));globo48(x,965,290,62,C('c5'));globo48(x,900,380,66,C('c1'));copas48(x,190,545,.9,C('c1'),C('c3'),C('c5'));
+  x.fillStyle=C('c3');x.fillRect(400,318,90,4);const[ms,L]=msjL(380,28,6);x.font=FX(ms);x.fillStyle=C('c7');L.forEach((l,i)=>x.fillText(l,400,370+i*ms*1.5));
+  x.fillStyle=C('c2');x.font=FT(90);x.fillText(s1,80,665);const s=fitS48(x,s2,FT,132,920),sn=Math.min(s,fitS48(x,nombre,FT,132,920));x.fillStyle=C('c1');x.font=FT(s);x.fillText(s2,80,665+s*1.05);
+  x.fillStyle=C('c5');x.font=FT(sn);x.fillText(nombre,80,665+s*1.05+sn*1.08);
+  x.textAlign='right';x.fillStyle=C('c7');fitS48(x,fir,s=>FX(s,500),28,700);x.fillText(fir,1010,1000);x.fillStyle=C('c5');x.font=FX(23,500);x.fillText(fe,1010,1038)}
+ else{x.fillStyle=C('c4');x.fillRect(0,0,360,1080);x.fillStyle=C('c2');x.fillRect(360,0,720,1080);confeti48(x,15,15,330,1050,70,[C('c3'),C('c5'),C('c1'),C('c6')],7);
+  globo48(x,105,185,60,C('c1'));globo48(x,240,140,54,C('c3'));globo48(x,185,300,50,C('c5'));copas48(x,180,1010,1.3,C('c1'),C('c3'),C('c3'));
+  const X=420,W=600;x.fillStyle=C('c6');x.font=FT(80);x.fillText(s1,X,290);const s=Math.min(fitS48(x,s2,FT,122,W),fitS48(x,nombre,FT,122,W));x.font=FT(s);x.fillStyle='#fff';
+  x.fillText(s2,X,290+s*1.05);x.fillText(nombre,X,290+s*2.15);let y=290+s*2.15+42;x.fillStyle=C('c3');x.fillRect(X,y,90,4);
+  const[ms,L]=msjL(W,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,X,y+62+i*ms*1.5));
+  let lw=0;const ly=900;if(lg){const h=66,w=Math.min(130,lg.naturalWidth*h/lg.naturalHeight);x.drawImage(lg,X,ly,w,w*lg.naturalHeight/lg.naturalWidth);lw=w}
+  else{const ini=String(cfgV('marca_nombre','')||cfgV('pas_nombre','')||'PAS').split(/\s+/).slice(0,2).map(v=>v[0]).join('').toUpperCase();x.fillStyle=C('c6');x.beginPath();x.arc(X+33,ly+33,33,0,7);x.fill();x.fillStyle=C('c2');x.font=FT(28);x.textAlign='center';x.fillText(ini,X+33,ly+43);x.textAlign='left';lw=66}
+  const fx0=X+lw+26;x.fillStyle='#fff';fitS48(x,fir,s=>FX(s,500),28,W-lw-26);x.fillText(fir,fx0,ly+30);x.fillStyle=C('c3');x.font=FX(23,500);x.fillText(fe,fx0,ly+66)}
+ return new Promise(r=>c.toBlob(r,'image/png'))}
+async function prev48(force){const im=$('#t48p');if(!im)return;if(cumTipo48()==='img'){im.src=LS.get('pas_tarjeta')||'';return}
+ try{const b=await tarjeta48('Juan',cfgV('cum_diseno','')||'5',hoy());if($('#t48p')===im){URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b)}}catch(e){console.warn('prev48',e)}}
+function tarj48(){vista('Tarjeta de cumpleaños',{pinta(){const t=cumTipo48()||'gen',d=cfgV('cum_diseno','')||'5',img=LS.get('pas_tarjeta'),r=(n,k,v,on,l)=>`<label class="chk"><input type="radio" name="${n}" data-c="${k}" value="${v}"${on?' checked':''}> ${l}</label>`;
+  $('#vB').innerHTML=`<div class="t48"><div><fieldset><legend>¿Qué tarjeta mandás?</legend>${r('t48','cum_tipo','gen',t==='gen','🎨 Tarjeta generada (con el apodo o el nombre del cliente)')}${r('t48','cum_tipo','img',t==='img','🖼 Mi imagen')}</fieldset>
+  ${t==='gen'?`<fieldset><legend>Diseño</legend>${DIS48.map(([k,l])=>r('d48','cum_diseno',k,d===k,l)).join('')}</fieldset>
+  <fieldset><legend>Textos</legend>${fx('Saludo',`<input data-c="cum_saludo" value="${esc(cfgV('cum_saludo','')||'Feliz cumpleaños')}">`)}${fx('Mensaje',`<textarea data-c="cum_msj" rows="3">${esc(cfgV('cum_msj','')||MSJ48)}</textarea>`)}${fx('Firma',`<input data-c="marca_firma" value="${esc(firma48())}">`)}
+  <p class="muted">Saluda por el apodo; si no tiene, por el primer nombre (podés cambiarlo al enviar). Colores, letras y logo: ${vb('man','🎨 Manual de marca','Abrir el manual de marca')}</p></fieldset>`
+  :`<fieldset><legend>Tu imagen</legend>${img?`<img src="${img}" class="t48i" alt="">`:'<p class="muted">Todavía no elegiste una imagen.</p>'}<div class="add">${vb('timg48',img?'Cambiar imagen':'Elegir imagen','Elegir la imagen (se guarda en tu Drive)')}</div></fieldset>`}</div>
+  <div><p class="muted">Vista previa</p><img id="t48p" class="t48p" alt="Tarjeta"></div></div>`;prev48(true)},
+ click(a){if(a==='man')return manual48();if(a==='timg48'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const d=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(f)});LS.set('pas_tarjeta',await achica46(d,1400));this.pinta()};return i.click()}},
+ change(el){const k=el.dataset.c;if(!k)return;(D.cfg.whatsapp??={})[k]=el.value.trim();cfgDirty();if(el.type==='radio')return this.pinta();prev48(true)}})}
+
+/* 5) ENVÍO: imagen lista de antemano (caché), ⏳ y un solo envío por toque */
+const CUMC48=new Map();let CB48=0,PRE48=0;
+function cumKey48(n){const w=D?.cfg?.whatsapp||{};return['gen',n,hoy(),...['cum_diseno','cum_saludo','cum_msj','marca_firma','marca_nombre','marca_ft','marca_fx',...Object.keys(MARCA46).map(k=>'marca_'+k)].map(k=>w[k]||''),LS.get('pas_logo_v')||'',(LS.get('pas_logo')||'').length].join('|')}
+async function imgBlob48(){const d=LS.get('pas_tarjeta');if(!d)throw new Error('Sin imagen');let b=await(await fetch(d)).blob();if(b.type==='image/png')return b;
+ const bm=await createImageBitmap(b),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}
+function cumBlob48(n){const img=cumTipo48()==='img',k=img?'img|'+(LS.get('pas_tarjeta_v')||'')+'|'+(LS.get('pas_tarjeta')||'').length:cumKey48(n);let p=CUMC48.get(k);
+ if(!p){if(CUMC48.size>30)CUMC48.clear();p=img?imgBlob48():tarjeta48(n,cfgV('cum_diseno','')||'5',hoy());CUMC48.set(k,p);p.catch(()=>CUMC48.delete(k))}return p}
+function cumPre48(){clearTimeout(PRE48);PRE48=setTimeout(async()=>{try{if(!D||!cumTipo48())return;if(cumTipo48()==='img'){if(LS.get('pas_tarjeta'))await cumBlob48('');return}
+ for(const y of(HL.cum||[]).filter(x=>!x.ok).slice(0,4)){const p=DB.get('PERSONAS',y.id);if(p)await cumBlob48(nom48(p))}}catch(e){console.warn('pre48',e)}},700)}
+function wait48(on){document.body.classList.toggle('w48',on);if(on&&!$('#w48')){const e=document.createElement('div');e.id='w48';e.textContent='⏳ Preparando la tarjeta…';document.body.append(e)}}
+async function cumElegir48(){const i=await ask('¿Qué tarjeta usás para saludar?\n\nDespués lo cambiás en «🎂 Ajustes de tarjeta».',['🎨 Tarjeta generada','🖼 Mi imagen','Cancelar']);if(i==null||i===2)return false;
+ const w=(D.cfg.whatsapp??={});if(i===1){w.cum_tipo='img';cfgDirty();return true}
+ const j=await ask('¿Qué diseño?',[...DIS48.map(d=>d[1]),'Cancelar']);if(j==null||j===3)return false;w.cum_tipo='gen';w.cum_diseno=DIS48[j][0];cfgDirty();return true}
+async function cumSend48(id,mob){if(CB48)return;CB48=1;try{const p=DB.get('PERSONAS',id);if(!p)return;const t=waTel(p.telefono);if(!t)return toast('Esta persona no tiene un teléfono válido. Completalo en su ficha.');
+ if(!cumTipo48()&&!await cumElegir48())return;
+ if(cumTipo48()==='img'&&!LS.get('pas_tarjeta')){await img46Sync();if(!LS.get('pas_tarjeta')){if(await ask('Todavía no elegiste tu imagen de cumpleaños.',['🎂 Ajustes de tarjeta','Cerrar'])===0)tarj48();return}}
+ let n=nom48(p);if(cumTipo48()==='gen'){cumBlob48(n);const r=await dlgX('Tarjeta para '+nomPer(p),fx('Saludar a',`<input data-v="n" value="${esc(n)}" title="Apodo o nombre que va en la tarjeta">`),{ok:'✈ Enviar',no:'Cancelar'});if(!r)return;n=r.v.n||n}
+ const t0=Date.now();wait48(true);let b;try{b=await cumBlob48(n)}catch(e){return toast('No pude armar la tarjeta: '+(e.message||e))}finally{wait48(false)}
+ if(Date.now()-t0>1500&&await ask(`La tarjeta de ${nomPer(p)} está lista.`,['✈ Enviar','Cancelar'])!==0)return;
+ let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}
+ if(!mob){if(cp){window.open('https://wa.me/'+t,'_blank');await ask(`Copié la tarjeta. En el chat de ${nomPer(p)} pegala con Ctrl+V y enviala.`,['Aceptar'])}
+  else{bajar('feliz-cumple.png',b);window.open('https://wa.me/'+t,'_blank');await ask('Descargué la tarjeta: adjuntala en el chat de WhatsApp.',['Aceptar'])}
+  if(await yes('¿Lo marco como saludado?')){marcarSaludo(id,1);renderIni()}return}
+ location.href=esA?`intent://send/?phone=${t}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent('https://wa.me/'+t)};end`:'https://wa.me/'+t;
+ const i=await ask(`Abrí el chat de ${nomPer(p)} en WhatsApp Business.\n`+(cp?'La tarjeta está copiada: mantené apretado el cuadro de texto › Pegar.':'Tu celular no deja copiar imágenes: usá «Compartir tarjeta» y elegí WhatsApp Business › '+nomPer(p)+'.'),['✓ Ya la envié','📤 Compartir tarjeta','Cerrar']);
+ if(i===1){try{await navigator.share({files:[new File([b],'feliz-cumple.png',{type:'image/png'})]})}catch{}if(await yes('¿La enviaste?',['Sí, marcar saludado','No'])){marcarSaludo(id,1);renderIni()}return}
+ if(i===0){marcarSaludo(id,1);renderIni()}}finally{CB48=0}}
+cumTarjeta=id=>cumSend48(id,false);cumBiz=id=>cumSend48(id,true);
+/* ✓ Enviado fijo en cada fila (tildar / destildar) y botón «🎂 Ajustes de tarjeta» */
+function cumCol48(){const tb=$('#hL table');if(!tb||tb.dataset.c48)return;tb.dataset.c48=1;const R=[...tb.rows];R[0].insertAdjacentHTML('beforeend','<th title="Tildá cuando ya lo saludaste">Enviado</th>');
+ for(const r of R.slice(1)){const x=HL.cum.find(y=>y.id==r.dataset.id);if(!x)continue;r.cells[5].textContent='✈ Enviar';r.cells[5].title='Prepara la tarjeta y abre WhatsApp';
+  r.insertAdjacentHTML('beforeend',`<td class="c48"><button class="ib ok48${x.ok?' on':''}" data-ok48="${esc(x.id)}" title="${x.ok?'Saludado: tocá para desmarcar':'Marcar como enviado'}">${x.ok?'☑':'☐'}</button></td>`)}
+ const hb=$('#hB');hb.querySelector('[data-h=sal]')?.remove();hb.querySelector('[data-h=taj48]')||hb.insertAdjacentHTML('beforeend','<button class="btn sec" data-h="taj48" title="Imagen o tarjeta generada, diseño y textos">🎂 Ajustes de tarjeta</button>')}
+{const _h=hoy35;hoy35=function(){_h.apply(this,arguments);const e=$('#h25');if(!e)return;for(const r of e.querySelectorAll('.h25r[data-s=cum]')){const x=H35.cum.find(y=>y.id==r.dataset.id),b=r.querySelector('[data-h5=sal]');
+  if(b){b.textContent='✈';b.title='Enviar la tarjeta por WhatsApp'}r.insertAdjacentHTML('beforeend',`<button class="ib ok48${x?.ok?' on':''}" data-ok48="${esc(r.dataset.id)}" title="${x?.ok?'Saludado: tocá para desmarcar':'Marcar como enviado'}">${x?.ok?'☑':'☐'}</button>`)}
+ const h=[...e.querySelectorAll('.h25s h3')].find(h=>/^Cumpleaños/.test(h.textContent));h&&h.insertAdjacentHTML('beforeend',' <button class="lnk" data-h5="taj48">🎂 Ajustes de tarjeta</button>')}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-ok48]');if(o){e.stopPropagation();e.preventDefault();const id=o.dataset.ok48,x=(HL.cum||[]).find(y=>y.id==id);marcarSaludo(id,!x?.ok);return renderIni()}
+ if(e.target.closest('[data-h=taj48],[data-h5=taj48]')){e.stopPropagation();e.preventDefault();return tarj48()}
+ const td=e.target.closest('#hL td');if(td&&IS.tab==='cum'&&td.cellIndex===5){e.stopPropagation();const r=td.parentElement;IS.hs.cum=r.dataset.id;return cumTarjeta(r.dataset.id)}
+ const s=e.target.closest('#h25 [data-h5=sal]');if(s){e.stopPropagation();e.preventDefault();return cumBiz(s.closest('.h25r').dataset.id)}},true);
+
+/* 🔔 Alertas en el encabezado (también en el celular): recordatorios vencidos o de hoy + cumpleaños de hoy sin saludar */
+function alertas48(){if(!D)return{not:[],cum:[]};const h=hoy();
+ return{not:DB.list('SEGUIMIENTO').filter(n=>!sy(n.hecho)&&n.fecha_aviso&&n.fecha_aviso<=h),cum:DB.list('PERSONAS').filter(p=>p.fecha_nacimiento&&si(p.saludar_cumple)&&prox(p.fecha_nacimiento)<=h&&+p.ultimo_saludo_anio!==+h.slice(0,4)&&prox(p.fecha_nacimiento)>=addD(h,-1))}}
+function bell48(){let b=$('#bBell');if(!b){b=document.createElement('button');b.id='bBell';b.className='ib b48';$('#bCfg').before(b)}
+ const A=alertas48(),n=A.not.length+A.cum.length;
+ b.classList.toggle('hide',!n||!D);b.innerHTML=`🔔<span>${n}</span>`;b.title=[A.not.length&&`${A.not.length} recordatorio(s) vencido(s) o de hoy`,A.cum.length&&`${A.cum.length} cumpleaños de hoy sin saludar`].filter(Boolean).join(' · ')}
+$('header').addEventListener('click',async e=>{if(!e.target.closest('#bBell'))return;e.stopPropagation();const A=alertas48();
+ if(document.body.classList.contains('tb')){TB.ini=true;tbLay?.()}if($('#vInicio').classList.contains('hide'))show('vInicio');IS.tab=A.cum.length&&!A.not.length?'cum':'not';renderIni();
+ setTimeout(()=>($('#h25')||$('#hoy'))?.scrollIntoView({behavior:'smooth',block:'start'}),80)},true);
+setInterval(()=>D&&bell48(),60000);
+
+{const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D){mig48();bell48()}fitYa48();return x}}
+{const _h=renderHoy;renderHoy=function(){const x=_h.apply(this,arguments);try{if(IS.tab==='cum'&&!MOB())cumCol48()}catch(e){console.warn('c48',e)}cumPre48();return x}}
 
 const ACTS={envx:()=>{const i=$('#pB [data-p="fecha_envio"]');if(!i)return;i.value='';i.dispatchEvent(new Event('change',{bubbles:true}));upP3()},locadd:b=>locAdd(b),vadd:()=>vAdd(),ved:b=>vEd(b),ved38:b=>vEd38(b),nomadd:()=>nomAdd(),nomed:b=>nomEd(b.dataset.id),finn:b=>nomSal(b.dataset.id),envdoc:()=>envDoc(),endno:b=>endNo(b.dataset.id)};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(!b||!ACTS[b.dataset.a])return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog.fw')?.dataset.k;k&&useW(k);ACTS[b.dataset.a](b)},true);
