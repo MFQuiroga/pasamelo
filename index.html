@@ -282,6 +282,7 @@ body:not(.m25) #vInicio>p.muted{font-size:.72rem;line-height:1.2;margin:.15rem 0
 .fw .id24,.fw .ley{font-size:.72rem!important;line-height:1.2;margin:.1rem 0!important}.fw .id24 input{font-size:.72rem!important;padding:.05rem .3rem!important}.fw p.muted{font-size:.78rem;margin:.1rem 0;line-height:1.25}
 body:not(.m25) .fw .par>.fld:is([data-f=fecha_nacimiento],[data-f=licencia_vto])>input{flex:0 0 7.3rem!important;width:7.3rem!important;max-width:7.3rem;min-width:0!important}
 body:not(.m25) .fw .par>.fld[data-f=licencia_tipo]>:is(input,select){flex:0 0 7rem!important;width:7rem!important}
+.p48{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0}.p48 button{flex:0 0 118px;padding:.3rem;border:2px solid var(--borde);border-radius:8px;background:var(--papel);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;font:inherit;font-size:.8rem;color:var(--tinta)}.p48 button.on,.p48 button:hover{border-color:var(--verde)}.p48 img{width:104px;height:104px;object-fit:cover;border-radius:4px;background:var(--marfil)}.p48 i{width:104px;height:104px;display:grid;place-items:center;font-size:2rem;font-style:normal;background:var(--marfil);border-radius:4px}
 .ok48{font-size:1.05rem;line-height:1}.ok48.on{color:var(--verde)}td.c48{text-align:center}
 body.w48 #hoy{pointer-events:none;opacity:.6}#w48{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--verde);color:#fff;padding:.6rem 1.1rem;border-radius:999px;z-index:9999;font-weight:600;box-shadow:0 4px 16px #0004}body:not(.w48) #w48{display:none}
 .t48,.m48{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start}.t48p{width:100%;border-radius:8px;border:1px solid var(--borde);aspect-ratio:1;background:var(--marfil);margin-top:.5rem}.t48i{max-width:100%;max-height:220px;border-radius:6px}
@@ -365,7 +366,7 @@ body.w48 #hoy{pointer-events:none;opacity:.6}#w48{position:fixed;left:50%;bottom
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='48', SCHEMA=1,
+const APP_VERSION='49', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3525,7 +3526,9 @@ marca46=manual48;
 
 /* 6) TARJETA DE CUMPLEAÑOS GENERADA (canvas 1080×1080: rápido también en el celular) */
 const MSJ48='Un brindis por tu día, por lo que lograste y por todo lo que viene. Gracias por permitirme acompañarte en cada etapa.';
-const DIS48=[['5','5 · Dividida invertida'],['3','3 · Marco elegante'],['4','4 · Marfil luminosa']];
+const DIS48=[['5','Dividida'],['3','Marco elegante'],['4','Marfil luminosa']];
+const mini48=(sel='',img)=>`<div class="p48">${DIS48.map(([k,l])=>`<button type="button" class="${sel===k?'on':''}" data-pick="${k}" data-v="dis" data-id="${k}" title="${l}"><img data-t48="${k}" alt=""><span>${l}</span></button>`).join('')}${img===undefined?'':`<button type="button" class="${sel==='img'?'on':''}" data-pick="img" title="Tu propia imagen">${img?`<img src="${img}" alt="">`:'<i>🖼</i>'}<span>Mi imagen</span></button>`}</div>`;
+async function miniPinta48(n){for(const[k]of DIS48){try{const b=await tarjeta48(n||'Juan',k,hoy());for(const i of document.querySelectorAll(`img[data-t48="${k}"]`)){URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b)}}catch(e){console.warn('mini48',e)}}}
 const cumTipo48=()=>cfgV('cum_tipo','');
 const nom48=p=>String(p?.apodo||'').trim()||lindo(String(p?.nombre||'').trim().split(/\s+/)[0]||'')||lindo(nomPer(p));
 function fecha48(d){const[y,m,dd]=String(d).split(/[\/-]/);return`${+dd} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de ${y}`}
@@ -3576,12 +3579,12 @@ async function prev48(force){const im=$('#t48p');if(!im)return;if(cumTipo48()===
  try{const b=await tarjeta48('Juan',cfgV('cum_diseno','')||'5',hoy());if($('#t48p')===im){URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b)}}catch(e){console.warn('prev48',e)}}
 function tarj48(){vista('Tarjeta de cumpleaños',{pinta(){const t=cumTipo48()||'gen',d=cfgV('cum_diseno','')||'5',img=LS.get('pas_tarjeta'),r=(n,k,v,on,l)=>`<label class="chk"><input type="radio" name="${n}" data-c="${k}" value="${v}"${on?' checked':''}> ${l}</label>`;
   $('#vB').innerHTML=`<div class="t48"><div><fieldset><legend>¿Qué tarjeta mandás?</legend>${r('t48','cum_tipo','gen',t==='gen','🎨 Tarjeta generada (con el apodo o el nombre del cliente)')}${r('t48','cum_tipo','img',t==='img','🖼 Mi imagen')}</fieldset>
-  ${t==='gen'?`<fieldset><legend>Diseño</legend>${DIS48.map(([k,l])=>r('d48','cum_diseno',k,d===k,l)).join('')}</fieldset>
+  ${t==='gen'?`<fieldset><legend>Diseño</legend>${mini48(d)}</fieldset>
   <fieldset><legend>Textos</legend>${fx('Saludo',`<input data-c="cum_saludo" value="${esc(cfgV('cum_saludo','')||'Feliz cumpleaños')}">`)}${fx('Mensaje',`<textarea data-c="cum_msj" rows="3">${esc(cfgV('cum_msj','')||MSJ48)}</textarea>`)}${fx('Firma',`<input data-c="marca_firma" value="${esc(firma48())}">`)}
   <p class="muted">Saluda por el apodo; si no tiene, por el primer nombre (podés cambiarlo al enviar). Colores, letras y logo: ${vb('man','🎨 Manual de marca','Abrir el manual de marca')}</p></fieldset>`
   :`<fieldset><legend>Tu imagen</legend>${img?`<img src="${img}" class="t48i" alt="">`:'<p class="muted">Todavía no elegiste una imagen.</p>'}<div class="add">${vb('timg48',img?'Cambiar imagen':'Elegir imagen','Elegir la imagen (se guarda en tu Drive)')}</div></fieldset>`}</div>
-  <div><p class="muted">Vista previa</p><img id="t48p" class="t48p" alt="Tarjeta"></div></div>`;prev48(true)},
- click(a){if(a==='man')return manual48();if(a==='timg48'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const d=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(f)});LS.set('pas_tarjeta',await achica46(d,1400));this.pinta()};return i.click()}},
+  <div><p class="muted">Vista previa</p><img id="t48p" class="t48p" alt="Tarjeta"></div></div>`;prev48(true);if(t==='gen')miniPinta48()},
+ click(a,id){if(a==='dis'){(D.cfg.whatsapp??={}).cum_diseno=id;cfgDirty();return this.pinta()}if(a==='man')return manual48();if(a==='timg48'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;const d=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(f)});LS.set('pas_tarjeta',await achica46(d,1400));this.pinta()};return i.click()}},
  change(el){const k=el.dataset.c;if(!k)return;(D.cfg.whatsapp??={})[k]=el.value.trim();cfgDirty();if(el.type==='radio')return this.pinta();prev48(true)}})}
 
 /* 5) ENVÍO: imagen lista de antemano (caché), ⏳ y un solo envío por toque */
@@ -3594,11 +3597,10 @@ function cumBlob48(n){const img=cumTipo48()==='img',k=img?'img|'+(LS.get('pas_ta
 function cumPre48(){clearTimeout(PRE48);PRE48=setTimeout(async()=>{try{if(!D||!cumTipo48())return;if(cumTipo48()==='img'){if(LS.get('pas_tarjeta'))await cumBlob48('');return}
  for(const y of(HL.cum||[]).filter(x=>!x.ok).slice(0,4)){const p=DB.get('PERSONAS',y.id);if(p)await cumBlob48(nom48(p))}}catch(e){console.warn('pre48',e)}},700)}
 function wait48(on){document.body.classList.toggle('w48',on);if(on&&!$('#w48')){const e=document.createElement('div');e.id='w48';e.textContent='⏳ Preparando la tarjeta…';document.body.append(e)}}
-async function cumElegir48(){const i=await ask('¿Qué tarjeta usás para saludar?\n\nDespués lo cambiás en «🎂 Ajustes de tarjeta».',['🎨 Tarjeta generada','🖼 Mi imagen','Cancelar']);if(i==null||i===2)return false;
- const w=(D.cfg.whatsapp??={});if(i===1){w.cum_tipo='img';cfgDirty();return true}
- const j=await ask('¿Qué diseño?',[...DIS48.map(d=>d[1]),'Cancelar']);if(j==null||j===3)return false;w.cum_tipo='gen';w.cum_diseno=DIS48[j][0];cfgDirty();return true}
+async function cumElegir48(n){const r=await dlgX('¿Qué tarjeta usás para saludar?',`<p class="muted">Tocá la que quieras. Después la cambiás en «🎂 Ajustes de tarjeta».</p>${mini48('',LS.get('pas_tarjeta')||'')}`,{no:'Cancelar',init:()=>{$('#xF').lastChild.remove();miniPinta48(n)}});
+ if(r?.b!=='pick')return false;const w=(D.cfg.whatsapp??={});if(r.id==='img')w.cum_tipo='img';else{w.cum_tipo='gen';w.cum_diseno=r.id}cfgDirty();return true}
 async function cumSend48(id,mob){if(CB48)return;CB48=1;try{const p=DB.get('PERSONAS',id);if(!p)return;const t=waTel(p.telefono);if(!t)return toast('Esta persona no tiene un teléfono válido. Completalo en su ficha.');
- if(!cumTipo48()&&!await cumElegir48())return;
+ if(!cumTipo48()&&!await cumElegir48(nom48(p)))return;
  if(cumTipo48()==='img'&&!LS.get('pas_tarjeta')){await img46Sync();if(!LS.get('pas_tarjeta')){if(await ask('Todavía no elegiste tu imagen de cumpleaños.',['🎂 Ajustes de tarjeta','Cerrar'])===0)tarj48();return}}
  let n=nom48(p);if(cumTipo48()==='gen'){cumBlob48(n);const r=await dlgX('Tarjeta para '+nomPer(p),fx('Saludar a',`<input data-v="n" value="${esc(n)}" title="Apodo o nombre que va en la tarjeta">`),{ok:'✈ Enviar',no:'Cancelar'});if(!r)return;n=r.v.n||n}
  const t0=Date.now();wait48(true);let b;try{b=await cumBlob48(n)}catch(e){return toast('No pude armar la tarjeta: '+(e.message||e))}finally{wait48(false)}
@@ -3632,7 +3634,7 @@ function bell48(){let b=$('#bBell');if(!b){b=document.createElement('button');b.
  const A=alertas48(),n=A.not.length+A.cum.length;
  b.classList.toggle('hide',!n||!D);b.innerHTML=`🔔<span>${n}</span>`;b.title=[A.not.length&&`${A.not.length} recordatorio(s) vencido(s) o de hoy`,A.cum.length&&`${A.cum.length} cumpleaños de hoy sin saludar`].filter(Boolean).join(' · ')}
 $('header').addEventListener('click',async e=>{if(!e.target.closest('#bBell'))return;e.stopPropagation();const A=alertas48();
- if(document.body.classList.contains('tb')){TB.ini=true;tbLay?.()}if($('#vInicio').classList.contains('hide'))show('vInicio');IS.tab=A.cum.length&&!A.not.length?'cum':'not';renderIni();
+ if(document.body.classList.contains('tb')){TB.ini=true;tbLay?.()}if($('#vInicio').classList.contains('hide'))show('vInicio');$('#iLimp').click();IS.tab=A.cum.length&&!A.not.length?'cum':'not';renderIni();
  setTimeout(()=>($('#h25')||$('#hoy'))?.scrollIntoView({behavior:'smooth',block:'start'}),80)},true);
 setInterval(()=>D&&bell48(),60000);
 
