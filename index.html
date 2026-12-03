@@ -353,7 +353,7 @@ dialog.d46{width:min(820px,96vw);max-width:96vw;padding:.6rem;border:1px solid v
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='46', SCHEMA=1,
+const APP_VERSION='47', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1722,8 +1722,10 @@ async function cotAPoliza(i){const a=G.x.alts[i],r=G.r;if(!a?.id_compania)return
  let st=catObj(r.id_objeto)==='rodado'?String(DB.get('RODADOS',r.id_objeto)?.denominacion||'').toUpperCase():'';if(!st&&a.id_cobertura)st=String(DB.get('COBERTURAS',a.id_cobertura)?.tipo||'').toUpperCase();if(st==='TRAILER')st='TRAILLER';
  st=DB.list('LISTAS').find(l=>l.lista==='seguro_tipo'&&norm(l.valor)===norm(st))?.valor||'';
  const pre={id_tomador:r.id_persona,id_objeto:r.id_objeto,id_compania:a.id_compania,id_cobertura:a.id_cobertura||'',refacturacion:refa,forma_pago:r.forma_pago||'Débito automático',seguro_tipo:st,inicio:ini,fin:addM(ini,12),tipo_emision:'Nueva',estado_manual:'activa',comentarios:`Desde la cotización ${G.id} (${ciaN(a.id_compania)})`};
- nuevaDe(pre,{e0:{e_sa:a.sa||'',e_cuota_monto:a.cuota||'',e_gnc_sa:'',e_vto_cuota:ini}});
- await ask('La póliza quedó como borrador (todavía NO está guardada). Revisá los datos y tocá Listo para crearla con su endoso 0.',['Aceptar'])}
+ /* v47: se minimiza la cotización y se arma el tablero: persona y objeto de la cotización + la póliza nueva */
+ if(DESK()&&W.cot?.el.open){W.cot.el.classList.add('min');cot44Ui();await abrirK('per',r.id_persona);await abrirK('obj',r.id_objeto)}
+ if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');await abrirP(null,pre,{antM:true,finM:true,modo:modoDe(pre),e0:{e_sa:a.sa||'',e_cuota_monto:a.cuota||'',e_gnc_sa:'',e_vto_cuota:ini}});tbLay();useW('pol');
+ await ask('La póliza quedó como borrador (todavía NO está guardada). Completá los datos de la persona y del objeto, revisá la póliza y tocá ✓ para crearla con su endoso 0.',['Aceptar'])}
 /* CotPreparar + reporte: comparativa A4 lista para imprimir o guardar como PDF */
 const CROD='#Cobertura incluida;Responsabilidad civil|RC|RC daños;Incendio total|Incendio total;Incendio parcial|Incendio parcial;Robo total|Robo total;Robo parcial|Robo parcial;Destrucción total|Daño total|Destrucción total;Destrucción parcial|Daño parcial|Destrucción parcial;#Adicionales;Países limítrofes|@LIM;Sistema CLEAS|@CLEAS;Grúa y asistencia|Grúa|Grúa y asistencia;DP al amparo de RT|DP al amparo de RT;Cristales laterales|Cristales laterales;Parabrisas y lunetas|Parabrisas y lunetas;Cerraduras|Cerraduras;Ruedas y cubiertas|Cubiertas|Ruedas y cubiertas;Granizo|Granizo;Hechos climáticos|Hechos climáticos;Otros|@OTROS';
 function cotComparativa(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.mostrar)).sort((a,b)=>(+a.cuota||9e15)-(+b.cuota||9e15)).slice(0,4);if(!A.length)return toast('Tildá al menos una alternativa en la columna Ver.');
