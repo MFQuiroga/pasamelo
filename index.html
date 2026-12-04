@@ -423,6 +423,7 @@ dialog.fw label.fld>span[data-ay="1"],dialog.fw label.chk[data-ay="1"]{cursor:he
 body.tb dialog.fw[open]:not(:modal){animation:fwIn59 .35s ease-out;transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
 dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 #dTour .tBub{transition:left .35s ease,top .35s ease}#dTour .tHole{transition:all .35s ease}
+.fw .fld[data-f=edad] #fEdad{flex:0 0 8rem!important;width:8rem!important;min-width:8rem!important}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -500,7 +501,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='59', SCHEMA=1,
+const APP_VERSION='60', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3860,7 +3861,7 @@ const T52={
   const rows=I.map((r,i)=>img?`<div class="r${r[2]?'':' no'}" style="animation-delay:${i*.15}s"><span style="color:${r[2]?'#2e6b52':'#b9bfb9'}">${r[2]?'✓':'☐'}</span><b>${r[0]}</b><i>${r[2]?r[1]:''}</i></div>`:`<div class="r" style="animation-delay:${i*.6}s"><span class="sw${r[2]?' on':''}"></span><b class="${r[2]?'':'no'}">${r[0]}</b><i>${r[1]}</i></div>`).join('');
   return`<html><head><style>${css}</style></head><body><div class="pg"><h1>${esc(c)} · Todo riesgo con franquicia</h1><div style="color:#777">Auto · Particular</div><h2>${img?'COBERTURA':'QUÉ CUBRE'}</h2>${rows}${img?'<div class="ft">Tu nombre · Productor Asesor de Seguros · Mat. 00000</div>':''}</div></body></html>`},
  desmarcar(){document.getElementById('iLimp')?.click()},
- async raton(el,tok,v){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el||!TR)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);if(!TR||TR.tok!==tok){P.style.display='none';return}P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}
+ async raton(el,tok,v,fk){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el||!TR)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);if(!TR||TR.tok!==tok){P.style.display='none';return}P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}if(fk)return;
   if(v!==undefined){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));await T52.sl(650);return}
  const d2=tourDlg(),bg=!el.closest('dialog:modal');let g=null;if(bg&&d2.open){g=document.createElement('div');g.id='dTourG';g.className=d2.className;g.innerHTML=d2.innerHTML;g.querySelector('.tPtr')?.classList.remove('clk');document.body.append(g);d2.close()}el.click();if(!g&&d2.open){await T52.sl(40);if([...document.querySelectorAll('dialog[open]')].some(x=>x!==d2&&x.matches(':modal'))&&d2.open){d2.close();d2.showModal();d2.querySelector('[data-t=sig]').focus()}}await T52.sl(650);if(TR&&!d2.open){d2.showModal();d2.querySelector('[data-t=sig]').focus()}g?.remove()},
  optV(sel,re){const e=document.querySelector(sel);if(!e)return null;const o=[...e.options].filter(o=>o.value);return{el:e,v:(o.find(x=>re.test(x.textContent))||o[0])?.value??''}}
@@ -3871,11 +3872,11 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  const botonera=k=>({f:1,ayu:1,e:()=>T52.W(k)?.querySelector('.top'),h:'Los botones',x:BOT});
  const guardar=(k,id)=>({f:1,e:bt(k,'#'+id),h:'Guardar',x:`Cuando terminás, tocá ${ic('✓')}. Si falta algo, la app te avisa antes de guardar.`});
  const ayuda=k=>({e:bt(k,'[data-ayu]'),mk:bt(k,'[data-ayu]'),mt:'ayuda',h:'¿Te olvidaste algo?',x:`Tocá ${ic('?')} en el formulario y te muestro esta explicación de nuevo.`});
- const nuevo=(n,t,x)=>({pin:1,e:qs('#iNuevo','#iNm'),h:'+ Nuevo › '+t,x,acts:[q('#iNuevo'),q(`#iNm [data-n=${n}]`)]});
+ const nuevo=(n,t,x)=>({pin:1,e:qs('#iNuevo','#iNm'),h:'+ Nuevo › '+t,x,acts:[q('#iNuevo'),q(`#iNm [data-n=${n}]`)],reset:()=>T52.menu(0)});
  const listo=(k,x)=>({e:()=>T52.W(k),mk:tit(k),mt:'el título dice qué formulario es',h:'Se abrió el formulario',x,w:500});
  const forma2=(k,padre,idf,nom,x)=>[{card:'Otra forma: desde el tablero de formularios'},
-  {pin:1,e:()=>[T52.W(padre),document.querySelector(`#tbB .tbt[data-tp=${k}]`)].filter(Boolean),h:'Cargar '+nom+(nom==='póliza'?' nueva':' nuevo'),x,pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId(padre,idf)()}},
-  {pin:1,e:q('#tbB .tbp'),mk:q(`#tbB .tbp .nv`),mt:'tocá acá',h:'+ Agregar '+nom,x:`Se despliega la lista de sus ${nom}s. Abajo de todo, «+ Agregar ${nom}» crea uno nuevo ya relacionado.`,acts:[q(`#tbB .tbt[data-tp=${k}]`)]}];
+  {pin:1,e:()=>[T52.W(padre),document.querySelector(`#tbB .tbt[data-tp=${k}]`)].filter(Boolean),h:'Cargar '+nom+(nom==='póliza'?' nueva':' nuevo'),x,acts:[q(`#tbB .tbt[data-tp=${k}]`)],pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId(padre,idf)()}},
+  {pin:1,e:q('#tbB .tbp'),h:'+ Agregar '+nom,x:`Se despliega la lista de sus ${nom}s. Abajo de todo, «+ Agregar ${nom}» crea uno nuevo ya relacionado.`,acts:[q('#tbB .tbp .nv')],noReal:k!=='obj'}];
  const dv=()=>document.getElementById('dV')?.open?document.getElementById('dV'):null,her=async()=>{if(!dv())herAbrir();await T52.sl(450)},sec=t=>()=>[...(dv()?.querySelectorAll('.h52 section')||[])].find(s=>s.querySelector('h2')?.textContent.includes(t));
  const perId=()=>document.querySelector('#i_per .il [data-id]')?.dataset.id||DB.list('PERSONAS')[0]?.id_persona,polId=()=>IS.m.get('pol')||DB.list('POLIZAS')[0]?.id_poliza;
  return{
@@ -3899,7 +3900,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:q('#iCpD'),h:'Copiar datos',x:()=>{const P=DB.list('POLIZAS').find(p=>p.id_tomador&&p.id_objeto&&vigPol?.(p)!==false)||DB.list('POLIZAS')[0],f=P?`${P.nro_poliza} (${ciaN(P.id_compania)}) / ${objName(DB.get('OBJETOS',P.id_objeto))} / ${perName(DB.get('PERSONAS',P.id_tomador)).replace(',','')}`:'PRUEBA-7 (Sol Seguros) / PR100UE Fiat / Gómez Ana';return'Copia <b>todo lo que marcaste</b> en una sola frase, siempre en este orden: reclamo / siniestro / póliza / objeto / cliente.'+ej(esc(f))+'Sirve, por ejemplo, como asunto de un correo sobre un tema puntual.'}}]},
  lis:{t:'Las listas',s:[
   {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
-  {e:fila('per'),mk:fila('per'),mt:'tocá acá',h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')],undo:()=>T52.desmarcar()},
+  {e:fila('per'),h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')],undo:()=>T52.desmarcar()},
   {e:fila('per'),mk:fila('per'),mt:'se copió este nombre',h:'Y además se copia',x:'Al marcarla se copia <b>solo ese dato</b> (acá, el nombre del cliente), para buscarlo en otro lado o pegarlo en un chat o un correo.<br>Probalo: hacé clic en el cuadro y apretá <kbd>Ctrl</kbd>+<kbd>V</kbd>.<input class="tPeg" placeholder="Pegá acá (Ctrl+V)">'},
   {e:q('#i_obj'),mk:q('#i_obj h3'),mt:'los objetos de esta persona',h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona. Por ejemplo, en Objetos asegurables quedan solo sus objetos.'},
   {e:qs('#i_obj','#i_pol'),h:'Tocá un objeto',x:'Si tocás uno de sus objetos, Pólizas muestra solo las de ese objeto. Mirá:',acts:[fila('obj')],undo:async tok=>T52.raton(fila('obj')(),tok),mkD:1,mk:q('#i_pol h3'),mt:'las pólizas de ese objeto'},
@@ -3928,7 +3929,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {f:1,e:leg('per','Datos personales'),h:'Datos personales',x:'Lo que tiene <b>*</b> es obligatorio. La edad se calcula sola cuando ponés la fecha de nacimiento. Mirá:',demo:async tok=>{await T52.tipo(T52.inp('per','apellido'),'Pérez',tok);await T52.tipo(T52.inp('per','nombre'),'Juana',tok);await T52.tipo(T52.inp('per','dni'),'30123456',tok);await T52.fecha(T52.inp('per','fecha_nacimiento'),'15/03/1960',tok)}},
   {f:1,e:leg('per','Contacto'),h:'Contacto',x:lista([['💬','Le escribe por WhatsApp.'],['📨','«Enviar docum. a»: si los papeles van a otra persona.'],['🗣','«Tutear»: los mensajes le hablan de vos.'],['🎂','«Saludar en el cumpleaños»: entra en la lista de cumpleaños.']])},
   {f:1,e:leg('per','Domicilio'),h:'Domicilio',x:'Al elegir la localidad, el código postal se completa solo (y al revés). Si la localidad no está, ➕ la agrega.'},
-  {f:1,e:leg('per','Vínculos'),h:'Vínculos',x:'Para relacionarla con otra persona tocá ➕, elegí a la persona (si no existe, la app la crea) y escribí qué es de ella. Por ejemplo, en la ficha de Juana:'+ej('<div>👤 <b>Carlos Pérez</b> · Hermano</div><small>En la ficha de Carlos aparece sola: Juana · Hermana.</small><div>👤 <b>Marta López</b> · Referido</div><small>Juana te recomendó a Marta. En la ficha de Marta, Juana figura como su referente.</small>')},
+  {f:1,e:leg('per','Vínculos'),h:'Vínculos',x:'Para relacionarla con otra persona tocá ➕, elegí a la persona (si no existe, la app la crea) y escribí qué es de ella. Por ejemplo, en la ficha de Juana:'+ej('<div>👤 <b>Rosa Pérez</b> · Madre · Referente</div><small>Su mamá te la recomendó. En la ficha de Rosa aparece sola: Juana · Hija · Referida.</small><div>👤 <b>Carlos Pérez</b> · Hermano</div><small>En la ficha de Carlos aparece sola: Juana · Hermana.</small><div>👤 <b>Marta López</b> · Referido</div><small>Juana te recomendó a Marta. En la ficha de Marta, Juana figura como su referente.</small>')},
   guardar('per','fSv'),ayuda('per')]},
  obj:{t:'Cargar un objeto asegurable',k:'obj',s:[
   {h:'¿Qué es?',x:'Un objeto asegurable es lo que se asegura: un auto, una moto, una casa, un comercio… Siempre es de alguien: <b>primero elegís a la persona</b> y el objeto queda a su nombre.'},
@@ -3939,13 +3940,12 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {pin:1,e:q('#dAsk[open]'),h:'¿Qué es?',x:'Ahora elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',skip:dX('dAsk'),acts:[dlgB('dAsk','Rodado')]},
   listo('obj','Listo: se abrió el formulario del objeto, ya a nombre de la persona.'),
   botonera('obj'),
-  {f:1,e:leg('obj','Datos generales'),h:'Datos generales',x:'El <b>nombre de referencia</b> es un apodo opcional para reconocerlo rápido en las listas, por ejemplo «Auto de Juana» o «Casa de Carlos Paz».'},
   {f:1,e:leg('obj','Personas asociadas'),h:'Personas asociadas',x:'El <b>titular registral</b> es el dueño que figura en los papeles (puede ser otra persona). Los conductores habituales se agregan con ➕.'},
   {f:1,e:leg('obj','Datos del'),h:'Datos del objeto',x:'Cambian según el tipo. Si un auto usa GNC, marcalo: la app te avisa en la póliza si falta. Mirá:',demo:async tok=>T52.tipo(T52.inp('obj','patente'),'AB123CD',tok)},
   guardar('obj','fSv'),
   ...forma2('obj','per',perId,'objeto','Para cargar un objeto nuevo desde el tablero, abrí la ficha de la persona tomadora (su dueña). A un costado está la pestaña «Objetos».'),
-  {pin:1,e:q('#dAsk[open]'),h:'Y sigue igual',x:'Al tocar «+ Agregar objeto» te hace las mismas preguntas y se abre el formulario al lado de la persona.',acts:[q('#tbB .tbp .nv')],skip:()=>false},
-  {e:()=>T52.W('obj'),h:'Listo',x:'El objeto queda al lado de su dueña.',acts:[dlgB('dAsk','Sí, usarlos'),dlgB('dAsk','Rodado')],post:()=>T52.esp('obj')},
+  {pin:1,e:q('#dAsk[open]'),h:'Y lo demás es igual',x:'Te hace las mismas preguntas y el objeto se abre al lado de la persona. Mirá:',acts:[dlgB('dAsk','Sí, usarlos'),dlgB('dAsk','Rodado')]},
+  {e:()=>T52.W('obj'),h:'Listo',x:'El objeto queda al lado de su dueña.',pre:()=>T52.esp('obj')},
   ayuda('obj')]},
  pol:{t:'Cargar una póliza',k:'pol',s:[
   {h:'¿Qué es?',x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Misma lógica: primero marcás lo que ya existe.'},
@@ -3953,12 +3953,12 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables. Mirá:',acts:[fila('per'),fila('obj')]},
   nuevo('pol','Póliza','Después tocá «+ Nuevo» y elegí «Póliza»: el tomador y el objeto ya vienen cargados.'),
   {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
-  {pin:1,e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».<br>Si todavía no cargaste vendedores la lista está vacía: <b>escribí el nombre</b> y se agrega solo a tu lista.<br>«Aceptar y dejarlo por defecto» lo propone en las próximas pólizas, así no lo elegís cada vez.',skip:dX('dX')},
-  {...listo('pol','Tocamos «Sin vendedor» y se abrió el formulario de la póliza.'),acts:[dlgB('dX','Sin vendedor')]},
+  {pin:1,e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».<br>Si todavía no cargaste vendedores la lista está vacía: <b>escribí el nombre</b> y se agrega solo a tu lista.<br>«Aceptar y dejarlo por defecto» lo propone en las próximas pólizas, así no lo elegís cada vez.',skip:dX('dX'),acts:[dlgB('dX','Sin vendedor')]},
+  {...listo('pol','Tocamos «Sin vendedor» y se abrió el formulario de la póliza.')},
   botonera('pol'),
   {f:1,opt:1,e:()=>T52.btT('pol','Renovar')()?.parentElement?.parentElement,h:'Estado',x:'Arriba de todo, el estado (Vigente, Vencida, Anulada…), los avisos y los botones para anular, renovar o pasar de compañía.'},
   {f:1,e:leg('pol','Vigencia'),h:'Vigencia y pago',x:'Elegí la <b>duración</b> (anual, semestral…) y escribí el <b>inicio</b> como día/mes/año o tocá el 📅: el fin se calcula solo. Con la forma de pago y la refacturación la app te avisa cuándo refactura y si hay que mandar cupones. Mirá:',demo:async tok=>T52.fecha(T52.inp('pol','inicio'),'01/12/2026',tok)},
-  {f:1,e:leg('pol','Tomador'),h:'Tomador y objeto',x:lista([['➕','Lo crea, si no existe.'],['👁','Abre su formulario.']])},
+  {f:1,e:leg('pol','Tomador'),h:'Tomador y objeto',x:lista([['📋','Copia el nombre, para pegarlo en otro lado.'],['➕','Lo crea, si no existe.'],['👁','Abre su formulario.']])},
   {f:1,e:leg('pol','Endoso'),h:'Endosos',x:'El endoso 0 es la póliza original, con su suma asegurada y su cuota. Con ➕ agregás los cambios y las refacturaciones.'},
   {f:1,e:leg('pol','Envío'),h:'Envío',x:'Cuando le mandás la póliza al cliente tocá ✈: así sale de «Sin enviar». Los botones de abajo arman el WhatsApp.'},
   guardar('pol','pSv'),
@@ -4079,26 +4079,29 @@ async function tourIni(ks,o={}){if(!o.form){try{await cerrarTodo()}catch{}T52.ce
  TR={L,ks,i:0,tok:0,dir:1,form:!!o.form,demo};
  if(o.desde){const b=L.findIndex(x=>x.k===o.desde.k),i=b+(o.desde.j||0);if(b>=0&&L[i]?.k===o.desde.k)return tourReplay(L[i].card?Math.min(i+1,L.length-1):i)}tourIr(0)}
 function tourForm(k){const T=Object.entries(TOUR).find(([,v])=>v.k===k);if(T)return tourIni([T[0]],{form:1});tourIni([],{form:1,tema:'Ayuda del formulario',extra:TFORM[k]||[]})}
-async function tourActs(st,tok){for(const a of st.acts||[]){if(!TR||TR.tok!==tok)return;let el=null;try{el=a()}catch{}if(el?.el)await T52.raton(el.el,tok,el.v);else if(el)await T52.raton(el,tok);if(TR?.tok===tok&&TR.L[TR.i]===st)tourPos(st)}if(st.post)try{await st.post()}catch{}}
-async function tourReplay(i){const d=tourDlg();if(d.open)d.close();T52.cerrar();T52.desmarcar();const k=TR.L[i].k;let s0=i;while(s0>0&&TR.L[s0-1].k===k)s0--;
- TR.fast=true;const tok=++TR.tok;for(let j=s0;j<i;j++){const st=TR.L[j];if(st.card)continue;try{await st.pre?.()}catch{}await tourActs(st,tok);try{await st.fin?.()}catch{}}TR.fast=false;TR.i=i;TR.dir=1;tourIr(i,true)}
-async function tourIr(i,ya){const d=tourDlg();if(!TR)return;if(TR.lp){TR.lpX=true;TR.fast=true;try{await TR.lp}catch{}if(!TR)return;TR.fast=false;TR.lpX=false;TR.lp=null}if(i!==TR.i)try{await TR.L[TR.i]?.fin?.()}catch{}if(TR.actsP){TR.fast=true;try{await TR.actsP}catch{}TR.actsP=null;TR.fast=false;if(!TR)return}if(!ya&&i<TR.i&&i>=0){const tgt=TR.L[i].card?i-1:i;if(tgt<0)return;return tourReplay(tgt)}
+async function tourActs(st,tok,all,ol){const A=st.acts||[],fin=st.undo?A.length:all&&st.noReal?A.length-1:A.length;for(let n=ol?A.length-1:0;n<fin;n++){if(!TR||TR.tok!==tok)return;let el=null;try{el=A[n]()}catch{}const fk=!all&&!st.undo&&n===A.length-1,x=el?.el||el;if(x)await T52.raton(x,tok,el?.el?el.v:undefined,fk);if(all)await new Promise(r=>setTimeout(r,250));if(TR?.tok===tok&&TR.L[TR.i]===st)tourPos(st)}
+ if(TR&&!all&&!st.undo&&A.length&&!st.noReal)TR.pend=st;if(st.post&&(all||st.undo||!A.length))try{await st.post()}catch{}}
+async function tourPend(){const s0=TR?.pend;if(!s0)return;TR.pend=null;let el=null;try{el=s0.acts.at(-1)()}catch{}const x=el?.el||el;if(!x)return;const d=tourDlg();if(d.open){const g=document.createElement('div');g.id='dTourG';g.className=d.className;g.innerHTML=d.innerHTML;g.querySelector('.tPtr')?.classList.remove('clk');document.body.append(g);d.close()}
+ if(el?.el){x.value=el.v;x.dispatchEvent(new Event('change',{bubbles:true}))}else x.click();await new Promise(r=>setTimeout(r,750))}
+async function tourReplay(i){const d=tourDlg();if(d.open)d.close();TR.pend=null;T52.cerrar();T52.desmarcar();await new Promise(r=>setTimeout(r,250));const k=TR.L[i].k;let s0=i;while(s0>0&&TR.L[s0-1].k===k)s0--;
+ TR.fast=true;const tok=++TR.tok;for(let j=s0;j<i;j++){const st=TR.L[j];if(st.card)continue;try{await st.pre?.()}catch{}await tourActs(st,tok,true);await new Promise(r=>setTimeout(r,st.acts?450:60));try{await st.fin?.()}catch{}}TR.fast=false;TR.i=i;TR.dir=1;tourIr(i,true,true)}
+async function tourIr(i,ya,back){const d=tourDlg();if(!TR)return;if(TR.lp){TR.lpX=true;TR.fast=true;try{await TR.lp}catch{}if(!TR)return;TR.fast=false;TR.lpX=false;TR.lp=null}if(i!==TR.i)try{await TR.L[TR.i]?.fin?.()}catch{}if(TR.actsP){TR.fast=true;try{await TR.actsP}catch{}TR.actsP=null;TR.fast=false;if(!TR)return}if(!ya&&i<TR.i&&i>=0){const tgt=TR.L[i].card?i-1:i;if(tgt<0)return;return tourReplay(tgt)}if(!ya&&i>TR.i)await tourPend();else if(TR)TR.pend=null;if(!TR)return;
  if(d.open)d.close();const prev=TR.L[TR.i];TR.dir=1;
  if(prev&&i>TR.i&&prev.ult&&!ya){if(!TR.form){TVadd(prev.k);T52.cerrar();T52.desmarcar()}}if(i>=TR.L.length)return tourFin(true);TR.i=i;const st=TR.L[i],tok=++TR.tok;
  if(!TR.form&&st.k)localStorage.setItem('pas_tour_pos',JSON.stringify({ks:TR.ks,k:st.k,j:i-TR.L.findIndex(x=>x.k===st.k)}));
  d.classList.remove('cardOn','osc','pan');d.querySelector('.tPan').innerHTML='';(m=>{m.innerHTML='';m.dataset.r=''})(d.querySelector('.tMk'));d.querySelector('.tPtr').style.display='none';
  if(st.card&&st.skipC?.())return tourIr(i+1,true);
  if(st.card){d.querySelector('.tCard').innerHTML=`<div>${st.card}</div>`;d.classList.add('cardOn');d.showModal();setTimeout(()=>{if(TR?.tok===tok)tourIr(i+1)},1700);return}
- try{await st.pre?.()}catch(e){console.warn(e)}await T52.sl(st.w||200);if(!TR||TR.tok!==tok)return;if(st.skip?.()||st.opt&&st.e&&!tourEls(st).length&&!st.acts)return tourIr(i+1);
+ try{await st.pre?.()}catch(e){console.warn(e)}await T52.sl(st.w||200);if(!TR||TR.tok!==tok)return;if(st.skip?.()||st.opt&&st.e&&!tourEls(st).length&&!st.acts){if(back){let j=i-1;while(j>=0&&TR.L[j].card)j--;if(j>=0)return tourReplay(j)}return tourIr(i+1)}
  const tot=TR.L.filter(x=>!x.card).length,n=TR.L.slice(0,i+1).filter(x=>!x.card).length;d.querySelector('small').textContent=st.tema;d.querySelector('.tBar i').style.width=Math.round(100*n/tot)+'%';
  d.querySelector('h3').textContent=st.h;d.querySelector('.tX').innerHTML=typeof st.x==='function'?st.x():st.x;const sb=d.querySelector('[data-t=salto]');sb.classList.toggle('hide',!st.salto);sb.textContent=st.salto||'';
  d.querySelector('[data-t=ant]').disabled=n<=1;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente paso →';TR.mkW=!!(st.mkD&&st.acts);d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&!TR.actsP&&d.open)tourPos(st)},700);
  if(st.acts||st.post){TR.actsP=(async()=>{await T52.sl(1100);await tourActs(st,tok)})();await TR.actsP;TR.actsP=null;if(TR)TR.mkW=false;if(TR?.tok!==tok)return;if([...document.querySelectorAll('dialog[open]')].some(x=>x!==d&&x.matches(':modal'))){d.close();d.showModal()}if(!d.open)d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&d.open)tourPos(st)},700)}
  if(st.panel){let h='';try{h=await st.panel()}catch(e){console.warn(e)}if(TR?.tok===tok&&h){const f=document.createElement('iframe');f.srcdoc=h;d.querySelector('.tPan').append(f);d.classList.add('pan');tourPos(st)}}
  if(st.demo){try{await st.demo(tok)}catch(e){console.warn(e)}if(TR?.tok===tok)tourPos(st)}
- if(TR?.tok===tok&&(st.demo&&st.loop!==false||st.undo))TR.lp=tourLoop(st,tok)}
+ if(TR?.tok===tok&&(st.demo&&st.loop!==false||st.undo||st.acts?.length))TR.lp=tourLoop(st,tok)}
 async function tourLoop(st,tok){const ok=()=>TR&&!TR.lpX&&TR.tok===tok,w=async ms=>{for(let t=0;t<ms&&ok();t+=100)await new Promise(r=>setTimeout(r,100))};
- while(ok()){await w(st.undo?2800:2200);if(!ok())break;if(st.undo){try{await st.undo(tok)}catch{}await w(1600);if(!TR||TR.tok!==tok)break;try{await tourActs(st,tok)}catch{}}if(st.demo&&ok())try{await st.demo(tok)}catch{}if(TR?.tok===tok)tourPos(st)}}
+ while(ok()){await w(st.undo?2800:st.acts?.length?1000:2200);if(!ok())break;if(st.undo){try{await st.undo(tok)}catch{}await w(1600);if(!TR||TR.tok!==tok)break;try{await tourActs(st,tok)}catch{}}else if(st.acts?.length){if(st.reset){try{await st.reset()}catch{}await w(600);if(!ok())break;try{await tourActs(st,tok)}catch{}}else try{await tourActs(st,tok,false,true)}catch{}}if(st.demo&&ok())try{await st.demo(tok)}catch{}if(TR?.tok===tok)tourPos(st)}}
 function tourEls(st){let e=null;try{e=st.e?.()}catch{}return(Array.isArray(e)?e:[e]).filter(x=>x&&x.getClientRects?.().length)}
 function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st),M=d.querySelector('.tMk'),clrM=()=>{M.innerHTML='';M.dataset.r=''};
  if(d.classList.contains('pan')){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
@@ -4111,11 +4114,11 @@ function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySel
  const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+16,left=Math.min(vw-bw-8,Math.max(8,R.left));if(top+bh>vh-8)top=R.top-bh-16;
  if(top<8){top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));left=R.right+16+bw<vw?R.right+16:R.left-bw-16>8?R.left-bw-16:Math.max(8,(vw-bw)/2)}
  if(mk&&top<R.top)top=Math.max(8,top-30);{const C=[[vw-bw-16,vh-bh-16],[16,vh-bh-16]],lib=([l,t])=>!(l<R.right+20&&l+bw>R.left-20&&t<R.bottom+20&&t+bh>R.top-20);[left,top]=TR&&TR.bubI===TR.i&&TR.bubP&&lib(TR.bubP)?TR.bubP:C.find(lib)||C[0]}if(TR){TR.bubI=TR.i;TR.bubP=[left,top]}Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
-async function tourFin(fin){const d=tourDlg();if(d.open)d.close();if(TR){TR.lpX=true;try{await TR.L[TR.i]?.fin?.()}catch{}if(TR?.cum0&&cumTipo48()!==TR.cum0){(D.cfg.whatsapp??={}).cum_tipo=TR.cum0;cfgDirty()}}const f=TR?.form,demo=TR?.demo;if(fin&&!f)localStorage.removeItem('pas_tour_pos');TR=null;if(!f){T52.cerrar();T52.desmarcar()}
+async function tourFin(fin){const d=tourDlg();if(d.open)d.close();document.getElementById('dTourG')?.remove();if(TR)TR.pend=null;if(TR){TR.lpX=true;try{await TR.L[TR.i]?.fin?.()}catch{}if(TR?.cum0&&cumTipo48()!==TR.cum0){(D.cfg.whatsapp??={}).cum_tipo=TR.cum0;cfgDirty()}}const f=TR?.form,demo=TR?.demo;if(fin&&!f)localStorage.removeItem('pas_tour_pos');TR=null;if(!f){T52.cerrar();T52.desmarcar()}
  if(demo){try{await pruebaBorrar()}catch{}}if(!f)toast(fin?'¡Terminaste! Podés volver a verlo desde ⚙️ Ajustes':'Lo dejaste acá: la próxima vez podés seguir desde este paso')}
 function tourSalto(){const k=TR.L[TR.i].k;let j=TR.i;while(j<TR.L.length&&TR.L[j].k===k)j++;T52.cerrar();T52.desmarcar();tourIr(j,true)}
 function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tMk"></div><div class="tCard"></div><div class="tBub"><small></small><div class="tBar"><i></i></div><h3></h3><div class="tX"></div><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente paso →</button></div><button class="btn sec hide tSalto" data-t="salto"></button><p class="tKb">Enter: siguiente · Borrar: anterior · Esc: salir</p></div><div class="tPtr"></div><div class="tPan"></div>';document.body.append(d);
- d.addEventListener('cancel',e=>{e.preventDefault();tourFin()});d.onclick=e=>{const t=e.target.dataset?.t;if(t==='sal')tourFin();else if(t==='ant')tourIr(TR.i-1);else if(t==='sig')tourIr(TR.i+1);else if(t==='salto')tourSalto()};
+ d.addEventListener('cancel',e=>{e.preventDefault();tourFin()});{const sm=d.showModal.bind(d);d.showModal=()=>{sm();document.getElementById('dTourG')?.remove()}}d.onclick=e=>{const t=e.target.dataset?.t;if(t==='sal')tourFin();else if(t==='ant')tourIr(TR.i-1);else if(t==='sig')tourIr(TR.i+1);else if(t==='salto')tourSalto()};
  document.addEventListener('keydown',e=>{if(!TR||!d.open)return;if(e.target.matches?.('input,textarea')&&e.key!=='Enter')return;if(['Enter','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i+1)}else if(['Backspace','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i-1)}},true);
  addEventListener('resize',()=>{if(d.open&&TR&&!TR.L[TR.i]?.card)tourPos(TR.L[TR.i])});return d}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ayu]');if(!b||TR)return;e.stopPropagation();const k=b.closest('dialog')?.dataset.k;if(k)tourForm(k)},true);
