@@ -289,6 +289,98 @@ body.w48 #hoy{pointer-events:none;opacity:.6}#w48{position:fixed;left:50%;bottom
 .m48c{display:flex;align-items:center;gap:.4rem;margin:.2rem 0}.m48c input[type=color]{width:2.2rem;height:1.9rem;padding:0;border:1px solid var(--borde)}.m48h{width:6.2rem!important;font-family:monospace}.m48l{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}.m48l img{max-height:56px;max-width:160px}
 .b48{position:relative;background:#fff;border:1px solid #e3a59c!important;color:#b5473a}.b48 span{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:999px;font:700 .68rem/1 system-ui;padding:.15rem .32rem;min-width:1.1rem}
 @media(max-width:899px){.t48,.m48{grid-template-columns:1fr}}
+/* v50: fechas dd/mm/aaaa */
+input[data-fd]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232e6b52' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right .4rem center/15px;padding-right:1.6rem!important;font-variant-numeric:tabular-nums}
+input[data-fd]:not([readonly]){cursor:text}input.fdx{border-color:#b5473a!important;background-color:#fbeeec}
+input.calH{position:fixed;opacity:0;pointer-events:none;z-index:-1;margin:0;padding:0;border:0}
+/* v50: Modo simple */
+html.simple{font-size:17px}body.simple{font-size:16px}
+body.simple:not(.m25) #iEst::after{content:" Estadísticas"}body.simple:not(.m25) #iCom::after{content:" Comisiones"}body.simple:not(.m25) #iCot::after{content:" Comparar"}body.simple:not(.m25) #bCfg::after{content:" Ajustes"}body.simple:not(.m25) #bIni::after{content:" Inicio"}
+body.simple :is(#iEst,#iCom,#iCot,#bCfg,#bIni){width:auto!important;padding:0 .6rem!important;font-size:.85rem;font-weight:600;white-space:nowrap}
+body.simple .acts [id$="Sv"]::after{content:" Guardar"}body.simple .acts [id$="Desc"]::after{content:" Deshacer"}body.simple .acts [id$="Del"]::after{content:" Borrar"}
+body.simple .acts [id$="Desc"]{margin-left:1.2rem}body.simple .acts [id$="Del"]{margin-left:.6rem}body.simple .acts button{white-space:nowrap;font-size:.85rem}
+body.simple .fw:not(.intento) :is(#fLey,#pLey,#gLey){display:none!important}
+body.simple #bSync{font-size:.85rem;white-space:nowrap}
+html.simple .fw .fld>span,html.simple .fw label>span{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+html.simple .fw .par>.fld[data-f=nro_poliza]>input,html.simple .fw .par>.fld:is([data-f=dni],[data-f=cuit],[data-f=refacturacion],[data-f=enviar_refacturaciones],[data-f=informar_refacturaciones])>:is(input,select){min-width:7.5rem!important}
+html.simple .fw .par>.fld[data-f=edad]>input{flex:0 0 3.4rem!important}
+/* v50: recorrido */
+#dTour{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}#dTour::backdrop{background:transparent}#dTour.osc{background:rgba(20,30,25,.55)}
+#dTour .tHole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(20,30,25,.55),0 0 0 3px var(--dorado);pointer-events:none;transition:all .2s}
+#dTour .tBub button{white-space:nowrap}#dTour .tBub{position:fixed;width:min(410px,94vw);background:var(--papel,#fffdf8);border:2px solid var(--dorado);border-radius:12px;padding:1rem 1.1rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:16px}
+#dTour .tBub small{color:var(--gris,#777);font-size:13px}#dTour .tBub h3{margin:.2rem 0 .4rem;color:var(--verde,#1f4d3a);font-family:Georgia,serif;font-size:19px}#dTour .tBub p{margin:0 0 .8rem;line-height:1.45}
+.tmB{display:flex;gap:.5rem;align-items:center}.tmB .sp{flex:1}#dTourM{max-width:440px;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1.2rem 1.3rem;font-size:16px}#dTourM h2{margin:0 0 .3rem;font-family:Georgia,serif;color:var(--verde,#1f4d3a)}
+#dTourM .tmL{display:grid;gap:.45rem;margin:.8rem 0 1rem}#dTourM .chk{display:flex;gap:.5rem;align-items:center;font-size:16px}#dTourM input{width:1.1rem;height:1.1rem}
+
+html.simple :is(.fld){font-size:max(.84rem,14px)!important}
+html.simple :is(.col small){font-size:max(.84rem,14px)!important}
+html.simple :is(.col em){font-size:max(.84rem,14px)!important}
+html.simple :is(#wTask button){font-size:max(.84rem,14px)!important}
+html.simple :is(.ihint){font-size:max(.84rem,14px)!important}
+html.simple :is(.ith){font-size:max(.84rem,14px)!important}
+html.simple :is(.col em){font-size:max(.84rem,14px)!important}
+html.simple :is(.col small){font-size:max(.84rem,14px)!important}
+html.simple :is(.tbt b){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .sub){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .fld,body.tb dialog.fw .fld){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .chk,body.tb dialog.fw .chk){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .fld,body.tb dialog.fw .fld){font-size:max(.84rem,14px)!important}
+.fw .par>.fld>input[data-fd]{flex:1 0 7.9rem!important}
+html.simple :is(#pEnvA){font-size:max(.84rem,14px)!important}
+html.simple :is(.tbe){font-size:max(.84rem,14px)!important}
+html.simple :is(.tbn){font-size:max(.84rem,14px)!important}
+html.simple :is(.tbnh .lnk){font-size:max(.84rem,14px)!important}
+html.simple :is(.tbni .ib.mini){font-size:max(.84rem,14px)!important}
+html.simple :is(.bar.e23>*){font-size:max(.84rem,14px)!important}
+html.simple :is(.id24 .fld){font-size:max(.84rem,14px)!important}
+html.simple :is(.id24 input){font-size:max(.84rem,14px)!important}
+html.simple :is(.h24 .card p.muted){font-size:max(.84rem,14px)!important}
+html.simple :is(header #who){font-size:max(.84rem,14px)!important}
+html.simple :is(/* v29 */.id24){font-size:max(.84rem,14px)!important}
+html.simple :is(.cp25){font-size:max(.84rem,14px)!important}
+html.simple :is(body.m25 #iCia,body.m25 #iVen){font-size:max(.84rem,14px)!important}
+html.simple :is(.h25a){font-size:max(.84rem,14px)!important}
+html.simple :is(.h25e em){font-size:max(.84rem,14px)!important}
+html.simple :is(body.m25 .fw .fld>span){font-size:max(.84rem,14px)!important}
+body.m25 .fw input[data-fd]{flex:0 0 7.6rem!important;width:7.6rem!important;min-width:0!important;font-size:.8rem;padding-left:.25rem;padding-right:.1rem}
+html.simple :is(body.m25 .fw input[type=date]){font-size:max(.84rem,14px)!important}
+html.simple :is(body.m25 .fw .chk){font-size:max(.84rem,14px)!important}
+html.simple :is(body.m25 dialog.fw .par>.fld+.fld>span){font-size:max(.84rem,14px)!important}
+html.simple :is(body.m25 .cp25){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .par>.fld+.fld:is([data-f=licencia_vto],[data-f=edad],[data-f=hora],[data-f=hora_hecho])>span){font-size:max(.84rem,14px)!important}
+html.simple :is(.c46p){font-size:max(.84rem,14px)!important}
+html.simple :is(.c46p tr.s th){font-size:max(.84rem,14px)!important}
+html.simple :is(.m46v){font-size:max(.84rem,14px)!important}
+html.simple :is(.m46b b){font-size:max(.84rem,14px)!important}
+html.simple :is(.m46s){font-size:max(.84rem,14px)!important}
+html.simple :is(body:not(.m25) #vInicio>p.muted){font-size:max(.84rem,14px)!important}
+html.simple :is(body:not(.m25) #vInicio #iSel){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .id24,.fw .ley){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw .id24 input){font-size:max(.84rem,14px)!important}
+html.simple :is(.fw p.muted){font-size:max(.84rem,14px)!important}
+html.simple :is(.p48 button){font-size:max(.84rem,14px)!important}
+html.simple :is(tr.cia td){font-size:max(.84rem,14px)!important}
+html.simple :is(small){font-size:max(.84rem,14px)!important}
+html.simple :is(.pie){font-size:max(.84rem,14px)!important}
+html.simple :is(tr.sec th){font-size:max(.84rem,14px)!important}
+html.simple :is(tr.cia td){font-size:max(.84rem,14px)!important}
+html.simple :is(tr.cuota th){font-size:max(.84rem,14px)!important}
+html.simple :is(.tag){font-size:max(.84rem,14px)!important}
+html.simple :is(.si){font-size:max(.84rem,14px)!important}
+html.simple :is(small){font-size:max(.84rem,14px)!important}
+html.simple :is(.pie){font-size:max(.84rem,14px)!important}
+html.simple :is(.bar button){font-size:max(.84rem,14px)!important}
+html.simple :is(.box small){font-size:max(.84rem,14px)!important}
+html.simple :is(tr.sec th){font-size:max(.84rem,14px)!important}
+html.simple :is(.si){font-size:max(.84rem,14px)!important}
+html.simple :is(small){font-size:max(.84rem,14px)!important}
+html.simple :is(.det){font-size:max(.84rem,14px)!important}
+html.simple :is(.pie){font-size:max(.84rem,14px)!important}
+body.simple .fw .top{flex-wrap:wrap!important;row-gap:.3rem}body.simple .fw .top h2{flex:0 0 100%!important;width:100%!important;min-width:0;max-width:100%!important;white-space:normal!important;overflow:visible!important}body.simple .fw .top .acts{flex-wrap:wrap}
+body.simple.m25 .fw .par{flex-wrap:wrap!important}body.simple.m25 .fw .par>.fld{display:flex!important;flex:1 0 100%!important;align-items:center;gap:.3rem;min-width:0}
+body.simple.m25 .fw .par>.fld>:is(input,select){flex:1 1 auto!important;width:auto!important;min-width:0!important}body.simple.m25 .fw .par>.fld>span{flex:0 0 6.6rem}body.simple.m25 .fw label>span{font-size:.8rem!important;flex:0 0 6.8rem!important;width:6.8rem!important}
+#tip50{position:fixed;z-index:2147483000;background:var(--verde,#1f4d3a);color:#fff;padding:.3rem .6rem;border-radius:7px;font-size:14px;line-height:1.3;max-width:260px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2px solid var(--dorado);border-radius:6px}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -366,7 +458,7 @@ body.w48 #hoy{pointer-events:none;opacity:.6}#w48{position:fixed;left:50%;bottom
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='49', SCHEMA=1,
+const APP_VERSION='50', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1850,7 +1942,7 @@ function iniCol(k,r){if(k==='per')return[perLin(r)];
 function renderIni(){if(!D||$('#vInicio').classList.contains('hide'))return;{const f=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#iFecha').textContent=f[0].toUpperCase()+f.slice(1);$('#hFecha').innerHTML='<b>INICIO</b> '+esc(f[0].toUpperCase()+f.slice(1))}const{out,M,manda,md,dir,w}=iniCalc();IL={out,M,dir,w};let tot=0;
  for(const k of IK){const a=out[k],sel=IS.m.get(k),n=a.length;tot+=n;let suf='';if(k==='pol'&&md==='vig')suf=n===1?' vigente':' vigentes';if(k==='pol'&&md==='fut')suf=' por iniciar';if(k==='obj'&&md==='vig')suf=n===1?' asegurado':' asegurados';
   if(!suf&&manda&&k!==manda)suf=n===1?' relacionado':' relacionados';const e=$('#i_'+k);e.querySelector('h3').innerHTML=`${k==='per'?'Clientes':ITIT[k]} · ${n}${suf}`;e.classList.toggle('rel',!!(sel||(manda&&k!==manda)));
-  e.querySelector('.il').style.setProperty('--gc',GC[k]);e.querySelector('.il').innerHTML=`<div class="ith">${ICH[k].map(h=>`<span>${h}</span>`).join('')}<span></span></div>`+(a.slice(0,200).map(r=>{const id=String(r[pk(KT[k])]),c=iniCol(k,r),on=id===sel,rol=M[k]?.get(id);return`<div class="ir${on?' on':''}" data-k="${k}" data-id="${esc(id)}" title="${esc(c.join(' · ')+(rol?' · '+rol:''))}">${c.map((x,i)=>`<span>${esc(x)}${!i&&rol?` <small class="rol">· ${esc(rol)}</small>`:''}</span>`).join('')}<span class="bt">${on?`<button class="ib mini" data-o="1" title="Abrir">👁</button>`:''}</span></div>`}).join('')+(n>200?`<p class="muted">… y ${n-200} más: afiná la búsqueda.</p>`:'')||'<p class="muted">Nada.</p>')}
+  e.querySelector('.il').style.setProperty('--gc',GC[k]);e.querySelector('.il').innerHTML=`<div class="ith">${ICH[k].map(h=>`<span>${h}</span>`).join('')}<span></span></div>`+(a.slice(0,200).map(r=>{const id=String(r[pk(KT[k])]),c=iniCol(k,r),on=id===sel,rol=M[k]?.get(id);return`<div class="ir${on?' on':''}" data-k="${k}" data-id="${esc(id)}" title="${esc(c.join(' · ')+(rol?' · '+rol:''))}">${c.map((x,i)=>`<span>${esc(x)}${!i&&rol?` <small class="rol">· ${esc(rol)}</small>`:''}</span>`).join('')}<span class="bt">${on?`<button class="ib mini" data-o="1" title="Clic para abrir">👁</button>`:''}</span></div>`}).join('')+(n>200?`<p class="muted">… y ${n-200} más: afiná la búsqueda.</p>`:'')||'<p class="muted">Nada.</p>')}
  const q=$('#iq').value.trim();$('#iSel').innerHTML=IS.m.size?`Marcado: ${[...IS.m].map(([k,id])=>esc(iniDesc(k,id))).join('  +  ')} · <button class="lnk" id="iCp" title="Copiar lo marcado">Copiar</button> · <button class="lnk" id="iUn" title="Quitar lo marcado">Desmarcar</button>`
   :tot?'':`No encontré nada${q?` con «${esc(q)}»`:''}`;$('#iSel').classList.toggle('ok',!!IS.m.size);
  renderHoy();paint2()}
@@ -2010,7 +2102,7 @@ function renderHoy(){const L=hoyListas(),t=IS.tab,a=L[t],sel=IS.hs[t];HL=L;
  $('#hAyu').textContent=(a.length?'':'No hay nada pendiente. · ')+(t==='not'&&IS.m.size?'Las notas de lo marcado, la más reciente primero.':HAY[t])+' · Doble clic: abrir.'+(t==='cum'?' · ✈ Saludar: copia la tarjeta y abre WhatsApp (pegala con Ctrl+V).':'');
  $('#hL').innerHTML=`<table class="tb hl"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${a.slice(0,300).map(x=>`<tr data-id="${esc(x.id)}" class="${x.id==sel?'on':''}${x.fin||x.ok?' fin':''}">${x.c.map((c,i)=>`<td${t==='cum'&&i===5?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
  const b={ren:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="tom">Ver tomador</button>',ref:'<button class="btn sec" data-h="abr">Abrir póliza</button>',env:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="envh" title="Marcar la póliza y sus endosos como enviados hoy">✔ Enviado hoy</button>',
-  not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><button class="btn sec" data-h="posp">Posponer</button><button class="btn sec" data-h="nnota">+ Nota</button>',
+  not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><span class="muted">días</span><button class="btn sec" data-h="posp">Posponer</button><button class="btn sec" data-h="nnota">+ Nota</button>',
   cum:'<button class="btn sec" data-h="tarj" title="Copia la tarjeta y abre el chat de WhatsApp: pegala con Ctrl+V">✈ Enviar tarjeta</button><button class="btn sec" data-h="sal" title="Marcar saludado / anular">✓ Saludado / anular</button><button class="btn sec" data-h="fic">Ver ficha</button>'}[t];
  $('#hB').innerHTML=b+(t==='ren'?'<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">Para renovar: abrí la póliza y tocá «Renovar».</p>':'');const cm=$('#hMsg');cm.classList.add('hide');if(t==='cum'){const p=DB.get('PERSONAS',sel);if(p&&cm.dataset.id!==sel){cm.dataset.id=sel;$('#hTxt').value=msjCumple(p)}
   $('#hTel').textContent=p?`Mensaje para ${nomPer(p)} · ${waTel(p.telefono)?'WhatsApp +'+waTel(p.telefono)+' · podés editarlo antes de enviar.':'sin teléfono válido: completalo en su ficha.'}`:'Elegí un cumpleaños de la lista para ver su mensaje.'}}
@@ -2222,7 +2314,7 @@ function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
   <div class="cards h24"><div class="card"><h2>📚 Tablas</h2><p class="muted">Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago, vendedores…')}</div>
   <div class="card"><h2>🔎 Revisar</h2><p class="muted">Encontrá errores en tus datos.</p>${B('rev','Revisar datos','Duplicados, registros sueltos y datos que faltan')}</div>
-  <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
+  <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande, botones con nombre y avisos más simples (en este dispositivo)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
   <div class="card"><h2>💾 Copias de seguridad</h2><p class="muted">Guardá todo en tu compu.</p>${B('bak','⬇ Descargar copia','Un solo archivo con todo (para restaurar)','')}${B('exp','⬇ Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}</div>
   <div class="card"><h2>📥 Cargar datos</h2><p class="muted">Para empezar o pasar datos de otro lado.</p>${B('imp','Importar archivos CSV…','CSV exportados del Access o de esta app')}${B('pla','Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('pru','Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</div></div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0])},
@@ -3652,6 +3744,132 @@ $('#bSalir').onclick=async()=>{dCfg.close();const n=pendientes(),i=await ask((n?
  try{tok&&google.accounts.oauth2.revoke(tok.access_token)}catch{}tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');start()};
 $('#ver').textContent='Versión '+APP_VERSION;
 $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=elegir;
+
+/* ===== v50: fechas siempre dd/mm/aaaa · Modo simple · Recorrido guiado ===== */
+{const VD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),TD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'type');
+ const p2=n=>String(n).padStart(2,'0');
+ const f2iso=t=>{const m=String(t||'').trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/);if(!m)return'';let[,d,mo,y]=m;if(y.length===2)y='20'+y;const dt=new Date(+y,+mo-1,+d);if(dt.getFullYear()!==+y||dt.getMonth()!==+mo-1||dt.getDate()!==+d)return'';return`${y}-${p2(mo)}-${p2(d)}`};
+ const iso2f=v=>{const m=String(v??'').match(/^(\d{4})[-\/](\d{2})[-\/](\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:String(v??'')};
+ const esFd=i=>i instanceof HTMLInputElement&&i.dataset&&'fd'in i.dataset;
+ Object.defineProperty(HTMLInputElement.prototype,'type',{configurable:true,enumerable:true,get(){return esFd(this)?'date':TD.get.call(this)},set(v){TD.set.call(this,v)}});
+ Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,enumerable:true,get(){const r=VD.get.call(this);return esFd(this)?f2iso(r):r},set(v){VD.set.call(this,esFd(this)?iso2f(v):v)}});
+ const conv=i=>{if(!(i instanceof HTMLInputElement)||'nofd'in i.dataset||esFd(i)||TD.get.call(i)!=='date')return;const v=VD.get.call(i);TD.set.call(i,'text');i.dataset.fd='';if(!i.placeholder)i.placeholder='dd/mm/aaaa';i.inputMode='numeric';i.maxLength=10;i.autocomplete='off';i.classList.remove('vac');VD.set.call(i,iso2f(v));if(!i.title)i.title='Día/mes/año. Tocá 📅 para elegir en el calendario'};
+ const barrer=n=>{if(n.nodeType!==1)return;if(n.tagName==='INPUT')conv(n);else n.querySelectorAll?.('input[type=date]').forEach(conv)};
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')conv(m.target);else m.addedNodes.forEach(barrer)}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['type']});
+ barrer(document.body);
+ document.addEventListener('focusin',e=>conv(e.target),true);
+ document.addEventListener('input',e=>{const i=e.target;if(!esFd(i)||e.inputType?.startsWith('delete'))return;let r=VD.get.call(i);if(!/^[\d\/]*$/.test(r))return;const s=r.split('/');
+  if(s.length===1&&s[0].length>2){const d=s[0].slice(0,8);r=d.slice(0,2)+'/'+d.slice(2,4)+(d.length>4?'/'+d.slice(4):'')}else if(s.length===2&&s[1].length>2)r=s[0]+'/'+s[1].slice(0,2)+'/'+s[1].slice(2,6);else return;VD.set.call(i,r)},true);
+ document.addEventListener('change',e=>{const i=e.target;if(!esFd(i))return;const r=VD.get.call(i).trim(),iso=f2iso(r);if(iso)VD.set.call(i,iso2f(iso));i.classList.toggle('fdx',!!r&&!iso);if(r&&!iso)toast('Fecha mal escrita: usá día/mes/año (ej. 04/12/2026)')},true);
+ const cal=i=>{const host=i.closest('dialog')||document.body;let h=host.querySelector(':scope>input.calH');if(!h){h=document.createElement('input');h.dataset.nofd='';h.className='calH';h.setAttribute('type','date');h.tabIndex=-1;host.append(h)}
+  const R=i.getBoundingClientRect();Object.assign(h.style,{left:R.left+'px',top:R.top+'px',width:R.width+'px',height:R.height+'px'});VD.set.call(h,i.value||'');
+  h.onchange=()=>{const v=VD.get.call(h);if(!v)return;VD.set.call(i,iso2f(v));i.classList.remove('fdx');i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};try{h.showPicker()}catch{try{h.focus();h.click()}catch{}}};
+ const SP=HTMLInputElement.prototype.showPicker;HTMLInputElement.prototype.showPicker=function(){if(esFd(this))return cal(this);return SP.call(this)};
+ document.addEventListener('click',e=>{const i=e.target;if(esFd(i)&&!i.readOnly&&!i.disabled&&e.offsetX>i.clientWidth-28)cal(i)},true);
+}
+/* --- Modo simple (por dispositivo; se activa/desactiva en ⚙️ › Ajustes) --- */
+const simpleOn=()=>localStorage.getItem('pas_simple')!=='0';
+function simpleAplicar(){const on=simpleOn();document.documentElement.classList.toggle('simple',on);document.body.classList.toggle('simple',on);TB.n=on?2:3;try{tbLay()}catch{}try{paint()}catch{}}
+{const _ae=alertEnv;alertEnv=function(){const s=_ae.apply(this,arguments);if(!s||!simpleOn())return s;return s.replace('¡Atención! ','').replace('FALTA ENVIAR ESTA PÓLIZA','Todavía no enviaste esta póliza').replace(/FALTA ENVIAR ESTE ENDOSO \(Nº ([^)]*)\)/,'falta enviar el endoso Nº $1').replace('FALTA ENVIAR LOS ENDOSOS Nº','faltan enviar los endosos Nº')};
+ const _pa=paint;paint=function(){_pa.apply(this,arguments);if(!simpleOn())return;const b=document.getElementById('bSync');if(!b)return;const n=pendientes();b.classList.remove('hide');b.textContent=syncing?'☁ Guardando…':n?`☁ ${n} por subir`:'☁ Todo guardado';b.title=n?'Hay cambios guardados en este dispositivo que todavía no se subieron a tu Drive. Tocá para subirlos ahora':'Todo está guardado en tu Drive'};
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[id$="Sv"]');if(b)b.closest('dialog')?.classList.add('intento')},true);
+ document.addEventListener('close',e=>e.target.classList?.remove('intento'),true);
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v="tour"],[data-v="simple"]');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.v==='simple'){localStorage.setItem('pas_simple',simpleOn()?'0':'1');simpleAplicar();b.textContent='👓 Modo simple: '+(simpleOn()?'activado':'desactivado');toast(simpleOn()?'Modo simple activado':'Modo simple desactivado')}
+  else{document.getElementById('dV')?.close();tourMenu()}},true);
+ simpleAplicar();
+}
+/* v50: cartel al pasar el mouse (👁 de las listas siempre; en Modo simple, todo botón con ícono) */
+{let tip=null;const off=()=>{tip?.remove();tip=null};
+ document.addEventListener('mouseover',e=>{const b=e.target.closest?.('button[title],[data-o]');if(!b){off();return}const t=b.matches('[data-o]')?'Clic para abrir':simpleOn()&&b.textContent.trim().length<=3?b.title:'';if(!t){off();return}
+  if(!tip){tip=document.createElement('div');tip.id='tip50'}(b.closest('dialog')||document.body).append(tip);tip.textContent=t;const R=b.getBoundingClientRect();
+  let top=R.top-tip.offsetHeight-6;if(top<4)top=R.bottom+6;tip.style.top=top+'px';tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,R.left+R.width/2-tip.offsetWidth/2))+'px'});
+ document.addEventListener('mousedown',off,true);addEventListener('scroll',off,true)}
+/* --- Recorrido guiado --- */
+const TOUR=(()=>{const W2=k=>W[k]?.el,cam=(k,...fs)=>()=>{const d=W2(k);if(!d)return null;const B=d.querySelector('#fB,#pB,#gB')||d;for(const f of fs){const e=fEl(B,f);if(e)return[e.closest('label'),e.closest('.par'),e].find(x=>x&&x.getClientRects().length)||e}return null},
+ btn=(k,id)=>()=>W2(k)?.querySelector('#'+id),txt=(k,t)=>()=>[...(W2(k)?.querySelectorAll('button')||[])].find(b=>b.textContent.includes(t)),
+ ab=k=>async()=>{document.getElementById('iNm')?.classList.add('hide');if(!W2(k)?.open)abrirK(k,null);await new Promise(r=>setTimeout(r,700))},
+ her=async()=>{if(!document.getElementById('dV')?.open)herAbrir();await new Promise(r=>setTimeout(r,400))},
+ q=s=>()=>document.querySelector(s),dq=(id,t)=>async()=>{const b=[...(document.querySelector('#'+id+'[open]')?.querySelectorAll('button')||[])].find(x=>x.textContent.includes(t));b?.click();await new Promise(r=>setTimeout(r,800))},nu=t=>({e:q('#iNuevo'),h:'+ Nuevo',x:`Para cargar algo nuevo tocá «+ Nuevo» y elegí «${t}».`,pre:()=>document.getElementById('iNm')?.classList.remove('hide')});
+ return{
+ ini:{t:'El Inicio',s:[
+  {h:'¡Hola!',x:'Este recorrido te muestra cómo usar PASamelo. Podés salir cuando quieras y volver a verlo desde ⚙️ Ajustes › «Ver recorrido».'},
+  {e:q('.i5'),h:'Tu cartera',x:'Estas 5 listas son tus Clientes, sus bienes (autos, casas…), las Pólizas, los Siniestros y los Reclamos.'},
+  {e:q('#hoy'),h:'Lo del día',x:'Acá abajo está lo que tenés que hacer: renovaciones, refacturaciones, pólizas sin enviar, recordatorios y cumpleaños. Tocá cada pestaña para verlas.'},
+  {e:q('#hIc'),h:'Informes',x:'📈 Estadísticas, $ Comisiones y VS para comparar cotizaciones.'},
+  {e:q('#bCfg'),h:'Ajustes',x:'⚙️ Ajustes: tus datos, las copias de seguridad, el «Modo simple» (letra grande) y este recorrido.'}]},
+ buscar:{t:'Buscar',s:[
+  {e:q('#iq'),h:'Buscar',x:'Escribí cualquier dato: apellido, DNI, patente o número de póliza. Busca en las 5 listas a la vez. Si aparece uno solo, Enter lo abre.',pre:()=>{const i=document.getElementById('iq'),p=DB.list('PERSONAS')[0];if(i&&p&&!i.value){i.value=p.apellido||'';i.dispatchEvent(new Event('input',{bubbles:true}))}},w:500},
+  {e:q('.i5'),h:'Resultados',x:'Cada lista muestra lo que encontró.'},
+  {e:q('.i5 .il [data-id]'),h:'Marcar y abrir',x:'Un clic marca la fila y las otras listas muestran todo lo relacionado (sus bienes, pólizas…). Para abrirla, tocá «👁 Abrir» o hacé doble clic.'},
+  {e:q('#iLimp'),h:'Borrar la búsqueda',x:'✕ borra lo escrito y desmarca todo. También podés apretar Esc.',fin:()=>document.getElementById('iLimp')?.click()}]},
+ filtrar:{t:'Filtrar',s:[
+  {e:q('#iVigC'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy.'},
+  {e:q('#iCia'),h:'Por compañía',x:'Elegí una compañía para ver solo lo de esa compañía. El 👁 abre sus datos.'},
+  {e:q('#iVen'),h:'Por vendedor',x:'Lo mismo, por vendedor.'},
+  {e:q('#hTabs'),h:'Pestañas del día',x:'Estas pestañas separan lo pendiente: Renovaciones, Refacturaciones, Sin enviar, Recordatorios y Cumpleaños.'}]},
+ per:{t:'Cargar un cliente',k:'per',s:[nu('Persona'),
+  {e:cam('per','apellido'),h:'Nombre',x:'Escribí apellido y nombre. Lo que tiene * es obligatorio.',pre:ab('per')},
+  {e:cam('per','dni'),h:'DNI',x:'Si ya existe alguien con ese DNI, la app te avisa.'},
+  {e:cam('per','telefono'),h:'Teléfono',x:'Con el teléfono le podés escribir por WhatsApp tocando 💬.'},
+  {e:cam('per','localidad'),h:'Domicilio',x:'Al elegir la localidad, el código postal se completa solo (y al revés).'},
+  {e:btn('per','fSv'),h:'Guardar',x:'Tocá ✓ Guardar. Si falta algo, la app te avisa antes de guardar.'}]},
+ obj:{t:'Cargar un bien (auto, casa…)',k:'obj',s:[
+  {h:'Lo más fácil',x:'Abrí primero al cliente y, en el tablero, tocá «Objetos › + Agregar»: el bien queda a su nombre. También podés usar «+ Nuevo › Objeto».'},
+  {e:q('#dAsk[open]'),h:'¿Qué es?',x:'Primero elegí qué tipo de bien es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo elegimos Rodado.',pre:ab('obj'),skip:()=>!document.querySelector('#dAsk[open]')},
+  {e:cam('obj','categoria'),h:'Los datos',x:'Según lo que elegiste aparecen los datos que hacen falta: en un auto, la categoría, patente, marca, modelo, año, GNC…',pre:dq('dAsk','Rodado')},
+  {e:btn('obj','fSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
+ pol:{t:'Cargar una póliza',k:'pol',s:[nu('Póliza'),
+  {e:q('#dX[open]'),h:'Vendedor',x:'Primero te pregunta quién vendió la póliza. Si la vendiste vos, tocá «Sin vendedor».',pre:ab('pol'),skip:()=>!document.querySelector('#dX[open]')},
+  {e:cam('pol','id_compania','nro_poliza'),h:'Compañía y número',x:'Elegí la compañía y escribí el número de póliza.',pre:dq('dX','Sin vendedor')},
+  {e:cam('pol','id_tomador'),h:'Tomador y bien',x:'Tomador = tu cliente. Objeto = lo que se asegura. Si todavía no existen, ➕ los crea.'},
+  {e:cam('pol','inicio'),h:'Vigencia',x:'Escribí la fecha de inicio como día/mes/año (ej. 04/12/2026) o tocá el 📅. El fin se calcula con la duración.'},
+  {e:cam('pol','forma_pago'),h:'Pago',x:'Forma de pago y refacturación: con esto la app te avisa cuándo refactura y si hay que mandar cupones.'},
+  {e:()=>{const d=W.pol?.el;const l=d&&[...d.querySelectorAll('legend,h3')].find(x=>/Endoso/.test(x.textContent));return l?(l.closest('fieldset,section')||l):null},h:'Endosos',x:'El endoso 0 es la póliza original con su suma asegurada y cuota. Con ➕ agregás un endoso nuevo.'},
+  {e:btn('pol','pSv'),h:'Guardar',x:'Tocá ✓ Guardar. Después la app te recuerda si falta enviarla al cliente.'}]},
+ sin:{t:'Cargar un siniestro',k:'sin',s:[nu('Siniestro'),
+  {e:cam('sin','fecha_denuncia'),h:'Fecha de la denuncia',x:'El día que el cliente te avisó (viene con la fecha de hoy).',pre:ab('sin')},
+  {e:cam('sin','id_poliza'),h:'Póliza',x:'Buscala por número, compañía, patente o apellido: el bien y el tomador se completan solos.'},
+  {e:txt('sin','Pasos a seguir'),h:'Ayudas',x:'«Pasos a seguir» te arma el mensaje para el cliente y «Checklist» te dice qué papeles faltan.'},
+  {e:cam('sin','fecha_siniestro'),h:'Qué pasó',x:'Fecha, hora, lugar y relato del hecho. Más abajo: el conductor, el tercero y los testigos.'},
+  {e:btn('sin','gSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
+ rec:{t:'Cargar un reclamo',k:'rec',s:[
+  {h:'¿Qué es?',x:'Un reclamo es lo que tu cliente le reclama a la compañía del otro. Si viene de un siniestro, se completa casi solo: abrí el siniestro y tocá «Reclamos › + Agregar».'},
+  {e:cam('rec','id_siniestro'),h:'Siniestro',x:'Elegí el siniestro: se traen el cliente, el bien, el tercero y los datos del hecho.',pre:ab('rec')},
+  {e:cam('rec','compania_contraria'),h:'A quién se reclama',x:'La compañía del tercero, a la que le reclamás.'},
+  {e:cam('rec','monto_reclamar'),h:'Montos',x:'Lo que reclamás, lo que ofrecen y cuándo se cobra. La app te muestra cuánto suele pagar y tardar esa compañía.'},
+  {e:btn('rec','gSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
+ imp:{t:'Importar listados de las compañías',s:[
+  {h:'Las planillas de las compañías',x:'Desde el portal de productores de cada compañía podés bajar tu cartera (clientes, pólizas, siniestros) en Excel o CSV. Poné el nombre de la compañía en el nombre del archivo (ej. Polizas_Zurich.xls).'},
+  {e:q('#bCfg'),h:'Ajustes',x:'Después abrí ⚙️ Ajustes.'},
+  {e:q('#dV [data-v=bak]'),h:'Primero, una copia',x:'Antes de importar tocá «Descargar copia»: si algo sale mal, la restaurás.',pre:her},
+  {e:q('#dV [data-v=pla]'),h:'Plantilla',x:'«Plantilla para cargar con IA» te baja un archivo por tabla con las columnas exactas y las instrucciones.',pre:her},
+  {h:'Que la IA los arme',x:'Pasale a Claude la plantilla y las planillas de la compañía. Te devuelve un archivo CSV por tabla (Personas, Objetos, Pólizas…), relacionados y sin duplicados.'},
+  {e:q('#dV [data-v=imp]'),h:'Importar',x:'Con «Importar archivos CSV…» elegís esos archivos y quedan cargados.',pre:her},
+  {e:q('#dV [data-v=rev]'),h:'Revisar',x:'Al final tocá «Revisar datos» para encontrar duplicados o datos que faltan.',pre:her,fin:()=>document.getElementById('dV')?.close()}]}}})();
+let TR=null;
+function tourMenu(){let d=document.getElementById('dTourM');if(!d){d=document.createElement('dialog');d.id='dTourM';document.body.append(d)}
+ d.innerHTML=`<h2>🧭 Recorrido</h2><p class="muted">Elegí qué querés aprender. Lo podés volver a ver desde ⚙️ Ajustes › «Ver recorrido».</p><div class="tmL">${Object.entries(TOUR).map(([k,v])=>`<label class="chk"><input type="checkbox" value="${k}" checked> ${v.t}</label>`).join('')}</div>
+ <div class="tmB"><button class="btn sec" data-t="no">Ahora no</button><span class="sp"></span><button class="btn sec" data-t="sel">Ver lo marcado</button><button class="btn" data-t="all">Ver todo</button></div>`;
+ d.onclick=e=>{const t=e.target.dataset?.t;if(!t)return;const ks=t==='all'?Object.keys(TOUR):[...d.querySelectorAll('input:checked')].map(i=>i.value);d.close();if(t!=='no'&&ks.length)tourIni(ks)};
+ if(d.open)d.close();d.showModal()}
+async function tourIni(ks){try{await cerrarTodo()}catch{}if(typeof TB!=='undefined'){TB.ini=true;try{tbLay()}catch{}}
+ const L=[];for(const k of ks)TOUR[k].s.forEach((s,i)=>L.push({...s,tema:TOUR[k].t,k,ult:i===TOUR[k].s.length-1,kw:TOUR[k].k}));TR={L,i:0};tourIr(0)}
+function tourLimpiar(st){try{st?.fin?.()}catch{}for(const id of['dX','dAsk']){const d=document.querySelector('#'+id+'[open]');if(d){const bs=[...d.querySelectorAll('button')];(bs.find(b=>/Cancelar|Sin vendedor|^No$/.test(b.textContent.trim()))||bs.at(-1))?.click()}}if(st?.kw&&W[st.kw]?.el?.open){wDrop(st.kw);try{wTask()}catch{}}}
+async function tourIr(i){const d=tourDlg();if(d.open)d.close();if(!TR)return;const prev=TR.L[TR.i];if(prev&&i!==TR.i&&(prev.ult||i<TR.i&&TR.L[i].k!==prev.k))tourLimpiar(prev);if(i<0||i>=TR.L.length)return tourFin();TR.i=i;const st=TR.L[i];
+ try{await st.pre?.()}catch{}await new Promise(r=>setTimeout(r,st.w||200));if(!TR)return;if(st.skip?.()){TR.i=i;return tourIr(i+(i>=(TR.vi??-1)?1:-1))}TR.vi=i;let el=null;try{el=st.e?.()}catch{}if(el&&!el.getClientRects().length)el=null;if(el){const R0=el.getBoundingClientRect();if(R0.top<60||R0.bottom>innerHeight-20)el.scrollIntoView({block:'center'});for(let a=el.parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
+ d.querySelector('small').textContent=`${st.tema} · paso ${i+1} de ${TR.L.length}`;d.querySelector('h3').textContent=st.h;d.querySelector('p').textContent=st.x;
+ d.querySelector('[data-t=ant]').disabled=i===0;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente →';d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(el)}
+function tourPos(el){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight;
+ if(!el){H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ d.classList.remove('osc');const R=el.getBoundingClientRect(),p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
+ const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+14;if(top+bh>vh-8)top=R.top-bh-14;if(top<8)top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));let left=Math.min(vw-bw-8,Math.max(8,R.left));
+ if(top<R.bottom&&top+bh>R.top){left=R.right+14+bw<vw?R.right+14:Math.max(8,R.left-bw-14)}Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
+function tourFin(){const d=tourDlg();if(d.open)d.close();const st=TR?.L[TR.i];TR=null;tourLimpiar(st);toast('Listo. Podés ver el recorrido otra vez desde ⚙️ Ajustes')}
+function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tBub"><small></small><h3></h3><p></p><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente →</button></div></div>';document.body.append(d);
+ d.addEventListener('cancel',e=>{e.preventDefault();tourFin()});d.onclick=e=>{const t=e.target.dataset?.t;if(t==='sal')tourFin();else if(t==='ant')tourIr(TR.i-1);else if(t==='sig')tourIr(TR.i+1)};
+ addEventListener('resize',()=>{if(d.open&&TR){let el=null;try{el=TR.L[TR.i].e?.()}catch{}tourPos(el)}});return d}
+{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!localStorage.getItem('pas_tour')){localStorage.setItem('pas_tour','1');setTimeout(()=>{if(!document.querySelector('dialog[open]'))tourMenu()},1500)}return r}}
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
