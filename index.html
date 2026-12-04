@@ -303,10 +303,10 @@ html.simple .fw .fld>span,html.simple .fw label>span{overflow-wrap:normal!import
 html.simple .fw .par>.fld[data-f=nro_poliza]>input,html.simple .fw .par>.fld:is([data-f=dni],[data-f=cuit],[data-f=refacturacion],[data-f=enviar_refacturaciones],[data-f=informar_refacturaciones])>:is(input,select){min-width:7.5rem!important}
 html.simple .fw .par>.fld[data-f=edad]>input{flex:0 0 3.4rem!important}
 /* v50: recorrido */
-#dTour{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}#dTour::backdrop{background:transparent}#dTour.osc{background:rgba(20,30,25,.55)}
-#dTour .tHole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(20,30,25,.55),0 0 0 3px var(--dorado);pointer-events:none;transition:all .2s}
-#dTour .tBub button{white-space:nowrap}#dTour .tBub{position:fixed;width:min(410px,94vw);background:var(--papel,#fffdf8);border:2px solid var(--dorado);border-radius:12px;padding:1rem 1.1rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:16px}
-#dTour .tBub small{color:var(--gris,#777);font-size:13px}#dTour .tBub h3{margin:.2rem 0 .4rem;color:var(--verde,#1f4d3a);font-family:Georgia,serif;font-size:19px}#dTour .tBub p{margin:0 0 .8rem;line-height:1.45}
+:is(#dTour,#dTourG){position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}:is(#dTour,#dTourG)::backdrop{background:transparent}:is(#dTour,#dTourG).osc{background:rgba(20,30,25,.55)}
+:is(#dTour,#dTourG) .tHole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(20,30,25,.55),0 0 0 3px var(--dorado);pointer-events:none;transition:all .2s}
+:is(#dTour,#dTourG) .tBub button{white-space:nowrap}:is(#dTour,#dTourG) .tBub{position:fixed;width:min(410px,94vw);background:var(--papel,#fffdf8);border:2px solid var(--dorado);border-radius:12px;padding:1rem 1.1rem .9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:16px}
+:is(#dTour,#dTourG) .tBub small{color:var(--gris,#777);font-size:13px}:is(#dTour,#dTourG) .tBub h3{margin:.2rem 0 .4rem;color:var(--verde,#1f4d3a);font-family:Georgia,serif;font-size:19px}:is(#dTour,#dTourG) .tBub p{margin:0 0 .8rem;line-height:1.45}
 .tmB{display:flex;gap:.5rem;align-items:center}.tmB .sp{flex:1}#dTourM{max-width:440px;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1.2rem 1.3rem;font-size:16px}#dTourM h2{margin:0 0 .3rem;font-family:Georgia,serif;color:var(--verde,#1f4d3a)}
 #dTourM .tmL{display:grid;gap:.45rem;margin:.8rem 0 1rem}#dTourM .chk{display:flex;gap:.5rem;align-items:center;font-size:16px}#dTourM input{width:1.1rem;height:1.1rem}
 
@@ -384,36 +384,39 @@ body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2
 .h52 .btn{display:block;width:100%;text-align:left;margin:0 0 .3rem;padding:.38rem .6rem;font-size:.88rem;font-weight:500;min-height:0}.h52 .btn:last-child{margin-bottom:0}
 @media (max-width:700px){.h52{grid-template-columns:1fr}}
 .ayu{font-weight:700;color:var(--verde)}
-#dTourM{width:min(560px,94vw);max-width:none}#dTourM .tmB .btn,#dTour .tmB .btn{white-space:nowrap}
-#dTour .tKb{margin:.6rem 0 0;font-size:12px;color:var(--gris,#888);text-align:right}#dTour kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 .3rem;font:600 13px system-ui;background:#fff}
-#dTour .tIc{display:inline-block;min-width:1.6em;text-align:center;border:1px solid var(--borde);border-radius:6px;padding:0 .25rem;background:#fff;font-weight:700;color:var(--verde)}
-#dTour .tX{margin:0 0 .8rem;line-height:1.45}
-#dTour .tCard{display:none}#dTour.cardOn{background:rgba(20,30,25,.55)}#dTour.cardOn .tBub,#dTour.cardOn .tHole{display:none!important}
-#dTour.cardOn .tCard{display:grid;place-items:center;position:fixed;inset:0}#dTour .tCard div{font:700 clamp(28px,4.5vw,52px)/1.15 Georgia,serif;color:#fffdf8;text-align:center;padding:0 1rem;text-shadow:0 3px 18px rgba(0,0,0,.35);animation:tCardA 1.7s ease forwards}
+#dTourM{width:min(560px,94vw);max-width:none}#dTourM .tmB .btn,:is(#dTour,#dTourG) .tmB .btn{white-space:nowrap}
+:is(#dTour,#dTourG) .tKb{margin:.6rem 0 0;font-size:12px;color:var(--gris,#888);text-align:right}:is(#dTour,#dTourG) kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 .3rem;font:600 13px system-ui;background:#fff}
+:is(#dTour,#dTourG) .tIc{display:inline-block;min-width:1.6em;text-align:center;border:1px solid var(--borde);border-radius:6px;padding:0 .25rem;background:#fff;font-weight:700;color:var(--verde)}
+:is(#dTour,#dTourG) .tX{margin:0 0 .8rem;line-height:1.45}
+:is(#dTour,#dTourG) .tCard{display:none}:is(#dTour,#dTourG).cardOn{background:rgba(20,30,25,.55)}:is(#dTour,#dTourG).cardOn .tBub,:is(#dTour,#dTourG).cardOn .tHole{display:none!important}
+:is(#dTour,#dTourG).cardOn .tCard{display:grid;place-items:center;position:fixed;inset:0}:is(#dTour,#dTourG) .tCard div{font:700 clamp(28px,4.5vw,52px)/1.15 Georgia,serif;color:#fffdf8;text-align:center;padding:0 1rem;text-shadow:0 3px 18px rgba(0,0,0,.35);animation:tCardA 1.7s ease forwards}
 @keyframes tCardA{0%{opacity:0;transform:translateY(14px) scale(.96)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
-#dTour .tMk svg{position:fixed;overflow:visible;pointer-events:none;transform:rotate(-2deg)}#dTour .tMk ellipse{fill:none;stroke:#d0312d;stroke-width:3.5;stroke-linecap:round;animation:tMkA .9s .2s ease-out forwards}
+:is(#dTour,#dTourG) .tMk svg{position:fixed;overflow:visible;pointer-events:none;transform:rotate(-2deg)}:is(#dTour,#dTourG) .tMk ellipse{fill:none;stroke:#d0312d;stroke-width:3.5;stroke-linecap:round;animation:tMkA .9s .2s ease-out forwards}
 @keyframes tMkA{to{stroke-dashoffset:0}}
-#dTour .tMt{position:fixed;color:#d0312d;font:700 22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;white-space:nowrap;overflow:hidden;width:0;animation:tMtA 1s 1s steps(20,end) forwards;text-shadow:0 0 6px #fff,0 0 10px #fff}
-@keyframes tMtA{to{width:12em}}
+:is(#dTour,#dTourG) .tMt{position:fixed;color:#d0312d;font:700 22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;white-space:nowrap;overflow:hidden;width:0;animation:tMtA 1s 1s steps(20,end) forwards;text-shadow:0 0 6px #fff,0 0 10px #fff}
+@keyframes tMtA{to{width:22em}}
 /* v53 */
 body:not(.m25) #hBody{height:232px}body:not(.m25) #hBody>div:first-child{display:flex;flex-direction:column;min-height:0}body:not(.m25) #hL{flex:1 1 auto;max-height:none!important;min-height:0}
 #hB{justify-content:center}.hPos{display:flex;align-items:center;gap:.4rem}.hPos input{width:3.2rem!important;max-width:3.2rem!important;margin:0}.hPos .btn{flex:1;width:auto!important}
 #dTourM .tmL{gap:.35rem}
 .h52 .updN,.updN{margin:-.15rem 0 .35rem .2rem;font-size:.78rem;font-weight:600;color:#b5473a}
 /* v55 recorrido */
-#dTourM{width:min(720px,95vw)!important}#dTourM .tmL{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem}#dTourM .tmV{color:#2e6b52;font-weight:700}
+#dTourM{width:min(720px,95vw)!important}#dTourM .tmL{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:.35rem 1.2rem}#dTourM .tmV{color:#2e6b52;font-weight:700}
 #dTourM .tmS{display:flex;align-items:center;gap:.8rem;justify-content:space-between;background:#f3efe2;border:1px solid var(--borde);border-radius:8px;padding:.5rem .7rem;margin:.4rem 0 .2rem}
-#dTour .tBar{height:5px;background:#ece6d6;border-radius:3px;margin:.25rem 0 .35rem;overflow:hidden}#dTour .tBar i{display:block;height:100%;background:var(--verde2,#2e6b52);border-radius:3px;transition:width .4s}
-#dTour .tL{list-style:none;margin:.2rem 0 .7rem;padding:0;display:grid;gap:.3rem}#dTour .tL li{display:flex;gap:.55rem;align-items:center}
-#dTour .tEj{background:#fff;border:1px dashed var(--dorado);border-radius:8px;padding:.45rem .6rem;margin:.45rem 0;font-size:15px}#dTour .tEj small{display:block;color:#777;margin:0 0 .3rem 1.4rem}
-#dTour .tSalto{display:block;width:100%;margin-top:.5rem}#dTour .tSalto.hide{display:none}
-#dTour .tPtr{display:none;position:fixed;width:26px;height:26px;margin:-3px 0 0 -4px;pointer-events:none;transition:left .9s ease-in-out,top .9s ease-in-out;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.5-6.9L4 20z' fill='%23fff' stroke='%23222' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));z-index:5}
-#dTour .tPtr::after{content:"";position:absolute;left:-10px;top:-10px;width:28px;height:28px;border-radius:50%;border:3px solid #d0312d;opacity:0;transform:scale(.3)}#dTour .tPtr.clk::after{animation:tClk .35s ease-out}
+:is(#dTour,#dTourG) .tBar{height:5px;background:#ece6d6;border-radius:3px;margin:.25rem 0 .35rem;overflow:hidden}:is(#dTour,#dTourG) .tBar i{display:block;height:100%;background:var(--verde2,#2e6b52);border-radius:3px;transition:width .4s}
+:is(#dTour,#dTourG) .tL{list-style:none;margin:.2rem 0 .7rem;padding:0;display:grid;gap:.3rem}:is(#dTour,#dTourG) .tL li{display:flex;gap:.55rem;align-items:center}
+:is(#dTour,#dTourG) .tEj{background:#fff;border:1px dashed var(--dorado);border-radius:8px;padding:.45rem .6rem;margin:.45rem 0;font-size:15px}:is(#dTour,#dTourG) .tEj small{display:block;color:#777;margin:0 0 .3rem 1.4rem}
+:is(#dTour,#dTourG) .tSalto{display:block;width:100%;margin-top:.5rem}:is(#dTour,#dTourG) .tSalto.hide{display:none}
+:is(#dTour,#dTourG) .tPtr{display:none;position:fixed;width:26px;height:26px;margin:-3px 0 0 -4px;pointer-events:none;transition:left .9s ease-in-out,top .9s ease-in-out;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.5-6.9L4 20z' fill='%23fff' stroke='%23222' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));z-index:5}
+:is(#dTour,#dTourG) .tPtr::after{content:"";position:absolute;left:-10px;top:-10px;width:28px;height:28px;border-radius:50%;border:3px solid #d0312d;opacity:0;transform:scale(.3)}:is(#dTour,#dTourG) .tPtr.clk::after{animation:tClk .35s ease-out}
 @keyframes tClk{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
 /* v56 recorrido */
-#dTour .tPan{display:none}#dTour.pan .tPan{display:block;position:fixed;left:2vw;top:3vh;width:62vw;height:94vh;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4);overflow:hidden}#dTour .tPan iframe{width:100%;height:100%;border:0}
-#dTour .tEjT{border-collapse:collapse;width:100%;font-size:13px}#dTour .tEjT td,#dTour .tEjT th{border-bottom:1px solid #eee;padding:.15rem .3rem;text-align:center}#dTour .tEjT td:first-child{text-align:left}
-#dTour .tO{margin:.2rem 0 .7rem;padding-left:1.2rem;display:grid;gap:.25rem}
+:is(#dTour,#dTourG) .tPan{display:none}:is(#dTour,#dTourG).pan .tPan{display:block;position:fixed;left:2vw;top:3vh;width:62vw;height:94vh;background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4);overflow:hidden}:is(#dTour,#dTourG) .tPan iframe{width:100%;height:100%;border:0}
+:is(#dTour,#dTourG) .tEjT{border-collapse:collapse;width:100%;font-size:13px}:is(#dTour,#dTourG) .tEjT td,:is(#dTour,#dTourG) .tEjT th{border-bottom:1px solid #eee;padding:.15rem .3rem;text-align:center}:is(#dTour,#dTourG) .tEjT td:first-child{text-align:left}
+:is(#dTour,#dTourG) .tO{margin:.2rem 0 .7rem;padding-left:1.2rem;display:grid;gap:.25rem}
+#dTourG{position:fixed!important;inset:0;z-index:2147483000;pointer-events:none}#dTourG *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+#dTour .tPeg{display:block;width:100%;box-sizing:border-box;margin-top:.45rem;padding:.45rem .6rem;border:2px dashed #d0312d;border-radius:8px;font-size:15px;background:#fff}
+#bForm,#bCerT{display:none!important}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -491,7 +494,7 @@ body:not(.m25) #hBody{height:232px}body:not(.m25) #hBody>div:first-child{display
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='56', SCHEMA=1,
+const APP_VERSION='57', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3852,8 +3855,10 @@ const T52={
   const rows=I.map((r,i)=>img?(r[2]?`<div class="r" style="animation-delay:${i*.15}s"><span style="color:#2e6b52">✓</span><b>${r[0]}</b><i>${r[1]}</i></div>`:''):`<div class="r" style="animation-delay:${i*.6}s"><span class="sw${r[2]?' on':''}"></span><b class="${r[2]?'':'no'}">${r[0]}</b><i>${r[1]}</i></div>`).join('');
   return`<html><head><style>${css}</style></head><body><div class="pg"><h1>${esc(c)} · Todo riesgo con franquicia</h1><div style="color:#777">Auto · Particular</div><h2>${img?'LO QUE CUBRE':'QUÉ CUBRE'}</h2>${rows}${img?'<h2>NO CUBRE</h2><div class="r no" style="animation-delay:1s">— Daños parciales por accidente</div><div class="ft">Tu nombre · Productor Asesor de Seguros · Mat. 00000</div>':''}</div></body></html>`},
  desmarcar(){document.getElementById('iLimp')?.click()},
- async raton(el,tok){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}
-  const d2=tourDlg(),bg=!el.closest('dialog:modal');if(bg&&d2.open)d2.close();el.click();await T52.sl(650);if(TR&&!d2.open){d2.showModal();d2.querySelector('[data-t=sig]').focus()}}
+ async raton(el,tok,v){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}
+  if(v!==undefined){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));await T52.sl(650);return}
+ const d2=tourDlg(),bg=!el.closest('dialog:modal');let g=null;if(bg&&d2.open){g=document.createElement('div');g.id='dTourG';g.className=d2.className;g.innerHTML=d2.innerHTML;g.querySelector('.tPtr')?.classList.remove('clk');document.body.append(g);d2.close()}el.click();await T52.sl(650);if(TR&&!d2.open){d2.showModal();d2.querySelector('[data-t=sig]').focus()}g?.remove()},
+ optV(sel,re){const e=document.querySelector(sel);if(!e)return null;const o=[...e.options].filter(o=>o.value);return{el:e,v:(o.find(x=>re.test(x.textContent))||o[0])?.value??''}}
 };
 const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tIc">${t}</span>`,dX=id=>()=>!document.querySelector('#'+id+'[open]'),ej=h=>`<div class="tEj">${h}</div>`,
  lista=a=>`<ul class="tL">${a.map(([i,t])=>`<li>${ic(i)}<span>${t}</span></li>`).join('')}</ul>`;
@@ -3882,14 +3887,20 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:q('#iq'),h:'Buscar',x:'Escribí cualquier dato: apellido, DNI, patente o número de póliza. Busca en las 5 listas a la vez. Mirá:',pre:()=>T52.menu(0),demo:async tok=>{const p=DB.list('PERSONAS')[0];await T52.tipo(document.getElementById('iq'),p?.apellido||'Pérez',tok)}},
   {e:q('.i5'),h:'Resultados',x:'Cada lista muestra lo que encontró.'},
   {e:q('#iLimp'),h:'Borrar la búsqueda',x:'✕ borra lo escrito y desmarca todo. También podés apretar Esc.',acts:[q('#iLimp')]},
-  {e:q('label:has(#iVigC)'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy.'},
-  {e:qs('#iCia','#iCiaV'),h:'Por compañía',x:'Elegí una compañía para ver solo lo suyo. El 👁 abre la ficha de la compañía.'},
-  {e:qs('#iVen','#iVenV'),h:'Por vendedor',x:'Lo mismo, por vendedor. El 👁 abre la lista de vendedores.'},
+  {e:qs('label:has(#iVigC)','#i_pol'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy. Mirá cómo cambia la lista de Pólizas:',acts:[()=>{const c=document.getElementById('iVigC');return c?.checked?null:c}],mkD:1,mk:q('#i_pol h3'),mt:'solo las vigentes'},
+  {e:qs('label:has(#iVigC)','#i_pol'),h:'Y al destildarlo',x:'Vuelven todas: también las vencidas y las anuladas.',acts:[()=>{const c=document.getElementById('iVigC');return c?.checked?c:null}],mkD:1,mk:q('#i_pol h3'),mt:'vuelven todas'},
+  {e:qs('#iCia','#iCiaV','#i_pol'),h:'Por compañía',x:'Elegí una compañía para ver solo lo suyo. Mirá:',acts:[()=>T52.optV('#iCia',/prueba/i)],mkD:1,mk:q('#i_pol h3'),mt:'solo las de esa compañía'},
+  {e:qs('#iCia','#iCiaV','#i_pol'),h:'Para ver todo',x:'Elegí la opción vacía y vuelve todo. El 👁 abre la ficha de la compañía.',acts:[()=>({el:document.getElementById('iCia'),v:''})],mkD:1,mk:q('#i_pol h3'),mt:'todas de nuevo'},
+  {e:qs('#iVen','#iVenV','#i_pol'),h:'Por vendedor',x:'Lo mismo, por vendedor: quedan solo las pólizas que vendió. Mirá:',acts:[()=>T52.optV('#iVen',/Ferro|Bustos/)],mkD:1,mk:q('#i_pol h3'),mt:'las que vendió'},
+  {e:qs('#iVen','#iVenV','#i_pol'),h:'Y de nuevo todo',x:'Con la opción vacía vuelve todo. El 👁 abre la lista de vendedores.',acts:[()=>({el:document.getElementById('iVen'),v:''})],mkD:1,mk:q('#i_pol h3'),mt:'todas de nuevo'},
   {e:q('#iCpD'),h:'Copiar datos',x:'Copia <b>todo lo que marcaste</b> en una sola frase, siempre en este orden: reclamo / siniestro / póliza / objeto / cliente.'+ej('90006724524 (Zurich) / AB403NJ SANDERO / Ferreyra Alexis')+'Sirve, por ejemplo, como asunto de un correo sobre un tema puntual.'}]},
  lis:{t:'Las listas',s:[
   {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
-  {e:fila('per'),h:'Marcar y copiar',x:'Tocá una fila para marcarla. Además se copia <b>solo ese dato</b> (por ejemplo, el nombre del cliente): te sirve para buscarlo en otro lado o pegarlo en un chat o un correo. Mirá:',acts:[fila('per')]},
-  {e:q('.i5'),h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona: sus objetos, pólizas, siniestros y reclamos.'},
+  {e:fila('per'),mk:fila('per'),mt:'tocá acá',h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')]},
+  {e:fila('per'),mk:fila('per'),mt:'se copió este nombre',h:'Y además se copia',x:'Al marcarla se copia <b>solo ese dato</b> (acá, el nombre del cliente), para buscarlo en otro lado o pegarlo en un chat o un correo.<br>Probalo: hacé clic en el cuadro y apretá <kbd>Ctrl</kbd>+<kbd>V</kbd>.<input class="tPeg" placeholder="Pegá acá (Ctrl+V)">'},
+  {e:q('#i_obj'),mk:q('#i_obj h3'),mt:'los objetos de esta persona',h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona. Por ejemplo, en Objetos asegurables quedan solo sus objetos.'},
+  {e:qs('#i_obj','#i_pol'),h:'Tocá un objeto',x:'Si tocás uno de sus objetos, Pólizas muestra solo las de ese objeto. Mirá:',acts:[fila('obj')],mkD:1,mk:q('#i_pol h3'),mt:'las pólizas de ese objeto'},
+  {e:qs('#i_pol','#i_sin','#i_rec'),h:'Y así sucesivamente',x:'Tocás una póliza y Siniestros y Reclamos muestran solo los de esa póliza.',acts:[fila('pol')],mkD:1,mk:q('#i_sin h3'),mt:'sus siniestros'},
   {e:q('.i5 [data-o]'),h:'Abrir',x:'Para abrir el registro tocá 👁 o hacé doble clic en la fila.'},
   {e:q('#iSel'),h:'Lo marcado',x:'Abajo de todo ves lo marcado. «Copiar» copia la frase completa (igual que «Copiar datos») y «Desmarcar» limpia la marca.'}]},
  dia:{t:'Lo del día',s:[
@@ -3902,13 +3913,15 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:q('#hB'),h:'Botones',x:'Elegí una fila de la lista y usá estos botones: abrir, marcar como hecho, posponer…'}]},
  tab:{t:'El tablero de formularios',s:[
   {h:'¿Qué es un formulario?',x:'Cuando abrís un registro (una persona, una póliza…) se abre en un <b>formulario</b>: una ficha con todos sus datos para ver y editar.'},
-  {e:()=>T52.W('per'),mk:tit('per'),mt:'el título dice qué formulario es',h:'Así se ve',x:'Los formularios se abren en el <b>tablero</b>, uno al lado del otro, para ver a la vez cosas <b>relacionadas</b>: una persona con sus objetos, pólizas y siniestros. No podés ver dos personas distintas a la vez, pero sí todo lo de una misma persona. Y desde ahí mismo creás registros nuevos ya relacionados.',pre:T52.abId('per',perId)},
+  {e:()=>T52.W('per'),mk:tit('per'),mt:'el título dice qué formulario es',h:'Así se ve',x:'Al abrir un registro, su formulario aparece en el <b>tablero</b>. Arriba, el título dice qué es.',pre:T52.abId('per',perId)},
+  {e:()=>[T52.W('per'),document.querySelector('#tbB .tbg')].filter(Boolean),h:'Uno al lado del otro',x:'Los formularios se abren uno al lado del otro, para ver a la vez cosas <b>relacionadas</b>: una persona con sus objetos, pólizas y siniestros.'},
+  {e:()=>T52.W('per'),h:'Una persona por vez',x:'No podés ver a dos personas distintas a la vez, pero sí todo lo de una misma persona. Y desde ahí creás registros nuevos ya relacionados con ella.'},
   {e:()=>T52.W('per')?.querySelector('.top'),h:'Los botones',x:BOT},
   {e:()=>T52.W('per')?.querySelector('[id$=Del]'),mk:()=>T52.W('per')?.querySelector('[id$=Del]'),mt:'borrar',h:'Borrar un registro',x:'Con 🗑 borrás el registro. Antes te pregunta y te muestra qué se va a borrar, con «No» ya marcado para no borrar sin querer. Si el dato se usa en otro lado (por ejemplo, una persona con pólizas), te ofrece pasarlo a otra persona o borrar todo lo relacionado.'+ej('¿Borrar a <b>Pérez Juana</b>?<div style="margin-top:.3rem"><span class="tIc">Borrar</span> <span class="tIc" style="outline:2px solid #2e6b52">No</span></div>')},
   {e:q('#tbB .tbg'),h:'Las pestañas del tablero',x:'A un costado están las pestañas: Objetos, Pólizas, Siniestros… El número dice cuántos relacionados tiene.'},
   {e:()=>T52.W('pol')||document.querySelector('#tbB .tbp'),h:'Abrir un relacionado',x:'Tocás una pestaña, se despliega la lista y tocás el que querés: se abre al lado. Mirá:',pre:()=>{if(T52.W('obj')){wDrop('obj');try{tbLay()}catch{}}},acts:[q('#tbB .tbt[data-tp=pol]'),q('#tbB .tbp [data-ab]')],post:async()=>{await T52.esp('pol');await T52.sl(500);if(T52.W('obj')){wDrop('obj')}TB.off=0;try{tbLay()}catch{}await T52.sl(400)}},
   {e:q('#tbB .tbn'),h:'Notas',x:'Abajo de cada formulario están sus notas. «+ Nota» agrega una.'},
-  {e:qs('#bCerT','#bIni'),h:'Salir del tablero',x:'«Cerrar todo» guarda y cierra todos los formularios. 🏠 vuelve al Inicio sin cerrarlos: después volvés con «Formularios ›».'}]},
+  {e:q('#bIni'),h:'Volver al Inicio',x:'🏠 guarda, cierra todos los formularios y vuelve al Inicio.'}]},
  per:{t:'Cargar un cliente',k:'per',s:[
   nuevo('per','Persona','Para cargar un cliente nuevo tocá «+ Nuevo» y elegí «Persona». Mirá:'),
   listo('per','Se abrió el formulario de una persona nueva, vacío.'),
@@ -4044,12 +4057,12 @@ let TR=null;
 const TV=()=>{try{return new Set(JSON.parse(localStorage.getItem('pas_tour_vistos')||'[]'))}catch{return new Set()}},TVadd=k=>{const s=TV();s.add(k);localStorage.setItem('pas_tour_vistos',JSON.stringify([...s]))};
 const TPOS=()=>{try{return JSON.parse(localStorage.getItem('pas_tour_pos')||'null')}catch{return null}};
 function tourMenu(){let d=document.getElementById('dTourM');if(!d){d=document.createElement('dialog');d.id='dTourM';document.body.append(d)}const vis=TV(),pos=TPOS(),ks=Object.keys(TOUR);
- const pt=pos&&TOUR[pos.k]?`<div class="tmS"><span>Lo dejaste en <b>${ks.indexOf(pos.k)+1}. ${TOUR[pos.k].t}</b>.</span><button class="btn" data-t="seg" style="flex:0 0 auto">▶ Seguir donde lo dejé</button></div>`:'';
- d.innerHTML=`<h2>🧭 Recorrido</h2><p class="muted">Elegí qué querés aprender (✓ = ya lo viste). Si salís a la mitad, la próxima vez podés seguir desde donde lo dejaste o empezar de nuevo. Lo volvés a ver desde ⚙️ Ajustes › «Ver recorrido».</p>${pt}<div class="tmL">${ks.map((k,i)=>`<label class="chk"><input type="checkbox" value="${k}"${vis.has(k)?'':' checked'}> <span>${i+1}. ${TOUR[k].t}${vis.has(k)?' <small class="tmV">✓</small>':''}</span></label>`).join('')}</div>
- <div class="tmB"><button class="btn sec" data-t="no">Ahora no</button><span class="sp"></span><button class="btn sec" data-t="tog"></button><button class="btn" data-t="sel">Empezar</button></div>`;
- const cs=()=>[...d.querySelectorAll('.tmL input')],upd=()=>{d.querySelector('[data-t=tog]').textContent=cs().every(c=>c.checked)?'Borrar selección':'Seleccionar todo';d.querySelector('[data-t=sel]').disabled=!cs().some(c=>c.checked)};upd();d.onchange=upd;
- d.onclick=e=>{const t=e.target.dataset?.t;if(!t)return;if(t==='tog'){const all=cs().every(c=>c.checked);cs().forEach(c=>c.checked=!all);return upd()}if(t==='no')return d.close();d.close();
-  if(t==='seg'){const p=TPOS();return tourIni(p.ks,{desde:p})}const sel=cs().filter(c=>c.checked).map(c=>c.value);if(sel.length){localStorage.removeItem('pas_tour_pos');tourIni(sel)}};
+ const seg=!!(pos&&TOUR[pos.k]);
+ d.innerHTML=`<h2>🧭 Recorrido</h2><p class="muted">Elegí qué querés aprender. Lo que ya viste aparece destildado, con ✓. Si salís a la mitad, la próxima vez seguís desde donde lo dejaste. Lo volvés a ver desde ⚙️ Ajustes › «Ver recorrido».</p><div class="tmL" style="grid-template-rows:repeat(${Math.ceil(ks.length/2)},auto)">${ks.map((k,i)=>`<label class="chk"><input type="checkbox" value="${k}"${vis.has(k)?'':' checked'}> <span>${i+1}. ${TOUR[k].t}${vis.has(k)?' <small class="tmV">✓</small>':''}</span></label>`).join('')}</div>
+ <div class="tmB"><button class="btn sec" data-t="no">Ahora no</button><span class="sp"></span><button class="btn sec" data-t="tog"></button><button class="btn" data-t="sel"></button></div>`;
+ let modo=seg?'seg':'sel';const cs=()=>[...d.querySelectorAll('.tmL input')],upd=()=>{d.querySelector('[data-t=tog]').textContent=cs().every(c=>c.checked)?'Borrar selección':'Seleccionar todo';const b=d.querySelector('[data-t=sel]');b.textContent=modo==='seg'?'▶ Seguir donde lo dejé':'Empezar';b.disabled=modo!=='seg'&&!cs().some(c=>c.checked)};upd();d.onchange=()=>{modo='sel';upd()};
+ d.onclick=e=>{const t=e.target.dataset?.t;if(!t)return;if(t==='tog'){const all=cs().every(c=>c.checked);cs().forEach(c=>c.checked=!all);modo='sel';return upd()}if(t==='no')return d.close();d.close();
+  if(modo==='seg'){const p=TPOS();return tourIni(p.ks,{desde:p})}const sel=cs().filter(c=>c.checked).map(c=>c.value);if(sel.length){localStorage.removeItem('pas_tour_pos');tourIni(sel)}};
  if(d.open)d.close();d.showModal()}
 const T52HOLA={h:'¡Hola!',x:'Te muestro cómo se usa PASamelo, de arriba hacia abajo y de izquierda a derecha.<br><br>Para avanzar apretá <kbd>Enter</kbd> o tocá «Siguiente paso». Para volver al paso anterior, la tecla <kbd>Borrar</kbd> o <kbd>←</kbd>. Para salir, <kbd>Esc</kbd>: la próxima vez podés seguir desde donde lo dejaste.'};
 async function tourIni(ks,o={}){if(!o.form){try{await cerrarTodo()}catch{}T52.cerrar();T52.desmarcar()}
@@ -4060,32 +4073,32 @@ async function tourIni(ks,o={}){if(!o.form){try{await cerrarTodo()}catch{}T52.ce
  TR={L,ks,i:0,tok:0,dir:1,form:!!o.form,demo};
  if(o.desde){const b=L.findIndex(x=>x.k===o.desde.k),i=b+(o.desde.j||0);if(b>=0&&L[i]?.k===o.desde.k)return tourReplay(L[i].card?Math.min(i+1,L.length-1):i)}tourIr(0)}
 function tourForm(k){const T=Object.entries(TOUR).find(([,v])=>v.k===k);if(T)return tourIni([T[0]],{form:1});tourIni([],{form:1,tema:'Ayuda del formulario',extra:TFORM[k]||[]})}
-async function tourActs(st,tok){for(const a of st.acts||[]){if(!TR)return;let el=null;try{el=a()}catch{}if(el)await T52.raton(el,tok)}if(st.post)try{await st.post()}catch{}}
+async function tourActs(st,tok){for(const a of st.acts||[]){if(!TR)return;let el=null;try{el=a()}catch{}if(el?.el)await T52.raton(el.el,tok,el.v);else if(el)await T52.raton(el,tok)}if(st.post)try{await st.post()}catch{}}
 async function tourReplay(i){const d=tourDlg();if(d.open)d.close();T52.cerrar();T52.desmarcar();const k=TR.L[i].k;let s0=i;while(s0>0&&TR.L[s0-1].k===k)s0--;
  TR.fast=true;const tok=++TR.tok;for(let j=s0;j<i;j++){const st=TR.L[j];if(st.card)continue;try{await st.pre?.()}catch{}await tourActs(st,tok)}TR.fast=false;TR.i=i;TR.dir=1;tourIr(i,true)}
 async function tourIr(i,ya){const d=tourDlg();if(!TR)return;if(TR.actsP){TR.fast=true;try{await TR.actsP}catch{}TR.actsP=null;TR.fast=false;if(!TR)return}if(!ya&&i<TR.i&&i>=0){const tgt=TR.L[i].card?i-1:i;if(tgt<0)return;return tourReplay(tgt)}
  if(d.open)d.close();const prev=TR.L[TR.i];TR.dir=1;
  if(prev&&i>TR.i&&prev.ult&&!ya){if(!TR.form){TVadd(prev.k);T52.cerrar();T52.desmarcar()}}if(i>=TR.L.length)return tourFin(true);TR.i=i;const st=TR.L[i],tok=++TR.tok;
  if(!TR.form&&st.k)localStorage.setItem('pas_tour_pos',JSON.stringify({ks:TR.ks,k:st.k,j:i-TR.L.findIndex(x=>x.k===st.k)}));
- d.classList.remove('cardOn','osc','pan');d.querySelector('.tPan').innerHTML='';d.querySelector('.tMk').innerHTML='';d.querySelector('.tPtr').style.display='none';
+ d.classList.remove('cardOn','osc','pan');d.querySelector('.tPan').innerHTML='';(m=>{m.innerHTML='';m.dataset.r=''})(d.querySelector('.tMk'));d.querySelector('.tPtr').style.display='none';
  if(st.card&&st.skipC?.())return tourIr(i+1,true);
  if(st.card){d.querySelector('.tCard').innerHTML=`<div>${st.card}</div>`;d.classList.add('cardOn');d.showModal();setTimeout(()=>{if(TR?.tok===tok)tourIr(i+1)},1700);return}
  try{await st.pre?.()}catch(e){console.warn(e)}await T52.sl(st.w||200);if(!TR||TR.tok!==tok)return;if(st.skip?.()||st.opt&&st.e&&!tourEls(st).length&&!st.acts)return tourIr(i+1);
  const tot=TR.L.filter(x=>!x.card).length,n=TR.L.slice(0,i+1).filter(x=>!x.card).length;d.querySelector('small').textContent=st.tema;d.querySelector('.tBar i').style.width=Math.round(100*n/tot)+'%';
  d.querySelector('h3').textContent=st.h;d.querySelector('.tX').innerHTML=st.x;const sb=d.querySelector('[data-t=salto]');sb.classList.toggle('hide',!st.salto);sb.textContent=st.salto||'';
- d.querySelector('[data-t=ant]').disabled=n<=1;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente paso →';d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);
- if(st.acts||st.post){TR.actsP=(async()=>{await T52.sl(1100);await tourActs(st,tok)})();await TR.actsP;TR.actsP=null;if(TR?.tok!==tok)return;if([...document.querySelectorAll('dialog[open]')].some(x=>x!==d&&x.matches(':modal'))){d.close();d.showModal()}if(!d.open)d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st)}
+ d.querySelector('[data-t=ant]').disabled=n<=1;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente paso →';TR.mkW=!!(st.mkD&&st.acts);d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&!TR.actsP&&d.open)tourPos(st)},700);
+ if(st.acts||st.post){TR.actsP=(async()=>{await T52.sl(1100);await tourActs(st,tok)})();await TR.actsP;TR.actsP=null;if(TR)TR.mkW=false;if(TR?.tok!==tok)return;if([...document.querySelectorAll('dialog[open]')].some(x=>x!==d&&x.matches(':modal'))){d.close();d.showModal()}if(!d.open)d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&d.open)tourPos(st)},700)}
  if(st.panel){let h='';try{h=await st.panel()}catch(e){console.warn(e)}if(TR?.tok===tok&&h){const f=document.createElement('iframe');f.srcdoc=h;d.querySelector('.tPan').append(f);d.classList.add('pan');tourPos(st)}}
  if(st.demo){try{await st.demo(tok)}catch(e){console.warn(e)}if(TR?.tok===tok)tourPos(st)}}
 function tourEls(st){let e=null;try{e=st.e?.()}catch{}return(Array.isArray(e)?e:[e]).filter(x=>x&&x.getClientRects?.().length)}
-function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st),M=d.querySelector('.tMk');M.innerHTML='';
- if(d.classList.contains('pan')){H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
- if(!els.length){H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st),M=d.querySelector('.tMk'),clrM=()=>{M.innerHTML='';M.dataset.r=''};
+ if(d.classList.contains('pan')){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ if(!els.length){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
  d.classList.remove('osc');const R0=els[0].getBoundingClientRect();if(R0.top<50||R0.bottom>vh-10){els[0].scrollIntoView({block:'center'});for(let a=els[0].parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
  const rs=els.map(e=>e.getBoundingClientRect()),R={left:Math.min(...rs.map(r=>r.left)),top:Math.min(...rs.map(r=>r.top)),right:Math.max(...rs.map(r=>r.right)),bottom:Math.max(...rs.map(r=>r.bottom))};R.width=R.right-R.left;R.height=R.bottom-R.top;
  const p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
- let mk=null;try{mk=st.mk?.()}catch{}if(mk&&mk.getClientRects().length){const r=mk.getBoundingClientRect(),w=r.width+34,h=r.height+22,x=r.left-17,y=r.top-11,per=Math.PI*(1.5*(w/2+h/2)-Math.sqrt(w/2*h/2)),ty=y-34<4?y+h+2:y-34;
-  M.innerHTML=`<svg style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-3}" ry="${h/2-3}" style="stroke-dasharray:${per};stroke-dashoffset:${per}"/></svg><div class="tMt" style="left:${Math.min(vw-260,Math.max(8,r.left-10))}px;top:${ty}px">${st.mt}</div>`}
+ let mk=null;try{mk=st.mkD&&TR?.mkW?null:st.mk?.()}catch{}if(!mk||!mk.getClientRects().length)clrM();else{const r=(()=>{if(mk.matches('h2')){const g=document.createRange();g.selectNodeContents(mk);const q=g.getBoundingClientRect();if(q.width)return q}return mk.getBoundingClientRect()})(),key=[r.left,r.top,r.width,r.height].map(Math.round).join();if(M.dataset.r!==key){M.dataset.r=key;w=r.width+34,h=r.height+22,x=r.left-17,y=r.top-11,per=Math.PI*(1.5*(w/2+h/2)-Math.sqrt(w/2*h/2)),ty=y-34<4?y+h+2:y-34;
+  M.innerHTML=`<svg style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-3}" ry="${h/2-3}" style="stroke-dasharray:${per};stroke-dashoffset:${per}"/></svg><div class="tMt" style="left:${Math.min(vw-260,Math.max(8,r.left-10))}px;top:${ty}px">${st.mt}</div>`}}
  const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+16,left=Math.min(vw-bw-8,Math.max(8,R.left));if(top+bh>vh-8)top=R.top-bh-16;
  if(top<8){top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));left=R.right+16+bw<vw?R.right+16:R.left-bw-16>8?R.left-bw-16:Math.max(8,(vw-bw)/2)}
  if(mk&&top<R.top)top=Math.max(8,top-30);Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
@@ -4094,10 +4107,59 @@ async function tourFin(fin){const d=tourDlg();if(d.open)d.close();const f=TR?.fo
 function tourSalto(){const k=TR.L[TR.i].k;let j=TR.i;while(j<TR.L.length&&TR.L[j].k===k)j++;T52.cerrar();T52.desmarcar();tourIr(j,true)}
 function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tMk"></div><div class="tCard"></div><div class="tBub"><small></small><div class="tBar"><i></i></div><h3></h3><div class="tX"></div><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente paso →</button></div><button class="btn sec hide tSalto" data-t="salto"></button><p class="tKb">Enter: siguiente · Borrar: anterior · Esc: salir</p></div><div class="tPtr"></div><div class="tPan"></div>';document.body.append(d);
  d.addEventListener('cancel',e=>{e.preventDefault();tourFin()});d.onclick=e=>{const t=e.target.dataset?.t;if(t==='sal')tourFin();else if(t==='ant')tourIr(TR.i-1);else if(t==='sig')tourIr(TR.i+1);else if(t==='salto')tourSalto()};
- document.addEventListener('keydown',e=>{if(!TR||!d.open)return;if(['Enter','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i+1)}else if(['Backspace','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i-1)}},true);
+ document.addEventListener('keydown',e=>{if(!TR||!d.open)return;if(e.target.matches?.('input,textarea')&&e.key!=='Enter')return;if(['Enter','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i+1)}else if(['Backspace','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i-1)}},true);
  addEventListener('resize',()=>{if(d.open&&TR&&!TR.L[TR.i]?.card)tourPos(TR.L[TR.i])});return d}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ayu]');if(!b||TR)return;e.stopPropagation();const k=b.closest('dialog')?.dataset.k;if(k)tourForm(k)},true);
 {const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!localStorage.getItem('pas_tour')){localStorage.setItem('pas_tour','1');setTimeout(()=>{if(!document.querySelector('dialog[open]'))tourMenu()},1500)}return r}}
+
+/* --- v57: 🏠 cierra todo y va al Inicio; datos de prueba completos --- */
+$('#bIni').onclick=async()=>{try{cie41()}catch{}if(!await wTodas(true))return;wTask();TB.ini=true;TB.pop=null;tbLay();try{cot44Ui()}catch{}show('vInicio');renderIni()};
+pruebaCargar=function(){const h=hoy(),P=PRUEBA,cat=catVal('rodado'),catE=catVal('edificio');let n=0;
+ const C=[['Sol Seguros (prueba)','TRUE'],['Río Seguros (prueba)','TRUE'],['Andes Seguros (prueba)','FALSE']].map(([nm,cl])=>DB.save('COMPANIAS',{nombre:nm,adherida_cleas:cl,comentarios:P}));
+ const CI=[['Responsabilidad civil','Hasta $500.000.000'],['Robo total','Suma asegurada'],['Incendio total','Suma asegurada'],['Granizo','Hasta $1.500.000'],['Cristales','Sin límite'],['Robo parcial','Franquicia 2 %']];
+ const cob=C.map(c=>['Todo riesgo con franquicia','Terceros completo'].map((nm,j)=>{const r=DB.save('COBERTURAS',{id_compania:c.id_compania,categoria:cat,tipo:j?'Terceros completo':'Todo riesgo',nombre:nm,limitrofes:'TRUE'});CI.slice(0,j?5:6).forEach(([cc,d],o)=>DB.save('COBERTURA_ITEMS',{id_cobertura:r.id_cobertura,concepto:cc,incluido:'TRUE',detalle:d,orden:String(o+1)}));try{cobRes(r.id_cobertura)}catch{}return r.id_cobertura}));
+ const V=['Lucas Ferro','Sofía Bustos'];V.forEach(v=>{DB.save('VENDEDORES',{nombre:v,activo:'TRUE',comision_pct:'14',notas:P});listaAdd('vendedor',v)});
+ const M=[['Fiat','Cronos'],['Ford','Ka'],['VW','Gol'],['Toyota','Etios'],['Renault','Kwid'],['Peugeot','208']],cum=(d,y)=>y+addD(h,d).slice(4);
+ const per=(a,b,i,o={})=>DB.save('PERSONAS',{apellido:a,nombre:b,dni:String(40000000+i),localidad:'Córdoba Capital',cp:'5000',provincia:'Córdoba',calle:'Av. Colón',numero:String(100*(i+1)),telefono:'351555000'+i,historial:P,saludar_cumple:'FALSE',...o});
+ const auto=(p,i,o={},id)=>{const ob=DB.save('OBJETOS',{...(id?{id_objeto:id}:{}),categoria:cat,detalles:P});DB.save('RODADOS',{id_objeto:ob.id_objeto,denominacion:'auto',marca:M[i][0],modelo:M[i][1],anio:String(2018+i),patente:'PR'+(100+i)+'UE',combustible:'SIN GNC',uso:'Particular',id_titular_registral:p.id_persona,...o});descFor(ob.id_objeto);return ob};
+ const pol=(p,ob,ci,ini,o={},m=3)=>{n++;const r=DB.save('POLIZAS',{id_compania:C[ci].id_compania,id_cobertura:cob[ci][0],nro_poliza:'PRUEBA-'+n,seguro_tipo:'AUTO',id_tomador:p.id_persona,id_objeto:ob.id_objeto,inicio:ini,fin:addM(ini,12),refacturacion:'3 - trimestral',forma_pago:'Efectivo',tipo_emision:'Nueva',estado_manual:'activa',comentarios:P,enviar_refacturaciones:'Sí',informar_refacturaciones:'Sí',fecha_envio:ini,...o});
+  DB.save('ENDOSOS',{id_endoso:r.id_poliza+'-0',id_poliza:r.id_poliza,nro_endoso:'0',cubre_desde:ini,cubre_hasta:addM(ini,m),sa:String(15e6+n*1e6),cuota_monto:String(40000+n*3000),vto_cuota:ini,fecha_envio:r.fecha_envio});return r};
+ /* Ruiz: refactura en 5 días */
+ const ru=per('Ruiz','Pablo',1,{fecha_nacimiento:'1967/04/11'}),ruA=auto(ru,1),ruP=pol(ru,ruA,1,addM(addD(h,5),-3),{vendedor:V[0]});
+ DB.save('SINIESTROS',{id_poliza:ruP.id_poliza,id_objeto:ruA.id_objeto,fecha_denuncia:addD(h,-60),fecha_siniestro:addD(h,-62),hora:'09:15',calle:'Bv. San Juan',numero:'800',localidad:'Córdoba Capital',cp:'5000',relato_cliente:'Le rompieron el vidrio estacionado (prueba)',estado:'Cerrado',denuncia_nro:'D-PRUEBA-2',siniestro_nro:'S-PRUEBA-2',pagado:'Sí'});
+ /* Díaz: cumple en 2 días, vence en 10 */
+ const di=per('Díaz','Lucía',2,{fecha_nacimiento:cum(2,'1974'),saludar_cumple:'TRUE',tutear:'TRUE'}),diA=auto(di,2);pol(di,diA,0,addM(addD(h,10),-12),{refacturacion:'12 - anual'},12);
+ /* Sosa: sin enviar + cotización */
+ const so=per('Sosa','Martín',3,{fecha_nacimiento:'1981/06/13'}),soA=auto(so,3);pol(so,soA,2,addM(h,-1),{fecha_envio:'',vendedor:V[1]});
+ const ct=DB.save('COTIZACIONES',{fecha:h,hora:hhmm(),valida_hasta:addD(h,7),id_persona:so.id_persona,id_objeto:soA.id_objeto,localidad:'Córdoba Capital',cp:'5000',forma_pago:'Débito automático',notas:P});
+ [['19000000','52000','Granizo hasta $1.500.000','FALSE'],['19000000','47500','Franquicia $400.000','TRUE'],['18500000','61000','Cristales sin límite','FALSE']].forEach((a,i)=>DB.save('COT_ALTERNATIVAS',{id_cotizacion:ct.id_cotizacion,id_compania:C[i].id_compania,id_cobertura:cob[i][0],sa:a[0],cuota:a[1],otros:a[2],mostrar:'TRUE',recomendada:a[3]}));
+ /* Paz: datos incompletos, ya refacturó y falta el endoso */
+ const pa=per('Paz','Carla',4),paA=auto(pa,4,{uso:''});pol(pa,paA,1,addD(addM(h,-3),-10),{vendedor:V[0]});
+ /* Herrera: sin pólizas con vos, solo un reclamo */
+ const he=per('Herrera','Tomás',5,{fecha_nacimiento:'1990/09/21'}),heA=auto(he,5);
+ DB.save('RECLAMOS',{tipo:'a tercero',id_persona_cliente:he.id_persona,id_objeto_cliente:heA.id_objeto,compania_contraria:C[2].nombre,fecha_hecho:addD(h,-15),hora_hecho:'19:40',calle:'Av. Vélez Sarsfield',numero:'1500',localidad:'Córdoba Capital',cp:'5000',relato:'Lo chocaron de atrás en un semáforo (prueba)',danos_reclamante:'Paragolpes trasero',fecha_ingreso:addD(h,-10),monto_reclamar:'1800000',pagado:'No',pas_cobro:'No',cerrado:'No'});
+ /* Gómez (la última, así queda primera): cumple mañana, casa + auto renovado, siniestro y reclamo */
+ const go=per('Gómez','Ana',0,{id_persona:'per_zzzprue0',fecha_nacimiento:cum(1,'1960'),saludar_cumple:'TRUE'});
+ const ca=DB.save('OBJETOS',{id_objeto:'obj_zzzprue0',categoria:catE,detalles:P,nombre_referencia:'Casa de Ana'});DB.save('EDIFICIOS',{id_objeto:ca.id_objeto,denominacion:'casa',calle:'Av. Colón',numero:'100',localidad:'Córdoba Capital',provincia:'Córdoba',cp:'5000',id_titular_registral:go.id_persona});descFor(ca.id_objeto);
+ pol(go,ca,2,addM(h,-5),{seguro_tipo:'HOGAR',id_cobertura:'',fecha_envio:'',refacturacion:'12 - anual'},12);
+ const goA=auto(go,0,{},'obj_zzzprue1'),g1=pol(go,goA,0,addM(h,-14),{fecha_envio:addM(h,-14)}),g2=pol(go,goA,0,addM(h,-2),{tipo_emision:'Renovación',id_poliza_anterior:g1.id_poliza,vendedor:V[1]});
+ const si=DB.save('SINIESTROS',{id_poliza:g2.id_poliza,id_objeto:goA.id_objeto,fecha_denuncia:addD(h,-18),fecha_siniestro:addD(h,-20),hora:'18:30',calle:'Av. Colón',numero:'1200',localidad:'Córdoba Capital',cp:'5000',relato_cliente:'Choque en una esquina (prueba)',danos_asegurado:'Puerta delantera',quien_choco:'Tercero',estado:'En trámite',tercero_compania:C[1].nombre,denuncia_nro:'D-PRUEBA-1'});
+ DB.save('RECLAMOS',{id_siniestro:si.id_siniestro,tipo:'a tercero',id_persona_cliente:go.id_persona,id_objeto_cliente:goA.id_objeto,compania_contraria:C[1].nombre,fecha_hecho:si.fecha_siniestro,hora_hecho:'18:30',calle:'Av. Colón',numero:'1200',localidad:'Córdoba Capital',cp:'5000',relato:si.relato_cliente,danos_reclamante:'Puerta delantera',fecha_ingreso:addD(h,-12),monto_reclamar:'950000',pagado:'No',pas_cobro:'No',cerrado:'No'});
+ DB.save('SEGUIMIENTO',{fecha:h,id_persona:go.id_persona,id_poliza:g2.id_poliza,texto:'Llamar a Ana por el siniestro (prueba)',fecha_aviso:h,hecho:'No'});
+ relSync();try{renderLista()}catch{}toast('Cargué datos de prueba: 6 personas, 3 compañías con coberturas, 2 vendedores, pólizas, siniestros, reclamos, una nota y una cotización.')};
+pruebaBorrar=async function(){const h=(S,v)=>S.has(String(v)),pers=new Set(DB.list('PERSONAS').filter(p=>p.historial===PRUEBA).map(p=>String(p.id_persona))),cias=DB.list('COMPANIAS').filter(c=>c.comentarios===PRUEBA),vens=DB.list('VENDEDORES').filter(v=>v.notas===PRUEBA);
+ if(!pers.size&&!cias.length&&!vens.length)return toast('No hay datos de prueba.');
+ if(await ask(`¿Borrar todo lo de prueba? ${pers.size} persona(s) con sus objetos, pólizas, siniestros, reclamos, notas y cotizaciones, ${cias.length} compañía(s) con sus coberturas y ${vens.length} vendedor(es).`,['Borrar','No']))return;
+ const J={pers,objs:new Set(DB.list('OBJETOS').filter(o=>o.detalles===PRUEBA).map(o=>String(o.id_objeto))),comp:new Set(),pols:new Set(DB.list('POLIZAS').filter(p=>p.comentarios===PRUEBA).map(p=>String(p.id_poliza))),sins:new Set(),recs:new Set()};
+ for(const id of pers){const j=juntarPer(id);for(const k of['objs','pols','sins','recs'])j[k].forEach(v=>J[k].add(v))}
+ DB.list('SINIESTROS').filter(s=>h(J.pols,s.id_poliza)).forEach(s=>J.sins.add(String(s.id_siniestro)));DB.list('RECLAMOS').filter(r=>h(pers,r.id_persona_cliente)||h(J.sins,r.id_siniestro)).forEach(r=>J.recs.add(String(r.id_reclamo)));
+ cascada(J);const del=(t,w)=>DB.list(t).filter(w).forEach(r=>DB.del(t,r[pk(t)]));
+ const cots=new Set(DB.list('COTIZACIONES').filter(c=>c.notas===PRUEBA||h(pers,c.id_persona)).map(c=>String(c.id_cotizacion))),cons=new Set(DB.list('COT_CONCEPTOS').filter(c=>h(cots,c.id_cotizacion)).map(c=>String(c.id_concepto)));
+ del('COT_CONC_VALOR',v=>h(cons,v.id_concepto));del('COT_CONCEPTOS',c=>h(cots,c.id_cotizacion));del('COT_ALTERNATIVAS',a=>h(cots,a.id_cotizacion));del('COTIZACIONES',c=>h(cots,c.id_cotizacion));
+ const ci=new Set(cias.map(c=>String(c.id_compania))),cb=new Set(DB.list('COBERTURAS').filter(c=>h(ci,c.id_compania)).map(c=>String(c.id_cobertura)));
+ del('COBERTURA_ITEMS',i=>h(cb,i.id_cobertura));del('COBERTURAS',c=>h(cb,c.id_cobertura));del('COMPANIAS',c=>h(ci,c.id_compania));
+ const vn=new Set(vens.map(v=>norm(v.nombre)));del('VENDEDORES',v=>v.notas===PRUEBA);del('LISTAS',l=>l.lista=='vendedor'&&vn.has(norm(l.valor)));
+ relSync();renderLista();try{renderIni()}catch{}toast('Datos de prueba borrados.')};
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
