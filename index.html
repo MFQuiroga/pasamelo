@@ -297,8 +297,6 @@ input.calH{position:fixed;opacity:0;pointer-events:none;z-index:-1;margin:0;padd
 html.simple{font-size:17px}body.simple{font-size:16px}
 body.simple:not(.m25) #iEst::after{content:" Estadísticas"}body.simple:not(.m25) #iCom::after{content:" Comisiones"}body.simple:not(.m25) #iCot::after{content:" Comparar"}body.simple:not(.m25) #bCfg::after{content:" Ajustes"}body.simple:not(.m25) #bIni::after{content:" Inicio"}
 body.simple :is(#iEst,#iCom,#iCot,#bCfg,#bIni){width:auto!important;padding:0 .6rem!important;font-size:.85rem;font-weight:600;white-space:nowrap}
-body.simple .acts [id$="Sv"]::after{content:" Guardar"}body.simple .acts [id$="Desc"]::after{content:" Deshacer"}body.simple .acts [id$="Del"]::after{content:" Borrar"}
-body.simple .acts [id$="Desc"]{margin-left:1.2rem}body.simple .acts [id$="Del"]{margin-left:.6rem}body.simple .acts button{white-space:nowrap;font-size:.85rem}
 body.simple .fw:not(.intento) :is(#fLey,#pLey,#gLey){display:none!important}
 body.simple #bSync{font-size:.85rem;white-space:nowrap}
 html.simple .fw .fld>span,html.simple .fw label>span{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
@@ -376,9 +374,7 @@ html.simple :is(.si){font-size:max(.84rem,14px)!important}
 html.simple :is(small){font-size:max(.84rem,14px)!important}
 html.simple :is(.det){font-size:max(.84rem,14px)!important}
 html.simple :is(.pie){font-size:max(.84rem,14px)!important}
-body.simple .fw .top{flex-wrap:wrap!important;row-gap:.3rem}body.simple .fw .top h2{flex:0 0 100%!important;width:100%!important;min-width:0;max-width:100%!important;white-space:normal!important;overflow:visible!important}body.simple .fw .top .acts{flex-wrap:wrap}
-body.simple.m25 .fw .par{flex-wrap:wrap!important}body.simple.m25 .fw .par>.fld{display:flex!important;flex:1 0 100%!important;align-items:center;gap:.3rem;min-width:0}
-body.simple.m25 .fw .par>.fld>:is(input,select){flex:1 1 auto!important;width:auto!important;min-width:0!important}body.simple.m25 .fw .par>.fld>span{flex:0 0 6.6rem}body.simple.m25 .fw label>span{font-size:.8rem!important;flex:0 0 6.8rem!important;width:6.8rem!important}
+
 #tip50{position:fixed;z-index:2147483000;background:var(--verde,#1f4d3a);color:#fff;padding:.3rem .6rem;border-radius:7px;font-size:14px;line-height:1.3;max-width:260px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2px solid var(--dorado);border-radius:6px}
 </style></head><body>
@@ -458,7 +454,7 @@ body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='50', SCHEMA=1,
+const APP_VERSION='51', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3769,7 +3765,7 @@ $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=eleg
 }
 /* --- Modo simple (por dispositivo; se activa/desactiva en ⚙️ › Ajustes) --- */
 const simpleOn=()=>localStorage.getItem('pas_simple')!=='0';
-function simpleAplicar(){const on=simpleOn();document.documentElement.classList.toggle('simple',on);document.body.classList.toggle('simple',on);TB.n=on?2:3;try{tbLay()}catch{}try{paint()}catch{}}
+function simpleAplicar(){const on=simpleOn()&&DESK();document.documentElement.classList.toggle('simple',on);document.body.classList.toggle('simple',on);TB.n=on?2:3;try{tbLay()}catch{}try{paint()}catch{}}
 {const _ae=alertEnv;alertEnv=function(){const s=_ae.apply(this,arguments);if(!s||!simpleOn())return s;return s.replace('¡Atención! ','').replace('FALTA ENVIAR ESTA PÓLIZA','Todavía no enviaste esta póliza').replace(/FALTA ENVIAR ESTE ENDOSO \(Nº ([^)]*)\)/,'falta enviar el endoso Nº $1').replace('FALTA ENVIAR LOS ENDOSOS Nº','faltan enviar los endosos Nº')};
  const _pa=paint;paint=function(){_pa.apply(this,arguments);if(!simpleOn())return;const b=document.getElementById('bSync');if(!b)return;const n=pendientes();b.classList.remove('hide');b.textContent=syncing?'☁ Guardando…':n?`☁ ${n} por subir`:'☁ Todo guardado';b.title=n?'Hay cambios guardados en este dispositivo que todavía no se subieron a tu Drive. Tocá para subirlos ahora':'Todo está guardado en tu Drive'};
  document.addEventListener('click',e=>{const b=e.target.closest?.('[id$="Sv"]');if(b)b.closest('dialog')?.classList.add('intento')},true);
@@ -3777,7 +3773,7 @@ function simpleAplicar(){const on=simpleOn();document.documentElement.classList.
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v="tour"],[data-v="simple"]');if(!b)return;e.stopPropagation();e.preventDefault();
   if(b.dataset.v==='simple'){localStorage.setItem('pas_simple',simpleOn()?'0':'1');simpleAplicar();b.textContent='👓 Modo simple: '+(simpleOn()?'activado':'desactivado');toast(simpleOn()?'Modo simple activado':'Modo simple desactivado')}
   else{document.getElementById('dV')?.close();tourMenu()}},true);
- simpleAplicar();
+ simpleAplicar();matchMedia('(min-width:900px)').addEventListener('change',simpleAplicar);
 }
 /* v50: cartel al pasar el mouse (👁 de las listas siempre; en Modo simple, todo botón con ícono) */
 {let tip=null;const off=()=>{tip?.remove();tip=null};
