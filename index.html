@@ -377,6 +377,28 @@ html.simple :is(.pie){font-size:max(.84rem,14px)!important}
 
 #tip50{position:fixed;z-index:2147483000;background:var(--verde,#1f4d3a);color:#fff;padding:.3rem .6rem;border-radius:7px;font-size:14px;line-height:1.3;max-width:260px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2px solid var(--dorado);border-radius:6px}
+/* v52 */
+#dV:has(.h52){width:min(1000px,96vw)!important;max-width:96vw!important}
+.h52{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;align-items:start}.h52>div{display:grid;gap:.7rem}.h52 section{border:1px solid var(--borde);border-radius:10px;padding:.6rem .7rem .7rem;background:var(--papel)}
+.h52 h2{margin:0;font-size:1rem;font-family:Georgia,serif;color:var(--verde)}.h52 p{margin:.1rem 0 .45rem;font-size:.8rem;color:var(--gris,#777)}
+.h52 .btn{display:block;width:100%;text-align:left;margin:0 0 .3rem;padding:.38rem .6rem;font-size:.88rem;font-weight:500;min-height:0}.h52 .btn:last-child{margin-bottom:0}
+@media (max-width:700px){.h52{grid-template-columns:1fr}}
+.ayu{font-weight:700;color:var(--verde)}
+#dTourM{width:min(560px,94vw);max-width:none}#dTourM .tmB .btn,#dTour .tmB .btn{white-space:nowrap}
+#dTour .tKb{margin:.6rem 0 0;font-size:12px;color:var(--gris,#888);text-align:right}#dTour kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 .3rem;font:600 13px system-ui;background:#fff}
+#dTour .tIc{display:inline-block;min-width:1.6em;text-align:center;border:1px solid var(--borde);border-radius:6px;padding:0 .25rem;background:#fff;font-weight:700;color:var(--verde)}
+#dTour .tX{margin:0 0 .8rem;line-height:1.45}
+#dTour .tCard{display:none}#dTour.cardOn{background:rgba(20,30,25,.55)}#dTour.cardOn .tBub,#dTour.cardOn .tHole{display:none!important}
+#dTour.cardOn .tCard{display:grid;place-items:center;position:fixed;inset:0}#dTour .tCard div{font:700 clamp(28px,4.5vw,52px)/1.15 Georgia,serif;color:#fffdf8;text-align:center;padding:0 1rem;text-shadow:0 3px 18px rgba(0,0,0,.35);animation:tCardA 1.7s ease forwards}
+@keyframes tCardA{0%{opacity:0;transform:translateY(14px) scale(.96)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#dTour .tMk svg{position:fixed;overflow:visible;pointer-events:none;transform:rotate(-2deg)}#dTour .tMk ellipse{fill:none;stroke:#d0312d;stroke-width:3.5;stroke-linecap:round;animation:tMkA .9s .2s ease-out forwards}
+@keyframes tMkA{to{stroke-dashoffset:0}}
+#dTour .tMt{position:fixed;color:#d0312d;font:700 22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;white-space:nowrap;overflow:hidden;width:0;animation:tMtA 1s 1s steps(20,end) forwards;text-shadow:0 0 6px #fff,0 0 10px #fff}
+@keyframes tMtA{to{width:12em}}
+/* v53 */
+body:not(.m25) #hBody{height:232px}body:not(.m25) #hBody>div:first-child{display:flex;flex-direction:column;min-height:0}body:not(.m25) #hL{flex:1 1 auto;max-height:none!important;min-height:0}
+#hB{justify-content:center}.hPos{display:flex;align-items:center;gap:.4rem}.hPos input{width:3.2rem!important;max-width:3.2rem!important;margin:0}.hPos .btn{flex:1;width:auto!important}
+#dTourM .tmL{gap:.35rem}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -440,13 +462,13 @@ body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2
  <div class="foot"><button class="btn" id="eOk" title="Guardar el endoso">Aceptar</button><button class="btn sec" id="eNot" title="Guardar y avisar por WhatsApp">Notificar</button><span style="flex:1"></span><button class="btn sec" id="eDel" title="Eliminar este endoso">Eliminar</button><button class="btn sec hide" id="eCan" title="Cerrar sin guardar">Cancelar</button></div></dialog>
 <dialog id="dX"><div class="top"><h2 id="xT"></h2></div><div id="xB"></div><p class="muted" id="xI"></p><div class="foot" id="xF"></div></dialog>
 <template id="tW">
-<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="fS"></p><div class="top2"><span class="adds" id="fAdds"></span><button class="btn sec hide" id="fAdd" data-a="addobj"></button><span class="sp"></span><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dF" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="fX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="fT"></h2><button class="ib" id="fLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="fCp" title="Copiar datos">📋</button><button class="ib ayu" data-ayu="1" title="Ayuda: recorrido por este formulario">?</button><div class="acts"><button class="btn" id="fSv" title="Guardar">✓</button><button class="btn sec" id="fDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="fDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="fS"></p><div class="top2"><span class="adds" id="fAdds"></span><button class="btn sec hide" id="fAdd" data-a="addobj"></button><span class="sp"></span><button class="btn sec hide" id="fOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="fDr">Borrador sin guardar · <button class="lnk" id="fDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="fB"></div></div></dialog>
-<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button></div></div><p class="muted sub" id="pS"></p><div class="top2"><span class="adds" id="pAdds"></span><span class="sp"></span><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dP" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="pX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="pT"></h2><button class="ib" id="pLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="pCp" title="Copiar datos de la póliza">📋</button><button class="ib ayu" data-ayu="1" title="Ayuda: recorrido por este formulario">?</button><div class="acts"><button class="btn" id="pSv" title="Guardar">✓</button><button class="btn sec" id="pDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="pDel" title="Eliminar esta póliza con sus endosos, siniestros y notas">🗑</button></div></div><p class="muted sub" id="pS"></p><div class="top2"><span class="adds" id="pAdds"></span><span class="sp"></span><button class="btn sec hide" id="pOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="pDr">Borrador sin guardar · <button class="lnk" id="pDrX" title="Descartar el borrador">Descartar</button></p>
  <div id="pB"></div></div></dialog>
-<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="gS"></p><div class="top2"><span class="adds" id="gAdds"></span><span class="sp"></span><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div>
+<dialog id="dG" class="big fw"><div class="wbar"><b class="wk"></b><button class="ib wmin" title="Minimizar">–</button><button class="ib wmax" title="Agrandar / achicar">▢</button><button class="ib" id="gX" title="Guardar y cerrar">✕</button></div><div class="wb"><div class="top"><h2 id="gT"></h2><button class="ib" id="gLu" title="Ver lo relacionado en el Inicio">🔍</button><button class="ib" id="gCp" title="Copiar datos">📋</button><button class="ib ayu" data-ayu="1" title="Ayuda: recorrido por este formulario">?</button><div class="acts"><button class="btn" id="gSv" title="Guardar">✓</button><button class="btn sec" id="gDesc" title="Descartar los cambios y cerrar">↶</button><button class="btn sec" id="gDel" title="Borrar este registro">🗑</button></div></div><p class="muted sub" id="gS"></p><div class="top2"><span class="adds" id="gAdds"></span><span class="sp"></span><button class="btn sec hide" id="gOk" title="Guardar y cerrar">Cerrar</button></div>
  <p class="draft hide" id="gDr">Borrador sin guardar · <button class="lnk" id="gDrX" title="Descartar el borrador">Descartar</button></p><div id="gB"></div></div></dialog>
 </template><div id="wTask" class="hide"></div><div id="tbB" class="hide"></div>
 <dialog id="dV" class="big xl"><div class="top"><h2 id="vT"></h2><button class="ib" id="vX" title="Cerrar">✕</button></div><div id="vB"></div></dialog>
@@ -454,7 +476,7 @@ body.simple .il .sel [data-o],body.simple .il [aria-selected] [data-o]{outline:2
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='51', SCHEMA=1,
+const APP_VERSION='53', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2098,7 +2120,7 @@ function renderHoy(){const L=hoyListas(),t=IS.tab,a=L[t],sel=IS.hs[t];HL=L;
  $('#hAyu').textContent=(a.length?'':'No hay nada pendiente. · ')+(t==='not'&&IS.m.size?'Las notas de lo marcado, la más reciente primero.':HAY[t])+' · Doble clic: abrir.'+(t==='cum'?' · ✈ Saludar: copia la tarjeta y abre WhatsApp (pegala con Ctrl+V).':'');
  $('#hL').innerHTML=`<table class="tb hl"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${a.slice(0,300).map(x=>`<tr data-id="${esc(x.id)}" class="${x.id==sel?'on':''}${x.fin||x.ok?' fin':''}">${x.c.map((c,i)=>`<td${t==='cum'&&i===5?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
  const b={ren:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="tom">Ver tomador</button>',ref:'<button class="btn sec" data-h="abr">Abrir póliza</button>',env:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="envh" title="Marcar la póliza y sus endosos como enviados hoy">✔ Enviado hoy</button>',
-  not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><span class="muted">días</span><button class="btn sec" data-h="posp">Posponer</button><button class="btn sec" data-h="nnota">+ Nota</button>',
+  not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><div class="hPos"><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><span class="muted">días</span><button class="btn sec" data-h="posp">Posponer</button></div><button class="btn sec" data-h="nnota">+ Nota</button>',
   cum:'<button class="btn sec" data-h="tarj" title="Copia la tarjeta y abre el chat de WhatsApp: pegala con Ctrl+V">✈ Enviar tarjeta</button><button class="btn sec" data-h="sal" title="Marcar saludado / anular">✓ Saludado / anular</button><button class="btn sec" data-h="fic">Ver ficha</button>'}[t];
  $('#hB').innerHTML=b+(t==='ren'?'<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">Para renovar: abrí la póliza y tocá «Renovar».</p>':'');const cm=$('#hMsg');cm.classList.add('hide');if(t==='cum'){const p=DB.get('PERSONAS',sel);if(p&&cm.dataset.id!==sel){cm.dataset.id=sel;$('#hTxt').value=msjCumple(p)}
   $('#hTel').textContent=p?`Mensaje para ${nomPer(p)} · ${waTel(p.telefono)?'WhatsApp +'+waTel(p.telefono)+' · podés editarlo antes de enviar.':'sin teléfono válido: completalo en su ficha.'}`:'Elegí un cumpleaños de la lista para ver su mensaje.'}}
@@ -2308,11 +2330,12 @@ const tablaCat=(t,g,F,H)=>`<fieldset><legend>${g}</legend><div class="tw"><table
 /* Ventana de Herramientas */
 function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||{}).length:0,B=(a,t,ti,c='sec')=>`<button class="btn ${c}" data-v="${a}" title="${ti}">${t}</button>`;$('#vB').innerHTML=`
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
-  <div class="cards h24"><div class="card"><h2>📚 Tablas</h2><p class="muted">Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago, vendedores…')}</div>
-  <div class="card"><h2>🔎 Revisar</h2><p class="muted">Encontrá errores en tus datos.</p>${B('rev','Revisar datos','Duplicados, registros sueltos y datos que faltan')}</div>
-  <div class="card"><h2>⚙️ Ajustes</h2><p class="muted">Tus datos, mensajes y seguridad.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande, botones con nombre y avisos más simples (en este dispositivo)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, cumpleaños, datos del PAS, logo, vendedores y gestores')}${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</div>
-  <div class="card"><h2>💾 Copias de seguridad</h2><p class="muted">Guardá todo en tu compu.</p>${B('bak','⬇ Descargar copia','Un solo archivo con todo (para restaurar)','')}${B('exp','⬇ Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}</div>
-  <div class="card"><h2>📥 Cargar datos</h2><p class="muted">Para empezar o pasar datos de otro lado.</p>${B('imp','Importar archivos CSV…','CSV exportados del Access o de esta app')}${B('pla','Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('pru','Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</div></div>
+  <div class="h52"><div>
+  <section><h2>🔄 Migración de datos</h2><p>Importar, exportar y copias de seguridad.</p>${B('imp','📥 Importar archivos CSV…','CSV exportados del Access, de esta app o armados con la plantilla')}${B('pla','🤖 Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('bak','💾 Descargar copia','Un solo archivo con todo (para restaurar)')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
+  <section><h2>📚 Listas</h2><p>Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('ven','👥 Vendedores y gestores','Las personas que venden o gestionan por vos')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago…')}</section>
+  <section><h2>🎨 Personalizar</h2><p>Tu marca y tus mensajes.</p>${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, tarjeta de cumpleaños, datos del PAS y logo')}</section></div><div>
+  <section><h2>⚙️ Configurar</h2><p>Cómo funciona la app en este dispositivo.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande y avisos más simples (en la compu)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</section></div>
+  </div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0])},
  click(a){if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
 
@@ -3767,10 +3790,10 @@ $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=eleg
 const simpleOn=()=>localStorage.getItem('pas_simple')!=='0';
 function simpleAplicar(){const on=simpleOn()&&DESK();document.documentElement.classList.toggle('simple',on);document.body.classList.toggle('simple',on);TB.n=on?2:3;try{tbLay()}catch{}try{paint()}catch{}}
 {const _ae=alertEnv;alertEnv=function(){const s=_ae.apply(this,arguments);if(!s||!simpleOn())return s;return s.replace('¡Atención! ','').replace('FALTA ENVIAR ESTA PÓLIZA','Todavía no enviaste esta póliza').replace(/FALTA ENVIAR ESTE ENDOSO \(Nº ([^)]*)\)/,'falta enviar el endoso Nº $1').replace('FALTA ENVIAR LOS ENDOSOS Nº','faltan enviar los endosos Nº')};
- const _pa=paint;paint=function(){_pa.apply(this,arguments);if(!simpleOn())return;const b=document.getElementById('bSync');if(!b)return;const n=pendientes();b.classList.remove('hide');b.textContent=syncing?'☁ Guardando…':n?`☁ ${n} por subir`:'☁ Todo guardado';b.title=n?'Hay cambios guardados en este dispositivo que todavía no se subieron a tu Drive. Tocá para subirlos ahora':'Todo está guardado en tu Drive'};
+ const _pa=paint;paint=function(){_pa.apply(this,arguments);if(!simpleOn())return;const b=document.getElementById('bSync');if(!b)return;const n=pendientes();b.classList.toggle('hide',!n&&!syncing);b.textContent=syncing?'☁ Guardando…':`☁ ${n} por subir`;b.title=n?'Hay cambios guardados en este dispositivo que todavía no se subieron a tu Drive. Tocá para subirlos ahora':'Todo está guardado en tu Drive'};
  document.addEventListener('click',e=>{const b=e.target.closest?.('[id$="Sv"]');if(b)b.closest('dialog')?.classList.add('intento')},true);
  document.addEventListener('close',e=>e.target.classList?.remove('intento'),true);
- document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v="tour"],[data-v="simple"]');if(!b)return;e.stopPropagation();e.preventDefault();
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v="tour"],[data-v="simple"],[data-v="ven"]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.dataset.v==='ven')return herCfg('ven');
   if(b.dataset.v==='simple'){localStorage.setItem('pas_simple',simpleOn()?'0':'1');simpleAplicar();b.textContent='👓 Modo simple: '+(simpleOn()?'activado':'desactivado');toast(simpleOn()?'Modo simple activado':'Modo simple desactivado')}
   else{document.getElementById('dV')?.close();tourMenu()}},true);
  simpleAplicar();matchMedia('(min-width:900px)').addEventListener('change',simpleAplicar);
@@ -3781,90 +3804,218 @@ function simpleAplicar(){const on=simpleOn()&&DESK();document.documentElement.cl
   if(!tip){tip=document.createElement('div');tip.id='tip50'}(b.closest('dialog')||document.body).append(tip);tip.textContent=t;const R=b.getBoundingClientRect();
   let top=R.top-tip.offsetHeight-6;if(top<4)top=R.bottom+6;tip.style.top=top+'px';tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,R.left+R.width/2-tip.offsetWidth/2))+'px'});
  document.addEventListener('mousedown',off,true);addEventListener('scroll',off,true)}
-/* --- Recorrido guiado --- */
-const TOUR=(()=>{const W2=k=>W[k]?.el,cam=(k,...fs)=>()=>{const d=W2(k);if(!d)return null;const B=d.querySelector('#fB,#pB,#gB')||d;for(const f of fs){const e=fEl(B,f);if(e)return[e.closest('label'),e.closest('.par'),e].find(x=>x&&x.getClientRects().length)||e}return null},
- btn=(k,id)=>()=>W2(k)?.querySelector('#'+id),txt=(k,t)=>()=>[...(W2(k)?.querySelectorAll('button')||[])].find(b=>b.textContent.includes(t)),
- ab=k=>async()=>{document.getElementById('iNm')?.classList.add('hide');if(!W2(k)?.open)abrirK(k,null);await new Promise(r=>setTimeout(r,700))},
- her=async()=>{if(!document.getElementById('dV')?.open)herAbrir();await new Promise(r=>setTimeout(r,400))},
- q=s=>()=>document.querySelector(s),dq=(id,t)=>async()=>{const b=[...(document.querySelector('#'+id+'[open]')?.querySelectorAll('button')||[])].find(x=>x.textContent.includes(t));b?.click();await new Promise(r=>setTimeout(r,800))},nu=t=>({e:q('#iNuevo'),h:'+ Nuevo',x:`Para cargar algo nuevo tocá «+ Nuevo» y elegí «${t}».`,pre:()=>document.getElementById('iNm')?.classList.remove('hide')});
+/* --- Recorrido guiado (v52) --- */
+ITIT.obj='Objetos asegurables';
+const T52={
+ sl:ms=>new Promise(r=>setTimeout(r,ms)),
+ vis:e=>e&&e.getClientRects().length?e:null,
+ q:s=>()=>document.querySelector(s),
+ qs:(...ss)=>()=>ss.map(s=>document.querySelector(s)).filter(Boolean),
+ W:k=>W[k]?.el?.open?W[k].el:null,
+ fld(k,...fs){return()=>{const d=T52.W(k);if(!d)return null;const B=d.querySelector('#fB,#pB,#gB')||d,out=[];for(const f of fs){let e=fEl(B,f);if(!e){const sp=[...B.querySelectorAll('label>span,label')].find(x=>x.firstChild?.nodeType===3&&x.firstChild.textContent.trim().toLowerCase().startsWith(f.toLowerCase()));e=sp?.closest('label')}if(!e)continue;const l=e.closest('label');if(l&&T52.vis(l))out.push(l);else if(l)out.push(...[...l.children].filter(T52.vis));else out.push(e)}return out.length?out:null}},
+ leg(k,t){return()=>{const d=T52.W(k);if(!d)return null;const l=[...d.querySelectorAll('legend,h2,h3')].find(x=>x.textContent.trim().toLowerCase().startsWith(t.toLowerCase()));return l?(l.closest('fieldset,section,.card,.c19c')||l):null}},
+ bt(k,sel){return()=>T52.W(k)?.querySelector(sel)},
+ btT(k,t){return()=>[...(T52.W(k)?.querySelectorAll('button')||[])].find(b=>b.textContent.includes(t))},
+ inp(k,f){const d=T52.W(k);if(!d)return null;const e=fEl(d.querySelector('#fB,#pB,#gB')||d,f);return e?.matches?.('input,textarea,select')?e:e?.querySelector?.('input,textarea')},
+ async tipo(el,txt,tok){if(!el)return;el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));for(let i=1;i<=txt.length;i++){if(TR?.tok!==tok)return;el.value=txt.slice(0,i);el.dispatchEvent(new Event('input',{bubbles:true}));await T52.sl(90)}el.dispatchEvent(new Event('change',{bubbles:true}))},
+ async fecha(el,f,tok){if(!el)return;for(const p of[f.slice(0,3),f.slice(0,6),f]){if(TR?.tok!==tok)return;el.value=p;el.dispatchEvent(new Event('input',{bubbles:true}));await T52.sl(260)}el.dispatchEvent(new Event('change',{bubbles:true}))},
+ async esp(k){for(let t=0;t<30&&!T52.W(k);t++)await T52.sl(100);await T52.sl(400);try{const ab=tbAb(),i=ab.indexOf(k);if(i>=0&&(i<TB.off||i>=TB.off+TB.n)){TB.off=Math.max(0,i-TB.n+1);tbLay();await T52.sl(250)}}catch{}},
+ ab(k){return async()=>{T52.menu(0);if(!T52.W(k)){abrirK(k,null);TR.op.add(k)}await T52.esp(k)}},
+ abId(k,id){return async()=>{T52.menu(0);const i=id();if(i&&!T52.W(k)){abrirK(k,i);TR.op.add(k)}await T52.esp(k)}},
+ menu(on){document.getElementById('iNm')?.classList.toggle('hide',!on)},
+ fila(k){return()=>document.querySelector(`#i_${k} .il [data-id]`)},
+ clic(sel){return async()=>{T52.menu(0);const e=typeof sel==='function'?sel():document.querySelector(sel);e?.click();await T52.sl(700)}},
+ dq(id,t){return async()=>{const b=[...(document.querySelector('#'+id+'[open]')?.querySelectorAll('button')||[])].find(x=>x.textContent.includes(t));b?.click();await T52.sl(900)}},
+ nu(n,x){return{e:T52.qs('#iNuevo',`#iNm [data-n=${n}]`),h:'+ Nuevo',x,pre:()=>T52.menu(1)}}
+};
+const TOUR=(()=>{const{q,qs,fld,leg,bt,btT,nu,ab,abId,fila,clic,dq}=T52,ic=t=>`<span class="tIc">${t}</span>`,dX=id=>()=>!document.querySelector('#'+id+'[open]');
+ const botonera=k=>({f:1,e:()=>T52.W(k)?.querySelector('.top'),h:'Los botones',x:`${ic('📋')} copia los datos · ${ic('✓')} guarda · ${ic('↶')} deshace los cambios · ${ic('🗑')} borra el registro · ${ic('?')} te muestra esta ayuda. La ✕ de arriba cierra y guarda.`});
+ const idf=k=>({f:1,opt:1,e:()=>T52.W(k)?.querySelector('.id24'),h:'ID',x:'Abajo de todo está el ID: el número interno del registro. No hace falta tocarlo.'});
+ const guardar=(k,id)=>({f:1,e:bt(k,'#'+id),h:'Guardar',x:`Cuando terminás, tocá ${ic('✓')}. Si falta algo, la app te avisa antes de guardar.`});
+ const dv=()=>document.getElementById('dV')?.open?document.getElementById('dV'):null,her=async()=>{if(!dv())herAbrir();await T52.sl(450)},sec=t=>()=>[...(dv()?.querySelectorAll('.h52 section')||[])].find(s=>s.querySelector('h2')?.textContent.includes(t));
+ const perId=()=>DB.list('PERSONAS')[0]?.id_persona;
  return{
- ini:{t:'El Inicio',s:[
-  {h:'¡Hola!',x:'Este recorrido te muestra cómo usar PASamelo. Podés salir cuando quieras y volver a verlo desde ⚙️ Ajustes › «Ver recorrido».'},
-  {e:q('.i5'),h:'Tu cartera',x:'Estas 5 listas son tus Clientes, sus bienes (autos, casas…), las Pólizas, los Siniestros y los Reclamos.'},
-  {e:q('#hoy'),h:'Lo del día',x:'Acá abajo está lo que tenés que hacer: renovaciones, refacturaciones, pólizas sin enviar, recordatorios y cumpleaños. Tocá cada pestaña para verlas.'},
-  {e:q('#hIc'),h:'Informes',x:'📈 Estadísticas, $ Comisiones y VS para comparar cotizaciones.'},
-  {e:q('#bCfg'),h:'Ajustes',x:'⚙️ Ajustes: tus datos, las copias de seguridad, el «Modo simple» (letra grande) y este recorrido.'}]},
- buscar:{t:'Buscar',s:[
-  {e:q('#iq'),h:'Buscar',x:'Escribí cualquier dato: apellido, DNI, patente o número de póliza. Busca en las 5 listas a la vez. Si aparece uno solo, Enter lo abre.',pre:()=>{const i=document.getElementById('iq'),p=DB.list('PERSONAS')[0];if(i&&p&&!i.value){i.value=p.apellido||'';i.dispatchEvent(new Event('input',{bubbles:true}))}},w:500},
+ partes:{t:'Las partes de la pantalla',s:[
+  {e:q('header'),h:'Arriba',x:'El encabezado: la fecha, los informes y los ajustes.'},
+  {e:qs('#iNuevo','#iq','#iVenV','#iCpD'),h:'La barra de búsqueda',x:'Para buscar, filtrar y crear registros nuevos.'},
+  {e:q('.i5'),h:'Tus listas',x:'Tu cartera en 5 listas: Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos.'},
+  {e:q('#hoy'),mk:q('#hTabs button'),mt:'esto es una pestaña',h:'Lo del día',x:'Lo que tenés que hacer hoy, separado en pestañas: renovaciones, refacturaciones, pólizas sin enviar, recordatorios y cumpleaños.'}]},
+ enc:{t:'El encabezado',s:[
+  {e:q('#hIc'),h:'Informes',x:`Tocá ${ic('📈')} para ver tus estadísticas, ${ic('$')} para saber cuánto tenés que pagarles a tus vendedores (comisiones) o ${ic('🆚')} para ver y comparar cotizaciones.`},
+  {e:q('#bCfg'),h:'Ajustes',x:'Explorá los Ajustes para configurar la app a tu gusto: activar el Modo simple, ver tus compañías, cargar tu manual de marca, pedir contraseña al abrir, editar las listas desplegables o las tarjetas de cumpleaños, entre otras cosas.'}]},
+ bus:{t:'Buscar, filtrar y crear',s:[
+  {e:qs('#iNuevo','#iNm'),h:'+ Nuevo',x:'Si lo que buscás no existe, crealo desde acá: personas, sus objetos asegurables, pólizas, siniestros, reclamos, notas, cotizaciones, compañías y coberturas.',pre:()=>T52.menu(1)},
+  {e:q('#iq'),h:'Buscar',x:'Escribí cualquier dato: apellido, DNI, patente o número de póliza. Busca en las 5 listas a la vez. Mirá:',pre:()=>T52.menu(0),demo:async tok=>{const p=DB.list('PERSONAS')[0];await T52.tipo(document.getElementById('iq'),p?.apellido||'Pérez',tok)}},
   {e:q('.i5'),h:'Resultados',x:'Cada lista muestra lo que encontró.'},
-  {e:q('.i5 .il [data-id]'),h:'Marcar y abrir',x:'Un clic marca la fila y las otras listas muestran todo lo relacionado (sus bienes, pólizas…). Para abrirla, tocá «👁 Abrir» o hacé doble clic.'},
-  {e:q('#iLimp'),h:'Borrar la búsqueda',x:'✕ borra lo escrito y desmarca todo. También podés apretar Esc.',fin:()=>document.getElementById('iLimp')?.click()}]},
- filtrar:{t:'Filtrar',s:[
-  {e:q('#iVigC'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy.'},
-  {e:q('#iCia'),h:'Por compañía',x:'Elegí una compañía para ver solo lo de esa compañía. El 👁 abre sus datos.'},
-  {e:q('#iVen'),h:'Por vendedor',x:'Lo mismo, por vendedor.'},
-  {e:q('#hTabs'),h:'Pestañas del día',x:'Estas pestañas separan lo pendiente: Renovaciones, Refacturaciones, Sin enviar, Recordatorios y Cumpleaños.'}]},
- per:{t:'Cargar un cliente',k:'per',s:[nu('Persona'),
-  {e:cam('per','apellido'),h:'Nombre',x:'Escribí apellido y nombre. Lo que tiene * es obligatorio.',pre:ab('per')},
-  {e:cam('per','dni'),h:'DNI',x:'Si ya existe alguien con ese DNI, la app te avisa.'},
-  {e:cam('per','telefono'),h:'Teléfono',x:'Con el teléfono le podés escribir por WhatsApp tocando 💬.'},
-  {e:cam('per','localidad'),h:'Domicilio',x:'Al elegir la localidad, el código postal se completa solo (y al revés).'},
-  {e:btn('per','fSv'),h:'Guardar',x:'Tocá ✓ Guardar. Si falta algo, la app te avisa antes de guardar.'}]},
- obj:{t:'Cargar un bien (auto, casa…)',k:'obj',s:[
-  {h:'Lo más fácil',x:'Abrí primero al cliente y, en el tablero, tocá «Objetos › + Agregar»: el bien queda a su nombre. También podés usar «+ Nuevo › Objeto».'},
-  {e:q('#dAsk[open]'),h:'¿Qué es?',x:'Primero elegí qué tipo de bien es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo elegimos Rodado.',pre:ab('obj'),skip:()=>!document.querySelector('#dAsk[open]')},
-  {e:cam('obj','categoria'),h:'Los datos',x:'Según lo que elegiste aparecen los datos que hacen falta: en un auto, la categoría, patente, marca, modelo, año, GNC…',pre:dq('dAsk','Rodado')},
-  {e:btn('obj','fSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
- pol:{t:'Cargar una póliza',k:'pol',s:[nu('Póliza'),
-  {e:q('#dX[open]'),h:'Vendedor',x:'Primero te pregunta quién vendió la póliza. Si la vendiste vos, tocá «Sin vendedor».',pre:ab('pol'),skip:()=>!document.querySelector('#dX[open]')},
-  {e:cam('pol','id_compania','nro_poliza'),h:'Compañía y número',x:'Elegí la compañía y escribí el número de póliza.',pre:dq('dX','Sin vendedor')},
-  {e:cam('pol','id_tomador'),h:'Tomador y bien',x:'Tomador = tu cliente. Objeto = lo que se asegura. Si todavía no existen, ➕ los crea.'},
-  {e:cam('pol','inicio'),h:'Vigencia',x:'Escribí la fecha de inicio como día/mes/año (ej. 04/12/2026) o tocá el 📅. El fin se calcula con la duración.'},
-  {e:cam('pol','forma_pago'),h:'Pago',x:'Forma de pago y refacturación: con esto la app te avisa cuándo refactura y si hay que mandar cupones.'},
-  {e:()=>{const d=W.pol?.el;const l=d&&[...d.querySelectorAll('legend,h3')].find(x=>/Endoso/.test(x.textContent));return l?(l.closest('fieldset,section')||l):null},h:'Endosos',x:'El endoso 0 es la póliza original con su suma asegurada y cuota. Con ➕ agregás un endoso nuevo.'},
-  {e:btn('pol','pSv'),h:'Guardar',x:'Tocá ✓ Guardar. Después la app te recuerda si falta enviarla al cliente.'}]},
- sin:{t:'Cargar un siniestro',k:'sin',s:[nu('Siniestro'),
-  {e:cam('sin','fecha_denuncia'),h:'Fecha de la denuncia',x:'El día que el cliente te avisó (viene con la fecha de hoy).',pre:ab('sin')},
-  {e:cam('sin','id_poliza'),h:'Póliza',x:'Buscala por número, compañía, patente o apellido: el bien y el tomador se completan solos.'},
-  {e:txt('sin','Pasos a seguir'),h:'Ayudas',x:'«Pasos a seguir» te arma el mensaje para el cliente y «Checklist» te dice qué papeles faltan.'},
-  {e:cam('sin','fecha_siniestro'),h:'Qué pasó',x:'Fecha, hora, lugar y relato del hecho. Más abajo: el conductor, el tercero y los testigos.'},
-  {e:btn('sin','gSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
+  {e:q('#iLimp'),h:'Borrar la búsqueda',x:'✕ borra lo escrito y desmarca todo. También podés apretar Esc.'},
+  {e:q('label:has(#iVigC)'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy.',pre:clic('#iLimp')},
+  {e:qs('#iCia','#iCiaV'),h:'Por compañía',x:'Elegí una compañía para ver solo lo suyo. El 👁 abre la ficha de la compañía.'},
+  {e:qs('#iVen','#iVenV'),h:'Por vendedor',x:'Lo mismo, por vendedor. El 👁 abre la lista de vendedores.'},
+  {e:q('#iCpD'),h:'Copiar datos',x:'Copia <b>todo lo que marcaste</b> en una sola frase, siempre en este orden: reclamo / siniestro / póliza / objeto / cliente. Por ejemplo: <i>90006724524 (Zurich) / AB403NJ SANDERO / Ferreyra Alexis</i>. Sirve, por ejemplo, como asunto de un correo sobre un tema puntual.'}]},
+ lis:{t:'Las listas',s:[
+  {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
+  {e:fila('per'),h:'Marcar y copiar',x:'Tocá una fila para marcarla. Además, se copia <b>solo ese dato</b> (por ejemplo, el nombre del cliente): te sirve para buscarlo en otro lado o pegarlo en un chat o un correo. Mirá qué pasa:'},
+  {e:q('.i5'),h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona: sus objetos, pólizas, siniestros y reclamos.',pre:clic(fila('per'))},
+  {e:q('.i5 [data-o]'),h:'Abrir',x:'Para abrir el registro tocá 👁 o hacé doble clic en la fila.'},
+  {e:q('#iSel'),h:'Lo marcado',x:'Abajo de todo ves lo marcado. «Copiar» copia la frase completa (igual que «Copiar datos») y «Desmarcar» limpia la marca.',fin:()=>document.getElementById('iLimp')?.click()}]},
+ dia:{t:'Lo del día',s:[
+  {e:q('#hTabs'),mk:q('#hTabs [data-t=ren]'),mt:'esto es una pestaña',h:'Pestañas',x:'Cada pestaña es una lista de pendientes. El número dice cuántos hay. Tocala para verla.'},
+  {e:q('#hTabs [data-t=ren]'),h:'Renovaciones',x:'Pólizas que vencen pronto o que vencieron sin renovar.',pre:clic('#hTabs [data-t=ren]')},
+  {e:q('#hTabs [data-t=ref]'),h:'Refacturaciones',x:'Pólizas que refacturan pronto, o que ya refacturaron y falta cargar el endoso nuevo.',pre:clic('#hTabs [data-t=ref]')},
+  {e:q('#hTabs [data-t=env]'),h:'Sin enviar',x:'Pólizas y endosos que todavía no le mandaste al cliente.',pre:clic('#hTabs [data-t=env]')},
+  {e:q('#hTabs [data-t=not]'),h:'Recordatorios',x:'Tus notas con fecha de aviso.',pre:clic('#hTabs [data-t=not]')},
+  {e:q('#hTabs [data-t=cum]'),h:'Cumpleaños',x:'Clientes que cumplen años.',pre:clic('#hTabs [data-t=cum]')},
+  {e:q('#hB'),h:'Botones',x:'Elegí una fila de la lista y usá estos botones: abrir, marcar como hecho, posponer…',pre:clic('#hTabs [data-t=ren]')}]},
+ tab:{t:'El tablero de formularios',s:[
+  {h:'¿Qué es un formulario?',x:'Cuando abrís un registro (una persona, una póliza…) se abre en un <b>formulario</b>: una ficha con todos sus datos para ver y editar.'},
+  {e:()=>T52.W('per'),h:'Así se ve',x:'Este es el formulario de una persona. Los formularios se abren en el <b>tablero</b>, uno al lado del otro.',pre:abId('per',perId)},
+  {e:()=>T52.W('per')?.querySelector('.top'),h:'Los botones',x:`${ic('📋')} copia los datos · ${ic('✓')} guarda · ${ic('↶')} deshace los cambios · ${ic('🗑')} borra · ${ic('?')} te muestra la ayuda de ese formulario.`},
+  {e:q('#tbB .tbg'),h:'Las pestañas del tablero',x:'A un costado están las pestañas: Objetos, Pólizas, Siniestros… El número dice cuántos relacionados tiene.'},
+  {e:q('#tbB .tbp'),h:'Abrir un relacionado',x:'Al tocar una pestaña elegís cuál abrir, o «+ Agregar» para crear uno nuevo ya relacionado.',pre:clic('#tbB .tbt[data-tp=pol]')},
+  {e:()=>T52.W('pol'),h:'Uno al lado del otro',x:'Se abrió la póliza al lado. Pasás de un formulario a otro tocando las pestañas.',pre:async()=>{T52.menu(0);await abId('pol',()=>DB.list('POLIZAS').find(p=>p.id_tomador===perId())?.id_poliza)()}},
+  {e:q('#tbB .tbn'),h:'Notas',x:'Abajo de cada formulario están sus notas. «+ Nota» agrega una.'},
+  {e:qs('#bCerT','#bIni'),h:'Salir del tablero',x:'«Cerrar todo» guarda y cierra todos los formularios. 🏠 vuelve al Inicio sin cerrarlos: después volvés con «Formularios ›».'}]},
+ per:{t:'Cargar un cliente',k:'per',s:[
+  nu('per','Tocá «+ Nuevo» y elegí «Persona».'),
+  {e:()=>T52.W('per'),h:'Formulario nuevo',x:'Se abre el formulario de una persona nueva, vacío.',pre:ab('per')},
+  botonera('per'),
+  {f:1,e:leg('per','Datos personales'),h:'Datos personales',x:'Nombre, DNI, nacimiento, condición fiscal, licencia… Lo que tiene * es obligatorio. La edad se calcula sola. Mirá:',demo:async tok=>{await T52.tipo(T52.inp('per','apellido'),'Pérez',tok);await T52.tipo(T52.inp('per','nombre'),'Juana',tok);await T52.tipo(T52.inp('per','dni'),'30123456',tok);await T52.fecha(T52.inp('per','fecha_nacimiento'),'15/03/1960',tok)}},
+  {f:1,e:leg('per','Contacto'),h:'Contacto',x:`Teléfono, email y a quién le mandás la documentación. Para escribirle por WhatsApp tocá el botón ${ic('💬')}. «Tutear» cambia el tono de los mensajes y «Saludar» lo suma a los cumpleaños.`},
+  {f:1,e:leg('per','Domicilio'),h:'Domicilio',x:'Al elegir la localidad, el código postal se completa solo (y al revés). Si la localidad no está, ➕ la agrega.'},
+  {f:1,e:leg('per','Vínculos'),h:'Vínculos',x:'Su familia o la persona a la que le mandás la documentación. Se agregan con ➕.'},
+  guardar('per','fSv'),idf('per')]},
+ obj:{t:'Cargar un objeto asegurable',k:'obj',s:[
+  {h:'¿Qué es?',x:'Un objeto asegurable es lo que se asegura: un auto, una moto, una casa, un comercio… Siempre es de alguien: <b>primero elegís a la persona</b> y el objeto queda a su nombre.'},
+  {e:fila('per'),h:'Desde las listas · 1',x:'Tocá a la persona en la lista de Clientes para marcarla.'},
+  {e:qs('#iNuevo','#iNm [data-n=obj]'),h:'Desde las listas · 2',x:'Después tocá «+ Nuevo › Objeto»: el objeto queda a nombre de la persona marcada.',pre:async()=>{await clic(fila('per'))();T52.menu(1)}},
+  {e:q('#tbB .tbt[data-tp=obj]'),h:'Desde el formulario · 1',x:'Otra forma: con la persona abierta, tocá la pestaña «Objetos» del tablero…',pre:async()=>{T52.menu(0);await abId('per',()=>document.querySelector('#i_per .il [data-id]')?.dataset.id)()}},
+  {e:q('#tbB .tbp .nv'),h:'Desde el formulario · 2',x:'…y después «+ Agregar objeto».',pre:clic('#tbB .tbt[data-tp=obj]')},
+  {e:q('#dAsk[open]'),h:'Titular',x:'Te pregunta si el objeto es de esa persona: «Sí, usarlos».',pre:clic('#tbB .tbp .nv'),skip:dX('dAsk')},
+  {e:q('#dAsk[open]'),h:'¿Qué es?',x:'Elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',pre:dq('dAsk','Sí, usarlos'),skip:dX('dAsk')},
+  {e:()=>T52.W('obj'),h:'Formulario del objeto',x:'Se abre el formulario con la persona como titular.',pre:async()=>{await dq('dAsk','Rodado')();TR.op.add('obj')}},
+  botonera('obj'),
+  {f:1,e:leg('obj','Datos generales'),h:'Datos generales',x:'La categoría dice qué es. El <b>nombre de referencia</b> es un apodo opcional para reconocerlo rápido en las listas, por ejemplo «Auto de Juana» o «Casa de Carlos Paz».'},
+  {f:1,e:leg('obj','Personas asociadas'),h:'Personas asociadas',x:'El titular registral (el dueño) y los conductores habituales.'},
+  {f:1,e:leg('obj','Datos del'),h:'Datos del objeto',x:'Cambian según lo que sea. En un auto: patente, marca, modelo, año y si usa GNC (la app te avisa en la póliza si falta). Mirá:',demo:async tok=>T52.tipo(T52.inp('obj','patente'),'AB123CD',tok)},
+  guardar('obj','fSv')]},
+ pol:{t:'Cargar una póliza',k:'pol',s:[
+  {h:'¿Qué es?',x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Misma lógica: primero marcás o abrís lo que ya existe.'},
+  {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables…',pre:async()=>{await clic(fila('per'))();await clic(fila('obj'))()}},
+  nu('pol','…y tocá «+ Nuevo › Póliza»: el tomador y el objeto ya vienen cargados.'),
+  {e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar: «Sí, usarlos».',pre:clic('#iNm [data-n=pol]'),skip:dX('dAsk')},
+  {e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».',pre:dq('dAsk','Sí, usarlos'),skip:dX('dX')},
+  {e:()=>T52.W('pol'),h:'Formulario de la póliza',x:'Este es el formulario de la póliza.',pre:async()=>{await dq('dX','Sin vendedor')();TR.op.add('pol')}},
+  botonera('pol'),
+  {f:1,opt:1,e:()=>T52.btT('pol','Renovar')()?.parentElement?.parentElement,h:'Estado',x:'Arriba de todo, el estado (Vigente, Vencida, Anulada…), los avisos y los botones para anular, renovar o pasar de compañía.'},
+  {f:1,e:leg('pol','Póliza'),h:'Póliza',x:'Tipo de seguro, vendedor, compañía y número de póliza.',demo:async tok=>T52.tipo(T52.inp('pol','nro_poliza'),'90012345',tok)},
+  {f:1,e:leg('pol','Vigencia'),h:'Vigencia y pago',x:'Elegí la <b>duración</b> (anual, semestral…) y escribí el <b>inicio</b> como día/mes/año o tocá el 📅: el fin se calcula solo. La forma de pago y la refacturación sirven para que la app te avise cuándo refactura y si hay que mandar cupones. Mirá:',demo:async tok=>T52.fecha(T52.inp('pol','inicio'),'01/12/2026',tok)},
+  {f:1,e:leg('pol','Tomador'),h:'Tomador y objeto',x:'<b>Tomador</b> = el cliente que contrata y paga. <b>Objeto</b> = lo que se asegura. <b>Cobertura</b> = el plan de la compañía. Si no existen, ➕ los crea y 👁 los abre.'},
+  {f:1,e:leg('pol','Endoso'),h:'Endosos',x:'El endoso 0 es la póliza original, con su suma asegurada y su cuota. Con ➕ agregás los cambios y las refacturaciones.'},
+  {f:1,e:leg('pol','Envío'),h:'Envío',x:'Cuando le mandás la póliza al cliente tocá ✈: así sale de «Sin enviar». Los botones de abajo arman el WhatsApp (póliza nueva, refacturación, cupón, aviso).'},
+  {f:1,opt:1,e:leg('pol','Comentarios'),h:'Comentarios y notas',x:'Lo que quieras anotar de la póliza.'},
+  guardar('pol','pSv')]},
+ sin:{t:'Cargar un siniestro',k:'sin',s:[
+  {h:'¿Qué es?',x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Primero marcás la póliza.'},
+  {e:fila('pol'),h:'Marcá la póliza',x:'Tocá la póliza en la lista de Pólizas…',pre:clic(fila('pol'))},
+  nu('sin','…y tocá «+ Nuevo › Siniestro».'),
+  {e:q('#dAsk[open]'),h:'Confirmar',x:'Confirmá con «Sí, usarlos».',pre:clic('#iNm [data-n=sin]'),skip:dX('dAsk')},
+  {e:()=>T52.W('sin'),h:'Formulario del siniestro',x:'Este es el formulario del siniestro.',pre:async()=>{await dq('dAsk','Sí, usarlos')();TR.op.add('sin')}},
+  botonera('sin'),
+  {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Con la póliza se completan solos el objeto y el tomador. «Pasos a seguir» te arma el mensaje para el cliente y «Checklist» te dice qué papeles faltan.'},
+  {f:1,e:leg('sin','Datos del hecho'),h:'Datos del hecho',x:'Cuándo, dónde y cómo pasó. Mirá:',demo:async tok=>T52.fecha(T52.inp('sin','fecha_siniestro'),'03/12/2026',tok)},
+  {f:1,opt:1,e:leg('sin','Conductor'),h:'Conductor',x:'Quién manejaba tu vehículo: el titular u otra persona.'},
+  {f:1,e:leg('sin','Tercero'),h:'Tercero',x:'El otro vehículo, su titular, su conductor y su compañía: después sirven para el reclamo.'},
+  {f:1,opt:1,e:()=>[leg('sin','Testigos')(),leg('sin','Lesionados')()].filter(Boolean),h:'Testigos y lesionados',x:'Si hubo, se agregan con ➕.'},
+  {f:1,opt:1,e:leg('sin','Gestión'),h:'Gestión',x:'Números de denuncia y de siniestro, tramitador, estado y pago.'},
+  guardar('sin','gSv')]},
  rec:{t:'Cargar un reclamo',k:'rec',s:[
-  {h:'¿Qué es?',x:'Un reclamo es lo que tu cliente le reclama a la compañía del otro. Si viene de un siniestro, se completa casi solo: abrí el siniestro y tocá «Reclamos › + Agregar».'},
-  {e:cam('rec','id_siniestro'),h:'Siniestro',x:'Elegí el siniestro: se traen el cliente, el bien, el tercero y los datos del hecho.',pre:ab('rec')},
-  {e:cam('rec','compania_contraria'),h:'A quién se reclama',x:'La compañía del tercero, a la que le reclamás.'},
-  {e:cam('rec','monto_reclamar'),h:'Montos',x:'Lo que reclamás, lo que ofrecen y cuándo se cobra. La app te muestra cuánto suele pagar y tardar esa compañía.'},
-  {e:btn('rec','gSv'),h:'Guardar',x:'Tocá ✓ Guardar.'}]},
+  {h:'¿Qué es?',x:'Un reclamo es lo que tu cliente le reclama a la compañía del otro. <b>No todo reclamo tiene siniestro</b>: puede ser alguien que no tiene pólizas con vos y solo le llevás el reclamo.'},
+  {h:'Si viene de un siniestro',x:'Abrí el siniestro y, en el tablero, tocá la pestaña «Reclamos › + Agregar»: se completa casi todo solo.'},
+  nu('rec','Si no tiene siniestro, tocá «+ Nuevo › Reclamo».'),
+  {e:()=>T52.W('rec'),h:'Formulario del reclamo',x:'Se abre el formulario vacío.',pre:ab('rec')},
+  botonera('rec'),
+  {f:1,e:leg('rec','Cliente'),h:'Cliente',x:'El siniestro (si lo tiene: trae todo solo; si no, queda vacío), tu cliente y su objeto. Si no existen, ➕ los crea.'},
+  {f:1,e:leg('rec','Datos del hecho'),h:'Datos del hecho',x:'Cuándo, dónde y cómo pasó. Si hay siniestro, se comparten con él.'},
+  {f:1,e:leg('rec','Tercero'),h:'Tercero',x:'Los datos del tercero: su compañía (a la que le reclamás), su póliza y su vehículo.'},
+  {f:1,opt:1,e:leg('rec','Gestión'),h:'Gestión',x:'Número de reclamo, gestor y fechas.'},
+  {f:1,e:leg('rec','Montos'),h:'Montos y cobro',x:'Lo que reclamás, lo que ofrecen y cuándo se cobra. La app te muestra cuánto suele pagar y tardar esa compañía.'},
+  guardar('rec','gSv')]},
+ cot:{t:'Hacer una cotización',k:'cot',s:[
+  {h:'¿Qué es?',x:'Una cotización junta lo que te cotiza cada compañía para un cliente y su objeto, y arma la comparativa para mandarle. Misma lógica: primero marcás al cliente y su objeto.'},
+  {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables…',pre:async()=>{await clic(fila('per'))();await clic(fila('obj'))()}},
+  {e:q('#iCot'),h:'Cotizaciones',x:`…y tocá ${ic('🆚')} (o «+ Nuevo › Cotización»).`},
+  {e:q('#dAsk[open]'),h:'Traer los datos',x:'Te pregunta si usa al cliente y al objeto marcados: «Sí, traerlos».',pre:async()=>{abrirK('cot',null);TR.op.add('cot');await T52.sl(900)},skip:dX('dAsk')},
+  {e:()=>T52.W('cot'),h:'Cotización nueva',x:'Así se ve una cotización.',pre:async()=>{await dq('dAsk','Sí')();const d=document.querySelector('#dAsk[open]');if(d){[...d.querySelectorAll('button')].find(x=>/Nueva/.test(x.textContent))?.click();await T52.sl(800)}TR.op.add('cot')}},
+  {f:1,opt:1,e:leg('cot','Tomador'),h:'Tomador',x:'A quién le cotizás. 👁 lo abre y ➕ crea uno nuevo.'},
+  {f:1,opt:1,e:leg('cot','Objeto'),h:'Objeto a cotizar',x:'Qué se cotiza: el auto, la casa…'},
+  {f:1,opt:1,e:leg('cot','Alternativas'),h:'Alternativas',x:'Cada fila es lo que cotizó una compañía. Tildá las que van en la comparativa (hasta 4), marcá la ★ recomendada y con 📄 la convertís en póliza.'},
+  {f:1,opt:1,e:btT('cot','omparativa'),h:'Comparativa',x:'Arma una hoja con tu logo para mandarle al cliente.'}]},
+ cia:{t:'Agregar una compañía',s:[
+  nu('cia','Tocá «+ Nuevo › Compañía» (o ⚙️ Ajustes › Listas › Compañías).'),
+  {e:()=>dv(),h:'Compañías',x:'Cargá el nombre y los datos que usás seguido: web, app de clientes, grúa, emergencias, tu código de productor. Así los tenés a mano desde cualquier póliza.',pre:async()=>{T52.menu(0);abrirCia(null);await T52.sl(700)},fin:()=>dv()?.close()}]},
+ cob:{t:'Agregar una cobertura',s:[
+  nu('cob','Tocá «+ Nuevo › Cobertura» (o ⚙️ Ajustes › Listas › Coberturas).'),
+  {e:()=>dv(),h:'Coberturas',x:'Elegí la compañía, la categoría y el nombre del plan. En «Qué cubre» activá cada concepto y anotá límites o franquicias.',pre:async()=>{T52.menu(0);abrirCob(null);await T52.sl(700)}},
+  {opt:1,e:()=>[...(dv()?.querySelectorAll('button')||[])].find(b=>b.textContent.includes('imagen')),h:'Para el cliente',x:'«🖼 Copiar imagen para el cliente» arma una imagen con lo que cubre, lista para pegar en WhatsApp.',fin:()=>dv()?.close()}]},
+ cum:{t:'Saludar en un cumpleaños',s:[
+  {e:q('#hTabs [data-t=cum]'),h:'Cumpleaños',x:'En «Lo del día», la pestaña «Cumpleaños» te muestra quién cumple.',pre:clic('#hTabs [data-t=cum]')},
+  {e:q('#hB'),h:'Enviar la tarjeta',x:'Elegí a la persona y tocá «✈ Enviar tarjeta»: se copia la tarjeta y se abre su WhatsApp; pegala con Ctrl+V. «🎂 Ajustes de tarjeta» cambia la imagen y el mensaje.'},
+  {h:'¿A quién saluda?',x:'Solo a los que tienen tildado «Saludar en el cumpleaños» en su formulario (sección Contacto).',fin:()=>document.querySelector('#hTabs [data-t=ren]')?.click()}]},
+ pers:{t:'Personalizar la app',s:[
+  {e:q('#bCfg'),h:'Ajustes',x:'Todo se personaliza desde ⚙️ Ajustes.'},
+  {e:sec('Personalizar'),h:'Personalizar',x:'«Manual de marca»: tu logo, letras y colores para todo lo que genera la app. «Mis datos y mensajes»: tus datos de PAS, los textos de WhatsApp y la tarjeta de cumpleaños.',pre:her},
+  {e:sec('Configurar'),h:'Configurar',x:'El Modo simple (letra más grande), la contraseña para abrir la app, actualizarla y este recorrido.',fin:()=>dv()?.close()}]},
  imp:{t:'Importar listados de las compañías',s:[
   {h:'Las planillas de las compañías',x:'Desde el portal de productores de cada compañía podés bajar tu cartera (clientes, pólizas, siniestros) en Excel o CSV. Poné el nombre de la compañía en el nombre del archivo (ej. Polizas_Zurich.xls).'},
-  {e:q('#bCfg'),h:'Ajustes',x:'Después abrí ⚙️ Ajustes.'},
-  {e:q('#dV [data-v=bak]'),h:'Primero, una copia',x:'Antes de importar tocá «Descargar copia»: si algo sale mal, la restaurás.',pre:her},
-  {e:q('#dV [data-v=pla]'),h:'Plantilla',x:'«Plantilla para cargar con IA» te baja un archivo por tabla con las columnas exactas y las instrucciones.',pre:her},
+  {e:q('#dV [data-v=bak]'),h:'Primero, una copia',x:'En ⚙️ Ajustes › Migración de datos, antes de importar tocá «Descargar copia»: si algo sale mal, la restaurás.',pre:her},
+  {e:q('#dV [data-v=pla]'),h:'Plantilla',x:'«Plantilla para cargar con IA» te baja un archivo por tabla con las columnas exactas y las instrucciones.'},
   {h:'Que la IA los arme',x:'Pasale a Claude la plantilla y las planillas de la compañía. Te devuelve un archivo CSV por tabla (Personas, Objetos, Pólizas…), relacionados y sin duplicados.'},
   {e:q('#dV [data-v=imp]'),h:'Importar',x:'Con «Importar archivos CSV…» elegís esos archivos y quedan cargados.',pre:her},
-  {e:q('#dV [data-v=rev]'),h:'Revisar',x:'Al final tocá «Revisar datos» para encontrar duplicados o datos que faltan.',pre:her,fin:()=>document.getElementById('dV')?.close()}]}}})();
+  {e:q('#dV [data-v=rev]'),h:'Revisar',x:'Al final tocá «Revisar datos» para encontrar duplicados o datos que faltan.',fin:()=>dv()?.close()}]}}})();
+/* Ayuda «?» de cada formulario: los pasos con f:1 del tema (sin ejemplos que cambien datos) */
+const TFORM={nota:[{e:T52.fld('nota','texto'),h:'La nota',x:'Escribí qué tenés que hacer o recordar.'},{e:T52.fld('nota','fecha_aviso','avisarme'),h:'Aviso',x:'Si ponés una fecha de aviso, aparece en «Recordatorios» ese día.'},{e:T52.leg('nota','Asociada'),h:'Asociada a',x:'A qué persona, objeto, póliza, siniestro o reclamo pertenece.'}]};
 let TR=null;
 function tourMenu(){let d=document.getElementById('dTourM');if(!d){d=document.createElement('dialog');d.id='dTourM';document.body.append(d)}
  d.innerHTML=`<h2>🧭 Recorrido</h2><p class="muted">Elegí qué querés aprender. Lo podés volver a ver desde ⚙️ Ajustes › «Ver recorrido».</p><div class="tmL">${Object.entries(TOUR).map(([k,v])=>`<label class="chk"><input type="checkbox" value="${k}" checked> ${v.t}</label>`).join('')}</div>
- <div class="tmB"><button class="btn sec" data-t="no">Ahora no</button><span class="sp"></span><button class="btn sec" data-t="sel">Ver lo marcado</button><button class="btn" data-t="all">Ver todo</button></div>`;
- d.onclick=e=>{const t=e.target.dataset?.t;if(!t)return;const ks=t==='all'?Object.keys(TOUR):[...d.querySelectorAll('input:checked')].map(i=>i.value);d.close();if(t!=='no'&&ks.length)tourIni(ks)};
+ <div class="tmB"><button class="btn sec" data-t="no">Ahora no</button><span class="sp"></span><button class="btn sec" data-t="tog"></button><button class="btn" data-t="sel">Empezar</button></div>`;
+ const cs=()=>[...d.querySelectorAll('.tmL input')],upd=()=>{d.querySelector('[data-t=tog]').textContent=cs().every(c=>c.checked)?'Borrar selección':'Seleccionar todo';d.querySelector('[data-t=sel]').disabled=!cs().some(c=>c.checked)};upd();d.onchange=upd;
+ d.onclick=e=>{const t=e.target.dataset?.t;if(!t)return;if(t==='tog'){const all=cs().every(c=>c.checked);cs().forEach(c=>c.checked=!all);return upd()}const ks=cs().filter(c=>c.checked).map(c=>c.value);d.close();if(t==='sel'&&ks.length)tourIni(ks)};
  if(d.open)d.close();d.showModal()}
-async function tourIni(ks){try{await cerrarTodo()}catch{}if(typeof TB!=='undefined'){TB.ini=true;try{tbLay()}catch{}}
- const L=[];for(const k of ks)TOUR[k].s.forEach((s,i)=>L.push({...s,tema:TOUR[k].t,k,ult:i===TOUR[k].s.length-1,kw:TOUR[k].k}));TR={L,i:0};tourIr(0)}
-function tourLimpiar(st){try{st?.fin?.()}catch{}for(const id of['dX','dAsk']){const d=document.querySelector('#'+id+'[open]');if(d){const bs=[...d.querySelectorAll('button')];(bs.find(b=>/Cancelar|Sin vendedor|^No$/.test(b.textContent.trim()))||bs.at(-1))?.click()}}if(st?.kw&&W[st.kw]?.el?.open){wDrop(st.kw);try{wTask()}catch{}}}
-async function tourIr(i){const d=tourDlg();if(d.open)d.close();if(!TR)return;const prev=TR.L[TR.i];if(prev&&i!==TR.i&&(prev.ult||i<TR.i&&TR.L[i].k!==prev.k))tourLimpiar(prev);if(i<0||i>=TR.L.length)return tourFin();TR.i=i;const st=TR.L[i];
- try{await st.pre?.()}catch{}await new Promise(r=>setTimeout(r,st.w||200));if(!TR)return;if(st.skip?.()){TR.i=i;return tourIr(i+(i>=(TR.vi??-1)?1:-1))}TR.vi=i;let el=null;try{el=st.e?.()}catch{}if(el&&!el.getClientRects().length)el=null;if(el){const R0=el.getBoundingClientRect();if(R0.top<60||R0.bottom>innerHeight-20)el.scrollIntoView({block:'center'});for(let a=el.parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
- d.querySelector('small').textContent=`${st.tema} · paso ${i+1} de ${TR.L.length}`;d.querySelector('h3').textContent=st.h;d.querySelector('p').textContent=st.x;
- d.querySelector('[data-t=ant]').disabled=i===0;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente →';d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(el)}
-function tourPos(el){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight;
- if(!el){H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
- d.classList.remove('osc');const R=el.getBoundingClientRect(),p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
- const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+14;if(top+bh>vh-8)top=R.top-bh-14;if(top<8)top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));let left=Math.min(vw-bw-8,Math.max(8,R.left));
- if(top<R.bottom&&top+bh>R.top){left=R.right+14+bw<vw?R.right+14:Math.max(8,R.left-bw-14)}Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
-function tourFin(){const d=tourDlg();if(d.open)d.close();const st=TR?.L[TR.i];TR=null;tourLimpiar(st);toast('Listo. Podés ver el recorrido otra vez desde ⚙️ Ajustes')}
-function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tBub"><small></small><h3></h3><p></p><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente →</button></div></div>';document.body.append(d);
+const T52HOLA={h:'¡Hola!',x:'Te muestro cómo se usa PASamelo, de arriba hacia abajo y de izquierda a derecha.<br><br>Para avanzar apretá <kbd>Enter</kbd> o tocá «Siguiente paso». Para volver al paso anterior, la tecla <kbd>Borrar</kbd> o <kbd>←</kbd>. Para salir, <kbd>Esc</kbd>.'};
+async function tourIni(ks,o={}){if(!o.form){try{await cerrarTodo()}catch{}try{TB.ini=true;tbLay()}catch{}}
+ const L=[];if(!o.form)L.push({...T52HOLA,tema:'Recorrido'});
+ for(const k of ks){const T=TOUR[k];const ss=o.form?T.s.filter(s=>s.f).map(s=>({...s,demo:null})):T.s;if(!ss.length)continue;if(!o.form)L.push({card:T.t,tema:T.t,k});ss.forEach((s,i)=>L.push({...s,tema:T.t,k,ult:i===ss.length-1}))}
+ if(o.extra)o.extra.forEach((s,i,a)=>L.push({...s,tema:o.tema,ult:i===a.length-1}));
+ TR={L,i:0,op:new Set(),tok:0,dir:1,form:!!o.form};tourIr(0)}
+function tourForm(k){const T=Object.entries(TOUR).find(([,v])=>v.k===k);const bot={f:1,e:()=>T52.W(k)?.querySelector('.top'),h:'Los botones',x:'📋 copia los datos · ✓ guarda · ↶ deshace los cambios · 🗑 borra · ? esta ayuda. La ✕ de arriba cierra y guarda.'};
+ if(T)return tourIni([T[0]],{form:1});tourIni([],{form:1,tema:'Ayuda del formulario',extra:[bot,...(TFORM[k]||[])]})}
+function tourLimpiar(st){try{st?.fin?.()}catch{}T52.menu(0);for(const id of['dX','dAsk']){const d=document.querySelector('#'+id+'[open]');if(d){const bs=[...d.querySelectorAll('button')];(bs.find(b=>/Cancelar|Sin vendedor|^No/.test(b.textContent.trim()))||bs.at(-1))?.click()}}
+ if(TR&&!TR.form){for(const k of Object.keys(W)){if(W[k]?.el?.open){wDrop(k);try{LS.del(drK(KT[k],null))}catch{}}}TR.op.clear();try{wTask()}catch{}try{TB.ini=true;tbLay()}catch{}document.getElementById('iLimp')?.click()}}
+async function tourIr(i){const d=tourDlg();if(d.open)d.close();if(!TR)return;const prev=TR.L[TR.i];TR.dir=i<TR.i?-1:1;
+ if(prev&&i!==TR.i&&(prev.ult&&i>TR.i||i<TR.i&&TR.L[i]?.k!==prev.k))tourLimpiar(prev);if(i<0)i=0;if(i>=TR.L.length)return tourFin();TR.i=i;const st=TR.L[i],tok=++TR.tok;
+ d.classList.remove('cardOn','osc');d.querySelector('.tMk').innerHTML='';
+ if(st.card){if(TR.dir<0)return tourIr(i-1);d.querySelector('.tCard').innerHTML=`<div>${st.card}</div>`;d.classList.add('cardOn');d.showModal();setTimeout(()=>{if(TR?.tok===tok)tourIr(i+1)},1700);return}
+ try{await st.pre?.()}catch(e){console.warn(e)}await T52.sl(st.w||200);if(!TR||TR.tok!==tok)return;if(st.skip?.()||st.opt&&!tourEls(st).length)return tourIr(i+TR.dir);
+ d.querySelector('small').textContent=`${st.tema} · paso ${TR.L.slice(0,i+1).filter(x=>!x.card).length} de ${TR.L.filter(x=>!x.card).length}`;d.querySelector('h3').textContent=st.h;d.querySelector('.tX').innerHTML=st.x;
+ d.querySelector('[data-t=ant]').disabled=i===0;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente paso →';d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);
+ if(st.demo){try{await st.demo(tok)}catch(e){console.warn(e)}if(TR?.tok===tok)tourPos(st)}}
+function tourEls(st){let e=null;try{e=st.e?.()}catch{}const a=(Array.isArray(e)?e:[e]).filter(x=>x&&x.getClientRects?.().length);return a}
+function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st);
+ if(!els.length){H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ d.classList.remove('osc');let R0=els[0].getBoundingClientRect();if(R0.top<50||R0.bottom>vh-10){els[0].scrollIntoView({block:'center'});for(let a=els[0].parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
+ const rs=els.map(e=>e.getBoundingClientRect()),R={left:Math.min(...rs.map(r=>r.left)),top:Math.min(...rs.map(r=>r.top)),right:Math.max(...rs.map(r=>r.right)),bottom:Math.max(...rs.map(r=>r.bottom))};R.width=R.right-R.left;R.height=R.bottom-R.top;
+ const p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
+ let mk=null;try{mk=st.mk?.()}catch{}const M=d.querySelector('.tMk');if(mk){const r=mk.getBoundingClientRect(),w=r.width+34,h=r.height+22,x=r.left-17,y=r.top-11,per=Math.PI*(1.5*(w/2+h/2)-Math.sqrt(w/2*h/2));
+  M.innerHTML=`<svg style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-3}" ry="${h/2-3}" style="stroke-dasharray:${per};stroke-dashoffset:${per}"/></svg><div class="tMt" style="left:${Math.max(8,r.left-10)}px;top:${y-38}px">${st.mt}</div>`}
+ const bw=Bb.offsetWidth,bh=Bb.offsetHeight,cx=R.left+R.width/2;let top=R.bottom+16,left=Math.min(vw-bw-8,Math.max(8,R.left));if(top+bh>vh-8)top=R.top-bh-16;
+ if(top<8){top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));left=R.right+16+bw<vw?R.right+16:R.left-bw-16>8?R.left-bw-16:Math.max(8,(vw-bw)/2)}
+ if(mk&&top<R.top)top=Math.max(8,top-30);Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
+function tourFin(){const d=tourDlg();if(d.open)d.close();const st=TR?.L[TR.i],f=TR?.form;tourLimpiar(st);TR=null;if(!f)toast('Listo. Podés ver el recorrido otra vez desde ⚙️ Ajustes')}
+function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tMk"></div><div class="tCard"></div><div class="tBub"><small></small><h3></h3><div class="tX"></div><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente paso →</button></div><p class="tKb">Enter: siguiente · Borrar: anterior · Esc: salir</p></div>';document.body.append(d);
  d.addEventListener('cancel',e=>{e.preventDefault();tourFin()});d.onclick=e=>{const t=e.target.dataset?.t;if(t==='sal')tourFin();else if(t==='ant')tourIr(TR.i-1);else if(t==='sig')tourIr(TR.i+1)};
- addEventListener('resize',()=>{if(d.open&&TR){let el=null;try{el=TR.L[TR.i].e?.()}catch{}tourPos(el)}});return d}
+ d.addEventListener('keydown',e=>{if(!TR)return;if(['Enter','ArrowRight'].includes(e.key)){e.preventDefault();tourIr(TR.i+1)}else if(['Backspace','ArrowLeft'].includes(e.key)){e.preventDefault();tourIr(TR.i-1)}});
+ addEventListener('resize',()=>{if(d.open&&TR&&!TR.L[TR.i]?.card)tourPos(TR.L[TR.i])});return d}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ayu]');if(!b)return;e.stopPropagation();const k=b.closest('dialog')?.dataset.k;if(k)tourForm(k)},true);
 {const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!localStorage.getItem('pas_tour')){localStorage.setItem('pas_tour','1');setTimeout(()=>{if(!document.querySelector('dialog[open]'))tourMenu()},1500)}return r}}
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
