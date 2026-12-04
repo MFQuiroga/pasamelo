@@ -417,6 +417,8 @@ body:not(.m25) #hBody{height:232px}body:not(.m25) #hBody>div:first-child{display
 #dTourG{position:fixed!important;inset:0;z-index:2147483000;pointer-events:none}#dTourG *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
 #dTour .tPeg{display:block;width:100%;box-sizing:border-box;margin-top:.45rem;padding:.45rem .6rem;border:2px dashed #d0312d;border-radius:8px;font-size:15px;background:#fff}
 #bForm,#bCerT{display:none!important}
+#tipF{position:fixed;z-index:2147483600;display:none;max-width:270px;background:#fffdf8;border:1.5px solid var(--dorado,#b8954a);border-radius:8px;padding:.35rem .55rem;font:13.5px/1.35 system-ui,sans-serif;color:#22302a;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+dialog.fw label.fld>span[data-ay="1"],dialog.fw label.chk[data-ay="1"]{cursor:help}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -494,7 +496,7 @@ body:not(.m25) #hBody{height:232px}body:not(.m25) #hBody>div:first-child{display
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='57', SCHEMA=1,
+const APP_VERSION='58', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2375,7 +2377,7 @@ function tarjeta(L){/* L: [{k:'T'|'N'|'C'|'H'|'I'|'D'|'F', a, b}] */return x=>{c
   else if(r.k==='H'){if(x){x.fillStyle='#1f4d3a';x.fillRect(M,y,W,32)}fnt(17,1,'#faf7ef');tx(r.a,M+12,y+22);y+=44}
   else if(r.k==='I'||r.k==='D'){meas.font='17px Georgia';const det=wrapT(meas,r.b||'',W-300);fnt(17,1,'#22302a');tx((r.k==='I'?'✓ ':'')+r.a,M+6,y+18);fnt(17,0,'#22302a');det.forEach((l,i)=>tx(l,M+300,y+18+i*24));
    const hh=Math.max(1,det.length)*24+8;if(x){x.strokeStyle='#e3ddcc';x.beginPath();x.moveTo(M,y+hh);x.lineTo(M+W,y+hh);x.stroke()}y+=hh+4}
-  else if(r.k==='X'){fnt(17,0,'#8f948c');tx('—  '+r.a,M+6,y+18);if(x){x.strokeStyle='#efe9da';x.beginPath();x.moveTo(M,y+28);x.lineTo(M+W,y+28);x.stroke()}y+=32}
+  else if(r.k==='X'){fnt(17,0,'#a7ada8');tx('☐ '+r.a,M+6,y+18);if(x){x.strokeStyle='#efe9da';x.beginPath();x.moveTo(M,y+28);x.lineTo(M+W,y+28);x.stroke()}y+=32}
   else if(r.k==='P'){meas.font='17px Georgia';fnt(17,0,'#22302a');for(const l of wrapT(meas,r.a,W-12)){tx(l,M+6,y+18);y+=24}y+=8}
   else if(r.k==='F'){y+=10;meas.font='14px Georgia';fnt(14,0,'#6b726d');for(const l of wrapT(meas,r.a,W)){tx(l,M,y+14);y+=20}}}
  return y+M}}
@@ -3014,8 +3016,7 @@ VCOB.pinta=function(){const r=COB?DB.get('COBERTURAS',COB)||{}:COBN,cs=[...DB.li
 /* Imagen para el cliente: lo que cubre (con límites y condiciones), lo que NO cubre y condiciones generales */
 cobImagen=function(id){const c=DB.get('COBERTURAS',id);if(!c)return;cobSync(id,c.categoria);const all=cobItems(id),its=all.filter(i=>si(i.incluido)&&i.concepto!=='Otros'),no=all.filter(i=>!si(i.incluido)&&i.concepto!=='Otros'),ot=all.find(i=>i.concepto==='Otros');
  if(!its.length&&!ot?.detalle)return toast('Esta cobertura no tiene ningún concepto tildado.');const cat=c.categoria?c.categoria[0].toUpperCase()+c.categoria.slice(1):'';
- const L=[{k:'T',a:ciaN(c.id_compania)},{k:'N',a:lnSafe(c.nombre)},{k:'C',a:cat+(c.tipo?'  ·  Tipo '+c.tipo:'')},{k:'H',a:'LO QUE CUBRE'},...its.map(i=>({k:'I',a:lnSafe(i.concepto),b:itCond(i)})),...(ot&&itCond(ot)?[{k:'I',a:'Otros',b:itCond(ot)}]:[])];
- if(no.length)L.push({k:'H',a:'NO CUBRE'},...no.map(i=>({k:'X',a:lnSafe(i.concepto)})));
+ const L=[{k:'T',a:ciaN(c.id_compania)},{k:'N',a:lnSafe(c.nombre)},{k:'C',a:cat+(c.tipo?'  ·  Tipo '+c.tipo:'')},{k:'H',a:'COBERTURA'},...all.filter(i=>i.concepto!=='Otros').map(i=>si(i.incluido)?{k:'I',a:lnSafe(i.concepto),b:itCond(i)}:{k:'X',a:lnSafe(i.concepto)}),...(ot&&itCond(ot)?[{k:'I',a:'Otros',b:itCond(ot)}]:[])];
  if(lnSafe(c.limites_condiciones))L.push({k:'H',a:'CONDICIONES GENERALES'},{k:'P',a:lnSafe(c.limites_condiciones)});
  L.push({k:'F',a:pieImg()+'Resumen orientativo; rigen las condiciones de la póliza.'});return pngDe(tarjeta(L),('Cobertura '+ciaN(c.id_compania)+' - '+c.nombre).replace(/[\\/:*?"<>|]/g,'-'))};
 
@@ -3554,14 +3555,14 @@ async function compImg46(wa){useW('cot');const r=G.r,p=DB.get('PERSONAS',r.id_pe
 function cobHtml46(id){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const all=cobItems(id),si2=all.filter(i=>si(i.incluido)&&i.concepto!=='Otros'),no=all.filter(i=>!si(i.incluido)&&i.concepto!=='Otros'),ot=all.find(i=>i.concepto==='Otros');
  const pn=cfgV('pas_nombre',cfgV('nombre_pas')),lg=LS.get('pas_logo'),ini=String(pn||'PAS').split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase(),con2=[cfgV('pas_telefono'),cfgV('pas_mail'),cfgV('pas_web')].filter(Boolean);
  const cat=c.categoria?c.categoria[0].toUpperCase()+c.categoria.slice(1):'',det=lnSafe(c.detalles);
- const row=(l,v,d)=>`<tr><th>${esc(l)}</th><td>${v?'<b class="si">✓</b>':'<span class="no">—</span>'}${d?`<small>${esc(d)}</small>`:''}</td></tr>`;
- const rows=[`<tr class="sec"><th colspan="2">LO QUE CUBRE</th></tr>`,...si2.map(i=>row(lnSafe(i.concepto),1,itCond(i))),...(ot&&itCond(ot)?[row('Otros',1,itCond(ot))]:[]),...(no.length?[`<tr class="sec"><th colspan="2">NO CUBRE</th></tr>`,...no.map(i=>row(lnSafe(i.concepto),0,''))]:[])];
+ const row=(l,v,d)=>`<tr${v?'':' class="nc"'}><th>${esc(l)}</th><td>${v?'<b class="si">✓</b>':'<span class="no cv">☐</span>'}${d?`<small>${esc(d)}</small>`:''}</td></tr>`;
+ const rows=[`<tr class="sec"><th colspan="2">COBERTURA</th></tr>`,...all.filter(i=>i.concepto!=='Otros'&&(si(i.incluido)||no.includes(i))).map(i=>row(lnSafe(i.concepto),si(i.incluido),si(i.incluido)?itCond(i):'')),...(ot&&itCond(ot)?[row('Otros',1,itCond(ot))]:[])];
  return colorea46(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{font:12px/1.35 system-ui,"Segoe UI",Roboto,sans-serif;color:#22302a;margin:0;background:#fff}.pg{width:150mm;margin:0 auto;padding:8mm 7mm;background:#fff}
  .top{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid #1f4d3a}.top img{max-height:50px;max-width:140px;object-fit:contain}.mono{width:46px;height:46px;border-radius:50%;background:#1f4d3a;color:#faf7ef;display:grid;place-items:center;font:600 18px Georgia,serif;border:2px solid #b8954a}
  .who{flex:1}.who b{font:600 14px Georgia,serif;color:#1f4d3a;display:block}.who small{color:#6b726d}.gold{height:3px;background:#b8954a;margin:2px 0 10px;width:70px}
  .box{background:#faf7ef;border:1px solid #e3ddcc;border-radius:6px;padding:7px 10px;margin-bottom:10px}.box h1{font:600 18px Georgia,serif;color:#1f4d3a;margin:0}.box small{color:#6b726d;font-size:11px}
  table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e3ddcc;padding:5px 8px;vertical-align:middle;text-align:left}td{text-align:center;width:52%}tr.sec th{background:#1f4d3a;color:#faf7ef;letter-spacing:.06em;font-size:10.5px}
- .si{color:#2e6b52;font-size:13px}.no{color:#c9c4b6}small{display:block;color:#4f5a53;font-size:10px;line-height:1.25;margin-top:1px}.det{margin:10px 0 0;font-size:10.5px;color:#4f5a53;white-space:pre-line}
+ .si{color:#2e6b52;font-size:13px}.no{color:#c9c4b6}tr.nc th{color:#a7ada8;font-weight:400}.cv{font-size:14px;color:#b9bfb9}small{display:block;color:#4f5a53;font-size:10px;line-height:1.25;margin-top:1px}.det{margin:10px 0 0;font-size:10.5px;color:#4f5a53;white-space:pre-line}
  .pie{margin-top:10px;padding-top:6px;border-top:1px solid #e3ddcc;color:#6b726d;font-size:10px;display:flex;justify-content:space-between;gap:14px}.pie b{color:#1f4d3a}.pie p{margin:0}</style></head><body><div class="pg">
  <div class="top">${lg?`<img src="${lg}" alt="">`:`<div class="mono">${esc(ini)}</div>`}<div class="who"><b>${esc(pn||'')}</b><small>${esc(cfgV('pas_matricula')?'Productor Asesor de Seguros · Mat. '+cfgV('pas_matricula'):'')}</small></div></div><div class="gold"></div>
  <div class="box"><h1>${esc(lnSafe(c.nombre))}</h1><small>${esc([ciaN(c.id_compania),cat,c.tipo&&'Tipo '+c.tipo].filter(Boolean).join(' · '))}</small></div>
@@ -3848,14 +3849,14 @@ const T52={
  cerrar(){for(const k of Object.keys(W))if(W[k]?.el?.open){wDrop(k);try{LS.del(drK(KT[k],null))}catch{}}try{wTask()}catch{}try{TB.ini=true;tbLay()}catch{}T52.menu(0);document.getElementById('dV')?.open&&document.getElementById('dV').close();for(const id of['dX','dAsk']){const d=document.querySelector('#'+id+'[open]');if(d){const bs=[...d.querySelectorAll('button')];(bs.find(b=>/Cancelar|Sin vendedor|^No/.test(b.textContent.trim()))||bs.at(-1))?.click()}}},
  dvSec(t){return()=>{const d=document.getElementById('dV');if(!d?.open)return null;const h=[...d.querySelectorAll('h2,h3,legend,summary,b')].find(x=>x.textContent.trim().startsWith(t));return h?(h.closest('section,fieldset,details,.card')||h):null}},
  filaId(k,id){return()=>id&&document.querySelector(`#i_${k} .il [data-id="${CSS.escape(String(id))}"]`)},
- parCot(ok){for(const p of DB.list('POLIZAS')){if(!p.id_tomador||!p.id_objeto)continue;const f=falta44(p.id_tomador,p.id_objeto),v=!f.per.length&&!f.obj.length;if(v===ok)return[p.id_tomador,p.id_objeto]}return null},
+ parCot(ok){const P=DB.list('POLIZAS');for(const p of ok?P:[...P].sort((a,b)=>(TIPO(DB.get('OBJETOS',b.id_objeto)?.categoria)==='rodado')-(TIPO(DB.get('OBJETOS',a.id_objeto)?.categoria)==='rodado'))){if(!p.id_tomador||!p.id_objeto)continue;const f=falta44(p.id_tomador,p.id_objeto),v=!f.per.length&&!f.obj.length;if(v===ok)return[p.id_tomador,p.id_objeto]}return null},
  ejAlts(){const C=DB.list('COMPANIAS').slice(0,3),cb=c=>DB.list('COBERTURAS').find(x=>x.id_compania==c?.id_compania)?.id_cobertura||'',V=[['19000000','52000','Granizo hasta $1.500.000','FALSE'],['19000000','47500','Con franquicia de $400.000','TRUE'],['18500000','61000','Cristales y cerraduras sin límite','FALSE']];return V.slice(0,Math.max(C.length,1)).map((v,i)=>({id:'ej'+i,id_compania:C[i]?.id_compania||'',id_cobertura:cb(C[i]),sa:v[0],cuota:v[1],otros:v[2],refacturacion:'',mostrar:'TRUE',recomendada:v[3]}))},
  cobEj(img){const c=DB.list('COMPANIAS')[0]?.nombre||'Compañía',I=[['Responsabilidad civil','Hasta $500.000.000',1],['Robo e incendio total','Suma asegurada',1],['Robo e incendio parcial','Franquicia 2 %',1],['Granizo','Hasta $1.500.000',1],['Cristales y cerraduras','Sin límite',1],['Daños parciales por accidente','',0]];
   const css='body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#faf7ef;color:#22302a}.pg{max-width:620px;margin:18px auto;background:#fffdf8;border:1px solid #e3ddcc;border-radius:12px;padding:18px 22px}h1{font:700 22px Georgia,serif;color:#1f4d3a;margin:0}h2{font:600 13px system-ui;color:#b8954a;letter-spacing:.08em;margin:14px 0 6px}.r{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eee6d3;opacity:0;animation:a .4s forwards}.r b{flex:1}.r i{color:#666;font-style:normal}.sw{width:34px;height:18px;border-radius:9px;background:#ccc;position:relative}.sw.on{background:#2e6b52}.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}.sw.on::after{left:18px}.no{color:#999}.ft{margin-top:12px;font-size:12px;color:#777}@keyframes a{to{opacity:1}}';
-  const rows=I.map((r,i)=>img?(r[2]?`<div class="r" style="animation-delay:${i*.15}s"><span style="color:#2e6b52">✓</span><b>${r[0]}</b><i>${r[1]}</i></div>`:''):`<div class="r" style="animation-delay:${i*.6}s"><span class="sw${r[2]?' on':''}"></span><b class="${r[2]?'':'no'}">${r[0]}</b><i>${r[1]}</i></div>`).join('');
-  return`<html><head><style>${css}</style></head><body><div class="pg"><h1>${esc(c)} · Todo riesgo con franquicia</h1><div style="color:#777">Auto · Particular</div><h2>${img?'LO QUE CUBRE':'QUÉ CUBRE'}</h2>${rows}${img?'<h2>NO CUBRE</h2><div class="r no" style="animation-delay:1s">— Daños parciales por accidente</div><div class="ft">Tu nombre · Productor Asesor de Seguros · Mat. 00000</div>':''}</div></body></html>`},
+  const rows=I.map((r,i)=>img?`<div class="r${r[2]?'':' no'}" style="animation-delay:${i*.15}s"><span style="color:${r[2]?'#2e6b52':'#b9bfb9'}">${r[2]?'✓':'☐'}</span><b>${r[0]}</b><i>${r[2]?r[1]:''}</i></div>`:`<div class="r" style="animation-delay:${i*.6}s"><span class="sw${r[2]?' on':''}"></span><b class="${r[2]?'':'no'}">${r[0]}</b><i>${r[1]}</i></div>`).join('');
+  return`<html><head><style>${css}</style></head><body><div class="pg"><h1>${esc(c)} · Todo riesgo con franquicia</h1><div style="color:#777">Auto · Particular</div><h2>${img?'COBERTURA':'QUÉ CUBRE'}</h2>${rows}${img?'<div class="ft">Tu nombre · Productor Asesor de Seguros · Mat. 00000</div>':''}</div></body></html>`},
  desmarcar(){document.getElementById('iLimp')?.click()},
- async raton(el,tok,v){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}
+ async raton(el,tok,v){const d=tourDlg(),P=d.querySelector('.tPtr');if(!el||!TR)return;if(!TR.fast){const R=el.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+Math.min(R.width/2,60))+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(950);if(!TR||TR.tok!==tok){P.style.display='none';return}P.classList.add('clk');await T52.sl(260);P.classList.remove('clk')}
   if(v!==undefined){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));await T52.sl(650);return}
  const d2=tourDlg(),bg=!el.closest('dialog:modal');let g=null;if(bg&&d2.open){g=document.createElement('div');g.id='dTourG';g.className=d2.className;g.innerHTML=d2.innerHTML;g.querySelector('.tPtr')?.classList.remove('clk');document.body.append(g);d2.close()}el.click();await T52.sl(650);if(TR&&!d2.open){d2.showModal();d2.querySelector('[data-t=sig]').focus()}g?.remove()},
  optV(sel,re){const e=document.querySelector(sel);if(!e)return null;const o=[...e.options].filter(o=>o.value);return{el:e,v:(o.find(x=>re.test(x.textContent))||o[0])?.value??''}}
@@ -3869,8 +3870,8 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  const nuevo=(n,t,x)=>({e:qs('#iNuevo',`#iNm [data-n=${n}]`),h:'+ Nuevo › '+t,x,acts:[q('#iNuevo'),q(`#iNm [data-n=${n}]`)]});
  const listo=(k,x)=>({e:()=>T52.W(k),mk:tit(k),mt:'el título dice qué formulario es',h:'Se abrió el formulario',x,w:500});
  const forma2=(k,padre,idf,nom,x)=>[{card:'Otra forma: desde el tablero de formularios'},
-  {e:()=>[T52.W(padre),document.querySelector(`#tbB .tbt[data-tp=${k}]`)].filter(Boolean),h:'Con el registro abierto',x,pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId(padre,idf)()}},
-  {e:q('#tbB .tbp'),mk:q(`#tbB .tbp .nv`),mt:'tocá acá',h:'+ Agregar '+nom,x:`Se despliega la lista de sus ${nom}s. Abajo de todo, «+ Agregar ${nom}» crea uno nuevo ya relacionado.`,acts:[q(`#tbB .tbt[data-tp=${k}]`)]}];
+  {pin:1,e:()=>[T52.W(padre),document.querySelector(`#tbB .tbt[data-tp=${k}]`)].filter(Boolean),h:'Con el registro abierto',x,pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId(padre,idf)()}},
+  {pin:1,e:q('#tbB .tbp'),mk:q(`#tbB .tbp .nv`),mt:'tocá acá',h:'+ Agregar '+nom,x:`Se despliega la lista de sus ${nom}s. Abajo de todo, «+ Agregar ${nom}» crea uno nuevo ya relacionado.`,acts:[q(`#tbB .tbt[data-tp=${k}]`)]}];
  const dv=()=>document.getElementById('dV')?.open?document.getElementById('dV'):null,her=async()=>{if(!dv())herAbrir();await T52.sl(450)},sec=t=>()=>[...(dv()?.querySelectorAll('.h52 section')||[])].find(s=>s.querySelector('h2')?.textContent.includes(t));
  const perId=()=>document.querySelector('#i_per .il [data-id]')?.dataset.id||DB.list('PERSONAS')[0]?.id_persona,polId=()=>IS.m.get('pol')||DB.list('POLIZAS')[0]?.id_poliza;
  return{
@@ -3887,20 +3888,17 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:q('#iq'),h:'Buscar',x:'Escribí cualquier dato: apellido, DNI, patente o número de póliza. Busca en las 5 listas a la vez. Mirá:',pre:()=>T52.menu(0),demo:async tok=>{const p=DB.list('PERSONAS')[0];await T52.tipo(document.getElementById('iq'),p?.apellido||'Pérez',tok)}},
   {e:q('.i5'),h:'Resultados',x:'Cada lista muestra lo que encontró.'},
   {e:q('#iLimp'),h:'Borrar la búsqueda',x:'✕ borra lo escrito y desmarca todo. También podés apretar Esc.',acts:[q('#iLimp')]},
-  {e:qs('label:has(#iVigC)','#i_pol'),h:'Solo vigentes',x:'Tildalo para ver solo las pólizas que están en vigencia hoy. Mirá cómo cambia la lista de Pólizas:',acts:[()=>{const c=document.getElementById('iVigC');return c?.checked?null:c}],mkD:1,mk:q('#i_pol h3'),mt:'solo las vigentes'},
-  {e:qs('label:has(#iVigC)','#i_pol'),h:'Y al destildarlo',x:'Vuelven todas: también las vencidas y las anuladas.',acts:[()=>{const c=document.getElementById('iVigC');return c?.checked?c:null}],mkD:1,mk:q('#i_pol h3'),mt:'vuelven todas'},
-  {e:qs('#iCia','#iCiaV','#i_pol'),h:'Por compañía',x:'Elegí una compañía para ver solo lo suyo. Mirá:',acts:[()=>T52.optV('#iCia',/prueba/i)],mkD:1,mk:q('#i_pol h3'),mt:'solo las de esa compañía'},
-  {e:qs('#iCia','#iCiaV','#i_pol'),h:'Para ver todo',x:'Elegí la opción vacía y vuelve todo. El 👁 abre la ficha de la compañía.',acts:[()=>({el:document.getElementById('iCia'),v:''})],mkD:1,mk:q('#i_pol h3'),mt:'todas de nuevo'},
-  {e:qs('#iVen','#iVenV','#i_pol'),h:'Por vendedor',x:'Lo mismo, por vendedor: quedan solo las pólizas que vendió. Mirá:',acts:[()=>T52.optV('#iVen',/Ferro|Bustos/)],mkD:1,mk:q('#i_pol h3'),mt:'las que vendió'},
-  {e:qs('#iVen','#iVenV','#i_pol'),h:'Y de nuevo todo',x:'Con la opción vacía vuelve todo. El 👁 abre la lista de vendedores.',acts:[()=>({el:document.getElementById('iVen'),v:''})],mkD:1,mk:q('#i_pol h3'),mt:'todas de nuevo'},
+  {e:qs('label:has(#iVigC)','#i_pol'),h:'Solo vigentes',x:'Tildalo y quedan solo las pólizas vigentes hoy. Destildalo y vuelven todas. Mirá el número de Pólizas:',acts:[()=>{const c=document.getElementById('iVigC');return c?.checked?null:c}],undo:async tok=>{const c=document.getElementById('iVigC');if(c?.checked)await T52.raton(c,tok)},fin:()=>{const c=document.getElementById('iVigC');if(c?.checked)c.click()},mk:q('#i_pol h3'),mt:'mirá el número'},
+  {e:qs('#iCia','#iCiaV','#i_pol'),h:'Por compañía',x:'Elegí una compañía y quedan solo sus pólizas. Con la opción vacía vuelve todo. El 👁 abre la ficha de la compañía.',acts:[()=>T52.optV('#iCia',/prueba/i)],undo:async tok=>T52.raton(document.getElementById('iCia'),tok,''),fin:()=>{const e=document.getElementById('iCia');if(e?.value){e.value='';e.dispatchEvent(new Event('change',{bubbles:true}))}},mk:q('#i_pol h3'),mt:'mirá el número'},
+  {e:qs('#iVen','#iVenV','#i_pol'),h:'Por vendedor',x:'Lo mismo, por vendedor: quedan solo las pólizas que vendió. El 👁 abre la lista de vendedores.',acts:[()=>T52.optV('#iVen',/Ferro|Bustos/)],undo:async tok=>T52.raton(document.getElementById('iVen'),tok,''),fin:()=>{const e=document.getElementById('iVen');if(e?.value){e.value='';e.dispatchEvent(new Event('change',{bubbles:true}))}},mk:q('#i_pol h3'),mt:'mirá el número'},
   {e:q('#iCpD'),h:'Copiar datos',x:'Copia <b>todo lo que marcaste</b> en una sola frase, siempre en este orden: reclamo / siniestro / póliza / objeto / cliente.'+ej('90006724524 (Zurich) / AB403NJ SANDERO / Ferreyra Alexis')+'Sirve, por ejemplo, como asunto de un correo sobre un tema puntual.'}]},
  lis:{t:'Las listas',s:[
   {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
-  {e:fila('per'),mk:fila('per'),mt:'tocá acá',h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')]},
+  {e:fila('per'),mk:fila('per'),mt:'tocá acá',h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')],undo:()=>T52.desmarcar()},
   {e:fila('per'),mk:fila('per'),mt:'se copió este nombre',h:'Y además se copia',x:'Al marcarla se copia <b>solo ese dato</b> (acá, el nombre del cliente), para buscarlo en otro lado o pegarlo en un chat o un correo.<br>Probalo: hacé clic en el cuadro y apretá <kbd>Ctrl</kbd>+<kbd>V</kbd>.<input class="tPeg" placeholder="Pegá acá (Ctrl+V)">'},
   {e:q('#i_obj'),mk:q('#i_obj h3'),mt:'los objetos de esta persona',h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona. Por ejemplo, en Objetos asegurables quedan solo sus objetos.'},
-  {e:qs('#i_obj','#i_pol'),h:'Tocá un objeto',x:'Si tocás uno de sus objetos, Pólizas muestra solo las de ese objeto. Mirá:',acts:[fila('obj')],mkD:1,mk:q('#i_pol h3'),mt:'las pólizas de ese objeto'},
-  {e:qs('#i_pol','#i_sin','#i_rec'),h:'Y así sucesivamente',x:'Tocás una póliza y Siniestros y Reclamos muestran solo los de esa póliza.',acts:[fila('pol')],mkD:1,mk:q('#i_sin h3'),mt:'sus siniestros'},
+  {e:qs('#i_obj','#i_pol'),h:'Tocá un objeto',x:'Si tocás uno de sus objetos, Pólizas muestra solo las de ese objeto. Mirá:',acts:[fila('obj')],undo:async tok=>T52.raton(fila('obj')(),tok),mkD:1,mk:q('#i_pol h3'),mt:'las pólizas de ese objeto'},
+  {e:qs('#i_pol','#i_sin','#i_rec'),h:'Y así sucesivamente',x:'Tocás una póliza y Siniestros y Reclamos muestran solo los de esa póliza.',acts:[fila('pol')],undo:async tok=>T52.raton(fila('pol')(),tok),mkD:1,mk:q('#i_sin h3'),mt:'sus siniestros'},
   {e:q('.i5 [data-o]'),h:'Abrir',x:'Para abrir el registro tocá 👁 o hacé doble clic en la fila.'},
   {e:q('#iSel'),h:'Lo marcado',x:'Abajo de todo ves lo marcado. «Copiar» copia la frase completa (igual que «Copiar datos») y «Desmarcar» limpia la marca.'}]},
  dia:{t:'Lo del día',s:[
@@ -3919,7 +3917,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:()=>T52.W('per')?.querySelector('.top'),h:'Los botones',x:BOT},
   {e:()=>T52.W('per')?.querySelector('[id$=Del]'),mk:()=>T52.W('per')?.querySelector('[id$=Del]'),mt:'borrar',h:'Borrar un registro',x:'Con 🗑 borrás el registro. Antes te pregunta y te muestra qué se va a borrar, con «No» ya marcado para no borrar sin querer. Si el dato se usa en otro lado (por ejemplo, una persona con pólizas), te ofrece pasarlo a otra persona o borrar todo lo relacionado.'+ej('¿Borrar a <b>Pérez Juana</b>?<div style="margin-top:.3rem"><span class="tIc">Borrar</span> <span class="tIc" style="outline:2px solid #2e6b52">No</span></div>')},
   {e:q('#tbB .tbg'),h:'Las pestañas del tablero',x:'A un costado están las pestañas: Objetos, Pólizas, Siniestros… El número dice cuántos relacionados tiene.'},
-  {e:()=>T52.W('pol')||document.querySelector('#tbB .tbp'),h:'Abrir un relacionado',x:'Tocás una pestaña, se despliega la lista y tocás el que querés: se abre al lado. Mirá:',pre:()=>{if(T52.W('obj')){wDrop('obj');try{tbLay()}catch{}}},acts:[q('#tbB .tbt[data-tp=pol]'),q('#tbB .tbp [data-ab]')],post:async()=>{await T52.esp('pol');await T52.sl(500);if(T52.W('obj')){wDrop('obj')}TB.off=0;try{tbLay()}catch{}await T52.sl(400)}},
+  {pin:1,e:()=>T52.W('pol')||document.querySelector('#tbB .tbp'),h:'Abrir un relacionado',x:'Tocás una pestaña, se despliega la lista y tocás el que querés: se abre al lado. Mirá:',pre:()=>{if(T52.W('obj')){wDrop('obj');try{tbLay()}catch{}}},acts:[q('#tbB .tbt[data-tp=pol]'),q('#tbB .tbp [data-ab]')],undo:async()=>{if(T52.W('pol'))wDrop('pol');TB.pop=null;TB.off=0;try{tbLay()}catch{}},fin:()=>{if(T52.W('obj'))wDrop('obj');try{tbLay()}catch{}}},
   {e:q('#tbB .tbn'),h:'Notas',x:'Abajo de cada formulario están sus notas. «+ Nota» agrega una.'},
   {e:q('#bIni'),h:'Volver al Inicio',x:'🏠 guarda, cierra todos los formularios y vuelve al Inicio.'}]},
  per:{t:'Cargar un cliente',k:'per',s:[
@@ -3927,7 +3925,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   listo('per','Se abrió el formulario de una persona nueva, vacío.'),
   botonera('per'),
   {f:1,e:leg('per','Datos personales'),h:'Datos personales',x:'Lo que tiene <b>*</b> es obligatorio. La edad se calcula sola cuando ponés la fecha de nacimiento. Mirá:',demo:async tok=>{await T52.tipo(T52.inp('per','apellido'),'Pérez',tok);await T52.tipo(T52.inp('per','nombre'),'Juana',tok);await T52.tipo(T52.inp('per','dni'),'30123456',tok);await T52.fecha(T52.inp('per','fecha_nacimiento'),'15/03/1960',tok)}},
-  {f:1,e:leg('per','Contacto'),h:'Contacto',x:`Para escribirle por WhatsApp tocá el botón ${ic('💬')} al lado del teléfono. «Enviar docum. a»: si los papeles se los mandás a otra persona (por ejemplo, a su hija). «Tutear» cambia el tono de los mensajes y «Saludar en el cumpleaños» lo suma a la lista de cumpleaños.`},
+  {f:1,e:leg('per','Contacto'),h:'Contacto',x:lista([['💬','Le escribe por WhatsApp.'],['📨','«Enviar docum. a»: si los papeles van a otra persona.'],['🗣','«Tutear»: los mensajes le hablan de vos.'],['🎂','«Saludar en el cumpleaños»: entra en la lista de cumpleaños.']])},
   {f:1,e:leg('per','Domicilio'),h:'Domicilio',x:'Al elegir la localidad, el código postal se completa solo (y al revés). Si la localidad no está, ➕ la agrega.'},
   {f:1,e:leg('per','Vínculos'),h:'Vínculos',x:'Para relacionarla con otra persona tocá ➕, elegí a la persona (si no existe, la app la crea) y escribí qué es de ella. Por ejemplo, en la ficha de Juana:'+ej('<div>👤 <b>Carlos Pérez</b> · Hermano</div><small>En la ficha de Carlos aparece sola: Juana · Hermana.</small><div>👤 <b>Marta López</b> · Referido</div><small>Juana te recomendó a Marta. En la ficha de Marta, Juana figura como su referente.</small>')},
   guardar('per','fSv'),ayuda('per')]},
@@ -3936,16 +3934,16 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {card:'Forma 1: desde las listas'},
   {e:fila('per'),h:'Marcá a la persona',x:'Tocá a la persona en la lista de Clientes. Mirá:',acts:[fila('per')]},
   nuevo('obj','Objeto','Después tocá «+ Nuevo» y elegí «Objeto»: va a quedar a nombre de la persona marcada.'),
-  {e:q('#dAsk[open]'),h:'¿Es de esta persona?',x:'Te pregunta si el objeto es de la persona marcada. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
-  {e:q('#dAsk[open]'),h:'¿Qué es?',x:'Ahora elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',skip:dX('dAsk'),acts:[dlgB('dAsk','Rodado')]},
+  {pin:1,e:q('#dAsk[open]'),h:'¿Es de esta persona?',x:'Te pregunta si el objeto es de la persona marcada. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
+  {pin:1,e:q('#dAsk[open]'),h:'¿Qué es?',x:'Ahora elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',skip:dX('dAsk'),acts:[dlgB('dAsk','Rodado')]},
   listo('obj','Listo: se abrió el formulario del objeto, ya a nombre de la persona.'),
   botonera('obj'),
   {f:1,e:leg('obj','Datos generales'),h:'Datos generales',x:'El <b>nombre de referencia</b> es un apodo opcional para reconocerlo rápido en las listas, por ejemplo «Auto de Juana» o «Casa de Carlos Paz».'},
   {f:1,e:leg('obj','Personas asociadas'),h:'Personas asociadas',x:'El <b>titular registral</b> es el dueño que figura en los papeles (puede ser otra persona). Los conductores habituales se agregan con ➕.'},
   {f:1,e:leg('obj','Datos del'),h:'Datos del objeto',x:'Cambian según el tipo. Si un auto usa GNC, marcalo: la app te avisa en la póliza si falta. Mirá:',demo:async tok=>T52.tipo(T52.inp('obj','patente'),'AB123CD',tok)},
   guardar('obj','fSv'),
-  ...forma2('obj','per',perId,'objeto','Abrí la ficha de la persona. A un costado, en el tablero, está la pestaña «Objetos».'),
-  {e:q('#dAsk[open]'),h:'Y sigue igual',x:'Al tocar «+ Agregar objeto» te hace las mismas preguntas y se abre el formulario al lado de la persona.',acts:[q('#tbB .tbp .nv')],skip:()=>false},
+  ...forma2('obj','per',perId,'objeto','Abrí la ficha de la persona tomadora de este objeto (su dueña). A un costado, en el tablero, está la pestaña «Objetos».'),
+  {pin:1,e:q('#dAsk[open]'),h:'Y sigue igual',x:'Al tocar «+ Agregar objeto» te hace las mismas preguntas y se abre el formulario al lado de la persona.',acts:[q('#tbB .tbp .nv')],skip:()=>false},
   {e:()=>T52.W('obj'),h:'Listo',x:'El objeto queda al lado de su dueña.',acts:[dlgB('dAsk','Sí, usarlos'),dlgB('dAsk','Rodado')],post:()=>T52.esp('obj')},
   ayuda('obj')]},
  pol:{t:'Cargar una póliza',k:'pol',s:[
@@ -3953,14 +3951,14 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {card:'Forma 1: desde las listas'},
   {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables. Mirá:',acts:[fila('per'),fila('obj')]},
   nuevo('pol','Póliza','Después tocá «+ Nuevo» y elegí «Póliza»: el tomador y el objeto ya vienen cargados.'),
-  {e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
-  {e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».<br>Si todavía no cargaste vendedores la lista está vacía: <b>escribí el nombre</b> y se agrega solo a tu lista.<br>«Aceptar y dejarlo por defecto» lo propone en las próximas pólizas, así no lo elegís cada vez.',skip:dX('dX')},
+  {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
+  {pin:1,e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».<br>Si todavía no cargaste vendedores la lista está vacía: <b>escribí el nombre</b> y se agrega solo a tu lista.<br>«Aceptar y dejarlo por defecto» lo propone en las próximas pólizas, así no lo elegís cada vez.',skip:dX('dX')},
   {...listo('pol','Tocamos «Sin vendedor» y se abrió el formulario de la póliza.'),acts:[dlgB('dX','Sin vendedor')]},
   botonera('pol'),
   {f:1,opt:1,e:()=>T52.btT('pol','Renovar')()?.parentElement?.parentElement,h:'Estado',x:'Arriba de todo, el estado (Vigente, Vencida, Anulada…), los avisos y los botones para anular, renovar o pasar de compañía.'},
   {f:1,e:leg('pol','Póliza'),h:'Póliza',x:'El vendedor es el que la vendió (si no hay, queda vacío).',demo:async tok=>T52.tipo(T52.inp('pol','nro_poliza'),'90012345',tok)},
   {f:1,e:leg('pol','Vigencia'),h:'Vigencia y pago',x:'Elegí la <b>duración</b> (anual, semestral…) y escribí el <b>inicio</b> como día/mes/año o tocá el 📅: el fin se calcula solo. Con la forma de pago y la refacturación la app te avisa cuándo refactura y si hay que mandar cupones. Mirá:',demo:async tok=>T52.fecha(T52.inp('pol','inicio'),'01/12/2026',tok)},
-  {f:1,e:leg('pol','Tomador'),h:'Tomador y objeto',x:'<b>Tomador</b> = el cliente que contrata y paga. <b>Objeto</b> = lo que se asegura. <b>Cobertura</b> = el plan de la compañía. Si no existen, ➕ los crea y 👁 los abre.'},
+  {f:1,e:leg('pol','Tomador'),h:'Tomador y objeto',x:lista([['➕','Lo crea, si no existe.'],['👁','Abre su formulario.']])},
   {f:1,e:leg('pol','Endoso'),h:'Endosos',x:'El endoso 0 es la póliza original, con su suma asegurada y su cuota. Con ➕ agregás los cambios y las refacturaciones.'},
   {f:1,e:leg('pol','Envío'),h:'Envío',x:'Cuando le mandás la póliza al cliente tocá ✈: así sale de «Sin enviar». Los botones de abajo arman el WhatsApp.'},
   guardar('pol','pSv'),
@@ -3971,7 +3969,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {card:'Forma 1: desde las listas'},
   {e:fila('pol'),h:'Marcá la póliza',x:'Tocá la póliza en la lista de Pólizas. Mirá:',acts:[fila('pol')]},
   nuevo('sin','Siniestro','Después tocá «+ Nuevo» y elegí «Siniestro».'),
-  {e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra la póliza que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
+  {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra la póliza que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
   listo('sin','Se abrió el formulario del siniestro, con la póliza ya cargada.'),
   botonera('sin'),
   {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Con la póliza se completan solos el objeto y el tomador. «Pasos a seguir» te arma el mensaje para el cliente y «Checklist» te dice qué papeles faltan.'},
@@ -4004,21 +4002,24 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {card:'Cuando el objeto tiene todos los datos',skipC:()=>!TR.cOk},
   {e:()=>[T52.filaId('per',TR.cOk?.[0])(),T52.filaId('obj',TR.cOk?.[1])()].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto. Mirá:',acts:[()=>T52.filaId('per',TR.cOk?.[0])(),()=>T52.filaId('obj',TR.cOk?.[1])()],skip:()=>!TR.cOk},
   {...nuevo('cot','Cotización','Después tocá «+ Nuevo» y elegí «Cotización».'),skip:()=>!TR.cOk},
-  {e:q('#dAsk[open]'),h:'Traer los datos',x:'Te pregunta si usa al cliente y al objeto marcados. Tocamos «Sí, traerlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí')]},
-  {e:q('#dAsk[open]'),h:'¿Nueva o la última?',x:'Si ya le habías cotizado, te ofrece abrir la última. Para el ejemplo, «Nueva».',skip:dX('dAsk'),acts:[dlgB('dAsk','Nueva')]},
+  {pin:1,e:q('#dAsk[open]'),h:'Traer los datos',x:'Te pregunta si usa al cliente y al objeto marcados. Tocamos «Sí, traerlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí')]},
+  {pin:1,e:q('#dAsk[open]'),h:'¿Nueva o la última?',x:'Si ya le habías cotizado, te ofrece abrir la última. Para el ejemplo, «Nueva».',skip:dX('dAsk'),acts:[dlgB('dAsk','Nueva')]},
   {...listo('cot','Se abrió la cotización con los datos del cliente y del objeto.'),opt:1},
   {f:1,opt:1,e:leg('cot','Tomador'),h:'Tomador',x:'Los datos del cliente que piden las compañías para cotizar. Si falta alguno, aparece en rojo.'},
   {f:1,opt:1,e:leg('cot','Objeto'),h:'Objeto a cotizar',x:'Lo que se cotiza. En un auto: marca, modelo, año, uso y GNC.'},
-  {f:1,opt:1,e:leg('cot','Alternativas'),h:'Alternativas',x:'Cada fila es lo que te cotizó una compañía: cobertura, suma asegurada y cuota. Tildá ✓ las que van en la comparativa (hasta 4) y marcá con ★ la que recomendás. Mirá un ejemplo:',demo:async()=>{if(!T52.W('cot'))return;useW('cot');G.x.alts=T52.ejAlts();renderG();await T52.sl(300)}},
-  {f:1,opt:1,e:btT('cot','omparativa'),h:'La comparativa',x:'«Ver comparativa» arma una hoja A4 para mandarle al cliente por WhatsApp o mail, o para imprimir. «🖼 Imagen» la copia como imagen para pegar directo en el chat.'},
+  {f:1,opt:1,e:()=>T52.W('cot')?.querySelector('.c46w')?.firstElementChild,h:'Alternativas',x:'Cada fila es lo que te cotizó una compañía: cobertura, suma asegurada y cuota. Tildá ✓ las que van en la comparativa (hasta 4) y marcá con ★ la que recomendás. Mirá un ejemplo:',loop:false,demo:async()=>{if(!T52.W('cot'))return;useW('cot');G.x.alts=T52.ejAlts();renderG();await T52.sl(300)}},
+  {f:1,opt:1,e:()=>T52.W('cot')?.querySelector('.c46p'),h:'Vista previa',x:'A la derecha ves cómo va quedando la comparativa con las alternativas tildadas. Se actualiza sola mientras cargás.'},
+  {f:1,opt:1,e:btT('cot','omparativa'),h:'La comparativa',x:'«Ver comparativa» arma la comparativa completa: <b>todas las alternativas tildadas</b>, una al lado de la otra, con <b>la que recomendás señalada</b>. Es una hoja A4 para mandar por WhatsApp o mail, o imprimir. «🖼 Imagen» la copia como imagen para pegar en el chat.'},
   {opt:1,h:'Así queda la comparativa',x:'Con tu logo y tus datos, las coberturas una al lado de la otra y la recomendada resaltada en dorado. Es un documento para comparar, no una cotización formal.',panel:()=>{if(!T52.W('cot'))return'';useW('cot');return compHtml46(false)}},
   {h:'Para otros seguros',x:'Sirve para cualquier seguro: auto, hogar, comercio, vida… En los que no son autos, en «Conceptos» elegís qué comparar y la comparativa lo muestra fila por fila:'+ej('<table class="tEjT"><tr><th></th><th>Cía. A</th><th>Cía. B</th></tr><tr><td>Incendio edificio</td><td>$80.000.000</td><td>$75.000.000</td></tr><tr><td>Robo contenido</td><td>$3.000.000</td><td>$4.000.000</td></tr><tr><td>Cristales</td><td>✓</td><td>—</td></tr><tr><td><b>Cuota</b></td><td><b>$18.900</b></td><td><b>$16.700</b></td></tr></table>')},
   {card:'Si al objeto le falta algo',skipC:()=>!TR.cNo},
   {e:()=>[T52.filaId('per',TR.cNo?.[0])(),T52.filaId('obj',TR.cNo?.[1])()].filter(Boolean),h:'Otro cliente',x:'Marcamos a un cliente y un objeto al que le faltan datos para cotizar…',pre:()=>{T52.cerrar();T52.desmarcar()},acts:[()=>T52.filaId('per',TR.cNo?.[0])(),()=>T52.filaId('obj',TR.cNo?.[1])()],skip:()=>!TR.cNo},
   {...nuevo('cot','Cotización','…y tocamos «+ Nuevo › Cotización».'),skip:()=>!TR.cNo},
-  {e:q('#dAsk[open]'),h:'Traer los datos',x:'«Sí, traerlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí')]},
-  {e:q('#dAsk[open]'),h:'Nueva',x:'«Nueva».',skip:dX('dAsk'),acts:[dlgB('dAsk','Nueva')]},
-  {e:()=>[T52.leg('cot','Tomador')(),T52.leg('cot','Objeto')()].filter(Boolean),h:'Te avisa qué falta',x:'Lo que falta para cotizar aparece en <b style="color:#b5473a">rojo</b> («falta»), por ejemplo el uso del auto. Tocá 👁 al lado del nombre: se abre el formulario con lo que falta marcado arriba. Completalo, tocá ✓ y volvés a la cotización con todo listo.'},
+  {pin:1,e:q('#dAsk[open]'),h:'Traer los datos',x:'«Sí, traerlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí')]},
+  {pin:1,e:q('#dAsk[open]'),h:'Nueva',x:'«Nueva».',skip:dX('dAsk'),acts:[dlgB('dAsk','Nueva')]},
+  {e:()=>[T52.leg('cot','Tomador')(),T52.leg('cot','Objeto')()].filter(Boolean),mk:()=>T52.W('cot')?.querySelector('em.v46'),mt:'falta este dato',h:'Te avisa qué falta',x:'Lo que la compañía pide para cotizar y no está cargado aparece en <b style="color:#b5473a">rojo</b>.'},
+  {e:T52.leg('cot','Objeto'),mk:()=>T52.leg('cot','Objeto')()?.querySelector('[data-a=verobj]'),mt:'tocá acá',h:'Completalo',x:'Tocá 👁 al lado del nombre. Mirá:',acts:[()=>T52.leg('cot','Objeto')()?.querySelector('[data-a=verobj]')]},
+  {e:()=>T52.W('obj'),mk:()=>{const f=TR?.cNo&&falta44(TR.cNo[0],TR.cNo[1]).obj[0],i=f&&T52.W('obj')?.querySelector(`[data-k$=":${f}"]`);return i?.closest('label')?.querySelector('span')||i||T52.W('obj')?.querySelector('#fSv')},mt:'completá esto',h:'Se abre su formulario',x:'Se abre encima de la cotización. Completá lo que estaba en rojo y tocá ✓: volvés a la cotización y ya no figura como faltante.',skip:()=>!T52.W('obj')},
   {card:'Tu logo en la comparativa'},
   {e:()=>document.getElementById('dV')?.open&&document.getElementById('dV'),h:'Manual de marca',x:'En ⚙️ Ajustes › Personalizar › «Manual de marca» cargás tu logo y elegís letras y colores. Todo lo que arma la app (comparativa, imagen de cobertura, tarjeta de cumpleaños) sale con tu marca.',pre:async()=>{T52.cerrar();T52.desmarcar();marca46();await T52.sl(600)}},
   {opt:1,e:T52.dvSec('Datos del PAS'),h:'Tus datos de PAS',x:'En «Mis datos y mensajes» ponés tu nombre, matrícula, teléfono y mail: salen en el encabezado y el pie de la comparativa.',pre:async()=>{herCfg();await T52.sl(600)}}]},
@@ -4034,7 +4035,12 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  cum:{t:'Saludar en un cumpleaños',s:[
   {e:q('#hTabs [data-t=cum]'),h:'Cumpleaños',x:'En «Lo del día», la pestaña «Cumpleaños» te muestra quién cumple.',acts:[q('#hTabs [data-t=cum]')]},
   {e:q('#hB'),h:'Enviar la tarjeta',x:'Elegí a la persona y tocá «✈ Enviar tarjeta»: se copia la tarjeta y se abre su WhatsApp; pegala con Ctrl+V. «🎂 Ajustes de tarjeta» cambia la imagen y el mensaje.'},
-  {h:'¿A quién saluda?',x:'Solo a los que tienen tildado «Saludar en el cumpleaños» en su formulario (sección Contacto).'}]},
+  {h:'¿A quién saluda?',x:'Solo a los que tienen tildado «Saludar en el cumpleaños» en su formulario (sección Contacto).'},
+  {e:()=>dv(),h:'Tu tarjeta',x:'En ⚙️ Ajustes › «Tarjeta de cumpleaños» elegís qué tarjeta mandás. Hay dos opciones.',pre:async()=>{T52.cerrar();TR.cum0=cumTipo48()||'gen';tarj48();await T52.sl(700)}},
+  {e:()=>dv()?.querySelector('fieldset'),h:'Opción 1: tu imagen',x:'«Mi imagen»: cargás una tarjeta tuya y se manda <b>siempre la misma</b> a todos. Mirá:',acts:[()=>dv()?.querySelector('input[name=t48][value=img]')],undo:async tok=>T52.raton(dv()?.querySelector('input[name=t48][value=gen]'),tok),fin:()=>{const r=dv()?.querySelector('input[name=t48][value=gen]');if(r&&!r.checked)r.click()}},
+  {e:()=>[dv()?.querySelector('fieldset'),document.getElementById('t48p')].filter(Boolean),mk:q('#t48p'),mt:'con el nombre del cliente',h:'Opción 2: la arma la app',x:'«Tarjeta generada»: la app arma una tarjeta para cada cliente, <b>con su apodo</b> (o su primer nombre).',pre:()=>{const r=dv()?.querySelector('input[name=t48][value=gen]');if(r&&!r.checked)r.click()}},
+  {e:T52.dvSec('Textos'),h:'El mensaje',x:'Acá cambiás el saludo, el mensaje y la firma. La vista previa se actualiza sola.',mk:()=>dv()?.querySelector('[data-c=cum_msj]'),mt:'tu mensaje'},
+  {e:T52.dvSec('Diseño'),h:'El diseño',x:'Tocá el diseño que más te guste. Los colores y el logo salen de tu manual de marca.',fin:()=>{const v=TR?.cum0;if(v&&cumTipo48()!==v){(D.cfg.whatsapp??={}).cum_tipo=v;cfgDirty()}}}]},
  pers:{t:'Personalizar la app',s:[
   {e:q('#bCfg'),h:'Ajustes',x:'Todo se personaliza desde ⚙️ Ajustes.',acts:[q('#bCfg')]},
   {e:sec('Personalizar'),h:'Personalizar',x:'Dos lugares: tu marca y tus mensajes.',pre:her},
@@ -4073,10 +4079,10 @@ async function tourIni(ks,o={}){if(!o.form){try{await cerrarTodo()}catch{}T52.ce
  TR={L,ks,i:0,tok:0,dir:1,form:!!o.form,demo};
  if(o.desde){const b=L.findIndex(x=>x.k===o.desde.k),i=b+(o.desde.j||0);if(b>=0&&L[i]?.k===o.desde.k)return tourReplay(L[i].card?Math.min(i+1,L.length-1):i)}tourIr(0)}
 function tourForm(k){const T=Object.entries(TOUR).find(([,v])=>v.k===k);if(T)return tourIni([T[0]],{form:1});tourIni([],{form:1,tema:'Ayuda del formulario',extra:TFORM[k]||[]})}
-async function tourActs(st,tok){for(const a of st.acts||[]){if(!TR)return;let el=null;try{el=a()}catch{}if(el?.el)await T52.raton(el.el,tok,el.v);else if(el)await T52.raton(el,tok)}if(st.post)try{await st.post()}catch{}}
+async function tourActs(st,tok){for(const a of st.acts||[]){if(!TR||TR.tok!==tok)return;let el=null;try{el=a()}catch{}if(el?.el)await T52.raton(el.el,tok,el.v);else if(el)await T52.raton(el,tok)}if(st.post)try{await st.post()}catch{}}
 async function tourReplay(i){const d=tourDlg();if(d.open)d.close();T52.cerrar();T52.desmarcar();const k=TR.L[i].k;let s0=i;while(s0>0&&TR.L[s0-1].k===k)s0--;
- TR.fast=true;const tok=++TR.tok;for(let j=s0;j<i;j++){const st=TR.L[j];if(st.card)continue;try{await st.pre?.()}catch{}await tourActs(st,tok)}TR.fast=false;TR.i=i;TR.dir=1;tourIr(i,true)}
-async function tourIr(i,ya){const d=tourDlg();if(!TR)return;if(TR.actsP){TR.fast=true;try{await TR.actsP}catch{}TR.actsP=null;TR.fast=false;if(!TR)return}if(!ya&&i<TR.i&&i>=0){const tgt=TR.L[i].card?i-1:i;if(tgt<0)return;return tourReplay(tgt)}
+ TR.fast=true;const tok=++TR.tok;for(let j=s0;j<i;j++){const st=TR.L[j];if(st.card)continue;try{await st.pre?.()}catch{}await tourActs(st,tok);try{await st.fin?.()}catch{}}TR.fast=false;TR.i=i;TR.dir=1;tourIr(i,true)}
+async function tourIr(i,ya){const d=tourDlg();if(!TR)return;if(TR.lp){TR.lpX=true;TR.fast=true;try{await TR.lp}catch{}if(!TR)return;TR.fast=false;TR.lpX=false;TR.lp=null}if(i!==TR.i)try{await TR.L[TR.i]?.fin?.()}catch{}if(TR.actsP){TR.fast=true;try{await TR.actsP}catch{}TR.actsP=null;TR.fast=false;if(!TR)return}if(!ya&&i<TR.i&&i>=0){const tgt=TR.L[i].card?i-1:i;if(tgt<0)return;return tourReplay(tgt)}
  if(d.open)d.close();const prev=TR.L[TR.i];TR.dir=1;
  if(prev&&i>TR.i&&prev.ult&&!ya){if(!TR.form){TVadd(prev.k);T52.cerrar();T52.desmarcar()}}if(i>=TR.L.length)return tourFin(true);TR.i=i;const st=TR.L[i],tok=++TR.tok;
  if(!TR.form&&st.k)localStorage.setItem('pas_tour_pos',JSON.stringify({ks:TR.ks,k:st.k,j:i-TR.L.findIndex(x=>x.k===st.k)}));
@@ -4089,11 +4095,14 @@ async function tourIr(i,ya){const d=tourDlg();if(!TR)return;if(TR.actsP){TR.fast
  d.querySelector('[data-t=ant]').disabled=n<=1;d.querySelector('[data-t=sig]').textContent=i===TR.L.length-1?'Terminar ✓':'Siguiente paso →';TR.mkW=!!(st.mkD&&st.acts);d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&!TR.actsP&&d.open)tourPos(st)},700);
  if(st.acts||st.post){TR.actsP=(async()=>{await T52.sl(1100);await tourActs(st,tok)})();await TR.actsP;TR.actsP=null;if(TR)TR.mkW=false;if(TR?.tok!==tok)return;if([...document.querySelectorAll('dialog[open]')].some(x=>x!==d&&x.matches(':modal'))){d.close();d.showModal()}if(!d.open)d.showModal();d.querySelector('[data-t=sig]').focus();tourPos(st);setTimeout(()=>{if(TR?.tok===tok&&d.open)tourPos(st)},700)}
  if(st.panel){let h='';try{h=await st.panel()}catch(e){console.warn(e)}if(TR?.tok===tok&&h){const f=document.createElement('iframe');f.srcdoc=h;d.querySelector('.tPan').append(f);d.classList.add('pan');tourPos(st)}}
- if(st.demo){try{await st.demo(tok)}catch(e){console.warn(e)}if(TR?.tok===tok)tourPos(st)}}
+ if(st.demo){try{await st.demo(tok)}catch(e){console.warn(e)}if(TR?.tok===tok)tourPos(st)}
+ if(TR?.tok===tok&&(st.demo&&st.loop!==false||st.undo))TR.lp=tourLoop(st,tok)}
+async function tourLoop(st,tok){const ok=()=>TR&&!TR.lpX&&TR.tok===tok,w=async ms=>{for(let t=0;t<ms&&ok();t+=100)await new Promise(r=>setTimeout(r,100))};
+ while(ok()){await w(st.undo?2800:2200);if(!ok())break;if(st.undo){try{await st.undo(tok)}catch{}await w(1600);if(!TR||TR.tok!==tok)break;try{await tourActs(st,tok)}catch{}}if(st.demo&&ok())try{await st.demo(tok)}catch{}if(TR?.tok===tok)tourPos(st)}}
 function tourEls(st){let e=null;try{e=st.e?.()}catch{}return(Array.isArray(e)?e:[e]).filter(x=>x&&x.getClientRects?.().length)}
 function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st),M=d.querySelector('.tMk'),clrM=()=>{M.innerHTML='';M.dataset.r=''};
  if(d.classList.contains('pan')){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
- if(!els.length){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ if(!els.length){clrM();H.style.display='none';if(st.pin){d.classList.remove('osc');Object.assign(Bb.style,{left:vw-Bb.offsetWidth-16+'px',top:vh-Bb.offsetHeight-16+'px'});return}d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
  d.classList.remove('osc');const R0=els[0].getBoundingClientRect();if(R0.top<50||R0.bottom>vh-10){els[0].scrollIntoView({block:'center'});for(let a=els[0].parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
  const rs=els.map(e=>e.getBoundingClientRect()),R={left:Math.min(...rs.map(r=>r.left)),top:Math.min(...rs.map(r=>r.top)),right:Math.max(...rs.map(r=>r.right)),bottom:Math.max(...rs.map(r=>r.bottom))};R.width=R.right-R.left;R.height=R.bottom-R.top;
  const p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
@@ -4101,8 +4110,8 @@ function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySel
   M.innerHTML=`<svg style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-3}" ry="${h/2-3}" style="stroke-dasharray:${per};stroke-dashoffset:${per}"/></svg><div class="tMt" style="left:${Math.min(vw-260,Math.max(8,r.left-10))}px;top:${ty}px">${st.mt}</div>`}}
  const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+16,left=Math.min(vw-bw-8,Math.max(8,R.left));if(top+bh>vh-8)top=R.top-bh-16;
  if(top<8){top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));left=R.right+16+bw<vw?R.right+16:R.left-bw-16>8?R.left-bw-16:Math.max(8,(vw-bw)/2)}
- if(mk&&top<R.top)top=Math.max(8,top-30);Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
-async function tourFin(fin){const d=tourDlg();if(d.open)d.close();const f=TR?.form,demo=TR?.demo;if(fin&&!f)localStorage.removeItem('pas_tour_pos');TR=null;if(!f){T52.cerrar();T52.desmarcar()}
+ if(mk&&top<R.top)top=Math.max(8,top-30);if(st.pin){H.style.display='none';left=vw-bw-16;top=vh-bh-16}else if(TR&&TR.bubI===TR.i&&TR.bubP){const[l0,t0]=TR.bubP;if(!(l0<R.right+p&&l0+bw>R.left-p&&t0<R.bottom+p&&t0+bh>R.top-p))[left,top]=TR.bubP}if(TR){TR.bubI=TR.i;TR.bubP=[left,top]}Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
+async function tourFin(fin){const d=tourDlg();if(d.open)d.close();if(TR){TR.lpX=true;try{await TR.L[TR.i]?.fin?.()}catch{}if(TR?.cum0&&cumTipo48()!==TR.cum0){(D.cfg.whatsapp??={}).cum_tipo=TR.cum0;cfgDirty()}}const f=TR?.form,demo=TR?.demo;if(fin&&!f)localStorage.removeItem('pas_tour_pos');TR=null;if(!f){T52.cerrar();T52.desmarcar()}
  if(demo){try{await pruebaBorrar()}catch{}}if(!f)toast(fin?'¡Terminaste! Podés volver a verlo desde ⚙️ Ajustes':'Lo dejaste acá: la próxima vez podés seguir desde este paso')}
 function tourSalto(){const k=TR.L[TR.i].k;let j=TR.i;while(j<TR.L.length&&TR.L[j].k===k)j++;T52.cerrar();T52.desmarcar();tourIr(j,true)}
 function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=document.createElement('dialog');d.id='dTour';d.innerHTML='<div class="tHole"></div><div class="tMk"></div><div class="tCard"></div><div class="tBub"><small></small><div class="tBar"><i></i></div><h3></h3><div class="tX"></div><div class="tmB"><button class="btn sec" data-t="sal">Salir</button><span class="sp"></span><button class="btn sec" data-t="ant">← Anterior</button><button class="btn" data-t="sig">Siguiente paso →</button></div><button class="btn sec hide tSalto" data-t="salto"></button><p class="tKb">Enter: siguiente · Borrar: anterior · Esc: salir</p></div><div class="tPtr"></div><div class="tPan"></div>';document.body.append(d);
@@ -4160,6 +4169,50 @@ pruebaBorrar=async function(){const h=(S,v)=>S.has(String(v)),pers=new Set(DB.li
  del('COBERTURA_ITEMS',i=>h(cb,i.id_cobertura));del('COBERTURAS',c=>h(cb,c.id_cobertura));del('COMPANIAS',c=>h(ci,c.id_compania));
  const vn=new Set(vens.map(v=>norm(v.nombre)));del('VENDEDORES',v=>v.notas===PRUEBA);del('LISTAS',l=>l.lista=='vendedor'&&vn.has(norm(l.valor)));
  relSync();renderLista();try{renderIni()}catch{}toast('Datos de prueba borrados.')};
+
+/* --- v58: ayuda al pasar el mouse por la etiqueta de cada campo --- */
+const AYC={
+apellido:'Apellido, como figura en el DNI.',nombre:'Nombre o nombres, como en el DNI.',apodo:'Cómo le decís (opcional). Sirve para encontrarlo al buscar.',dni:'Número de documento, solo números. Si ya existe, la app te avisa.',cuit:'CUIT o CUIL, solo números. Lo piden algunas compañías.',
+nacimiento:'Con la fecha de nacimiento se calcula la edad y se avisa el cumpleaños.',edad:'Se calcula sola con la fecha de nacimiento.','condicion fiscal':'Consumidor final, monotributista, responsable inscripto… Lo piden para emitir.',hijos:'Cantidad de hijos. Algunas compañías lo usan para cotizar.','estado civil':'Soltero/a, casado/a… Algunas compañías lo usan para cotizar.',
+actividad:'A qué se dedica (o qué actividad tiene el comercio).','tipo de licencia':'Clase de licencia de conducir.','vto licencia':'Cuándo vence la licencia de conducir.',
+telefono:'Celular con característica, sin 0 ni 15. Con 💬 le escribís por WhatsApp.',email:'Correo para mandarle pólizas y avisos.','enviar docum a':'Si los papeles se los mandás a otra persona (por ejemplo, a un hijo), elegila acá.',
+tutear:'Tildado: los mensajes le hablan de vos. Sin tildar: de usted.','saludar en el cumpleanos':'Tildado: aparece en la lista de cumpleaños para saludarlo.',
+calle:'Nombre de la calle.',altura:'Número de la calle.','dto piso':'Departamento y piso, si tiene.',barrio:'Barrio.',provincia:'Provincia.',localidad:'Ciudad o pueblo. Al elegirla se completa el código postal.',cp:'Código postal. Si lo escribís, se completa la localidad.',historial:'Anotaciones libres sobre el cliente.',
+categoria:'Qué tipo de objeto es: rodado, edificio, bien, caución…','nombre de ref':'Un apodo para reconocerlo rápido, por ejemplo «Auto de Juana».','usa moto':'Si la persona usa moto (lo preguntan algunos seguros).',
+'titular registral':'El dueño que figura en los papeles. Puede ser otra persona.',denominacion:'Qué es: auto, moto, camioneta, casa, comercio…',patente:'La patente, sin espacios.',marca:'Marca del vehículo.',modelo:'Modelo y versión.',ano:'Año del modelo.',
+combustible:'Nafta, diésel o con GNC. El equipo de GNC se asegura aparte.',uso:'Particular, comercial, taxi, aplicación… Cambia el precio del seguro.',origen:'Nacional o importado.',color:'Color del vehículo.',motor:'Número de motor (está en la cédula).',chasis:'Número de chasis (está en la cédula).',km:'Kilómetros que tiene. Algunas compañías lo piden.',
+'rastreo satelital':'Si tiene rastreador. Algunas compañías lo exigen o hacen descuento.',flota:'Si es parte de una flota de vehículos, elegila acá.','en la flota desde':'Desde cuándo está en la flota.','en la flota hasta':'Hasta cuándo estuvo en la flota.',
+construccion:'Material: ladrillo, madera, mixta…','m cubiertos':'Metros cuadrados cubiertos.',pisos:'Cantidad de pisos.',rejas:'Si tiene rejas.','cerradura doble paleta':'Si la puerta tiene cerradura doble paleta.','deteccion de humo calor':'Si tiene detectores de humo o calor.','red de hidrantes':'Si tiene red de agua contra incendios.',rociadores:'Si tiene rociadores contra incendios.','alarma con monitoreo':'Si tiene alarma conectada a una empresa de monitoreo.','linderos de riesgo':'Si al lado hay algo riesgoso: estación de servicio, depósito…','comunica con vivienda':'Si el comercio se comunica con una casa.',
+'tipo de seguro':'El ramo: auto, hogar, vida, comercio…','bonif y desc':'Bonificación o descuento de la póliza.',vendedor:'Quién vendió la póliza. Sirve para calcular su comisión.','pol:compania':'La compañía que emite la póliza.','n de poliza':'El número que figura en la póliza.',
+duracion:'Cuánto dura: anual, semestral… El fin se calcula solo.',refacturacion:'Cada cuánto se actualiza el precio. La app te avisa antes.',dias:'Duración en días, si no es por meses.','vigencia del':'Día en que empieza la cobertura.',al:'Día en que termina. Se calcula con la duración.',
+'forma de pago':'Débito, tarjeta, efectivo o cupones. Si son cupones, la app te recuerda mandarlos.',notificaciones:'Si hay que avisarle o mandarle al cliente cada refacturación.',tomador:'El cliente que contrata y paga.','pol:objeto':'Lo que se asegura con esta póliza.','gnc uso':'Si el vehículo tiene GNC y para qué se usa.',cobertura:'El plan de la compañía: qué cubre.',
+'enviar a':'A quién le mandás la póliza, si no es al tomador.','fecha de envio':'Cuándo se la mandaste. Vacía = aparece en «Sin enviar».',anterior:'La póliza que esta renueva o reemplaza.',siguiente:'La póliza que renovó a esta.','causa de fin':'Por qué terminó antes: anulación, venta, pase de compañía…',comentarios:'Anotaciones libres sobre la póliza.',
+'fecha de la denuncia':'Cuándo hiciste la denuncia en la compañía.','sin:poliza':'La póliza del cliente que tuvo el siniestro.','sin:objeto':'Se completa solo con la póliza.','sin:tomador':'Se completa solo con la póliza.','sin:recordatorio':'Fecha para que la app te lo recuerde.',
+fecha:'Día en que pasó.',hora:'Hora aproximada.','entre calles':'Las dos calles entre las que pasó.','quien choco':'Quién chocó a quién: tu cliente, el otro o los dos.',circula:'Si el vehículo puede andar después del choque.',relato:'Cómo pasó, con las palabras del cliente.','danos del asegurado':'Qué se le rompió al vehículo del cliente.',
+'sin:tercero:vehiculo':'El vehículo del otro.','sin:tercero:titular':'El dueño del vehículo del otro.','sin:tercero:conductor':'Quién manejaba el vehículo del otro.','sin:tercero:compania':'La compañía del otro vehículo.','sin:tercero:poliza':'La póliza del otro vehículo.','sin:tercero:danos':'Qué se le rompió al otro.',
+estado:'En qué etapa está: denunciado, en trámite, cerrado…',tramitador:'Quién lo lleva en la compañía.','n de denuncia':'Número que te dio la compañía al hacer la denuncia.','n de siniestro':'Número del siniestro en la compañía.','pago estimado':'Cuándo se espera que la compañía pague.',
+'rec:persona':'Quien reclama: tu cliente o alguien que te pidió el reclamo.','rec:cliente:objeto':'El vehículo o bien dañado de quien reclama.',siniestro:'Si viene de un siniestro tuyo, elegilo y se completa casi todo.','rec:conductor':'Quién manejaba el vehículo de quien reclama.','rec:titular registral':'El dueño del vehículo de quien reclama.',danos:'Qué se le rompió.',
+'rec:compania':'La compañía del otro, a la que le reclamás.','rec:poliza':'La póliza del otro vehículo.',tercero:'El otro: quien causó el daño.','rec:tercero:objeto':'El vehículo del otro.','envio reclamo':'Cuándo mandaste el reclamo. Desde ahí se cuenta la demora.',gestor:'Si le pasaste el caso a un gestor, quién es.','del gestor':'Lo que el gestor te paga a vos por pasarle el caso.',
+'n de reclamo':'El número que le dio la compañía al reclamo.','a reclamar':'Cuánta plata se reclama.',ofrecido:'Cuánto ofreció pagar la compañía.','ofrecido %':'Qué parte de lo reclamado ofrecieron.','suele pagar la cia':'Lo que esa compañía suele ofrecer, según tus reclamos.','dias envio cobro':'Días desde que mandaste el reclamo hasta el cobro.','suele tardar':'Lo que esa compañía suele tardar, según tus reclamos.',
+'cobro estimado':'Cuándo se espera cobrar.','cliente cobro':'Tildalo cuando el cliente cobró.','pas cobro':'Tildalo cuando vos cobraste tu parte.','rechazado por la cia':'Si la compañía rechazó el reclamo.','cliente no acepta':'Si el cliente no aceptó lo que ofrecieron.','esperando pas':'Lo que te falta cobrar a vos.',
+creada:'Cuándo se escribió la nota.',texto:'Lo que te querés anotar o recordar.','nota:recordatorio':'Día en que querés que te avise. Aparece en «Recordatorios».','nota:siniestro':'El siniestro al que se refiere la nota.','nota:reclamo':'El reclamo al que se refiere la nota.','nota:objeto':'El objeto al que se refiere la nota.',
+'cot:persona':'El cliente al que le cotizás.','cot:objeto':'Lo que vas a cotizar.','valida hasta':'Hasta cuándo valen los precios cotizados.',notas:'Anotaciones sobre la cotización.'};
+const ayN=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+function ayuDe(l){const d=l.closest('dialog'),k=d?.dataset.k||'',lg=ayN(l.closest('fieldset')?.querySelector('legend')?.textContent||'').split(' ')[0],t=ayN((l.matches('label')?l:l.closest('label'))?.matches('label.chk')?l.closest('label').textContent:l.textContent);if(!t)return'';
+ return AYC[`${k}:${lg}:${t}`]||AYC[`${k}:${t}`]||AYC[t]||''}
+const ayEt=e=>e.target.closest?.('dialog.fw label.fld>span:first-child, dialog.fw label.chk');let AYT=0;
+function aySh(l){const x=ayuDe(l);if(!x)return;let tp=document.getElementById('tipF');const par=TR&&tourDlg().open?tourDlg():l.closest('dialog')||document.body;if(!tp){tp=document.createElement('div');tp.id='tipF'}par.append(tp);tp.textContent=x;tp.style.display='block';
+ const r=l.getBoundingClientRect();tp.style.left=Math.max(6,Math.min(innerWidth-tp.offsetWidth-6,r.left))+'px';tp.style.top=(r.bottom+6+tp.offsetHeight>innerHeight?r.top-tp.offsetHeight-6:r.bottom+6)+'px'}
+function ayHi(){const tp=document.getElementById('tipF');if(tp)tp.style.display='none'}
+document.addEventListener('mouseover',e=>{const l=ayEt(e);clearTimeout(AYT);if(!l)return;AYT=setTimeout(()=>aySh(l),250)});
+document.addEventListener('mouseout',e=>{if(ayEt(e)){clearTimeout(AYT);ayHi()}});
+/* marca de ayuda en las etiquetas que tienen explicación */
+new MutationObserver(()=>{for(const l of document.querySelectorAll('dialog.fw[open] label.fld>span:first-child:not([data-ay]), dialog.fw[open] label.chk:not([data-ay])')){l.dataset.ay=ayuDe(l)?'1':'0'}}).observe(document.body,{childList:true,subtree:true});
+/* paso del recorrido: la ayuda de las etiquetas */
+{const st=k=>({f:1,h:'¿Para qué es cada campo?',x:'Pasá el mouse por arriba del nombre de un campo y te explico para qué sirve. Mirá:',
+ e:()=>T52.W(k)?.querySelector('label.fld>span:first-child[data-ay="1"]'),
+ demo:async tok=>{const l=T52.W(k)?.querySelector('label.fld>span:first-child[data-ay="1"]');if(!l)return;const P=tourDlg().querySelector('.tPtr'),R=l.getBoundingClientRect();P.style.display='block';P.style.left=(R.left+R.width/2)+'px';P.style.top=(R.top+R.height/2)+'px';await T52.sl(1000);if(TR?.tok!==tok)return;aySh(l);await T52.sl(2600);ayHi()}});
+ for(const k of['per','obj','pol','sin','rec','cot']){const S=Object.values(TOUR).find(v=>v.k===k)?.s;if(!S)continue;const i=S.findIndex(s=>s.f&&s.e&&!s.ayu&&s.h!=='Los botones')+0;S.splice(i>=0?i:S.length,0,st(k))}}
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
