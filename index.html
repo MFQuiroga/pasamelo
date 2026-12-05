@@ -510,7 +510,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='76', SCHEMA=1,
+const APP_VERSION='77', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -733,7 +733,7 @@ const DB={list:t=>D?.tabs[t]||[],get(t,id){let m=IX[t];if(!m||m.v!==ixv){m=new M
 function paint(){const n=pendientes(),b=$('#bSync');
  b.classList.toggle('hide',!n&&!syncing);b.textContent=syncing?'⟳ …':'⟳ '+n;
  $('#bSyncNow').classList.toggle('hide',!n);
- if(!D)return;$('#estado').textContent=(navigator.onLine?'':'Sin conexión · ')+(D.sync?'Última sincronización: '+D.sync:'Todavía no se sincronizó')+(n?` · ${n} sin subir`:'')+' · App v'+APP_VERSION;
+ if(!D)return;$('#estado').textContent=(navigator.onLine?'':'Sin conexión · ')+(D.sync?'Última sincronización: '+D.sync:'Todavía no se sincronizó')+(n?` · ${n} sin subir`:'')+' · Versión '+APP_LBL;
  $('#conteo').textContent='';0&&Object.keys(T).filter(t=>DB.list(t).length).map(t=>t.toLowerCase().replace(/_/g,' ')+': '+DB.list(t).length).join(' · ')||'La hoja está vacía.'}
 async function sync(interactive){
  if(syncing||!sid||!navigator.onLine||(!interactive&&!tokOk()))return paint();
@@ -3796,7 +3796,7 @@ $('#bSalir').onclick=async()=>{dCfg.close();const n=pendientes(),i=await ask((n?
  if(i===2)return;clearTimeout(saveT);clearTimeout(syncT);
  if(i===0&&sid){await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());LS.del(sheetKey())}
  try{tok&&google.accounts.oauth2.revoke(tok.access_token)}catch{}tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');start()};
-$('#ver').textContent='Versión '+APP_VERSION;
+$('#ver').textContent='Versión '+APP_LBL;
 $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=elegir;
 
 /* ===== v50: fechas siempre dd/mm/aaaa · Modo simple · Recorrido guiado ===== */
@@ -3824,7 +3824,7 @@ $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=eleg
 /* v54: aviso de actualización disponible (debajo de «Actualizar la app») */
 let UPDV=null,UPDT=0;
 async function updChk(){try{if(!navigator.onLine||location.protocol==='file:')return;if(Date.now()-UPDT>120000){const t=await(await fetch('./index.html?chk='+Date.now(),{cache:'no-store'})).text();UPDV=+(t.match(/APP_VERSION='(\d+)'/)||[])[1]||null;UPDT=Date.now()}
- const b=document.querySelector('#dV[open] [data-v=upd]');if(!b||b.nextElementSibling?.classList.contains('updN'))return;if(UPDV&&UPDV>+APP_VERSION)b.insertAdjacentHTML('afterend',`<p class="updN">Actualización disponible (v${UPDV})</p>`)}catch{}}
+ const b=document.querySelector('#dV[open] [data-v=upd]');if(!b||b.nextElementSibling?.classList.contains('updN'))return;if(UPDV&&UPDV>+APP_VERSION)b.insertAdjacentHTML('afterend',`<p class="updN">Hay una actualización disponible</p>`)}catch{}}
 /* --- Modo simple (por dispositivo; se activa/desactiva en ⚙️ › Ajustes) --- */
 const simpleOn=()=>localStorage.getItem('pas_simple')!=='0';
 function simpleAplicar(){const on=simpleOn()&&DESK();document.documentElement.classList.toggle('simple',on);document.body.classList.toggle('simple',on);TB.n=on?2:3;try{tbLay()}catch{}try{paint()}catch{}}
@@ -3885,7 +3885,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  const ayuda=k=>({e:bt(k,'[data-ayu]'),mk:bt(k,'[data-ayu]'),mt:'ayuda',h:'¿Te olvidaste algo?',x:`Tocá ${ic('?')} en el formulario y te muestro esta explicación de nuevo.`});
  const nuevo=(n,t,x)=>({pin:1,e:qs('#iNuevo','#iNm'),h:'+ Nuevo › '+t,x,acts:[q('#iNuevo'),q(`#iNm [data-n=${n}]`)],reset:()=>T52.menu(0)});
  const listo=(k,x)=>({e:()=>T52.W(k),mk:tit(k),mt:'el título dice qué formulario es',h:'Se abrió el formulario',x,w:500});
- const forma2=(k,padre,idf,nom,x)=>[{card:'Otra forma: desde el tablero de formularios'},
+ const forma2=()=>[],forma2x=(k,padre,idf,nom,x)=>[{card:'Otra forma: desde el tablero de formularios'},
   {pin:1,e:()=>[T52.W(padre),document.querySelector(`#tbB .tbt[data-tp=${k}]`)].filter(Boolean),h:'Cargar '+nom+(nom==='póliza'?' nueva':' nuevo'),x,acts:[q(`#tbB .tbt[data-tp=${k}]`)],pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId(padre,idf)()}},
   {pin:1,e:q('#tbB .tbp'),h:'+ Agregar '+nom,x:`Se despliega la lista de sus ${nom}s. Abajo de todo, «+ Agregar ${nom}» crea uno nuevo ya relacionado.`,acts:[q('#tbB .tbp .nv')],noReal:k!=='obj'}];
  const dv=()=>document.getElementById('dV')?.open?document.getElementById('dV'):null,her=async()=>{if(!dv())herAbrir();await T52.sl(450)},sec=t=>()=>[...(dv()?.querySelectorAll('.h52 section')||[])].find(s=>s.querySelector('h2')?.textContent.includes(t));
@@ -3925,14 +3925,8 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  tab:{t:'El tablero de formularios',s:[
   {h:'¿Qué es un formulario?',x:'Cuando abrís un registro (una persona, una póliza…) se abre en un <b>formulario</b>: una ficha con todos sus datos para ver y editar.'},
   {e:()=>T52.W('per'),mk:tit('per'),mt:'el título dice qué formulario es',h:'Así se ve',x:'Al abrir un registro, su formulario aparece en el <b>tablero</b>. Arriba de todo dice qué formulario es.',pre:T52.abId('per',perId)},
-  {e:()=>[T52.W('per'),document.querySelector('#tbB .tbg')].filter(Boolean),h:'Uno al lado del otro',x:'Los formularios se abren uno al lado del otro, para ver a la vez cosas <b>relacionadas</b>: una persona con sus objetos, pólizas y siniestros.'},
-  {e:()=>T52.W('per'),h:'Una persona por vez',x:'No podés ver a dos personas distintas a la vez, pero sí todo lo de una misma persona. Y desde ahí creás registros nuevos ya relacionados con ella.'},
-  {e:()=>T52.W('per')?.querySelector('.top'),h:'Los botones',x:BOT},
-  {e:()=>T52.W('per')?.querySelector('[id$=Del]'),mk:()=>T52.W('per')?.querySelector('[id$=Del]'),mt:'borrar',h:'Borrar un registro',x:'Con 🗑 borrás el registro. Antes te pregunta y te muestra qué se va a borrar, con «No» ya marcado para no borrar sin querer. Si el dato se usa en otro lado (por ejemplo, una persona con pólizas), te ofrece pasarlo a otra persona o borrar todo lo relacionado.'+ej('¿Borrar a <b>Pérez Juana</b>?<div style="margin-top:.3rem"><span class="tIc">Borrar</span> <span class="tIc" style="outline:2px solid #2e6b52">No</span></div>')},
-  {e:q('#tbB .tbg'),h:'Las pestañas del tablero',x:'A un costado están las pestañas: Objetos, Pólizas, Siniestros… El número dice cuántos relacionados tiene.'},
-  {pin:1,e:()=>[T52.W('per'),document.querySelector('#tbB .tbg'),document.querySelector('#tbB .tbp'),T52.W('obj')].filter(Boolean),h:'Abrir un relacionado',x:'Tocás una pestaña, se despliega la lista y tocás el que querés: se abre al lado. Mirá:',pre:()=>{for(const k of['obj','pol','sin','rec'])if(T52.W(k))wDrop(k);TB.pop=null;TB.off=0;try{tbLay()}catch{}},acts:[q('#tbB .tbt[data-tp=obj]'),q('#tbB .tbp [data-ab]')],undo:async()=>{if(T52.W('obj'))wDrop('obj');TB.pop=null;TB.off=0;try{tbLay()}catch{}},fin:()=>{if(T52.W('obj'))wDrop('obj');TB.pop=null;try{tbLay()}catch{}}},
-  {e:q('#tbB .tbn'),h:'Notas',x:'Abajo de cada formulario están sus notas. «+ Nota» agrega una.'},
-  {e:q('#bIni'),h:'Volver al Inicio',x:'🏠 guarda, cierra todos los formularios y vuelve al Inicio.'}]},
+  {e:()=>[T52.W('per'),document.querySelector('#tbB .tbg')].filter(Boolean),h:'Lo relacionado',x:'Al costado del formulario están sus elementos <b>relacionados</b>: objetos, pólizas, siniestros… Tocá una pestaña para verlos y abrirlos, o «+ Agregar …» para <b>crear uno nuevo ya relacionado</b>.'},
+  {h:'¡A explorar!',x:'Eso es todo. Abrí tus clientes y recorré lo relacionado: es la mejor forma de aprender. Si te perdés, 🏠 te lleva al Inicio.'}]},
  per:{t:'Cargar un cliente',k:'per',s:[
   nuevo('per','Persona','Para cargar un cliente nuevo tocá «+ Nuevo» y elegí «Persona». Mirá:'),
   listo('per','Se abrió el formulario de una persona nueva, vacío.'),
@@ -3944,7 +3938,6 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   guardar('per','fSv'),ayuda('per')]},
  obj:{t:'Cargar un objeto asegurable',k:'obj',s:[
   {h:'¿Qué es?',x:'Un objeto asegurable es lo que se asegura: un auto, una moto, una casa, un comercio… Siempre es de alguien: <b>primero elegís a la persona</b> y el objeto queda a su nombre.'},
-  {card:'Forma 1: desde las listas'},
   {e:fila('per'),h:'Marcá a la persona',x:'Tocá a la persona en la lista de Clientes. Mirá:',acts:[fila('per')]},
   nuevo('obj','Objeto','Después tocá «+ Nuevo» y elegí «Objeto»: va a quedar a nombre de la persona marcada.'),
   {pin:1,e:q('#dAsk[open]'),h:'¿Es de esta persona?',x:'Te pregunta si el objeto es de la persona marcada. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
@@ -3960,7 +3953,6 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   ayuda('obj')]},
  pol:{t:'Cargar una póliza',k:'pol',s:[
   {h:'¿Qué es?',x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Misma lógica: primero marcás lo que ya existe.'},
-  {card:'Forma 1: desde las listas'},
   {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables. Mirá:',acts:[fila('per'),fila('obj')]},
   nuevo('pol','Póliza','Después tocá «+ Nuevo» y elegí «Póliza»: el tomador y el objeto ya vienen cargados.'),
   {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
@@ -3977,7 +3969,6 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   ayuda('per')]},
  sin:{t:'Cargar un siniestro',k:'sin',s:[
   {h:'¿Qué es?',x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Primero marcás la póliza.'},
-  {card:'Forma 1: desde las listas'},
   {e:fila('pol'),h:'Marcá la póliza',x:'Tocá la póliza en la lista de Pólizas. Mirá:',acts:[fila('pol')]},
   nuevo('sin','Siniestro','Después tocá «+ Nuevo» y elegí «Siniestro».'),
   {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra la póliza que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
@@ -3994,7 +3985,6 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   ayuda('pol')]},
  rec:{t:'Cargar un reclamo',k:'rec',s:[
   {h:'¿Para qué sirve?',x:'Para llevar los reclamos a la compañía del otro. Sirve en dos casos:<br>• un <b>cliente tuyo</b> tuvo un siniestro y quiere reclamar, o<br>• alguien que <b>no tiene pólizas con vos</b> te pide que le lleves el reclamo.<br><br>Si no hacés reclamos, podés saltear esta parte.',salto:'No hago reclamos: saltear'},
-  {card:'Forma 1: un reclamo nuevo'},
   nuevo('rec','Reclamo','Tocá «+ Nuevo» y elegí «Reclamo».'),
   listo('rec','Se abrió el formulario del reclamo, vacío.'),
   botonera('rec'),
@@ -4004,9 +3994,6 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {f:1,opt:1,e:leg('rec','Gestión'),h:'Gestión',x:'Si derivás el caso a un gestor, el <b>% del gestor</b> es lo que el gestor <b>te paga a vos</b> por derivárselo.'},
   {f:1,e:leg('rec','Montos'),h:'Montos y cobro',x:'Lo que reclamás, lo que ofrecen y cuándo se cobra. «Suele pagar» y «Suele tardar» se calculan con <b>tus propios reclamos</b> con esa compañía: al principio, con pocos casos cargados, van a estar vacíos o ser poco precisos.'},
   guardar('rec','gSv'),
-  {card:'Otra forma: desde un siniestro'},
-  {opt:1,e:()=>[T52.W('sin'),document.querySelector('#tbB .tbt[data-tp=rec]')].filter(Boolean),h:'Con el siniestro abierto',x:'Si el reclamo viene de un siniestro tuyo, abrí el siniestro y tocá la pestaña «Reclamos» › «+ Agregar reclamo»: se completa casi todo solo.',pre:async()=>{T52.cerrar();await T52.sl(300);await T52.abId('sin',()=>DB.list('SINIESTROS')[0]?.id_siniestro)()}},
-  {h:'Desde un siniestro',x:'Abrí el siniestro y, en el tablero, tocá la pestaña «Reclamos» › «+ Agregar reclamo»: se completa casi todo solo.',skip:()=>!!DB.list('SINIESTROS').length},
   {...ayuda('rec'),pre:async()=>{if(!T52.W('rec')&&!T52.W('sin')){abrirK('rec',null);await T52.esp('rec')}},e:()=>(T52.W('rec')||T52.W('sin'))?.querySelector('[data-ayu]'),mk:()=>(T52.W('rec')||T52.W('sin'))?.querySelector('[data-ayu]')}]},
  cot:{t:'Hacer una cotización',k:'cot',s:[
   {h:'¿Qué es?',x:'Una cotización junta lo que te cotiza cada compañía para un cliente y su objeto, y arma una comparativa para mandarle. Primero marcás al cliente y su objeto.',pre:()=>{TR.cOk=T52.parCot(true);TR.cNo=T52.parCot(false)}},
@@ -4508,7 +4495,7 @@ const T67={mob:()=>MOB(),
    abrPer('Buscalo arriba y tocalo. Mirá:'),T67.btn('per','+ Póliza','+ Póliza','Bajá hasta «Pólizas» y tocá «+ Póliza».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
   case'sin':{const c2=C('Otra forma'),i0=s.indexOf(H('Se abrió el formulario'));return ok([X('¿Qué es?',{x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Se carga desde la póliza.'}),{card:'Desde la póliza'},
    T67.abr('pol',pol,polT,'Abrí la póliza','Buscala arriba (por número, patente o apellido) y tocala. Mirá:'),T67.btn('pol','+ Siniestro','+ Siniestro','Abajo de todo, tocá «+ Siniestro».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
-  case'rec':{const c2=C('Otra forma');return ok([...s.slice(0,c2>0?c2:s.length-1),{card:'Los reclamos de un siniestro'},
+  case'rec':{const c2=C('Otra forma');return ok([...s.slice(0,c2>0?c2:s.length-1),s.at(-1)]);return ok([{card:'Los reclamos de un siniestro'},
    {opt:1,e:T52.leg('sin','Reclamos'),h:'Desde un siniestro',x:'Abajo de cada siniestro están sus reclamos: 👁 abre cada uno.',pre:async()=>{T52.cerrar();const i=DB.list('SINIESTROS')[0]?.id_siniestro;if(i){abrirK('sin',i);await T52.esp('sin')}},skip:()=>!DB.list('SINIESTROS').length},s.at(-1)])}
   case'cot':{const a=C('Cuando'),b=C('Si al objeto'),c=C('Tu logo');if(a<0||b<0)return s;const tr=x=>x.h==='Traer los datos'?{...x,x:'Te muestra el cliente y el objeto. Tocamos «Sí, seguir».'}:x.h==='Vista previa'?{...x,x:'Ahí ves cómo va quedando la comparativa con las alternativas tildadas. Se actualiza sola.'}:x;
    const ab=(n,h,x)=>T67.abr('per',()=>TR?.[n]?.[0],perT,h,x,{skip:()=>!TR?.[n]}),bt=n=>T67.btn('per','+ Cotización','+ Cotización','Bajá hasta «Pólizas» y tocá «+ Cotización».',{skip:()=>!TR?.[n]});
