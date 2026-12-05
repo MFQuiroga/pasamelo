@@ -510,7 +510,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='80', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='81', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3648,7 +3648,7 @@ htmlPng46=async function(html){const f=document.createElement('iframe');f.style.
   await new Promise(r=>setTimeout(r,120));const h=await h2c(),g=f.contentDocument.querySelector('.pg');const c=await h(g,{scale:2,backgroundColor:'#ffffff',logging:false});return await new Promise(r=>c.toBlob(r,'image/png'))}finally{f.remove()}};
 /* Precarga de la marca de Florencia (una vez; solo en su cuenta) */
 function mig48(){const w=D?.cfg?.whatsapp;if(!w||w.mig48)return;
- if(/mariflor|quiroga|mfq/i.test([typeof user!=='undefined'&&user?.email,w.pas_nombre,w.nombre_pas].join(' '))){
+ if(!esDue())return;{
   const F={c1:'#061F45',c2:'#0C3466',c3:'#8FE6EF',c4:'#FBF8F1',c5:'#3A7FC4',c6:'#F4EAD0',c7:'#061F45'},todo=!w.marca_c1;for(const k in F)if(todo||!w['marca_'+k])w['marca_'+k]=F[k];
   w.marca_nombre??='MFQ';w.marca_bajada??='Productora Asesora de Seguros';w.marca_firma??='MFQ · tu Productora Asesora de Seguros';w.marca_ft??='Bodoni Moda';w.marca_fx??='Montserrat'}
  w.mig48='1';cfgDirty()}
@@ -3795,7 +3795,7 @@ $('#bUpd').onclick=async()=>{try{for(const r of await navigator.serviceWorker?.g
 $('#bSalir').onclick=async()=>{dCfg.close();const n=pendientes(),i=await ask((n?`Hay ${n} cambios sin subir. `:'')+'¿Borro también la copia de este dispositivo?',['Cerrar y borrar la copia','Cerrar y dejar la copia','Cancelar']);
  if(i===2)return;clearTimeout(saveT);clearTimeout(syncT);
  if(i===0&&sid){await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());LS.del(sheetKey())}
- try{tok&&google.accounts.oauth2.revoke(tok.access_token)}catch{}tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');start()};
+ try{tok&&google.accounts.oauth2.revoke(tok.access_token)}catch{}tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');location.reload()};
 $('#ver').textContent='Versión '+APP_LBL;
 $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=elegir;
 
@@ -4217,7 +4217,7 @@ new MutationObserver(()=>{for(const l of document.querySelectorAll('dialog.fw[op
 
 /* --- v61: cada cuenta con lo suyo (logo y tarjeta), marca al empezar, mensajes con variables y ejemplos --- */
 const datos61=()=>DB.list('PERSONAS').some(p=>p.historial!==PRUEBA)||DB.list('OBJETOS').some(o=>o.detalles!==PRUEBA)||DB.list('POLIZAS').some(p=>p.comentarios!==PRUEBA);
-function img61(){try{if(!sid)return;const o=localStorage.getItem('pas_img_sid');if(o==null){localStorage.setItem('pas_img_sid',sid);return}if(o!==sid){IMG46q=1;for(const k of Object.keys(IMG46)){LS.del(k);LS.del(k+'_v')}IMG46q=0;localStorage.setItem('pas_img_sid',sid)}}catch(e){IMG46q=0}}
+function img61(){try{if(!sid)return;const o=localStorage.getItem('pas_img_sid');if(o!==sid){IMG46q=1;for(const k of Object.keys(IMG46)){LS.del(k);LS.del(k+'_v')}IMG46q=0;localStorage.setItem('pas_img_sid',sid)}}catch(e){IMG46q=0}}
 {const _s=img46Sync;img46Sync=async function(){img61();return _s.apply(this,arguments)}}
 {const _sh=show;show=function(v){if(v==='vInicio')img61();return _sh.apply(this,arguments)}}
 function marca61(){return new Promise(res=>{const w=D?.cfg?.whatsapp||{};if(datos61()||w.marca_nombre)return res();let d=document.getElementById('dMarca61');if(!d){d=document.createElement('dialog');d.id='dMarca61';document.body.append(d)}
@@ -4596,7 +4596,6 @@ async function auto69(){if(esDue()||!D)return;await cat64(true);const C=CAT64;if
   if(o){o.cat_id=e.cat_id;o.cat_ver=String(e.cat_ver);mark('COMPANIAS',o.id_compania,'up')}}
  const cias=(C.companias||[]).filter(e=>!ciaLoc64(e.cat_id)).map(e=>e.cat_id),cobs=(C.coberturas||[]).filter(e=>!cobLoc64(e.cat_id)&&!no.has(String(e.cat_id))).map(e=>e.cat_id);
  if(cias.length||cobs.length)await imp64(cobs,cias);if(upds64().length)await apl64()}
-{let a69=0;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&!a69&&navigator.onLine){a69=1;setTimeout(()=>auto69().catch(()=>{}),6000)}return x}}
 /* v72: refacturación sin el número («1 - Mensual» → «Mensual») */
 function rf69(v){return lindo(String(v||'').replace(/^\s*\d+\s*-\s*/,'')).replace(/^./,c=>c.toUpperCase())}
 
@@ -4647,5 +4646,8 @@ const preCob80=async()=>{const c=cob80();if(!c)return;if(!dv80()||VW!==VCOB||COB
  const i3=ix('Una de las tuyas');if(i3>=0)C[i3]={...C[i3],e:()=>dv80()?.querySelector('#vB .mn69')||dv80(),pre:preCob80};
  const pos=i3>=0?i3+1:C.length;C.splice(pos,0,{e:()=>[dv80()?.querySelector('.sc71'),dv80()?.querySelector('.sd69:not(.sc71)')].filter(Boolean),h:'Los paneles de la izquierda',x:'El primero tiene tus <b>compañías</b> (primero las que tenés con código). Tocás una y el segundo muestra sus <b>coberturas</b>, agrupadas por categoría y de la que menos cubre a la que más. Tocá una para abrirla. Mirá:',pre:preCob80,
   acts:[()=>dv80()?.querySelector('.sd69:not(.sc71) .sdi69:not(.on)')],undo:preCob80,fin:()=>{}})}}
+
+/* v81: cada cuenta con lo suyo (marca, logo, catálogo) */
+{let s81=null;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&sid&&s81!==sid&&navigator.onLine){s81=sid;const q=sid;setTimeout(()=>{if(sid===q)auto69().catch(()=>{})},6000)}return x}}
 </script>
 </body></html>
