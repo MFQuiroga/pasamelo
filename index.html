@@ -504,7 +504,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='64', SCHEMA=1,
+const APP_VERSION='65', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4313,7 +4313,7 @@ const pub63=(on,t)=>`<label class="pub63" title="${t}"><input type="checkbox" da
 {const _v=vista;vista=function(t,o){if(t==='Herramientas'&&o&&!o._63){o._63=1;const p=o.pinta,c=o.click;
   o.pinta=function(){const v=p.apply(this,arguments);if(esDue())$('#vB [data-v="cob"]')?.insertAdjacentHTML('afterend','<button class="btn sec" data-v="pubcat" title="Arma el catálogo del sistema con lo marcado «Publicar en el sistema»">📤 Publicar catálogo</button>');return v};
   o.click=function(a){if(a==='pubcat')return pubCat();return c.apply(this,arguments)}}return _v.apply(this,arguments)}}
-async function pubCat(){
+let pubCat=async function(){
  const cobs=DB.list('COBERTURAS').filter(c=>si(c.publicar)),ciaS=new Set(DB.list('COMPANIAS').filter(c=>si(c.publicar)).map(c=>String(c.id_compania)));
  for(const c of cobs)c.id_compania&&ciaS.add(String(c.id_compania));
  if(!cobs.length&&!ciaS.size)return toast('No hay nada marcado con «Publicar en el sistema».');
@@ -4449,5 +4449,23 @@ let AV64=0;{const _r=renderIni;renderIni=function(){const x=_r.apply(this,argume
   {opt:1,e:()=>$('#vB [data-c="vigente_desde"]')?.closest('label')||dv(),h:'Vigente desde / hasta',x:'Cada versión tiene fechas. En las pólizas y cotizaciones solo aparecen las vigentes para la fecha de inicio; al lado del nombre ves «hasta dd/mm/aaaa». Si una póliza empieza después, la app la pasa sola a la versión nueva y te avisa. Vacío = siempre vigente.',skip:()=>!DB.list('COBERTURAS').length});
  TOUR.cia?.s.push({opt:1,e:bt('cdes64'),h:'Descargar del sistema',x:'También podés bajar compañías ya cargadas en el sistema. Si se parece a una tuya (mismo CUIT o nombre), te pregunta si las unís.',pre:async()=>{abrirCia(null);await T52.sl(600)}});
  const i=TOUR.cot?.s.findIndex(s=>s.h==='Objeto a cotizar');if(i>=0)TOUR.cot.s.splice(i+1,0,{f:1,opt:1,e:()=>T52.W?.('cot')?.querySelector('[data-g="inicia_desde"]')?.closest('label'),h:'Inicia desde',x:'Desde cuándo empezaría el seguro (por defecto hoy). Sirve para que en cada alternativa aparezcan solo las coberturas vigentes en esa fecha.'})}
+/* --- v65: publicar todo de una · «Pedir ayuda o sugerir» y «Buzón» (Worker de Cloudflare; aparecen cuando W65 tiene la dirección) --- */
+const W65='';/* dirección del Worker, ej. 'https://pasamelo.xxx.workers.dev' (pública, no es una clave) */
+{const _p=pubCat;pubCat=async function(){if(!DB.list('COBERTURAS').some(c=>si(c.publicar))&&!DB.list('COMPANIAS').some(c=>si(c.publicar))){const cs=DB.list('COBERTURAS');if(!cs.length)return toast('No tenés coberturas cargadas.');
+  if(await ask(`No marcaste nada para publicar.\n¿Marco tus ${cs.length} cobertura(s) (con sus compañías)?\nDespués podés desmarcar las que no quieras.`,['Marcar todas','Cancelar']))return;
+  for(const c of cs)DB.save('COBERTURAS',{...c,publicar:'TRUE'})}return _p.apply(this,arguments)}}
+async function w65(path,o={}){const r=await fetch(W65+path,{...o,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'HTTP '+r.status);return j}
+async function sug65(){if(!navigator.onLine)return toast('Necesitás conexión.');
+ const r=await dlgX('Pedir ayuda o sugerir',`<label class="fld w"><span>¿Qué es?</span><select data-v="tipo"><option>Pedir que agreguen una compañía o cobertura</option><option>Comentario o sugerencia</option><option>Ayuda</option></select></label><label class="fld w"><span>Contanos</span><textarea data-v="texto" rows="6" maxlength="1000" placeholder="Ej.: Agreguen la cobertura «Todo riesgo con franquicia» de Federación Patronal."></textarea></label><p class="muted">Solo texto (hasta 1000 letras). Llega con tu mail para poder responderte.</p>`,{ok:'✈ Enviar',chk:v=>!v.texto?'Escribí qué necesitás.':''});
+ if(!r)return;try{await w65('/sugerir',{method:'POST',body:JSON.stringify({tipo:r.v.tipo,texto:r.v.texto.slice(0,1000)})});toast('¡Enviado! Gracias.')}catch(e){toast('No se pudo enviar: '+e.message)}}
+let BZ65=[];
+async function buz65(){try{BZ65=(await w65('/buzon')).items||[]}catch(e){return toast('No pude leer el buzón: '+e.message)}
+ vista('Buzón',{pinta(){$('#vB').innerHTML=BZ65.length?`<div class="tw"><table class="tb hl"><tr><th>Fecha</th><th>Mail</th><th>Qué es</th><th>Texto</th><th></th></tr>${BZ65.map(m=>`<tr><td>${fmtD(String(m.fecha).slice(0,10).replace(/-/g,'/'))}</td><td>${esc(m.email)}</td><td>${esc(m.tipo)}</td><td style="white-space:pre-wrap">${esc(m.texto)}</td><td>${vb('bzmail','✉','Responder por mail',m.id)}${vb('bzdel','🗑','Borrar',m.id)}</td></tr>`).join('')}</table></div>`:'<p class="muted">No hay mensajes.</p>'},
+  async click(a,id){const m=BZ65.find(x=>x.id===id);if(!m)return;if(a==='bzmail')return window.open(`mailto:${m.email}?subject=${encodeURIComponent('PASamelo: '+m.tipo)}`);
+   if(a==='bzdel'){if(await ask('¿Borrar este mensaje?',['Borrar','No']))return;try{await w65('/buzon/'+encodeURIComponent(id),{method:'DELETE'});BZ65=BZ65.filter(x=>x!==m);this.pinta()}catch(e){toast(e.message)}}}})}
+{const _v=vista;vista=function(t,o){if(t==='Herramientas'&&o&&!o._65){o._65=1;const p=o.pinta,c=o.click;
+  o.pinta=function(){const v=p.apply(this,arguments);if(W65){const t=$('#vB [data-v="tour"]');t?.insertAdjacentHTML('afterend','<button class="btn sec" data-v="sug65" title="Pedí que agreguen una compañía o cobertura, mandá un comentario o pedí ayuda">💬 Pedir ayuda o sugerir</button>'+(esDue()?'<button class="btn sec" data-v="buz65" title="Lo que mandaron las usuarias">📬 Buzón</button>':''))}return v};
+  o.click=function(a){if(a==='sug65')return sug65();if(a==='buz65')return buz65();return c.apply(this,arguments)}}return _v.apply(this,arguments)}}
+{const dv=()=>document.getElementById('dV')?.open&&document.getElementById('dV');TOUR.cob?.s.push({opt:1,e:()=>document.querySelector('#vB [data-v="sug65"]')||dv(),h:'¿No está la que buscás?',x:'En ⚙️ Ajustes › Configurar › «💬 Pedir ayuda o sugerir» podés pedir que la agreguen al sistema (solo texto). También sirve para comentarios o ayuda.',pre:async()=>{herAbrir();await T52.sl(600)},skip:()=>!W65})}
 </script>
 </body></html>
