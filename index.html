@@ -510,7 +510,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='72', SCHEMA=1,
+const APP_VERSION='73', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1627,7 +1627,7 @@ WB('#gB').addEventListener('click',async e=>{const b=e.target.closest('[data-a]'
  if(a==='loc')return locDesdeG();
  if(a==='edlis')return listaEditar(b.dataset.f,()=>{useW(TK[G.t]);dl(b.dataset.f)});
  if(a==='pasos')return sinPasosVer();
- if(a==='cimg'){if(await guardarG(true)!==true)return;return cotImagen()}
+ if(a==='cimg'&&G.t!=='COTIZACIONES'){if(await guardarG(true)!==true)return;return cotImagen()}
  if(a==='verpol'){const v=id||G.r[b.dataset.f];if(!v)return toast('Elegí primero la póliza.');G.wait={pol:1};return abrirP(v)}
  if(['versin','verrec','vernota','vercot'].includes(a)){if(!await guardarG(true))return;return abrirG(KT[a.slice(3)],id)}
  if(await G.S.click?.(a,id,b))renderG()});
