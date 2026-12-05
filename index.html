@@ -504,7 +504,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='63', SCHEMA=1,
+const APP_VERSION='64', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -530,8 +530,8 @@ COTIZACIONES:'id_cotizacion,fecha,valida_hasta,id_persona,id_objeto,localidad,cp
 COT_ALTERNATIVAS:'id,id_cotizacion,id_compania,id_cobertura,sa,cuota,refacturacion,mostrar,otros,recomendada',
 COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
-COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas,publicar',
-COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles,vigente_desde,vigente_hasta,id_reemplazo,publicar',
+COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas,publicar,cat_id,cat_ver',
+COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles,vigente_desde,vigente_hasta,id_reemplazo,publicar,cat_id,cat_ver,cat_fp',
 COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones,id_concepto',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
@@ -4361,5 +4361,93 @@ herCero=async function(){const i=await ask('Antes de borrar todo, ¿querés expo
  const fin=()=>location.replace(location.pathname);
  try{at&&google.accounts.oauth2.revoke(at,fin);setTimeout(fin,2500)}catch{fin()}
  tok=null;user=null;sid=null;D=null;KEY=null;$('#dV')?.close();toast('Listo: PASamelo quedó en blanco.')};
+/* --- v64: Descargar del sistema (catálogo) + avisos de actualización + recorrido --- */
+let CAT64=null,CAT64P=null;
+function cat64(f){if(!f&&CAT64P)return CAT64P;return CAT64P=(async()=>{try{if(location.protocol==='file:'&&!window.__cat64)return CAT64=null;const j=window.__cat64||await(await fetch('./catalogo.json?'+Date.now(),{cache:'no-store'})).json();return CAT64=j&&j.formato?j:null}catch{return CAT64=null}})()}
+const CIAK64=['nombre','cuit','direccion','weblink','app_clientes','grua','emergencias','adherida_cleas'],COBK64=['categoria','tipo','nombre','limitrofes','detalles','vigente_desde','vigente_hasta'];
+const h64=s=>{let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))|0;return(h>>>0).toString(36)};
+const fp64=(c,its)=>h64(JSON.stringify([COBK64.map(k=>String(c[k]||'')),its.filter(i=>!itVacio(i)).map(i=>[norm(i.concepto),si(i.incluido)?1:0,String(i.detalle||''),String(i.condiciones||'')]).sort((a,b)=>a[0].localeCompare(b[0]))]));
+const cobLoc64=id=>DB.list('COBERTURAS').find(c=>String(c.cat_id||'')===String(id));
+const ciaLoc64=id=>DB.list('COMPANIAS').find(c=>String(c.cat_id||'')===String(id));
+/* compañía del sistema → id local (busca por cat_id, CUIT o nombre y ofrece unir) */
+async function cia64(e,M){if(M[e.cat_id])return M[e.cat_id];let l=ciaLoc64(e.cat_id);
+ if(!l){const cu=String(e.cuit||'').replace(/\D/g,''),o=DB.list('COMPANIAS').find(c=>(cu&&String(c.cuit||'').replace(/\D/g,'')===cu)||norm(c.nombre).trim()===norm(e.nombre).trim());
+  if(o){const i=await ask(`La compañía «${e.nombre}» del sistema parece ser tu «${o.nombre}».`,['Unir con la mía','Crear otra','Cancelar']);if(i==null||i===2)return null;if(i===0)l=o}
+  const u={...(l||{favorita:'FALSE',codigo_abierto:'FALSE'}),cat_id:e.cat_id,cat_ver:String(e.cat_ver)};for(const k of CIAK64)if(!String(u[k]||'').trim())u[k]=e[k]||'';
+  l=DB.save('COMPANIAS',u)}
+ return M[e.cat_id]=l.id_compania}
+function conc64(cats){const C=CAT64;for(const k of C.conceptos||[]){if(!cats.has(norm(k.categoria)))continue;
+ if(!DB.list('COB_CATALOGO').some(x=>x.clase===k.clase&&norm(x.categoria)===norm(k.categoria)&&norm(x.nombre)===norm(k.nombre)))DB.save('COB_CATALOGO',{categoria:k.categoria,clase:k.clase,nombre:k.nombre,orden:k.orden||'',visible:k.visible||'TRUE'})}}
+function its64(idc,e){const ks=DB.list('COB_CATALOGO').filter(k=>k.clase==='concepto'&&norm(k.categoria)===norm(e.categoria));
+ for(const i of e.items||[])DB.save('COBERTURA_ITEMS',{id_cobertura:idc,concepto:i.concepto,incluido:i.incluido,detalle:i.detalle||'',condiciones:i.condiciones||'',orden:i.orden||'',id_concepto:ks.find(k=>norm(k.nombre)===norm(i.concepto))?.id||''})}
+/* baja coberturas (con sus otras versiones) y compañías sueltas */
+async function imp64(cobs,cias){const C=CAT64,byC=Object.fromEntries((C.coberturas||[]).map(c=>[c.cat_id,c])),byA=Object.fromEntries((C.companias||[]).map(c=>[c.cat_id,c]));
+ const S=new Set(cobs);let ch=true;while(ch){ch=false;for(const c of C.coberturas||[]){if(S.has(c.cat_id)&&c.reemplazo&&!S.has(c.reemplazo)){S.add(c.reemplazo);ch=true}if(c.reemplazo&&S.has(c.reemplazo)&&!S.has(c.cat_id)){S.add(c.cat_id);ch=true}}}
+ const M={};let nC=0,nY=0,nA=0;
+ for(const a of cias){const e=byA[a];if(!e)continue;const had=ciaLoc64(a);if(await cia64(e,M)==null)return toast('Cancelado.');had||nA++}
+ conc64(new Set([...S].map(id=>norm(byC[id]?.categoria))));const L={};
+ for(const id of S){const e=byC[id];if(!e)continue;const ya=cobLoc64(id);if(ya){L[id]=ya.id_cobertura;nY++;continue}
+  const ia=await cia64(byA[e.cia]||{cat_id:e.cia,nombre:'?'},M);if(ia==null)return toast('Cancelado.');
+  const r={id_compania:ia,cat_id:e.cat_id,cat_ver:String(e.cat_ver),id_reemplazo:''};for(const k of COBK64)r[k]=e[k]||'';
+  const n=DB.save('COBERTURAS',r);its64(n.id_cobertura,e);n.cat_fp=fp64(n,cobItems(n.id_cobertura));mark('COBERTURAS',n.id_cobertura,'up');L[id]=n.id_cobertura;nC++}
+ for(const id of S){const e=byC[id],l=L[id]&&DB.get('COBERTURAS',L[id]);if(e?.reemplazo&&l&&L[e.reemplazo]&&!l.id_reemplazo){l.id_reemplazo=L[e.reemplazo];mark('COBERTURAS',l.id_cobertura,'up')}}
+ for(const id of S)L[id]&&cobRes(L[id]);polMaps();
+ toast(`Listo: ${nC} cobertura(s) nueva(s)${nA?`, ${nA} compañía(s)`:''}${nY?` · ${nY} ya las tenías`:''}.`)}
+/* actualizaciones: coberturas y compañías bajadas con una versión más nueva en el sistema */
+function upds64(){const C=CAT64;if(!C)return[];const R=[];
+ for(const e of C.companias||[]){const l=ciaLoc64(e.cat_id);if(l&&+e.cat_ver>+(l.cat_ver||0))R.push({k:'cia',e,l})}
+ for(const e of C.coberturas||[]){const l=cobLoc64(e.cat_id);if(l&&+e.cat_ver>+(l.cat_ver||0))R.push({k:'cob',e,l})}return R}
+async function apl64(){await cat64();const U=upds64();if(!U.length)return toast('Tenés todo al día con el sistema.');let n=0;
+ for(const{k,e,l}of U){
+  if(k==='cia'){const df=CIAK64.filter(f=>String(l[f]||'').trim()&&String(l[f]||'')!==String(e[f]||''));let usar=!df.length;
+   if(df.length){const r=await dlgX(`Compañía actualizada: ${e.nombre}`,`<p class="muted">Cambió en el sistema y vos también tocaste estos datos:</p><table class="tb">${'<tr><th>Dato</th><th>La tuya</th><th>La del sistema</th></tr>'+df.map(f=>`<tr><td>${f}</td><td>${esc(l[f]||'')}</td><td>${esc(e[f]||'')}</td></tr>`).join('')}</table>`,{ok:'Usar la del sistema',extra:['Dejar la mía'],no:'Más tarde'});if(!r)continue;usar=r.b==='ok'}
+   const u={...l,cat_ver:String(e.cat_ver)};if(usar)for(const f of CIAK64)u[f]=e[f]||'';DB.save('COMPANIAS',u);n++;continue}
+  const its=cobItems(l.id_cobertura),mia=l.cat_fp&&fp64(l,its)!==l.cat_fp;let usar=true;
+  if(mia){const dF=COBK64.filter(f=>String(l[f]||'')!==String(e[f]||'')),iT=x=>x.filter(i=>!itVacio(i)).map(i=>`${si(i.incluido)?'✓':'—'} ${i.concepto}${i.detalle?': '+i.detalle:''}${i.condiciones?' · '+i.condiciones:''}`).join('<br>');
+   const r=await dlgX(`Cobertura actualizada: ${e.nombre}`,`<p class="muted">${esc(ciaN(l.id_compania))} · cambió en el sistema y vos la habías editado. Elegí con cuál te quedás:</p><div class="tw"><table class="tb"><tr><th></th><th>La tuya</th><th>La del sistema</th></tr>${dF.map(f=>`<tr><td>${f}</td><td>${esc(l[f]||'')}</td><td>${esc(e[f]||'')}</td></tr>`).join('')}<tr><td>Qué cubre</td><td>${iT(its)}</td><td>${iT(e.items||[])}</td></tr></table></div>`,{ok:'Usar la del sistema',extra:['Dejar la mía'],no:'Más tarde'});
+   if(!r)continue;usar=r.b==='ok'}
+  if(usar){const u={...l,cat_ver:String(e.cat_ver)};for(const f of COBK64)u[f]=e[f]||'';DB.save('COBERTURAS',u);its.forEach(i=>DB.del('COBERTURA_ITEMS',i.id));
+   conc64(new Set([norm(e.categoria)]));its64(l.id_cobertura,e);const v=DB.get('COBERTURAS',l.id_cobertura);v.cat_fp=fp64(v,cobItems(l.id_cobertura));mark('COBERTURAS',l.id_cobertura,'up');cobRes(l.id_cobertura)}
+  else DB.save('COBERTURAS',{...l,cat_ver:String(e.cat_ver)});
+  if(e.reemplazo&&!cobLoc64(e.reemplazo))await imp64([e.reemplazo],[]);n++}
+ polMaps();toast(`Listo: ${n} actualizada(s).`);return n}
+/* ventana «Descargar del sistema» */
+const F64={ver:'cob',cia:'',cat:'',tipo:'',q:'',sel:new Set(),volver:null};
+const V64={pinta(){const C=CAT64,B=$('#vB');
+ if(!C){B.innerHTML=`<p>Todavía no hay catálogo publicado en el sistema (o no hay conexión).</p><p class="muted">Podés cargar tus compañías y coberturas a mano.</p>`;return}
+ const U=upds64(),cob=F64.ver==='cob',cias=[...(C.companias||[])].sort(byN('nombre')),cN=id=>cias.find(c=>c.cat_id===id)?.nombre||'';
+ let L=cob?(C.coberturas||[]).filter(c=>(!F64.cia||c.cia===F64.cia)&&(!F64.cat||c.categoria===F64.cat)&&(!F64.tipo||c.tipo===F64.tipo)):cias;
+ const qq=norm(F64.q).split(/\s+/).filter(Boolean);if(qq.length)L=L.filter(c=>{const t=norm([c.nombre,c.categoria,c.tipo,cN(c.cia)].join(' '));return qq.every(w=>t.includes(w))});
+ if(cob)L.sort((a,b)=>cN(a.cia).localeCompare(cN(b.cia),'es')||String(a.categoria).localeCompare(b.categoria||'','es')||byN('nombre')(a,b)||String(a.vigente_desde).localeCompare(b.vigente_desde||''));
+ const tiene=c=>cob?cobLoc64(c.cat_id):ciaLoc64(c.cat_id),todas=L.filter(c=>!tiene(c)),tod=todas.length&&todas.every(c=>F64.sel.has(c.cat_id));
+ const so=(f,ops,ph)=>`<select data-c="${f}"><option value="">${ph}</option>${ops.map(([v,l])=>`<option value="${esc(v)}"${F64[f]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`,uq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'es')).map(v=>[v,v]);
+ const cc=(C.coberturas||[]).filter(c=>!F64.cia||c.cia===F64.cia);
+ B.innerHTML=`<p class="muted" style="margin:.2rem 0">Catálogo versión ${esc(C.version)} del ${fmtD(C.fecha)}. ${esc(C.aviso||'')} Se copian a tu hoja: después las podés editar.</p>
+ ${U.length?`<p class="h24p">🔄 <b>Hay ${U.length} actualizada(s) en el sistema</b> <button class="btn sec" data-v="upd64">Ver y actualizar</button></p>`:''}
+ <div class="bar wrap">${so('ver',[['cob','Coberturas'],['cia','Compañías']],'')}${cob?so('cia',cias.map(c=>[c.cat_id,c.nombre]),'Todas las compañías')+so('cat',uq(cc.map(c=>c.categoria)),'Todas las categorías')+so('tipo',uq(cc.filter(c=>!F64.cat||c.categoria===F64.cat).map(c=>c.tipo)),'Todos los tipos'):''}<input data-c="q" value="${esc(F64.q)}" placeholder="Buscar…" style="flex:1;min-width:140px"></div>
+ <div class="tw" style="max-height:55vh;overflow:auto"><table class="tb hl"><tr><th><input type="checkbox" data-c="_todas"${tod?' checked':''} title="Tildar / destildar las que se ven"></th>${cob?'<th>Compañía</th><th>Categoría</th><th>Tipo</th><th>Nombre</th>':'<th>Nombre</th><th>CUIT</th><th>Web</th>'}<th></th></tr>
+ ${L.map(c=>{const t=tiene(c);return`<tr><td>${t?'':`<input type="checkbox" data-c="_s" data-id="${esc(c.cat_id)}"${F64.sel.has(c.cat_id)?' checked':''}>`}</td>${cob?`<td>${esc(cN(c.cia))}</td><td>${esc(c.categoria||'')}</td><td>${esc(c.tipo||'')}</td><td>${esc(c.nombre||'')}<span class="muted">${esc(cobSuf(c))}${c.vigente_desde?' · desde '+fmtD(c.vigente_desde):''}</span></td>`:`<td>${esc(c.nombre)}</td><td>${esc(c.cuit||'')}</td><td>${esc(c.weblink||'')}</td>`}<td class="muted">${t?'✓ Ya la tenés':''}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No hay nada con ese filtro.</td></tr>'}</table></div>
+ <div class="bar"><span class="muted" style="flex:1">${F64.sel.size} elegida(s)${cob?' · con cada cobertura se bajan su compañía, sus conceptos y sus otras versiones':''}</span>${F64.sel.size?'<button class="btn sec" data-v="des0">Destildar todo</button>':''}<button class="btn" data-v="des64"${F64.sel.size?'':' disabled'}>⬇ Descargar ${F64.sel.size||''}</button></div>`},
+ change(e){const f=e.dataset.c;if(f==='_s'){e.checked?F64.sel.add(e.dataset.id):F64.sel.delete(e.dataset.id);return this.pinta()}
+  if(f==='_todas'){for(const x of $('#vB').querySelectorAll('[data-c="_s"]'))e.checked?F64.sel.add(x.dataset.id):F64.sel.delete(x.dataset.id);return this.pinta()}
+  if(f==='ver'){F64.sel.clear();F64.cia=F64.cat=F64.tipo=''}if(f==='cia'||f==='cat')F64.tipo='';
+  F64[f]=e.value;this.pinta();if(f==='q'){const i=$('#vB [data-c="q"]');i.focus();i.setSelectionRange(99,99)}},
+ async click(a){if(a==='des0'){F64.sel.clear();return this.pinta()}
+  if(a==='upd64'){await apl64();return this.pinta()}
+  if(a==='des64'){const s=[...F64.sel];F64.sel.clear();if(F64.ver==='cob')await imp64(s,[]);else await imp64([],s);this.pinta()}}};
+async function abrir64(volver){F64.volver=volver;F64.sel.clear();vista('Descargar del sistema',V64);await cat64(true);if(VW===V64)V64.pinta()}
+{const p0=VCOB.pinta,k0=VCOB.click;VCOB.pinta=function(){const v=p0.apply(this,arguments);$('#vB [data-v="bnueva"]')?.insertAdjacentHTML('afterend','<button class="btn sec" data-v="bdes64" title="Bajar coberturas ya cargadas en el sistema">⬇ Descargar del sistema</button>');return v};
+ VCOB.click=function(a){if(a==='bdes64'){F64.ver='cob';return abrir64('cob')}return k0.apply(this,arguments)}}
+{const p0=VCIA.pinta,k0=VCIA.click;VCIA.pinta=function(){const v=p0.apply(this,arguments);$('#vB [data-v="cnueva"]')?.insertAdjacentHTML('afterend','<button class="btn sec" data-v="cdes64" title="Bajar compañías ya cargadas en el sistema">⬇ Descargar del sistema</button>');return v};
+ VCIA.click=function(a){if(a==='cdes64'){F64.ver='cia';return abrir64('cia')}return k0.apply(this,arguments)}}
+/* aviso al abrir (una vez por sesión, con conexión) */
+let AV64=0;{const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&!AV64&&navigator.onLine&&DB.list('COBERTURAS').some(c=>c.cat_id)){AV64=1;setTimeout(async()=>{await cat64();const n=upds64().length;if(n)toast(`Hay ${n} compañía(s)/cobertura(s) actualizada(s) en el sistema: ⚙️ › Coberturas › ⬇ Descargar del sistema.`)},4000)}return x}}
+/* recorrido */
+{const dv=()=>document.getElementById('dV')?.open&&document.getElementById('dV'),bt=s=>()=>document.querySelector('#vB [data-v="'+s+'"]'),cob1=async()=>{const c=DB.list('COBERTURAS')[0];c?abrirCob(c.id_cobertura):abrirCob(null);await T52.sl(600)};
+ TOUR.cob?.s.splice(1,0,{opt:1,e:bt('bdes64'),h:'Descargar del sistema',x:'Antes de cargarla a mano, fijate si ya está en el sistema: «⬇ Descargar del sistema» te muestra las compañías y coberturas ya cargadas. Filtrás por compañía, categoría y tipo, tildás las que querés y se copian a tu hoja (con su compañía y sus conceptos). Después las podés editar.',pre:async()=>{abrirCob(null);await T52.sl(600)}});
+ TOUR.cob?.s.push({opt:1,e:bt('bact62'),h:'Cuando cambian las condiciones',x:'Si la compañía cambia lo que cubre desde una fecha, no la edites: tocá «🔄 Actualizar condiciones» y poné desde cuándo rige. La vieja queda para las pólizas anteriores y se crea una copia nueva para editar.',pre:cob1,skip:()=>!DB.list('COBERTURAS').length},
+  {opt:1,e:()=>$('#vB [data-c="vigente_desde"]')?.closest('label')||dv(),h:'Vigente desde / hasta',x:'Cada versión tiene fechas. En las pólizas y cotizaciones solo aparecen las vigentes para la fecha de inicio; al lado del nombre ves «hasta dd/mm/aaaa». Si una póliza empieza después, la app la pasa sola a la versión nueva y te avisa. Vacío = siempre vigente.',skip:()=>!DB.list('COBERTURAS').length});
+ TOUR.cia?.s.push({opt:1,e:bt('cdes64'),h:'Descargar del sistema',x:'También podés bajar compañías ya cargadas en el sistema. Si se parece a una tuya (mismo CUIT o nombre), te pregunta si las unís.',pre:async()=>{abrirCia(null);await T52.sl(600)}});
+ const i=TOUR.cot?.s.findIndex(s=>s.h==='Objeto a cotizar');if(i>=0)TOUR.cot.s.splice(i+1,0,{f:1,opt:1,e:()=>T52.W?.('cot')?.querySelector('[data-g="inicia_desde"]')?.closest('label'),h:'Inicia desde',x:'Desde cuándo empezaría el seguro (por defecto hoy). Sirve para que en cada alternativa aparezcan solo las coberturas vigentes en esa fecha.'})}
 </script>
 </body></html>
