@@ -433,7 +433,7 @@ body.m25 :is(#dTour,#dTourG) .tBub h3{font-size:17px;margin:.1rem 0 .25rem}body.
 body.m25 :is(#dTour,#dTourG) .tKb{display:none}body.m25 :is(#dTour,#dTourG) .tmB{gap:.3rem;margin-top:.45rem}body.m25 :is(#dTour,#dTourG) .tmB .btn{padding:.42rem .55rem;font-size:14px}
 body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)}
 @media(max-width:600px){#dTourM .tmL{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important}#dTourM{padding:1rem}}
-</style></head><body>
+/* v68 encabezado de coberturas */.h68{display:flex;flex-direction:column;gap:.45rem;margin:.4rem 0 .6rem}.ru68,.vg68{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.sp68{opacity:.5;font-weight:normal}.h68 .f68,.h68 .vg68 .fld{display:inline-flex!important;align-items:center;gap:.25rem;margin:0!important;width:auto!important}.h68 .f68>span:first-child{display:none}.h68 .x68 select,.h68 .x68 input{width:auto;max-width:14rem}.h68 .n68{flex:1 1 10rem}.h68 .n68 input{width:100%;font-weight:600;font-size:1.05rem}.h68 .vg68 .fld>span{white-space:nowrap;font-size:.85rem;opacity:.75}.h68 .vg68 .fld input{width:7.6rem}.h68 .vg68 .fld>span{flex:none!important;width:auto!important;min-width:0!important}.h68 .vg68 .btn,.h68 .ac68 .btn,.h68 .ac68 .pub63{padding:.2rem .65rem!important;font-size:.85rem!important;min-height:0!important;height:auto!important}.h68 .btn{width:auto!important;flex:none!important}.p68{font-size:.8rem;padding:.15rem .6rem;border-radius:999px;background:#eee;color:#555;border:0;white-space:nowrap}.ok68{background:#e3f1e6;color:#1f5f33}.ve68{background:#f6e3e3;color:#8a2a2a}.fu68{background:#fdf1d8;color:#7a5200}.lk68{cursor:pointer;background:#e6eefb;color:#1d4f91}.gr68{background:#eee;color:#555}.ac68{display:flex;gap:.4rem;margin-left:auto;align-items:center}.h68 .de68{display:flex!important;width:100%}.h68 .de68>span{display:none}.h68 .de68 textarea{flex:1;min-height:2.2rem}</style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
 <main>
@@ -510,7 +510,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='67', SCHEMA=1,
+const APP_VERSION='68', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4524,5 +4524,28 @@ const T67={mob:()=>MOB(),
 {let t0=0;const ok=()=>{const n=Date.now();if(n-t0<900)return false;t0=n;return true};
  addEventListener('click',e=>{const b=e.target.closest?.('#dTour [data-t=sig],#dTour [data-t=ant]');if(b&&TR&&!ok()){e.preventDefault();e.stopImmediatePropagation()}},true);
  addEventListener('keydown',e=>{if(!TR||!document.getElementById('dTour')?.open||!['Enter','ArrowRight','Backspace','ArrowLeft'].includes(e.key)||e.target.matches?.('input,textarea'))return;if(!ok()){e.preventDefault();e.stopImmediatePropagation()}},true)}
+
+/* ==== v68 (04/12/2026): encabezado de la cobertura = ruta editable (compañía › categoría › tipo › nombre) + fila de vigencia (desde/hasta editables, 🔄 Actualizar condiciones o enlaces a la otra versión, estado, pólizas, Texto/Imagen/Publicar). Sin «Resumen p/ mensaje» en pantalla (sigue armándose solo). Sin filtro de compañía en la barra: el buscador busca en todas. ==== */
+{const p0=VCOB.pinta,k0=VCOB.click;
+ VCOB.pinta=function(){COBC='';const v=p0.apply(this,arguments),R=$('#vB'),r=COB?DB.get('COBERTURAS',COB):null,q=s=>R.querySelector(s);
+  q('.bar [data-c="_cia"]')?.remove();const bu=q('[data-c="_buscar"]');if(bu)bu.placeholder=`Buscar cobertura o compañía (${DB.list('COBERTURAS').length})…`;
+  const g=q('.c20g'),fs=g?.closest('fieldset'),h=q('.c20h');if(!fs||!h)return v;
+  const L=c=>g.querySelector(`[data-c="${c}"]`)?.closest('label'),H=document.createElement('div'),ru=document.createElement('div');H.className='h68';ru.className='ru68';
+  [['id_compania','Compañía'],['categoria','Categoría'],['tipo','Tipo'],['nombre','Nombre']].forEach(([c,t],k)=>{const l=L(c);if(!l)return;if(k)ru.insertAdjacentHTML('beforeend','<b class="sp68">›</b>');
+   const i=l.querySelector('[data-c]');i.title=t;if(i.tagName==='INPUT')i.placeholder=t;l.classList.add('f68',c==='nombre'?'n68':'x68');ru.append(l)});
+  H.append(ru);
+  g.querySelector('input[title^="Se arma solo"]')?.closest('label')?.remove();
+  if(r){const vg=document.createElement('div');vg.className='vg68';
+   const d=L('vigente_desde'),a=L('vigente_hasta');if(d&&a){a.querySelector('span').textContent='hasta';vg.append(d,a)}
+   const nx=r.id_reemplazo&&DB.get('COBERTURAS',r.id_reemplazo),pv=DB.list('COBERTURAS').find(c=>c.id_reemplazo==COB),ac=q('.bar [data-v="bact62"]'),hy=hoy();
+   if(nx){ac?.remove();vg.insertAdjacentHTML('beforeend',`<button class="p68 lk68" data-v="ir68" data-id="${esc(nx.id_cobertura)}" title="Abrir la versión nueva">Reemplazada por → ${esc(nx.nombre)}${nx.vigente_desde?' desde '+fmtD(nx.vigente_desde):''}</button>`)}else if(ac)vg.append(ac);
+   if(pv)vg.insertAdjacentHTML('beforeend',`<button class="p68 lk68 gr68" data-v="ir68" data-id="${esc(pv.id_cobertura)}" title="Abrir la versión anterior">← Versión anterior</button>`);
+   const st=cobVig(r,hy)?['ok68','Vigente']:(r.vigente_desde&&hy<r.vigente_desde?['fu68','Desde '+fmtD(r.vigente_desde)]:['ve68','Vencida']),nP=DB.list('POLIZAS').filter(p=>p.id_cobertura==COB).length;
+   vg.insertAdjacentHTML('beforeend',`<span class="p68 ${st[0]}">${st[1]}</span><span class="p68">${nP} póliza${nP==1?'':'s'}</span>`);ru.insertAdjacentHTML('beforeend','<span class="ac68"></span>');
+   ru.querySelector('.ac68').append(...h.querySelectorAll('[data-v="btxt"],[data-v="bimg"],.pub63'));const bi=ru.querySelector('[data-v="bimg"]');if(bi){bi.textContent='🖼 Imagen';bi.classList.add('sec')}
+   H.append(vg)}else H.insertAdjacentHTML('beforeend',`<p class="muted">${esc(h.querySelector('.muted')?.textContent||'')}</p>`);
+  const de=L('detalles');if(de){de.classList.add('de68');de.querySelector('textarea').placeholder='Detalles';H.append(de)}
+  fs.before(H);fs.remove();h.remove();return v};
+ VCOB.click=function(a,id){if(a==='ir68'&&id){COB=id;return this.pinta()}return k0.apply(this,arguments)}}
 </script>
 </body></html>
