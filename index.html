@@ -504,7 +504,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='61', SCHEMA=1,
+const APP_VERSION='62', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -526,12 +526,12 @@ SINIESTROS:'id_siniestro,id_poliza,id_objeto,fecha_denuncia,fecha_siniestro,hora
 SINIESTRO_PARTICIPANTES:'id,id_siniestro,id_persona,rol,id_objeto,compania_tercero,poliza_tercero,danos,lesiones',
 RECLAMOS:'id_reclamo,id_siniestro,tipo,id_persona_contraria,compania_contraria,fecha_ingreso,gestor,monto_reclamar,monto_indemnizado,porcentaje_acordado,monto_esperado,fecha_pago,pagado,cerrado,poliza_contraria,pas_cobro,id_persona_cliente,id_objeto_cliente,id_objeto_contrario,fecha_hecho,hora_hecho,relato,danos_reclamante,calle,numero,localidad,cp,id_conductor,reclamo_nro,rechazado,no_acepto',
 SEGUIMIENTO:'id_seguimiento,fecha,id_persona,id_poliza,id_siniestro,texto,fecha_aviso,hecho,fecha_modificacion,id_reclamo,id_objeto',
-COTIZACIONES:'id_cotizacion,fecha,valida_hasta,id_persona,id_objeto,localidad,cp,forma_pago,obj_detalle,notas,fecha_modificacion,hora',
+COTIZACIONES:'id_cotizacion,fecha,valida_hasta,id_persona,id_objeto,localidad,cp,forma_pago,obj_detalle,notas,fecha_modificacion,hora,inicia_desde',
 COT_ALTERNATIVAS:'id,id_cotizacion,id_compania,id_cobertura,sa,cuota,refacturacion,mostrar,otros,recomendada',
 COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
 COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas',
-COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles',
+COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles,vigente_desde,vigente_hasta,id_reemplazo',
 COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones,id_concepto',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
@@ -4255,5 +4255,51 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v61],[da
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
+
+/* --- v62: versiones de coberturas (Actualizar condiciones, vigente desde/hasta, filtro por fecha, «Inicia desde», cambio automático) --- */
+const cobVig=(c,f)=>!f||!c||((!c.vigente_desde||c.vigente_desde<=f)&&(!c.vigente_hasta||f<=c.vigente_hasta));
+const cobSuf=c=>c?.vigente_hasta?' · hasta '+fmtD(c.vigente_hasta):'';
+function cobVer(id,f){let c=DB.get('COBERTURAS',id),n=0;if(!c||cobVig(c,f))return c?.id_cobertura||null;
+ if(c.vigente_hasta&&f>c.vigente_hasta){while(c&&!cobVig(c,f)&&c.id_reemplazo&&n++<30)c=DB.get('COBERTURAS',c.id_reemplazo)}
+ else{while(c&&!cobVig(c,f)&&n++<30)c=DB.list('COBERTURAS').find(x=>x.id_reemplazo==c.id_cobertura)}
+ return c&&cobVig(c,f)?c.id_cobertura:null}
+cobMap=function(cia){CB={L:{},R:{}};for(const c of DB.list('COBERTURAS'))if(c.id_compania==cia){let l=(c.nombre||c.id_cobertura)+cobSuf(c);if(CB.L[l])l+=' · '+String(c.id_cobertura).slice(-4);CB.L[l]=c.id_cobertura;CB.R[c.id_cobertura]=l}};
+let CA62='';
+{const _u=upP;upP=function(){_u();if(!P?.r)return;const r=P.r,f=r.inicio;
+ cob62(r,f);const dl=dlx('dlCob');for(const o of[...dl.options]){const id=CB.L[o.value];if(id&&id!=r.id_cobertura&&!cobVig(DB.get('COBERTURAS',id),f))o.remove()}}}
+function cob62(r,f){if(!r.id_cobertura||!f)return;const c=DB.get('COBERTURAS',r.id_cobertura);if(cobVig(c,f))return;
+ const k=P.id+'|'+r.id_cobertura+'|'+f;if(CA62===k)return;CA62=k;
+ if(P.id&&DB.get('POLIZAS',P.id)?.inicio===f&&DB.get('POLIZAS',P.id)?.id_cobertura==r.id_cobertura)return;
+ const n=cobVer(r.id_cobertura,f);
+ if(n){r.id_cobertura=n;const e=$('#pB [data-p="id_cobertura"]');if(e)e.value=lblRef('cob',n);const v=DB.get('COBERTURAS',n);toast(`Cambié la cobertura a la versión vigente para el ${fmtD(f)}${v.vigente_desde?' (desde '+fmtD(v.vigente_desde)+')':''}.`)}
+ else toast(`⚠ La cobertura «${c.nombre}» no está vigente para el ${fmtD(f)} y no tiene otra versión. Revisala.`)}
+{const S=GS.COTIZACIONES,_r=S.render,_c=S.cambio;
+ S.render=function(){const r=G.r;if(!r.inicia_desde)r.inicia_desde=hoy();let h=_r.apply(this,arguments);const f=r.inicia_desde;
+  {const j=h.indexOf('data-g="valida_hasta"'),k=j<0?-1:h.lastIndexOf('<label',j);if(k>=0)h=h.slice(0,k)+gx('inicia_desde','Inicia desde',{t:'date'})+h.slice(k)}
+  return h.replace(/(<select data-alt="\d+:id_cobertura"[^>]*>)([\s\S]*?)(<\/select>)/g,(m,a,b,z)=>a+b.replace(/<option value="([^"]+)"( selected)?>([^<]*)<\/option>/g,(o,id,s,l)=>{const c=DB.get('COBERTURAS',id);if(!c)return o;if(!s&&!cobVig(c,f))return'';return`<option value="${id}"${s||''}>${l}${esc(cobSuf(c))}</option>`})+z)};
+ S.cambio=async function(f,...x){const v=_c?await _c.call(this,f,...x):undefined;return f==='inicia_desde'?true:v}}
+{const p0=VCOB.pinta,c0=VCOB.change,k0=VCOB.click;
+ VCOB.pinta=function(){const v=p0.apply(this,arguments);const R=$('#vB'),r=COB?DB.get('COBERTURAS',COB):null;
+  for(const o of[...dlx('dlCobV').options]){const c=DB.list('COBERTURAS').find(c=>o.value.startsWith(c.nombre+' · ')&&o.value===`${c.nombre} · ${c.categoria||'?'}${COBC?'':' · '+ciaN(c.id_compania)}`);if(c&&c.vigente_hasta)o.value+=cobSuf(c)}
+  if(!r)return v;const b=R.querySelector('[data-v="bdup"]');b&&b.insertAdjacentHTML('afterend','<button class="btn sec" data-v="bact62" title="Las condiciones cambiaron desde una fecha: guarda esta como vieja y crea una versión nueva para editar">🔄 Actualizar condiciones</button>');
+  const h=R.querySelector('.c20h h2');if(h&&(r.vigente_desde||r.vigente_hasta))h.insertAdjacentHTML('beforeend',`<small class="muted" style="font-weight:normal"> · ${r.vigente_desde?'desde '+fmtD(r.vigente_desde):''}${r.vigente_desde&&r.vigente_hasta?' ':''}${r.vigente_hasta?'hasta '+fmtD(r.vigente_hasta):''}</small>`);
+  const g=R.querySelector('.c20g');if(g){const fl=(f,l,t)=>`<label class="fld"><span>${l}</span><input type="date" data-c="${f}" value="${toIn(r[f]||'')}" title="${t}"></label>`;
+   g.insertAdjacentHTML('beforeend',fl('vigente_desde','Vigente desde','Vacío = desde siempre')+fl('vigente_hasta','Vigente hasta','Vacío = sin fin'))}
+  return v};
+ VCOB.change=async function(e){const f=e.dataset.c;
+  if(f==='_buscar')e.value=e.value.replace(/ · hasta \d\d\/\d\d\/\d{4}$/,'');
+  if((f==='vigente_desde'||f==='vigente_hasta')&&COB){const r=DB.get('COBERTURAS',COB),v=fromIn(e.value),u={...r,[f]:v};
+   if(u.vigente_desde&&u.vigente_hasta&&u.vigente_hasta<u.vigente_desde){toast('«Hasta» no puede ser antes de «Desde».');return this.pinta()}
+   DB.save('COBERTURAS',u);return this.pinta()}
+  return c0.call(this,e)};
+ VCOB.click=async function(a,id){if(a!=='bact62')return k0.call(this,a,id);const r=DB.get('COBERTURAS',COB);if(!r)return;
+  if(r.id_reemplazo&&DB.get('COBERTURAS',r.id_reemplazo))return toast('Esta cobertura ya tiene una versión nueva: actualizá esa.');
+  const f=await pFec('Actualizar condiciones',`«${r.nombre}» (${ciaN(r.id_compania)})\n¿Desde qué fecha rigen las condiciones nuevas?\nLas pólizas que empiecen antes siguen con esta.`,hoy());if(!f)return;
+  if(r.vigente_desde&&f<=r.vigente_desde)return toast('La fecha tiene que ser posterior a '+fmtD(r.vigente_desde)+'.');
+  if(r.vigente_hasta&&f>r.vigente_hasta)return toast('La fecha tiene que ser hasta '+fmtD(r.vigente_hasta)+'.');
+  const n=DB.save('COBERTURAS',{...r,id_cobertura:'',vigente_desde:f,vigente_hasta:r.vigente_hasta||'',id_reemplazo:''});
+  for(const i of cobItems(COB))DB.save('COBERTURA_ITEMS',{...i,id:'',id_cobertura:n.id_cobertura});
+  DB.save('COBERTURAS',{...DB.get('COBERTURAS',COB),vigente_hasta:addD(f,-1),id_reemplazo:n.id_cobertura});
+  COB=n.id_cobertura;this.pinta();toast(`Listo: versión nueva desde el ${fmtD(f)}. Editá lo que cambió. La anterior queda hasta el ${fmtD(addD(f,-1))}.`)}}
 </script>
 </body></html>
