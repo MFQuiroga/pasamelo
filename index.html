@@ -427,6 +427,12 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 #dMarca61{width:min(520px,94vw);max-width:none;border:1px solid var(--borde);border-radius:12px;padding:1.2rem 1.3rem;font-size:15px}#dMarca61 h2{margin:0 0 .3rem;font-family:Georgia,serif;color:var(--verde)}
 #dMarca61 .m61{display:block;margin:.7rem 0}#dMarca61 .m61>b{display:block;color:var(--verde)}#dMarca61 .m61 input{width:100%;box-sizing:border-box;margin:.2rem 0}#dMarca61 .m61 small{color:#666;font-size:13px}
 .v61{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;margin:.25rem 0 .4rem}.v61b{border:1px solid var(--borde);background:#fff;border-radius:6px;padding:.05rem .35rem;font:12px ui-monospace,monospace;color:var(--verde);cursor:pointer}.v61b:hover{border-color:var(--verde2)}.v61e{font-family:inherit;font-weight:600}
+/* v67 recorrido en el celular */
+body.m25 :is(#dTour,#dTourG) .tBub{width:calc(100vw - 16px)!important;box-sizing:border-box;padding:.55rem .7rem .5rem;font-size:15px;max-height:48vh;overflow:auto}
+body.m25 :is(#dTour,#dTourG) .tBub h3{font-size:17px;margin:.1rem 0 .25rem}body.m25 :is(#dTour,#dTourG) .tBub p{margin:0 0 .5rem}
+body.m25 :is(#dTour,#dTourG) .tKb{display:none}body.m25 :is(#dTour,#dTourG) .tmB{gap:.3rem;margin-top:.45rem}body.m25 :is(#dTour,#dTourG) .tmB .btn{padding:.42rem .55rem;font-size:14px}
+body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)}
+@media(max-width:600px){#dTourM .tmL{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important}#dTourM{padding:1rem}}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -504,7 +510,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='66', SCHEMA=1,
+const APP_VERSION='67', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3484,6 +3490,7 @@ const cot44A0=cot44Abrir;
 async function nuevaCot46(pre={}){const own=(p,o)=>p&&o&&objsDe(p).includes(String(o));
  let par=[[pre.id_persona,pre.id_objeto],[tbId('per'),tbId('obj')],[IS.m.get('per'),IS.m.get('obj')]].find(([p,o])=>own(p,o));
  if(!par){const o=[pre.id_objeto,tbId('obj'),IS.m.get('obj')].find(v=>v&&DB.get('OBJETOS',v));const p=o&&(tomDe(o)||DB.list('OBJETO_PERSONA').find(n=>n.id_objeto==o)?.id_persona);if(o&&p)par=[p,o]}
+ if(!par){const p0=[pre.id_persona,tbId('per'),IS.m.get('per')].find(v=>v&&DB.get('PERSONAS',v)),os=p0?objsDe(p0).filter(o=>DB.get('OBJETOS',o)):[];if(os.length===1)par=[p0,os[0]];else if(os.length>1){const i=await ask('¿Qué objeto cotizás?',[...os.map(o=>objName(DB.get('OBJETOS',o))),'Cancelar']);if(i<0||i>=os.length)return;par=[p0,os[i]]}}
  const ir='Primero elegí la persona y el objeto: marcalos en el Inicio (o abrilos en Formularios) y después volvé a «Agregar cotización».';
  if(!par){await ask(ir,['Entendido']);return}
  const[p,o]=par;if(await ask(`¿Cotizar con estos datos?\nTomador: ${perName(DB.get('PERSONAS',p)).replace(',','')}\nObjeto: ${objName(DB.get('OBJETOS',o))}`,['Sí, seguir','No'])!==0){await ask(ir,['Entendido']);return}
@@ -4107,13 +4114,14 @@ async function tourLoop(st,tok){const ok=()=>TR&&!TR.lpX&&TR.tok===tok,w=async m
  while(ok()){await w(st.undo?2800:st.acts?.length?1000:2200);if(!ok())break;if(st.undo){try{await st.undo(tok)}catch{}await w(1600);if(!TR||TR.tok!==tok)break;try{await tourActs(st,tok)}catch{}}else if(st.acts?.length){if(st.reset){try{await st.reset()}catch{}await w(600);if(!ok())break;try{await tourActs(st,tok)}catch{}}else try{await tourActs(st,tok,false,true)}catch{}}if(st.demo&&ok())try{await st.demo(tok)}catch{}if(TR?.tok===tok)tourPos(st)}}
 function tourEls(st){let e=null;try{e=st.e?.()}catch{}return(Array.isArray(e)?e:[e]).filter(x=>x&&x.getClientRects?.().length)}
 function tourPos(st){const d=tourDlg(),H=d.querySelector('.tHole'),Bb=d.querySelector('.tBub'),vw=innerWidth,vh=innerHeight,els=tourEls(st),M=d.querySelector('.tMk'),clrM=()=>{M.innerHTML='';M.dataset.r=''};
- if(d.classList.contains('pan')){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
- if(!els.length){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:vw-Bb.offsetWidth-16+'px',top:vh-Bb.offsetHeight-16+'px'});return;Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
- d.classList.remove('osc');const R0=els[0].getBoundingClientRect();if(R0.top<50||R0.bottom>vh-10){els[0].scrollIntoView({block:'center'});for(let a=els[0].parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
+ if(d.classList.contains('pan')){clrM();H.style.display='none';d.classList.add('osc');{const pn=d.querySelector('.tPan');if(T67.mob()){Object.assign(Bb.style,{left:'8px',top:vh-Bb.offsetHeight-8+'px'});pn.style.height=Math.max(220,vh-Bb.offsetHeight-28)+'px';return}pn.style.height=''}Object.assign(Bb.style,{left:Math.min(vw-Bb.offsetWidth-12,vw*.66)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ if(!els.length){clrM();H.style.display='none';d.classList.add('osc');Object.assign(Bb.style,{left:Math.max(8,vw-Bb.offsetWidth-16)+'px',top:vh-Bb.offsetHeight-16+'px'});return;Object.assign(Bb.style,{left:Math.max(8,(vw-Bb.offsetWidth)/2)+'px',top:Math.max(8,(vh-Bb.offsetHeight)/2)+'px'});return}
+ d.classList.remove('osc');const R0=els[0].getBoundingClientRect();if(T67.mob())T67.scroll(els,d);else if(R0.top<50||R0.bottom>vh-10){els[0].scrollIntoView({block:'center'});for(let a=els[0].parentElement;a;a=a.parentElement)if(a.scrollLeft)a.scrollLeft=0}
  const rs=els.map(e=>e.getBoundingClientRect()),R={left:Math.min(...rs.map(r=>r.left)),top:Math.min(...rs.map(r=>r.top)),right:Math.max(...rs.map(r=>r.right)),bottom:Math.max(...rs.map(r=>r.bottom))};R.width=R.right-R.left;R.height=R.bottom-R.top;
  const p=6;Object.assign(H.style,{display:'block',left:R.left-p+'px',top:R.top-p+'px',width:R.width+2*p+'px',height:R.height+2*p+'px'});
  let mk=null;try{mk=st.k==='cot'||st.mkD&&TR?.mkW?null:st.mk?.()}catch{}if(!mk||!mk.getClientRects().length)clrM();else{const r=(()=>{if(mk.matches('h2,.wk')){const g=document.createRange();g.selectNodeContents(mk);const q=g.getBoundingClientRect();if(q.width)return q}return mk.getBoundingClientRect()})(),key=[r.left,r.top,r.width,r.height].map(Math.round).join();if(M.dataset.r!==key){M.dataset.r=key;w=r.width+34,h=r.height+22,x=r.left-17,y=r.top-11,per=Math.PI*(1.5*(w/2+h/2)-Math.sqrt(w/2*h/2)),ty=y-34<4?y+h+2:y-34;
   M.innerHTML=`<svg style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-3}" ry="${h/2-3}" style="stroke-dasharray:${per};stroke-dashoffset:${per}"/></svg><div class="tMt" style="left:${Math.min(vw-260,Math.max(8,r.left-10))}px;top:${ty}px">${st.mt}</div>`}}
+ if(T67.mob()){T67.dock(R,H,Bb);return}
  const bw=Bb.offsetWidth,bh=Bb.offsetHeight;let top=R.bottom+16,left=Math.min(vw-bw-8,Math.max(8,R.left));if(top+bh>vh-8)top=R.top-bh-16;
  if(top<8){top=Math.min(vh-bh-8,Math.max(8,R.top+R.height/2-bh/2));left=R.right+16+bw<vw?R.right+16:R.left-bw-16>8?R.left-bw-16:Math.max(8,(vw-bw)/2)}
  if(mk&&top<R.top)top=Math.max(8,top-30);{const C=[[vw-bw-16,vh-bh-16],[16,vh-bh-16]],lib=([l,t])=>!(l<R.right+20&&l+bw>R.left-20&&t<R.bottom+20&&t+bh>R.top-20);[left,top]=TR&&TR.bubI===TR.i&&TR.bubP&&lib(TR.bubP)?TR.bubP:C.find(lib)||C[0]}if(TR){TR.bubI=TR.i;TR.bubP=[left,top]}Object.assign(Bb.style,{left:left+'px',top:top+'px'})}
@@ -4453,5 +4461,68 @@ let AV64=0;{const _r=renderIni;renderIni=function(){const x=_r.apply(this,argume
 {const _p=pubCat;pubCat=async function(){if(!DB.list('COBERTURAS').some(c=>si(c.publicar))&&!DB.list('COMPANIAS').some(c=>si(c.publicar))){const cs=DB.list('COBERTURAS');if(!cs.length)return toast('No tenés coberturas cargadas.');
   if(await ask(`No marcaste nada para publicar.\n¿Marco tus ${cs.length} cobertura(s) (con sus compañías)?\nDespués podés desmarcar las que no quieras.`,['Marcar todas','Cancelar']))return;
   for(const c of cs)DB.save('COBERTURAS',{...c,publicar:'TRUE'})}return _p.apply(this,arguments)}}
+/* --- v67: recorrido en el celular (globo arriba o abajo, sin tapar lo que señala; pasos propios del celular) --- */
+const T67={mob:()=>MOB(),
+ u(els){const rs=els.map(e=>e.getBoundingClientRect());return{left:Math.min(...rs.map(r=>r.left)),top:Math.min(...rs.map(r=>r.top)),right:Math.max(...rs.map(r=>r.right)),bottom:Math.max(...rs.map(r=>r.bottom))}},
+ sp(e){for(let a=e.parentElement;a;a=a.parentElement)if(a.scrollHeight>a.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(a).overflowY))return a;return document.scrollingElement},
+ scroll(els,d){const vh=innerHeight,bh=d.querySelector('.tBub').offsetHeight,u=T67.u(els);if(u.top>=8&&u.bottom<=vh-bh-20||u.top>=bh+20&&u.bottom<=vh-8)return;
+  if(TR&&TR.sc67===TR.i&&u.top>=4&&u.top<vh-bh-40)return;els[0].scrollIntoView({block:'start'});const s=T67.sp(els[0]);if(s)s.scrollTop-=10;if(TR)TR.sc67=TR.i},
+ dock(R,H,Bb){const vw=innerWidth,vh=innerHeight,bh=Bb.offsetHeight,p=6,fb=R.bottom<=vh-bh-20,ft=R.top>=bh+20;
+  let s=TR&&TR.dk67?.[0]===TR.i?TR.dk67[1]:null;if(!s||s==='b'&&!fb&&ft||s==='t'&&!ft&&fb)s=fb?'b':ft?'t':'b';if(TR)TR.dk67=[TR.i,s];
+  const lo=s==='b'?4:bh+16,hi=s==='b'?vh-bh-16:vh-4,t=Math.max(lo,R.top-p),b=Math.min(hi,R.bottom+p),l=Math.max(3,R.left-p),r=Math.min(vw-3,R.right+p);
+  Object.assign(H.style,{left:l+'px',width:r-l+'px',top:t+'px',height:Math.max(0,b-t)+'px',display:b-t>10?'block':'none'});
+  Object.assign(Bb.style,{left:'8px',top:(s==='b'?vh-bh-8:8)+'px'})},
+ hola:'Te muestro cómo se usa PASamelo, de arriba hacia abajo.<br><br>Para avanzar tocá «Siguiente paso». Para volver, «← Anterior». Para salir, «Salir»: la próxima vez podés seguir desde donde lo dejaste.',
+ row:(k,id)=>document.querySelector(`#m25 .m25r[data-k=${k}][data-id="${CSS.escape(String(id||''))}"]`)||document.querySelector(`#m25 .m25r[data-k=${k}]`),
+ buscar(t){const i=document.getElementById('iq');if(!i)return;i.value=t||'';i.dispatchEvent(new Event('input',{bubbles:true}))},
+ /* abrir un registro desde la lista: lo busca arriba y lo toca */
+ abr(k,idf,txt,h,x,o={}){return{e:()=>T67.row(k,idf()),h,x,acts:[()=>T67.row(k,idf())],...o,pre:async()=>{T52.cerrar();T52.desmarcar();await T52.sl(250);T67.buscar(txt(idf()));await T52.sl(500)}}},
+ btn(k,t,h,x,o={}){return{e:()=>{const b=T52.btT(k,t)();return b?.closest('fieldset,section')||b},mk:T52.btT(k,t),mt:'tocá acá',h,x,pre:()=>T52.esp(k),acts:[T52.btT(k,t)],...o}},
+ hSec:t=>()=>[...document.querySelectorAll('#h25 .h25s')].find(s=>s.querySelector('h3')?.textContent.trim().startsWith(t)),
+ menuOn:()=>{try{ddCerrar()}catch{}document.getElementById('mMenu')?.classList.remove('hide')},menuOff:()=>document.getElementById('mMenu')?.classList.add('hide'),
+ mobS(k,s){const H=h=>s.find(x=>x.h===h),X=(h,o)=>H(h)?{...H(h),...o}:null,C=t=>s.findIndex(x=>x.card&&x.card.startsWith(t)),ok=a=>a.filter(Boolean),q=T52.q;
+  const perT=id=>DB.get('PERSONAS',id)?.apellido||'',polT=id=>DB.get('POLIZAS',id)?.nro_poliza||'';
+  const pp=()=>DB.list('POLIZAS').find(p=>p.id_tomador&&p.id_objeto&&DB.get('PERSONAS',p.id_tomador))?.id_tomador||DB.list('PERSONAS')[0]?.id_persona,
+   pol=()=>DB.list('POLIZAS').find(p=>p.id_tomador&&p.id_objeto)?.id_poliza||DB.list('POLIZAS')[0]?.id_poliza;
+  const abrPer=(x,idf=pp,o)=>T67.abr('per',idf,perT,'Abrí a la persona',x,o);
+  const pick=(n)=>({pin:1,e:q('#dAsk[open]'),h:'¿Qué objeto?',x:'Si tiene varios, te pregunta cuál cotizás.',skip:()=>!/Qué objeto/.test(document.querySelector('#dAsk[open]')?.textContent||''),acts:[()=>{const t=objName(DB.get('OBJETOS',TR?.[n]?.[1]));return[...document.querySelectorAll('#dAsk[open] button')].find(b=>b.textContent.trim()===t)||document.querySelector('#dAsk[open] button')}]});
+  switch(k){
+  case'partes':return ok([X('Arriba',{x:'El encabezado: el nombre de la app y el menú ☰.'}),H('La barra de búsqueda'),X('Tus listas',{e:q('#m25'),x:'Tu cartera en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'}),X('Lo del día',{e:q('#h25'),mk:null,x:'Más abajo, lo que tenés que hacer hoy: renovaciones, refacturaciones, cumpleaños y recordatorios.'})]);
+  case'enc':return[{e:T52.qs('#bMenu','#mMenu'),h:'El menú',x:'☰ abre el menú: 🏠 Inicio, 📈 Estadísticas, 🆚 Cotización, $ Comisiones y ⚙️ Ajustes.',pre:T67.menuOn,fin:T67.menuOff},
+   {e:q('#mMenu [data-mm=cfg]'),h:'Ajustes',x:H('Ajustes')?.x||'',pre:T67.menuOn,fin:T67.menuOff}];
+  case'bus':return ok(s.map(x=>x.h==='Resultados'?{...x,e:q('#m25'),x:'La lista muestra lo que encontró.'}:x.h==='Solo vigentes'?{...x,x:'Tildalo y quedan solo las pólizas vigentes hoy. Destildalo y vuelven todas.'}:x));
+  case'lis':return[{e:q('#m25'),h:'Tu lista',x:'Todo en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'},
+   {e:()=>T67.row('per'),h:'Abrir',x:'Tocá una fila y se abre su formulario.'},
+   {e:q('#m25more'),opt:1,h:'Ver más',x:'Abajo, «Mostrar 10 más» trae más. Para encontrar algo rápido, buscalo arriba.'}];
+  case'dia':return[{e:q('#h25'),h:'Lo del día',x:'Tus pendientes de hoy: renovaciones, refacturaciones, cumpleaños y recordatorios. El número dice cuántos hay.'},
+   {e:()=>document.querySelector('#h25 .h25r'),opt:1,h:'Tocá uno',x:'Tocá un pendiente para abrirlo.'},
+   {e:T67.hSec('Recordatorios'),opt:1,h:'Recordatorios',x:'✓ lo marca como hecho y ⏰ lo pospone. «+ Nota» agrega uno.'}];
+  case'tab':return ok([H('¿Qué es un formulario?'),X('Así se ve',{x:'En el celular el formulario ocupa toda la pantalla. Arriba dice qué formulario es.'}),H('Los botones'),H('Borrar un registro'),
+   {e:T52.leg('per','Objetos'),h:'Lo relacionado',x:'Más abajo están sus objetos, pólizas, siniestros, reclamos y notas. 👁 abre cada uno y «+ Objeto», «+ Póliza»… crean uno nuevo ya relacionado.'},
+   {e:()=>[...(T52.W('per')?.querySelectorAll('button')||[])].find(b=>b.textContent.trim()==='✕')||q('#bMenu')(),h:'Volver al Inicio',x:'✕ cierra el formulario. Desde ☰ › 🏠 Inicio volvés a la pantalla principal.'}]);
+  case'obj':{const c2=C('Otra forma');return ok([X('¿Qué es?',{x:'Un objeto asegurable es lo que se asegura: un auto, una moto, una casa, un comercio… Siempre es de alguien: lo cargás desde la ficha de su dueño.'}),{card:'Desde la ficha de la persona'},
+   abrPer('Buscala arriba y tocala. Mirá:'),T67.btn('per','+ Objeto','+ Objeto','Bajá hasta «Objetos» y tocá «+ Objeto».'),
+   ...s.slice(s.indexOf(H('¿Es de esta persona?'))+1,c2>0?c2:s.length).filter(x=>!x.card),s.at(-1)])}
+  case'pol':{const c2=C('Otra forma'),i0=s.indexOf(H('Vendedor'));return ok([X('¿Qué es?',{x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Se carga desde la ficha del cliente.'}),{card:'Desde la ficha del cliente'},
+   abrPer('Buscalo arriba y tocalo. Mirá:'),T67.btn('per','+ Póliza','+ Póliza','Bajá hasta «Pólizas» y tocá «+ Póliza».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
+  case'sin':{const c2=C('Otra forma'),i0=s.indexOf(H('Se abrió el formulario'));return ok([X('¿Qué es?',{x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Se carga desde la póliza.'}),{card:'Desde la póliza'},
+   T67.abr('pol',pol,polT,'Abrí la póliza','Buscala arriba (por número, patente o apellido) y tocala. Mirá:'),T67.btn('pol','+ Siniestro','+ Siniestro','Abajo de todo, tocá «+ Siniestro».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
+  case'rec':{const c2=C('Otra forma');return ok([...s.slice(0,c2>0?c2:s.length-1),{card:'Los reclamos de un siniestro'},
+   {opt:1,e:T52.leg('sin','Reclamos'),h:'Desde un siniestro',x:'Abajo de cada siniestro están sus reclamos: 👁 abre cada uno.',pre:async()=>{T52.cerrar();const i=DB.list('SINIESTROS')[0]?.id_siniestro;if(i){abrirK('sin',i);await T52.esp('sin')}},skip:()=>!DB.list('SINIESTROS').length},s.at(-1)])}
+  case'cot':{const a=C('Cuando'),b=C('Si al objeto'),c=C('Tu logo');if(a<0||b<0)return s;const tr=x=>x.h==='Traer los datos'?{...x,x:'Te muestra el cliente y el objeto. Tocamos «Sí, seguir».'}:x.h==='Vista previa'?{...x,x:'Ahí ves cómo va quedando la comparativa con las alternativas tildadas. Se actualiza sola.'}:x;
+   const ab=(n,h,x)=>T67.abr('per',()=>TR?.[n]?.[0],perT,h,x,{skip:()=>!TR?.[n]}),bt=n=>T67.btn('per','+ Cotización','+ Cotización','Bajá hasta «Pólizas» y tocá «+ Cotización».',{skip:()=>!TR?.[n]});
+   return ok([X('¿Qué es?',{x:'Una cotización junta lo que te cotiza cada compañía para un cliente y su objeto, y arma una comparativa para mandarle. Se hace desde la ficha del cliente.'}),s[a],ab('cOk','Abrí al cliente','Buscalo arriba y tocalo. Mirá:'),bt('cOk'),pick('cOk'),...s.slice(a+3,b).map(tr),
+    s[b],ab('cNo','Otro cliente','Abrimos a un cliente al que le faltan datos para cotizar…'),bt('cNo'),pick('cNo'),...s.slice(b+3,c>0?c:s.length).map(tr),...(c>0?s.slice(c):[])])}
+  case'cum':return ok([{e:()=>T67.hSec('Cumpleaños')()||document.getElementById('h25'),h:'Cumpleaños',x:'En «Lo del día», «Cumpleaños» te muestra quién cumple.'},
+   {e:()=>document.querySelector('#h25 .h25r[data-s=cum] [data-h5=sal]'),opt:1,h:'Enviar la tarjeta',x:'Tocá ✈: se copia la tarjeta y se abre su WhatsApp para pegarla.'},...s.slice(2)]);
+  case'pers':return[{e:q('#bMenu'),h:'Ajustes',x:'Todo se personaliza desde ☰ › ⚙️ Ajustes.',acts:[q('#bMenu'),q('#mMenu [data-mm=cfg]')]},...s.slice(1)];
+  default:return s}}};
+{const _ti=tourIni;tourIni=async function(ks,o){if(!MOB())return _ti.apply(this,arguments);const bk={},hx=T52HOLA.x;
+ for(const k of Object.keys(TOUR)){bk[k]=TOUR[k].s;try{TOUR[k].s=T67.mobS(k,TOUR[k].s).filter(Boolean)}catch(e){console.warn('t67',k,e);TOUR[k].s=bk[k]}}T52HOLA.x=T67.hola;
+ try{return await _ti.apply(this,arguments)}finally{for(const k in bk)TOUR[k].s=bk[k];T52HOLA.x=hx}}}
+/* doble toque en «Siguiente» mientras el recorrido abre algo: se ignora (si no, se pisan los pasos) */
+{let t0=0;const ok=()=>{const n=Date.now();if(n-t0<900)return false;t0=n;return true};
+ addEventListener('click',e=>{const b=e.target.closest?.('#dTour [data-t=sig],#dTour [data-t=ant]');if(b&&TR&&!ok()){e.preventDefault();e.stopImmediatePropagation()}},true);
+ addEventListener('keydown',e=>{if(!TR||!document.getElementById('dTour')?.open||!['Enter','ArrowRight','Backspace','ArrowLeft'].includes(e.key)||e.target.matches?.('input,textarea'))return;if(!ok()){e.preventDefault();e.stopImmediatePropagation()}},true)}
 </script>
 </body></html>
