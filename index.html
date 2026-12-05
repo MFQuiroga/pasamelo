@@ -190,7 +190,7 @@ body.wide:not(.tb) #bIni{display:none!important}
 .c19t{table-layout:fixed;width:100%}.c19t th,.c19t td{padding:.2rem .2rem}.c19t input:not([type=checkbox]),.c19t select{width:100%;min-width:0;box-sizing:border-box;padding:.22rem .3rem;font:inherit}.c19t tr.c19f td{background:#f6f0df}
 .c19cb{display:flex;gap:.2rem;align-items:center}.c19cb select{flex:1}.c19t .nw .ib{margin:0 1px}.c19t th .lnk{white-space:nowrap}.c19a legend .ib{margin-left:.3rem}
 dialog[data-k="cot"]{width:min(1180px,97vw)!important;max-width:97vw!important}dialog[data-k="cot"] .tw{overflow:visible}
-.c20h{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.4rem 0}.c20h h2{margin:0}.c20h .btn{width:auto!important;flex:none!important;display:inline-flex}.c20g .fld>span{white-space:normal!important;overflow:visible!important}.c20g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:.3rem .9rem}.c20g .fld{display:flex;align-items:center;gap:.3rem}.c20g .fld>span{flex:0 0 6.5rem}.c20g .fld>select,.c20g .fld>input,.c20g .fld>textarea{flex:1;min-width:0}.c20w{grid-column:1/-1}
+.pub63{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;font-weight:normal;border:1px solid #b8954a;border-radius:999px;padding:.1rem .6rem;background:#fbf5e6;cursor:pointer;white-space:nowrap}h2 .pub63{margin-left:.6rem;vertical-align:middle}.l63{margin:.2rem 0 .6rem 1.1rem;max-height:40vh;overflow:auto;font-size:.9rem}.c20h{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.4rem 0}.c20h h2{margin:0}.c20h .btn{width:auto!important;flex:none!important;display:inline-flex}.c20g .fld>span{white-space:normal!important;overflow:visible!important}.c20g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:.3rem .9rem}.c20g .fld{display:flex;align-items:center;gap:.3rem}.c20g .fld>span{flex:0 0 6.5rem}.c20g .fld>select,.c20g .fld>input,.c20g .fld>textarea{flex:1;min-width:0}.c20w{grid-column:1/-1}
 .c20aviso{margin:0;color:#7a4a08;background:#faf0d8;border-radius:6px;padding:.3rem .5rem}.c20t{table-layout:fixed;width:100%}.c20t input:not([type=checkbox]){width:100%;box-sizing:border-box;min-width:0}.c20t tr.c20no td:nth-child(2){color:var(--gris);text-decoration:line-through;text-decoration-color:#c9c4b6}.c20t tr.c20no input{opacity:.6}
 .c20sw{position:relative;display:inline-block;width:2.3rem;height:1.25rem;cursor:pointer}.c20sw input{opacity:0;width:0;height:0;position:absolute}.c20sw span{position:absolute;inset:0;background:#d9d3c2;border-radius:1rem;transition:.15s}.c20sw span:before{content:"";position:absolute;width:.95rem;height:.95rem;left:.15rem;top:.15rem;background:#fff;border-radius:50%;transition:.15s}.c20sw input:checked+span{background:#2e6b52}.c20sw input:checked+span:before{transform:translateX(1.05rem)}
 
@@ -504,7 +504,7 @@ dialog.fw[open]:modal{animation:fwIn59 .3s ease-out}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='62', SCHEMA=1,
+const APP_VERSION='63', SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -530,8 +530,8 @@ COTIZACIONES:'id_cotizacion,fecha,valida_hasta,id_persona,id_objeto,localidad,cp
 COT_ALTERNATIVAS:'id,id_cotizacion,id_compania,id_cobertura,sa,cuota,refacturacion,mostrar,otros,recomendada',
 COT_CONCEPTOS:'id_concepto,id_cotizacion,concepto,orden',
 COT_CONC_VALOR:'id,id_concepto,id_alternativa,valor',
-COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas',
-COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles,vigente_desde,vigente_hasta,id_reemplazo',
+COMPANIAS:'id_compania,nombre,logo,favorita,codigo_nro,subcodigo_de,codigo_abierto,cuit,direccion,weblink,app_clientes,grua,emergencias,usuario,comentarios,adherida_cleas,publicar',
+COBERTURAS:'id_cobertura,id_compania,categoria,tipo,nombre,limitrofes,resumen_msj,detalles,vigente_desde,vigente_hasta,id_reemplazo,publicar',
 COBERTURA_ITEMS:'id,id_cobertura,concepto,incluido,detalle,orden,condiciones,id_concepto',
 COB_CATALOGO:'id,categoria,clase,nombre,orden,visible',
 LISTAS:'id,lista,valor,orden,activo',
@@ -4301,5 +4301,65 @@ function cob62(r,f){if(!r.id_cobertura||!f)return;const c=DB.get('COBERTURAS',r.
   for(const i of cobItems(COB))DB.save('COBERTURA_ITEMS',{...i,id:'',id_cobertura:n.id_cobertura});
   DB.save('COBERTURAS',{...DB.get('COBERTURAS',COB),vigente_hasta:addD(f,-1),id_reemplazo:n.id_cobertura});
   COB=n.id_cobertura;this.pinta();toast(`Listo: versión nueva desde el ${fmtD(f)}. Editá lo que cambió. La anterior queda hasta el ${fmtD(addD(f,-1))}.`)}}
+/* --- v63: «Publicar en el sistema» (solo la dueña) + «Publicar catálogo» (catalogo.json) · «Borrar todo» = hoja a la papelera + dispositivo en blanco + sin permiso --- */
+const DUE63='a622b72caf48772e1c4590be56e9df21a66f3e9999f3e4abb176a8a0207c0ea6';let DUE63E=null,DUE63V=false;
+function esDue(){const e=String(user?.email||'').trim().toLowerCase();if(e!==DUE63E){DUE63E=e;DUE63V=false;if(e&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)).then(b=>{if(DUE63E===e)DUE63V=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===DUE63}).catch(()=>{})}return DUE63V}
+{const _r=renderIni;renderIni=function(){esDue();return _r.apply(this,arguments)}}
+const pub63=(on,t)=>`<label class="pub63" title="${t}"><input type="checkbox" data-c="publicar"${on?' checked':''}> Publicar en el sistema</label>`;
+{const p0=VCOB.pinta,c0=VCOB.change;
+ VCOB.pinta=function(){const v=p0.apply(this,arguments);if(esDue()&&COB){const r=DB.get('COBERTURAS',COB);$('#vB .c20h')?.insertAdjacentHTML('beforeend',pub63(si(r?.publicar),'Sale en el catálogo del sistema la próxima vez que publiques (Herramientas › Publicar catálogo)'))}return v};
+ VCOB.change=async function(e){if(e.dataset.c==='publicar'&&COB){DB.save('COBERTURAS',{...DB.get('COBERTURAS',COB),publicar:e.checked?'TRUE':'FALSE'});return toast(e.checked?'Marcada para publicar.':'No se publica.')}return c0.call(this,e)}}
+{const p0=VCIA.pinta;VCIA.pinta=function(){const v=p0.apply(this,arguments);if(esDue()&&CIA){const r=DB.get('COMPANIAS',CIA);$('#vB h2')?.insertAdjacentHTML('beforeend',' '+pub63(si(r?.publicar),'Sale en el catálogo aunque no publiques coberturas suyas (código, usuario, favorita y comentarios nunca se publican)'))}return v}}
+{const _v=vista;vista=function(t,o){if(t==='Herramientas'&&o&&!o._63){o._63=1;const p=o.pinta,c=o.click;
+  o.pinta=function(){const v=p.apply(this,arguments);if(esDue())$('#vB [data-v="cob"]')?.insertAdjacentHTML('afterend','<button class="btn sec" data-v="pubcat" title="Arma el catálogo del sistema con lo marcado «Publicar en el sistema»">📤 Publicar catálogo</button>');return v};
+  o.click=function(a){if(a==='pubcat')return pubCat();return c.apply(this,arguments)}}return _v.apply(this,arguments)}}
+async function pubCat(){
+ const cobs=DB.list('COBERTURAS').filter(c=>si(c.publicar)),ciaS=new Set(DB.list('COMPANIAS').filter(c=>si(c.publicar)).map(c=>String(c.id_compania)));
+ for(const c of cobs)c.id_compania&&ciaS.add(String(c.id_compania));
+ if(!cobs.length&&!ciaS.size)return toast('No hay nada marcado con «Publicar en el sistema».');
+ const E=[],W=[],cias=[...ciaS].map(id=>DB.get('COMPANIAS',id)).filter(Boolean),nm=c=>`«${c.nombre||c.id_cobertura}» (${ciaN(c.id_compania)||'sin compañía'})`;
+ for(const c of cobs){const n=nm(c);
+  if(!c.id_compania||!DB.get('COMPANIAS',c.id_compania))E.push(n+': falta la compañía.');
+  if(!String(c.nombre||'').trim())E.push(n+': falta el nombre.');
+  if(!c.categoria)E.push(n+': falta la categoría.');
+  const ks=DB.list('COB_CATALOGO').filter(k=>k.clase==='concepto'&&norm(k.categoria)===norm(c.categoria));
+  for(const i of cobItems(c.id_cobertura)){if(itVacio(i))continue;
+   if(!ks.some(k=>(i.id_concepto&&k.id==i.id_concepto)||norm(k.nombre)===norm(i.concepto)))E.push(`${n}: «${i.concepto}» no está en los conceptos de ${c.categoria}.`);
+   const t=[i.detalle,i.condiciones].join(' ');if(/%/.test(t)&&!/\d\s*%/.test(t))W.push(`${n} › ${i.concepto}: hay un % sin número.`);if(/\$/.test(t)&&!/\$\s*\d/.test(t))W.push(`${n} › ${i.concepto}: hay un $ sin monto.`)}
+  if(c.id_reemplazo&&!cobs.some(x=>x.id_cobertura==c.id_reemplazo))W.push(`${n}: su versión nueva no está marcada para publicar.`)}
+ const sola=(x,y)=>(!x.vigente_hasta||!y.vigente_desde||y.vigente_desde<=x.vigente_hasta)&&(!y.vigente_hasta||!x.vigente_desde||x.vigente_desde<=y.vigente_hasta);
+ for(let a=0;a<cobs.length;a++)for(let b=a+1;b<cobs.length;b++){const x=cobs[a],y=cobs[b];if(x.id_compania==y.id_compania&&norm(x.nombre).trim()===norm(y.nombre).trim()&&sola(x,y))E.push(`Nombre repetido en ${ciaN(x.id_compania)}: «${x.nombre}» (dos vigentes al mismo tiempo).`)}
+ for(let a=0;a<cias.length;a++)for(let b=a+1;b<cias.length;b++)if(norm(cias[a].nombre).trim()===norm(cias[b].nombre).trim())E.push(`Compañía repetida: «${cias[a].nombre}».`);
+ let prev=null;try{if(location.protocol!=='file:')prev=await(await fetch('./catalogo.json?'+Date.now(),{cache:'no-store'})).json()}catch{}
+ const pv={};for(const x of[...(prev?.companias||[]),...(prev?.coberturas||[])])pv[x.cat_id]=x;
+ const fp=o=>JSON.stringify({...o,cat_ver:0}),C=[],ver=(o,tipo,n)=>{const p=pv[o.cat_id];o.cat_ver=!p?1:fp(p)===fp(o)?p.cat_ver:(+p.cat_ver||0)+1;if(!p)C.push(`➕ ${tipo} nueva: ${n}`);else if(o.cat_ver!==p.cat_ver)C.push(`✏️ ${tipo} cambiada: ${n}`);delete pv[o.cat_id];return o};
+ const CIAK=['nombre','cuit','direccion','weblink','app_clientes','grua','emergencias','adherida_cleas'],COBK=['categoria','tipo','nombre','limitrofes','detalles','vigente_desde','vigente_hasta'];
+ const companias=cias.sort(byN('nombre')).map(c=>{const o={cat_id:String(c.id_compania),cat_ver:0};for(const k of CIAK)o[k]=c[k]||'';return ver(o,'Compañía',c.nombre)});
+ const coberturas=cobs.sort((a,b)=>ciaN(a.id_compania).localeCompare(ciaN(b.id_compania),'es')||byN('nombre')(a,b)||String(a.vigente_desde||'').localeCompare(b.vigente_desde||'')).map(c=>{
+  const o={cat_id:String(c.id_cobertura),cat_ver:0,cia:String(c.id_compania)};for(const k of COBK)o[k]=c[k]||'';
+  o.reemplazo=c.id_reemplazo&&cobs.some(x=>x.id_cobertura==c.id_reemplazo)?String(c.id_reemplazo):'';
+  o.items=cobItems(c.id_cobertura).filter(i=>!itVacio(i)).map(i=>({concepto:i.concepto||'',incluido:si(i.incluido)?'TRUE':'FALSE',detalle:i.detalle||'',condiciones:i.condiciones||'',orden:String(i.orden||'')}));
+  return ver(o,'Cobertura',nm(c))});
+ for(const x of Object.values(pv))C.push(`🗑 Sale del catálogo: ${x.nombre||x.cat_id}${x.cia?' ('+(prev.companias||[]).find(c=>c.cat_id===x.cia)?.nombre+')':''}`);
+ const cats=new Set(cobs.map(c=>norm(c.categoria))),conceptos=DB.list('COB_CATALOGO').filter(k=>cats.has(norm(k.categoria))&&(k.clase==='concepto'||k.clase==='tipo')).map(k=>({categoria:k.categoria,clase:k.clase,nombre:k.nombre,orden:String(k.orden||''),visible:k.visible||''}));
+ const ckP=JSON.stringify(prev?.conceptos||[])!==JSON.stringify(conceptos);if(prev&&ckP)C.push('✏️ Cambiaron conceptos o tipos de alguna categoría');
+ const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),res=`<p><b>${companias.length}</b> compañía(s) · <b>${coberturas.length}</b> cobertura(s)${prev?` · publicado ahora: versión ${prev.version} del ${fmtD(prev.fecha)}`:' · todavía no hay nada publicado'}</p>`;
+ if(E.length){await dlgX('Publicar catálogo: hay que corregir',res+`<p class="err">Antes de publicar corregí esto:</p><ul class="l63">${li(E)}</ul>${W.length?`<p class="muted">Para revisar:</p><ul class="l63">${li(W)}</ul>`:''}`,{ok:'Entendido',no:'Cerrar'});return}
+ if(prev&&!C.length)return toast('El catálogo publicado ya está al día: no hay cambios.');
+ const cat={formato:1,version:(+prev?.version||0)+1,fecha:hoy(),aviso:'Datos referenciales. Verificá siempre con las condiciones vigentes de cada compañía.',companias,coberturas,conceptos};
+ const r=await dlgX('Publicar catálogo',res+`<p>Cambios (versión ${cat.version}):</p><ul class="l63">${li(C)}</ul>${W.length?`<p class="muted">Para revisar (no impide publicar):</p><ul class="l63">${li(W)}</ul>`:''}<p class="muted">Se descarga <b>catalogo.json</b>. Pasáselo a Claude para que lo suba a la app.</p>`,{ok:'⬇ Descargar catalogo.json',no:'Cancelar'});
+ if(!r)return;bajar('catalogo.json',JSON.stringify(cat,null,1),'application/json');toast(`catalogo.json versión ${cat.version} descargado.`)}
+herCero=async function(){const i=await ask('Antes de borrar todo, ¿querés exportar tus datos?\n(Se descarga un .zip con un CSV por pestaña.)',['Exportar y seguir','Seguir sin exportar','Cancelar']);if(i===2||i==null)return;if(i===0){herExportar();await new Promise(r=>setTimeout(r,1500))}
+ const r=await pTxt('Borrar todo y empezar de cero','Esto deja PASamelo en blanco:\n• Tu hoja de Google va a la papelera de tu Drive (se puede recuperar desde ahí durante 30 días).\n• Se borra todo de este dispositivo: copia de los datos, contraseña, huella, logo, tarjeta y preferencias.\n• Se le quita a PASamelo el permiso en tu cuenta de Google y se cierra la sesión.\nEscribí BORRAR para confirmar:');
+ if(String(r||'').trim().toUpperCase()!=='BORRAR')return toast('No se borró nada.');if(!navigator.onLine)return toast('Necesitás conexión para borrar la hoja.');
+ clearTimeout(saveT);clearTimeout(syncT);
+ try{if(sid)await api(`https://www.googleapis.com/drive/v3/files/${sid}?supportsAllDrives=true`,{method:'PATCH',body:JSON.stringify({trashed:true})})}catch(e){if(await ask('No pude mandar la hoja a la papelera ('+errMsg(e)+').\n¿Sigo y borro todo lo demás? (la hoja la borrás vos desde Drive)',['Seguir','Cancelar']))return}
+ const at=tok?.access_token;
+ for(const st of[localStorage,sessionStorage])for(const k of Object.keys(st))if(k.startsWith('pas_'))st.removeItem(k);
+ try{indexedDB.deleteDatabase('pasamelo')}catch{}
+ try{for(const k of await caches.keys())await caches.delete(k)}catch{}
+ const fin=()=>location.replace(location.pathname);
+ try{at&&google.accounts.oauth2.revoke(at,fin);setTimeout(fin,2500)}catch{fin()}
+ tok=null;user=null;sid=null;D=null;KEY=null;$('#dV')?.close();toast('Listo: PASamelo quedó en blanco.')};
 </script>
 </body></html>
