@@ -510,7 +510,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='78', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='79', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1993,7 +1993,7 @@ function iniCol(k,r){if(k==='per')return[perLin(r)];
  if(k==='sin')return[String(r.denuncia_nro||sinN(r)),fmtC(r.fecha_siniestro),r.estado||''];return[pNom(r.id_persona_cliente),r.compania_contraria||'',recEst(r)]}
 function renderIni(){if(!D||$('#vInicio').classList.contains('hide'))return;{const f=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#iFecha').textContent=f[0].toUpperCase()+f.slice(1);$('#hFecha').innerHTML='<b>INICIO</b> '+esc(f[0].toUpperCase()+f.slice(1))}const{out,M,manda,md,dir,w}=iniCalc();IL={out,M,dir,w};let tot=0;
  for(const k of IK){const a=out[k],sel=IS.m.get(k),n=a.length;tot+=n;let suf='';if(k==='pol'&&md==='vig')suf=n===1?' vigente':' vigentes';if(k==='pol'&&md==='fut')suf=' por iniciar';if(k==='obj'&&md==='vig')suf=n===1?' asegurado':' asegurados';
-  if(!suf&&manda&&k!==manda)suf=n===1?' relacionado':' relacionados';const e=$('#i_'+k);e.querySelector('h3').innerHTML=`${k==='per'?'Clientes':k==='obj'?'Objetos asegurables':ITIT[k]} · ${n}${suf}`;e.classList.toggle('rel',!!(sel||(manda&&k!==manda)));
+  if(!suf&&manda&&k!==manda)suf=n===1?' relacionado':' relacionados';const e=$('#i_'+k);e.querySelector('h3').innerHTML=`${k==='per'?'Clientes':k==='obj'?'Objetos':ITIT[k]} · ${n}${suf}`;e.classList.toggle('rel',!!(sel||(manda&&k!==manda)));
   e.querySelector('.il').style.setProperty('--gc',GC[k]);e.querySelector('.il').innerHTML=`<div class="ith">${ICH[k].map(h=>`<span>${h}</span>`).join('')}<span></span></div>`+(a.slice(0,200).map(r=>{const id=String(r[pk(KT[k])]),c=iniCol(k,r),on=id===sel,rol=M[k]?.get(id);return`<div class="ir${on?' on':''}" data-k="${k}" data-id="${esc(id)}" title="${esc(c.join(' · ')+(rol?' · '+rol:''))}">${c.map((x,i)=>`<span>${esc(x)}${!i&&rol?` <small class="rol">· ${esc(rol)}</small>`:''}</span>`).join('')}<span class="bt">${on?`<button class="ib mini" data-o="1" title="Clic para abrir">👁</button>`:''}</span></div>`}).join('')+(n>200?`<p class="muted">… y ${n-200} más: afiná la búsqueda.</p>`:'')||'<p class="muted">Nada.</p>')}
  const q=$('#iq').value.trim();$('#iSel').innerHTML=IS.m.size?`Marcado: ${[...IS.m].map(([k,id])=>esc(iniDesc(k,id))).join('  +  ')} · <button class="lnk" id="iCp" title="Copiar lo marcado">Copiar</button> · <button class="lnk" id="iUn" title="Quitar lo marcado">Desmarcar</button>`
   :tot?'':`No encontré nada${q?` con «${esc(q)}»`:''}`;$('#iSel').classList.toggle('ok',!!IS.m.size);
@@ -3894,7 +3894,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  partes:{t:'Las partes de la pantalla',s:[
   {e:q('header'),h:'Arriba',x:'El encabezado: la fecha, los informes y los ajustes.'},
   {e:qs('#iNuevo','#iq','#iVenV','#iCpD'),h:'La barra de búsqueda',x:'Para buscar, filtrar y crear registros nuevos.'},
-  {e:q('.i5'),h:'Tus listas',x:'Tu cartera en 5 listas: Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos.'},
+  {e:q('.i5'),h:'Tus listas',x:'Tu cartera en 5 listas: Clientes, Objetos, Pólizas, Siniestros y Reclamos.'},
   {e:q('#hoy'),mk:q('#hTabs button'),mt:'esto es una pestaña',h:'Lo del día',x:'Lo que tenés que hacer hoy, separado en pestañas: renovaciones, refacturaciones, pólizas sin enviar, recordatorios y cumpleaños.'}]},
  enc:{t:'El encabezado',s:[
   {e:q('#hIc'),h:'Informes',x:`Tocá ${ic('📈')} para ver tus estadísticas, ${ic('$')} para saber cuánto tenés que pagarles a tus vendedores (comisiones) o ${ic('🆚')} para ver y comparar cotizaciones.`},
@@ -3910,10 +3910,10 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:qs('#iVen','#iVenV','#i_pol'),h:'Por vendedor',x:'Lo mismo, por vendedor: quedan solo las pólizas que vendió. El 👁 abre la lista de vendedores.',acts:[()=>T52.optV('#iVen',/Ferro|Bustos/)],undo:async tok=>T52.raton(document.getElementById('iVen'),tok,''),fin:()=>{const e=document.getElementById('iVen');if(e?.value){e.value='';e.dispatchEvent(new Event('change',{bubbles:true}))}}},
   {e:q('#iCpD'),h:'Copiar datos',x:()=>{const P=DB.list('POLIZAS').find(p=>p.id_tomador&&p.id_objeto&&vigPol?.(p)!==false)||DB.list('POLIZAS')[0],f=P?`${P.nro_poliza} (${ciaN(P.id_compania)}) / ${objName(DB.get('OBJETOS',P.id_objeto))} / ${perName(DB.get('PERSONAS',P.id_tomador)).replace(',','')}`:'PRUEBA-7 (Sol Seguros) / PR100UE Fiat / Gómez Ana';return'Copia <b>todo lo que marcaste</b> en una sola frase, siempre en este orden: reclamo / siniestro / póliza / objeto / cliente.'+ej(esc(f))+'Sirve, por ejemplo, como asunto de un correo sobre un tema puntual.'}}]},
  lis:{t:'Las listas',s:[
-  {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos asegurables, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
+  {e:q('.i5'),h:'Tus listas',x:'Clientes, Objetos, Pólizas, Siniestros y Reclamos. El título de cada columna dice qué es.'},
   {e:fila('per'),h:'Marcar',x:'Tocá una fila para marcarla. Mirá:',acts:[fila('per')],undo:()=>T52.desmarcar()},
   {e:fila('per'),mk:fila('per'),mt:'se copió este nombre',h:'Y además se copia',x:'Al marcarla se copia <b>solo ese dato</b> (acá, el nombre del cliente), para buscarlo en otro lado o pegarlo en un chat o un correo.<br>Probalo: hacé clic en el cuadro y apretá <kbd>Ctrl</kbd>+<kbd>V</kbd>.<input class="tPeg" placeholder="Pegá acá (Ctrl+V)">'},
-  {e:q('#i_obj'),mk:q('#i_obj h3'),mt:'los objetos de esta persona',h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona. Por ejemplo, en Objetos asegurables quedan solo sus objetos.'},
+  {e:q('#i_obj'),mk:q('#i_obj h3'),mt:'los objetos de esta persona',h:'Lo relacionado',x:'Ahora las otras listas muestran solo lo de esa persona. Por ejemplo, en Objetos quedan solo sus objetos.'},
   {e:qs('#i_obj','#i_pol'),h:'Tocá un objeto',x:'Si tocás uno de sus objetos, Pólizas muestra solo las de ese objeto. Mirá:',acts:[fila('obj')],undo:async tok=>T52.raton(fila('obj')(),tok),mkD:1,mk:q('#i_pol h3'),mt:'las pólizas de ese objeto'},
   {e:qs('#i_pol','#i_sin','#i_rec'),h:'Y así sucesivamente',x:'Tocás una póliza y Siniestros y Reclamos muestran solo los de esa póliza.',acts:[fila('pol')],undo:async tok=>T52.raton(fila('pol')(),tok),mkD:1,mk:q('#i_sin h3'),mt:'sus siniestros'},
   {e:q('.i5 [data-o]'),h:'Abrir',x:'Para abrir el registro tocá 👁 o hacé doble clic en la fila.'},
@@ -3925,8 +3925,11 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
  tab:{t:'El tablero de formularios',s:[
   {h:'¿Qué es un formulario?',x:'Cuando abrís un registro (una persona, una póliza…) se abre en un <b>formulario</b>: una ficha con todos sus datos para ver y editar.'},
   {e:()=>T52.W('per'),mk:tit('per'),mt:'el título dice qué formulario es',h:'Así se ve',x:'Al abrir un registro, su formulario aparece en el <b>tablero</b>. Arriba de todo dice qué formulario es.',pre:T52.abId('per',perId)},
-  {e:()=>[T52.W('per'),document.querySelector('#tbB .tbg')].filter(Boolean),h:'Lo relacionado',x:'Al costado del formulario están sus elementos <b>relacionados</b>: objetos, pólizas, siniestros… Tocá una pestaña para verlos y abrirlos, o «+ Agregar …» para <b>crear uno nuevo ya relacionado</b>.'},
-  {h:'¡A explorar!',x:'Eso es todo. Abrí tus clientes y recorré lo relacionado: es la mejor forma de aprender. Si te perdés, 🏠 te lleva al Inicio.'}]},
+  {pin:1,e:()=>[T52.W('per'),document.querySelector('#tbB .tbg'),document.querySelector('#tbB .tbp'),T52.W('obj'),T52.W('pol')].filter(Boolean),h:'Lo relacionado',x:'Al costado del formulario están sus elementos <b>relacionados</b>: objetos, pólizas, siniestros… Tocá una pestaña para verlos y abrirlos, o «+ Agregar …» para <b>crear uno nuevo ya relacionado</b>. Mirá:',
+   pre:async()=>{const p=DB.list('PERSONAS').find(p=>DB.list('POLIZAS').some(x=>x.id_tomador==p.id_persona)&&DB.list('OBJETOS').length);if(p&&tbId?.('per')!==p.id_persona)await T52.abId('per',()=>p.id_persona)();for(const k of['obj','pol','sin','rec'])if(T52.W(k))wDrop(k);TB.pop=null;TB.off=0;try{tbLay()}catch{}},
+   acts:[q('#tbB .tbt[data-tp=obj]'),q('#tbB .tbp [data-ab]'),()=>T52.W('obj')?.querySelector('[id$=X]'),q('#tbB .tbt[data-tp=pol]'),q('#tbB .tbp [data-ab]'),()=>T52.W('pol')?.querySelector('[id$=X]'),q('#tbB .tbt[data-tp=obj]'),q('#tbB .tbp .nv')],
+   undo:async()=>{for(const k of['obj','pol','sin','rec'])if(T52.W(k))wDrop(k);TB.pop=null;TB.off=0;try{tbLay()}catch{}},fin:()=>{for(const k of['obj','pol','sin','rec'])if(T52.W(k))wDrop(k);TB.pop=null;try{tbLay()}catch{}}},
+  {e:q('#bIni'),mk:q('#bIni'),mt:'Inicio',h:'¡A explorar!',x:'Si te perdés, 🏠 te lleva al Inicio.'}]},
  per:{t:'Cargar un cliente',k:'per',s:[
   nuevo('per','Persona','Para cargar un cliente nuevo tocá «+ Nuevo» y elegí «Persona». Mirá:'),
   listo('per','Se abrió el formulario de una persona nueva, vacío.'),
@@ -3953,7 +3956,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   ayuda('obj')]},
  pol:{t:'Cargar una póliza',k:'pol',s:[
   {h:'¿Qué es?',x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Misma lógica: primero marcás lo que ya existe.'},
-  {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos asegurables. Mirá:',acts:[fila('per'),fila('obj')]},
+  {e:()=>[document.querySelector('#i_per .il [data-id]'),document.querySelector('#i_obj .il [data-id]')].filter(Boolean),h:'Marcá al cliente y su objeto',x:'Tocá al cliente en Clientes y después su objeto en Objetos. Mirá:',acts:[fila('per'),fila('obj')]},
   nuevo('pol','Póliza','Después tocá «+ Nuevo» y elegí «Póliza»: el tomador y el objeto ya vienen cargados.'),
   {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra los datos que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
   {pin:1,e:q('#dX[open]'),h:'Vendedor',x:'Te pregunta quién vendió la póliza. Si la vendiste vos, «Sin vendedor».<br>Si todavía no cargaste vendedores la lista está vacía: <b>escribí el nombre</b> y se agrega solo a tu lista.<br>«Aceptar y dejarlo por defecto» lo propone en las próximas pólizas, así no lo elegís cada vez.',skip:dX('dX'),acts:[dlgB('dX','Sin vendedor')]},
@@ -4568,7 +4571,7 @@ function ciasOrd69(){const g=c=>si(c.favorita)?0:si(c.codigo_abierto)?1:2;return
    for(const f of ord){const l=F(f);if(l){l.classList.toggle('an71',an.has(f));g.append(l)}}
    const ck=[...g.querySelectorAll('label.chk')],pt={favorita:'★ Favorita',codigo_abierto:'Código abierto',adherida_cleas:'CLEAS'};
    if(ck.length&&hd){const d=document.createElement('span');d.className='pl71';hd.append(d);for(const l of ck){const i=l.querySelector('input'),t=pt[i.dataset.c];if(t){l.lastChild.textContent=' '+t;l.title={favorita:'Favorita: aparece primero en el cotizador',codigo_abierto:'Tenés código abierto: aparece en las pólizas',adherida_cleas:'Adherida a CLEAS'}[i.dataset.c]}l.className='pil71';d.append(l)}}}
-  const pub=R.querySelector('.pub63');if(pub&&hd){pub.lastChild.textContent=' Publicada';pub.className='pil71';pub.title='Publicar en el sistema';(hd.querySelector('.pl71')||hd).append(pub)}
+  const pub=R.querySelector('.pub63');if(pub&&hd){pub.lastChild.textContent=pub.querySelector('input')?.checked?' Publicada':' Publicar';pub.className='pil71';pub.title='Publicar en el sistema';(hd.querySelector('.pl71')||hd).append(pub)}
   const tw=q('.tw');if(r&&tw){const np={};for(const p of DB.list('POLIZAS'))np[p.id_cobertura]=(np[p.id_cobertura]||0)+1;
    const cs=DB.list('COBERTURAS').filter(x=>x.id_compania==CIA).sort((a,b)=>String(a.categoria).localeCompare(b.categoria,'es')||byN('nombre')(a,b));let ct=null;
    tw.innerHTML=`<table class="tb t69">${cs.map(c=>{const k=c.categoria||'Sin categoría',h=k!==ct?`<tr class="ct71"><td colspan="${due?4:3}">${esc(k)}</td></tr>`:'';ct=k;return h+`<tr><td>${esc(c.nombre||'')}</td><td class="r">${np[c.id_cobertura]||0} pól.</td>${due?`<td class="c"><input type="checkbox" data-c="_pub69" data-id="${esc(c.id_cobertura)}"${si(c.publicar)?' checked':''} title="Publicada en el sistema"></td>`:''}<td class="c">${vb('cvercob','👁','Ver la cobertura',c.id_cobertura)}</td></tr>`}).join('')}</table>`;
