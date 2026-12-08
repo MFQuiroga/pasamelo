@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='99', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='100', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2377,13 +2377,13 @@ const tablaCat=(t,g,F,H)=>`<fieldset><legend>${g}</legend><div class="tw"><table
 function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||{}).length:0,B=(a,t,ti,c='sec')=>`<button class="btn ${c}" data-v="${a}" title="${ti}">${t}</button>`;$('#vB').innerHTML=`
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
   <div class="h52"><div>
-  <section><h2>🔄 Migración de datos</h2><p>Importar, exportar y copias de seguridad.</p>${B('imp','📥 Importar archivos CSV…','CSV exportados del Access, de esta app o armados con la plantilla')}${B('pla','🤖 Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('bak','💾 Descargar copia','Un solo archivo con todo (para restaurar)')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
+  <section><h2>🔄 Migración de datos</h2><p>Importar, exportar y copias de seguridad.</p>${B('imp','📥 Importar archivos CSV…','CSV exportados del Access, de esta app o armados con la plantilla')}${B('pla','🤖 Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('bak','💾 Descargar copia','Un solo archivo con todo (para restaurar)')}${B('mud','📦 Mudar a otra cuenta de Gmail','Copia TODO (hoja, contraseña, marca, ajustes y archivos) a otra cuenta de Google')}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
   <section><h2>📚 Listas</h2><p>Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('ven','👥 Vendedores y gestores','Las personas que venden o gestionan por vos')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago…')}</section>
   <section><h2>🎨 Personalizar</h2><p>Tu marca y tus mensajes.</p>${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, tarjeta de cumpleaños, datos del PAS y logo')}</section></div><div>
   <section><h2>⚙️ Configurar</h2><p>Cómo funciona la app en este dispositivo.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande y avisos más simples (en la compu)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</section></div>
   </div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0]);updChk()},
- click(a){if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
+ click(a){if(a==='mud'){$('#dV').close();return mud100()}if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
 
 
 /* ==== v11: Compañías · Coberturas · Localidades · Listas desde el campo · Pasos del siniestro · Unir duplicados · Vínculos · Notas · Excel · Plantilla · Prueba · Imágenes ==== */
@@ -3535,7 +3535,7 @@ const img46c=n=>{try{return JSON.parse(D?.cfg?.whatsapp?.['img_'+n]||'null')}cat
 async function img46Subir(k){const n=IMG46[k],d=LS.get(k),w=(D.cfg.whatsapp??={}),c=img46c(n),v=String(Date.now());
  if(!d){w['img_'+n]=JSON.stringify({id:null,v});LS.set(k+'_v',v);cfgDirty();return}
  const m=d.slice(5,d.indexOf(';')),bin=Uint8Array.from(atob(d.slice(d.indexOf(',')+1)),ch=>ch.charCodeAt(0)),fd=new FormData(),H={Authorization:'Bearer '+await token()};
- const up=async id=>{const f=new FormData();f.append('metadata',new Blob([JSON.stringify(id?{mimeType:m}:{name:'PASamelo · '+(n==='logo'?'logo':'tarjeta de cumpleaños'),mimeType:m})],{type:'application/json'}));f.append('file',new Blob([bin],{type:m}));
+ const up=async id=>{const f=new FormData();f.append('metadata',new Blob([JSON.stringify(id?{mimeType:m}:{name:'PASamelo · '+(n==='logo'?'logo':'tarjeta de cumpleaños'),mimeType:m,parents:[await marca100()]})],{type:'application/json'}));f.append('file',new Blob([bin],{type:m}));
   return fetch(`https://www.googleapis.com/upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart`,{method:id?'PATCH':'POST',headers:H,body:f})};
  let r=await up(c?.id);if(!r.ok&&c?.id)r=await up(null);if(!r.ok)throw new Error('Drive '+r.status);const j=await r.json();
  w['img_'+n]=JSON.stringify({id:j.id,v});LS.set(k+'_v',v);cfgDirty();toast(n==='logo'?'Logo guardado en tu Drive.':'Tarjeta guardada en tu Drive: ya la tenés también en el celular.')}
@@ -4898,7 +4898,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.ck85')){e.preventDef
 /* Drive */
 const DV85='https://www.googleapis.com/drive/v3/files',TH85={};
 async function carpeta85(){let id=cfgV('rec_carpeta','');if(id){const r=await fetch(`${DV85}/${id}?fields=id,trashed`,{headers:{Authorization:'Bearer '+await token()}});if(r.ok&&!(await r.json()).trashed)return id}
- const j=await api(DV85,{method:'POST',body:JSON.stringify({name:'PASamelo · Reclamos (documentación)',mimeType:'application/vnd.google-apps.folder'})});(D.cfg.whatsapp??={}).rec_carpeta=j.id;cfgDirty();return j.id}
+ const j=await api(DV85,{method:'POST',body:JSON.stringify({name:'Reclamos',mimeType:'application/vnd.google-apps.folder',parents:[await raiz100()]})});(D.cfg.whatsapp??={}).rec_carpeta=j.id;cfgDirty();return j.id}
 async function subir85(file,nombre){let blob=file,m=file.type||'application/octet-stream';
  if(/^image\//.test(m)&&file.size>1.2e6){const d=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(file)}),o=await achica46(d,1800);blob=await(await fetch(o)).blob();m=blob.type}
  const ext=(m.split('/')[1]||'bin').replace('jpeg','jpg').replace(/[^a-z0-9]/g,''),n=nombre.replace(/[\\/:*?"<>|]+/g,' ').slice(0,120)+'.'+ext,f=new FormData();
@@ -5001,5 +5001,48 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c98]');if(
  if(b.dataset.c98==='del'&&rid)return borrar98(rid,1);
  if(b.dataset.c98==='dr'){const r=G?.r,id=r?.carpeta_drive||cfgV('rec_carpeta','');if(!id)return toast('Todavía no hay archivos de reclamos en tu Drive.');window.open('https://drive.google.com/drive/folders/'+id,'_blank','noopener');if(!r?.carpeta_drive)toast('Este reclamo no tiene carpeta propia: se abre la carpeta general de reclamos.')}},true);
 {const _e=est24;est24=function(){_e.apply(this,arguments);if(G?.t!=='RECLAMOS')return;const c=$('#gB .st24 .ck85');if(c&&!c.nextElementSibling?.matches('[data-c98=dr]'))c.insertAdjacentHTML('afterend',' <button type="button" class="btn sec ck85b" data-c98="dr" title="Abre en Google Drive la carpeta con los archivos de este reclamo">📁 Drive</button>')}}
+/* ==== v100: todo bajo la carpeta «APP PASAMELO» (Marca, Reclamos, la hoja) + Mudar a otra cuenta de Gmail ==== */
+const FD100='application/vnd.google-apps.folder',RZ100='APP PASAMELO';
+async function lst100(t){const H={Authorization:'Bearer '+(t||await token())};let pt='',o=[];do{const r=await fetch(`${DV85}?q=${encodeURIComponent('trashed=false')}&fields=nextPageToken,files(id,name,mimeType,parents,size)&pageSize=1000${pt?'&pageToken='+pt:''}`,{headers:H});if(!r.ok)throw new Error('Drive '+r.status);const j=await r.json();o.push(...(j.files||[]));pt=j.nextPageToken||''}while(pt);return o}
+async function dir100(name,parent){return(await api(DV85,{method:'POST',body:JSON.stringify({name,mimeType:FD100,...(parent?{parents:[parent]}:{})})})).id}
+async function vivo100(id){if(!id)return false;try{const r=await fetch(`${DV85}/${id}?fields=id,trashed`,{headers:{Authorization:'Bearer '+await token()}});return r.ok&&!(await r.json()).trashed}catch{return false}}
+async function raiz100(){const w=(D.cfg??=cfgDef()).whatsapp??={};if(await vivo100(w.raiz))return w.raiz;w.raiz=await dir100(RZ100);cfgDirty();return w.raiz}
+async function marca100(){const w=(D.cfg??=cfgDef()).whatsapp??={};if(await vivo100(w.marca))return w.marca;w.marca=await dir100('Marca',await raiz100());cfgDirty();return w.marca}
+async function mover100(id,to){const H={Authorization:'Bearer '+await token()},r=await fetch(`${DV85}/${id}?fields=parents`,{headers:H});if(!r.ok)return;const p=(await r.json()).parents||[];if(p.length===1&&p[0]===to)return;
+ await fetch(`${DV85}/${id}?addParents=${to}${p.length?'&removeParents='+p.join(','):''}`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:'{}'})}
+/* ordena lo que ya existe: la hoja, Marca (logo y tarjeta), Reclamos y todo archivo suelto de la app quedan dentro de APP PASAMELO */
+async function ord100(){if(!D?.cfg||!sid||!navigator.onLine||!tok)return;const w=D.cfg.whatsapp??={},R=await raiz100(),M=await marca100(),by=new Map((await lst100()).map(f=>[f.id,f]));
+ const en=async(id,to)=>{const f=by.get(id);if(f&&!(f.parents||[]).includes(to))await mover100(id,to)};
+ await en(sid,R);for(const n of['logo','tarjeta'])await en(img46c(n)?.id,M);
+ const rc=w.rec_carpeta;if(by.has(rc)){await en(rc,R);if(by.get(rc).name!=='Reclamos')await fetch(`${DV85}/${rc}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({name:'Reclamos'})})}
+ const fr=await lst100(),pa=new Map(fr.map(f=>[f.id,f.parents||[]])),den=id=>{for(let i=0,x=id;i<40;i++){if(x===R)return true;const q=pa.get(x);if(!q?.length)return false;x=q[0]}return false};
+ for(const f of fr)if(f.id!==R&&!den(f.id)&&!pa.has(f.parents?.[0]))await mover100(f.id,R)}
+{const _b=boot;boot=async function(id){const v=await _b.apply(this,arguments);if(!ss.get('pas_ord100_'+id))setTimeout(()=>ord100().then(()=>ss.set('pas_ord100_'+id,1)).catch(()=>{}),6000);return v}}
+/* mudanza: se elige la cuenta nueva, se copia la carpeta APP PASAMELO archivo por archivo, se arma la hoja con todos los datos y ajustes, y se entra con la cuenta nueva */
+async function mud100(){if(!navigator.onLine)return toast('Necesitás conexión para mudarte de cuenta.');if(!D||!sid||!user)return;
+ if(!tok||tok.exp-Date.now()<15*6e4)await token(true);
+ if(Object.keys(D.q||{}).length||D.qc){toast('Subiendo los cambios pendientes…');try{await sync()}catch{}if(Object.keys(D.q||{}).length)return ask('Hay cambios sin subir a la hoja. Esperá a que se suban (⟳) y volvé a intentar.',['Aceptar'])}
+ if((await ask(`📦 Mudar todo a otra cuenta de Gmail\n\nSe copia TODO a la cuenta nueva: tus datos, la contraseña, el manual de marca y el logo, tus mensajes y ajustes, y los archivos de los reclamos (la carpeta «${RZ100}»).\nEsta cuenta (${user.email}) queda igual: cuando revises que en la nueva está todo, la borrás vos.\nLa huella no viaja (es de cada dispositivo): la volvés a activar.\n\nAhora se abre Google: elegí la cuenta NUEVA.`,['Cancelar','Elegir la cuenta nueva']))!==1)return;
+ const U0=user,TK0=tok,T1=tok.access_token,volver=()=>{tok=TK0;user=U0;LS.set('pas_tok',TK0);LS.set('pas_user',U0)};let U1;
+ try{tok=null;user=null;await token(true,'select_account consent');const u=await api('https://www.googleapis.com/oauth2/v3/userinfo');U1={email:u.email,name:u.given_name||u.name||''}}
+ catch(e){volver();return ask('No se pudo entrar con la cuenta nueva. Si Google dijo «acceso bloqueado», hay que agregar ese Gmail como usuario de prueba en Google Cloud (te guío).',['Aceptar'])}
+ if(U1.email===U0.email){volver();return ask('Elegiste la misma cuenta. Para mudarte, elegí otra.',['Aceptar'])}
+ try{toast('Ordenando tu Drive…');const t1=T1,R0=D.cfg.whatsapp?.raiz;
+  {const t=tok;tok=TK0;try{await ord100()}finally{tok=t;clearTimeout(syncT)}}
+  const all=await lst100(t1),pa=new Map(all.map(f=>[f.id,f.parents||[]])),dep=id=>{let n=0;for(let x=id;n<40;n++){if(x===R0)return n;const q=pa.get(x);if(!q?.length)return-1;x=q[0]}return-1};
+  const arbol=all.filter(f=>f.id!==R0&&dep(f.id)>0),dirs=arbol.filter(f=>f.mimeType===FD100).sort((a,b)=>dep(a.id)-dep(b.id)),fils=arbol.filter(f=>!/^application\/vnd\.google-apps/.test(f.mimeType));
+  const mp=new Map(),R1=await dir100(RZ100);mp.set(R0,R1);for(const f of dirs)mp.set(f.id,await dir100(f.name,mp.get(f.parents[0])||R1));
+  let i=0,omit=arbol.filter(f=>/^application\/vnd\.google-apps/.test(f.mimeType)&&f.mimeType!==FD100&&f.id!==sid).length;
+  for(const f of fils){toast(`Copiando archivos ${++i}/${fils.length}…`);const b=await(await fetch(`${DV85}/${f.id}?alt=media`,{headers:{Authorization:'Bearer '+t1}})).blob();
+   const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:f.name,mimeType:f.mimeType,parents:[mp.get(f.parents[0])||R1]})],{type:'application/json'}));fd.append('file',b);
+   const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+await token()},body:fd});if(!r.ok)throw new Error(`no se pudo copiar «${f.name}» (Drive ${r.status})`);mp.set(f.id,(await r.json()).id)}
+  toast('Armando la hoja con tus datos…');let js=JSON.stringify({tabs:D.tabs,cfg:D.cfg});for(const[a,b]of mp)js=js.split(a).join(b);const N=JSON.parse(js);(N.cfg.whatsapp??={}).raiz=R1;
+  const sheets=Object.keys(T).map((t,k)=>{const h=[...new Set([...(D.heads[t]||[]),...cols(t)])],rows=(N.tabs[t]||[]);return{properties:{title:t,index:k,gridProperties:{frozenRowCount:1,columnCount:Math.max(26,h.length),rowCount:Math.max(1000,rows.length+50)}},
+   data:[{rowData:[{values:h.map(v=>({...txt(v),userEnteredFormat:{textFormat:{bold:true}}}))},...rows.map(r=>({values:h.map(c=>txt(String(r[c]??'')))}))]}]}});
+  sheets.push({properties:{title:'_cfg',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(N.cfg))]}]}]},{properties:{title:'_meta',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(metaDef()))]}]}]});
+  const sh=await api(SH,{method:'POST',body:JSON.stringify({properties:{title:'PASamelo · Datos',locale:'es_AR',timeZone:'America/Argentina/Buenos_Aires'},sheets})});await mover100(sh.spreadsheetId,R1);
+  user=U1;LS.set('pas_user',U1);LS.set('pas_sheet_'+U1.email,sh.spreadsheetId);ss.set('pas_on',1);
+  await ask(`✅ Mudanza lista: todo quedó en ${U1.email}${omit?` (salvo ${omit} hoja(s) o documento(s) de Google viejos, que no se copian)`:''}.\n\nAhora la app entra con la cuenta nueva${N.cfg.verificador?' y te pide tu contraseña de siempre':''}. Revisá que esté todo.\nLa cuenta vieja (${U0.email}) quedó igual: cuando quieras, mandá su carpeta «${RZ100}» a la papelera.`,['Entrar con la cuenta nueva']);location.reload()}
+ catch(e){volver();ask(`No se completó la mudanza: ${errMsg(e)}\nTu cuenta (${U0.email}) está intacta y seguís en ella. Si en la cuenta nueva quedó una carpeta «${RZ100}» a medias, mandala a la papelera y probá de nuevo.`,['Aceptar'])}}
 </script>
 </body></html>
