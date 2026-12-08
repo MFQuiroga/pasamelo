@@ -437,6 +437,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 .fw .par.par3{grid-template-columns:6.4rem minmax(0,1fr) auto minmax(0,1fr) auto 2.8rem}.fw .par3>.c82>input{width:2.8rem;text-align:center}body.m25 .fw .par3>.c82>input{flex:0 0 2.6rem!important}
 #dCfg.s84>button,#dCfg.s84 #secSeg>h3{display:none!important}.f84l{display:flex;flex-wrap:wrap;gap:.3rem;flex:1}.f84b{border:1px solid var(--borde,#e3ddcc);background:#fff;border-radius:6px;padding:.25rem .6rem;font-size:1.05rem;cursor:pointer;color:inherit}.f84b:hover{border-color:var(--verde2,#2e6b52)}.f84b.on{border-color:var(--verde,#1f4d3a);background:#e3f1e6;box-shadow:0 0 0 2px #bcd9c4}.f84o{font-family:inherit!important;font-size:.85rem;color:var(--verde,#1f4d3a)}.m48l img,.m46h img{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/12px 12px}.l84{margin:.2rem 0 0;font-size:.8rem}.h84{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.4rem 0 .8rem;padding:.6rem .8rem;border:1px solid var(--borde,#e3ddcc);border-radius:8px;background:var(--papel,#fffdf8)}.h84>span{flex:1}#h84c{margin-left:.5rem}
 .ck85{margin-left:.6rem;font-size:.85rem!important}#dCk85{width:min(760px,96vw);max-width:none;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1rem 1.2rem}.bar85{display:flex;gap:.5rem;margin:.3rem 0 .6rem}.bar85 .btn{flex:1 1 0!important;width:auto!important;margin:0!important}.l85{display:flex;flex-direction:column;gap:.15rem}.i85{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.25rem .4rem;border-radius:6px;background:#fbeeee}.i85.on{background:#eaf4ec}.i85>label{flex:1 1 16rem;margin:0}.a85{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.f85{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--borde,#e3ddcc);background:#fff;border-radius:6px;padding:.1rem .3rem;font-size:.8rem;max-width:15rem}.f85 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f85 img{width:30px;height:30px;object-fit:cover;border-radius:4px}.b85{color:#777}.ok85{background:#eaf4ec;color:#1f5f33;padding:.3rem .6rem;border-radius:6px;margin:.2rem 0 .5rem}
+.sg86{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 .5rem}.sg86 .btn{width:auto!important;flex:none!important;margin:0!important}.sg86 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.h86{margin:.6rem 0 .2rem;font:600 .85rem Georgia,serif;color:var(--verde,#1f4d3a)}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -514,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='85', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='86', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4761,11 +4762,26 @@ $('#vB').addEventListener('click',e=>{if(!e.target.closest('[data-v=inv84]'))ret
 /* ==== v85: Checklist del reclamo · fotos/archivos de cada requisito en Drive · pedir lo que falta por WhatsApp · mail al gestor con adjuntos (Gmail) · borrar del Drive ==== */
 T.RECLAMOS+=',checklist,adjuntos,enviado_gestor';
 const LREQ85='requisitos del reclamo',REQ85=['DNI del titular (frente y dorso)','Licencia del conductor (2 lados)','Cédula verde o azul (2 lados)','Título del vehículo','Fotos de los daños','Foto con la patente y los daños','Presupuesto de reparación','Denuncia en su compañía o exposición policial','Certificado de cobertura del tercero','Datos del tercero (nombre, DNI, compañía y póliza)','Relato del hecho','Constancia de CBU del titular'];
-function req85(){let L=DB.list('LISTAS').filter(l=>l.lista===LREQ85);if(!L.length){REQ85.forEach(v=>listaAdd(LREQ85,v));L=DB.list('LISTAS').filter(l=>l.lista===LREQ85)}
- return L.filter(l=>!/^(false|0)$/i.test(l.activo)).sort((a,b)=>(+a.orden||999)-(+b.orden||999)).map(l=>({k:String(l.id),t:l.valor}))}
+const okV86=(...a)=>a.every(v=>String(v??'').trim());
+/* g: c = tiene seguro · s = no tiene seguro · a = siempre. au(r) = ya está cargado en el reclamo (datos que se pueden cargar en vez de foto) */
+const REQ86=[
+ ['c_den','c','Copia de la denuncia del siniestro'],['c_cer','c','Certificado de cobertura propio'],
+ ['s_nos','s','Constancia de NO seguro'],
+ ['s_fh','s','Fecha y hora del hecho',r=>okV86(r.fecha_hecho,r.hora_hecho)],['s_ca','s','Calle y altura',r=>okV86(r.calle,r.numero)],['s_lo','s','Localidad',r=>okV86(r.localidad)],['s_re','s','Relato',r=>okV86(r.relato)],['s_da','s','Descripción de los daños propios a reclamar',r=>okV86(r.danos_reclamante)],
+ ['t_tel','t','Teléfono del tercero',r=>okV86(DB.get('PERSONAS',r.id_persona_contraria)?.telefono)],['t_cia','t','Compañía aseguradora del tercero',r=>okV86(r.compania_contraria)],['t_pol','t','Nº de póliza del tercero',r=>okV86(r.poliza_contraria)],
+ ['t_dan','t','Qué daños tiene el tercero',r=>okV86(DB.get('SINIESTROS',r.id_siniestro)?.tercero_danos)],
+ ['t_lic','t','Licencia del conductor del tercero (2 lados) — o sus datos',r=>{const p=DB.get('PERSONAS',r.id_persona_contraria);return!!p&&okV86(p.apellido,p.nombre,p.dni,p.fecha_nacimiento,p.calle,p.numero,p.localidad,p.licencia_tipo,p.licencia_vto)},'per'],
+ ['t_tv','t','Tarjeta verde del tercero (2 lados) — o datos del vehículo y su titular',r=>{const v=DB.get('RODADOS',r.id_objeto_contrario),t=DB.get('PERSONAS',v?.id_titular_registral||r.id_persona_contraria);return!!v&&!!t&&okV86(v.marca,v.modelo,v.anio,v.patente,t.apellido,t.dni)},'obj'],
+ ['a_f1','a','Foto de cerca de los daños propios'],['a_f2','a','Foto de los daños + patente'],['a_lic','a','Licencia (2 lados)'],['a_tv','a','Tarjeta verde (2 lados)'],['a_tit','a','Título del auto'],['a_dni','a','DNI del titular (frente y dorso)'],['a_cbu','a','Constancia de CBU del titular'],
+ ['a_pre','a','Presupuesto de arreglos (desglosado, con la patente y a nombre del titular)']];
+const GRP86={c:'Tiene seguro',s:'No tiene seguro · datos del hecho',t:'No tiene seguro · datos del tercero',a:'Tenga o no tenga seguro'};
+/* ¿tiene seguro? lo elegido a mano (seg:1/seg:0 en checklist) o: con siniestro o con póliza del objeto → sí */
+function seg86(r){const c=String(r?.checklist||'');if(/(^|\|)seg:1(\||$)/.test(c))return true;if(/(^|\|)seg:0(\||$)/.test(c))return false;return!!r?.id_siniestro||(!!r?.id_objeto_cliente&&DB.list('POLIZAS').some(p=>p.id_objeto==r.id_objeto_cliente))}
+function req85(r=G?.r){const sg=seg86(r),X=DB.list('LISTAS').filter(l=>l.lista===LREQ85&&!/^(false|0)$/i.test(l.activo)).sort((a,b)=>(+a.orden||999)-(+b.orden||999)).map(l=>{const m=String(l.valor).match(/^\[(con|sin) seguro\]\s*(.*)$/i);return{k:String(l.id),g:m?(/con/i.test(m[1])?'c':'s'):'a',t:m?m[2]:l.valor}});
+ return[...REQ86.map(([k,g,t,au,v])=>({k,g,t,au,v})),...X].filter(i=>i.g==='a'||(sg?i.g==='c':i.g==='s'||i.g==='t'))}
 const adj85=r=>{try{return JSON.parse(r?.adjuntos||'[]')}catch{return[]}},ck85=r=>new Set(String(r?.checklist||'').split('|').filter(Boolean));
-const ok85=(r,k)=>ck85(r).has(k)||adj85(r).some(a=>a.k===k);
-function estCk85(r){const R=req85(),n=R.filter(i=>ok85(r,i.k)).length;return`☑ Checklist ${n}/${R.length}`+(r.enviado_gestor?' · ✉':'')}
+const ok85=(r,k)=>ck85(r).has(k)||adj85(r).some(a=>a.k===k)||!!REQ86.find(x=>x[0]===k)?.[3]?.(r);
+function estCk85(r){const R=req85(r),n=R.filter(i=>ok85(r,i.k)).length;return`☑ Checklist ${n}/${R.length}`+(r.enviado_gestor?' · ✉':'')}
 /* guarda en la fila del formulario Y en la base (los archivos ya están subidos: no se pueden perder con «Descartar») */
 function put85(f,v){G.r[f]=v;if(G.id){const row=DB.get('RECLAMOS',G.id);if(row){row[f]=v;mark('RECLAMOS',G.id,'up')}}est24()}
 {const _e=est24;est24=function(){_e.apply(this,arguments);if(G?.t!=='RECLAMOS')return;const p=$('#gB .st24');if(!p)return;let b=p.querySelector('.ck85');
@@ -4791,16 +4807,19 @@ function ckPinta85(){const r=G.r,R=req85(),A=adj85(r),C=ck85(r),fal=R.filter(i=>
  $('#dCk85 h2').textContent='Checklist · '+(GS.RECLAMOS.tit?.()||'reclamo');
  $('#ck85B').innerHTML=`<div class="bar85"><button class="btn sec" data-c85="wa" title="Le manda al cliente por WhatsApp la lista de lo que falta">✈ Pedir lo que falta (${fal})</button><button class="btn" data-c85="mail" title="Manda un mail al gestor con todo lo cargado adjunto">✉ Enviar todo al gestor</button></div>
  ${r.enviado_gestor?`<p class="ok85">✉ Enviado al gestor: ${esc(r.enviado_gestor)}</p>`:''}
- <div class="l85">${R.map(i=>{const a=A.filter(x=>x.k===i.k),on=ok85(r,i.k);return`<div class="i85${on?' on':''}"><label class="chk"><input type="checkbox" data-ck="${esc(i.k)}"${on?' checked':''}${a.length?' disabled title="Tiene archivos: está entregado"':''}> ${esc(i.t)}</label>
+ <div class="sg86"><b>¿El cliente tiene seguro?</b><button class="btn sec${seg86(r)?' on':''}" data-c85="seg1">Sí</button><button class="btn sec${seg86(r)?'':' on'}" data-c85="seg0">No</button></div>
+ <div class="l85">${R.map((i,n)=>{const a=A.filter(x=>x.k===i.k),au=!!i.au?.(r),on=ok85(r,i.k),hd=i.g!==R[n-1]?.g?`<h4 class="h86">${GRP86[i.g]}</h4>`:'';return`${hd}<div class="i85${on?' on':''}"><label class="chk"><input type="checkbox" data-ck="${esc(i.k)}"${on?' checked':''}${a.length||au?' disabled':''}${a.length?' title="Tiene archivos: está entregado"':au?' title="Ya está cargado en el reclamo"':''}> ${esc(i.t)}${au?' <small class="muted">(cargado)</small>':''}</label>
   <span class="a85">${a.map(x=>x.b?`<span class="f85 b85" title="Enviado al gestor y borrado del Drive">✉ ${esc(x.n)}</span>`:`<span class="f85">${/^image/.test(x.t)?`<img data-th="${x.id}" alt="">`:'📄'}<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener" title="Abrir ${esc(x.n)}">${esc(x.n.replace(/^.* · /,''))}</a><button class="ib mini" data-c85="del" data-id="${x.id}" title="Quitar este archivo">✕</button></span>`).join('')}
-  <button class="ib mini" data-c85="add" data-id="${esc(i.k)}" title="Adjuntar fotos o PDF de este requisito">📎</button></span></div>`}).join('')}</div>
- <p class="muted">Los archivos quedan en tu Drive (carpeta «PASamelo · Reclamos») hasta que se los mandes al gestor${vivos.length?` · ${vivos.length} archivo(s), ${mb85(vivos.reduce((s,a)=>s+(a.s||0),0))}`:''}. La lista se edita en ⚙️ › Listas desplegables › «${LREQ85}».</p>`;
+  ${i.v?`<button class="ib mini" data-c85="dat" data-id="${i.v}" title="Cargar los datos en vez de la foto">✏️</button>`:''}<button class="ib mini" data-c85="add" data-id="${esc(i.k)}" title="Adjuntar fotos o PDF de este requisito">📎</button></span></div>`}).join('')}</div>
+ <p class="muted">Los archivos quedan en tu Drive (carpeta «PASamelo · Reclamos») hasta que se los mandes al gestor${vivos.length?` · ${vivos.length} archivo(s), ${mb85(vivos.reduce((s,a)=>s+(a.s||0),0))}`:''}. Para sumar requisitos propios: ⚙️ › Listas desplegables › «${LREQ85}» (empezalos con «[con seguro]» o «[sin seguro]» si dependen de eso).</p>`;
  for(const im of $('#ck85B').querySelectorAll('img[data-th]')){const id=im.dataset.th;(TH85[id]??=bajar85(id).then(b=>URL.createObjectURL(b)).catch(()=>'')).then(u=>u&&(im.src=u))}}
 function ckMarca85(el){const C=ck85(G.r);el.checked?C.add(el.dataset.ck):C.delete(el.dataset.ck);put85('checklist',[...C].join('|'));ckPinta85()}
 let K85='';
 async function ckClick85(e){const b=e.target.closest('[data-c85]');if(!b)return;const a=b.dataset.c85;useW('rec');
  if(a==='x')return $('#dCk85').close();if(a==='add'){if(!navigator.onLine)return toast('Necesitás conexión para subir archivos.');K85=b.dataset.id;$('#ck85F').value='';return $('#ck85F').click()}
  if(a==='del'){if(await ask('¿Quitar este archivo? Se borra también de tu Drive.',['Quitar','No']))return;useW('rec');try{await fetch(`${DV85}/${b.dataset.id}`,{method:'DELETE',headers:{Authorization:'Bearer '+await token()}})}catch{}put85('adjuntos',JSON.stringify(adj85(G.r).filter(x=>x.id!==b.dataset.id)));return ckPinta85()}
+ if(a==='seg1'||a==='seg0'){put85('checklist',[...ck85(G.r)].filter(k=>!/^seg:/.test(k)).concat('seg:'+a.slice(-1)).join('|'));return ckPinta85()}
+ if(a==='dat'){const r=G.r,id=b.dataset.id==='per'?r.id_persona_contraria:r.id_objeto_contrario;if(!id)return ask(`Primero elegí ${b.dataset.id==='per'?'el tercero':'el vehículo del tercero'} en el reclamo (sección Tercero).`,['Aceptar']);$('#dCk85').close();return abrirK(b.dataset.id,id)}
  if(a==='wa')return ckWa85();if(a==='mail')return ckMail85()}
 async function ckSubir85(fs){if(!fs.length)return;const r=G.r,it=req85().find(i=>i.k===K85);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
  for(const f of fs){try{const x=await subir85(f,`${GS.RECLAMOS.tit?.()||'Reclamo'} · ${it.t}${fs.length>1?' '+(++n):''}`);useW('rec');put85('adjuntos',JSON.stringify([...adj85(G.r),{k:it.k,...x}]))}catch(e){toast('No pude subir «'+f.name+'»: '+errMsg(e))}}
@@ -4840,5 +4859,8 @@ async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!n
  if(await ask(`Listo: Gmail confirmó el envío de ${ids.length} mail(s) con los ${A.length} archivo(s) (${mb85(A.reduce((s,a)=>s+(a.s||0),0))}) a ${x.v.to}.\nEl gestor los tiene en el mail y vos en tus «Enviados».\n\n¿Borro los archivos de tu Drive para liberar espacio?`,['Borrar del Drive','Dejarlos']))return;
  useW('rec');let mal=0;for(const a of A){try{const q=await fetch(`${DV85}/${a.id}`,{method:'DELETE',headers:{Authorization:'Bearer '+await token()}});if(!q.ok&&q.status!==404)mal++}catch{mal++}}
  useW('rec');put85('adjuntos',JSON.stringify(adj85(G.r).map(a=>A.some(b=>b.id===a.id)?{k:a.k,n:a.n,t:a.t,s:a.s,b:1}:a)));ckPinta85();toast(mal?`No pude borrar ${mal} archivo(s); quedan en tu Drive.`:'Borrados del Drive. En el checklist quedan los nombres como «enviado».')}
+
+/* v86: la lista base de v85 se reemplazó por REQ86 (fija, con condiciones); si quedó sin tocar, se borra de LISTAS */
+{const _r=renderIni;let hecho=0;renderIni=function(){if(!hecho&&D){hecho=1;const L=DB.list('LISTAS').filter(l=>l.lista===LREQ85);if(L.length&&L.every(l=>REQ85.includes(l.valor)))L.forEach(l=>DB.del('LISTAS',l.id))}return _r.apply(this,arguments)}}
 </script>
 </body></html>
