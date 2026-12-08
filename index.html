@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='95', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='96', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4973,5 +4973,7 @@ async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!n
 
 /* v86: la lista base de v85 se reemplazó por REQ86 (fija, con condiciones); si quedó sin tocar, se borra de LISTAS */
 {const _r=renderIni;let hecho=0;renderIni=function(){if(!hecho&&D){hecho=1;const L=DB.list('LISTAS').filter(l=>l.lista===LREQ85);if(L.length&&L.every(l=>REQ85.includes(l.valor)))L.forEach(l=>DB.del('LISTAS',l.id))}return _r.apply(this,arguments)}}
+/* ==== v96: cada ventana #dV arranca sin el diseño de Compañías/Coberturas (w69/w71 quedaban pegadas) ==== */
+{const _v=vista;vista=function(t,o){$('#vB').classList.remove('w69','w71');return _v.apply(this,arguments)}}
 </script>
 </body></html>
