@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='94', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='95', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4288,6 +4288,11 @@ function conf88(r){const c=[['Relato',r.relato],['Daños',r.danos_reclamante],['
 const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>norm(g.nombre).trim()===norm(n).trim()):null;
 const escG88=g=>{try{const a=JSON.parse(g?.escala||'[]');return Array.isArray(a)?a:[]}catch{return[]}},FR88={mes:'por mes',anio:'por año',siempre:'en total'};
 /* escala: fila que corresponde según cuántos reclamos van con ese gestor (este incluido) en el mes/año/total de la fecha de envío */
+/* v95: % que cobraría si le mando un reclamo más ahora (para la tabla de gestores) */
+function escNx95(n){const E=escG88(ges88(n)).filter(e=>numS(e.p)!=='').sort((a,b)=>(+a.d||0)-(+b.d||0)),f=hoy(),k={mes:f.slice(0,7),anio:f.slice(0,4),siempre:''};
+ let b=null,c=0;for(const e of E){const x=DB.list('RECLAMOS').filter(q=>norm(q.gestor).trim()===norm(n).trim()&&String(q.fecha_ingreso||'').startsWith(k[e.f]??'')).length+1;if(x>=(+e.d||0)){b=e;c=x}}
+ if(!b)return{pc:'0',txt:'Por escala: con el próximo reclamo todavía no llegás a ninguna fila (0 %).'};const pc=b.b==='ges'?numS(b.e):numS(b.p);
+ return{pc:pc!==''&&!isNaN(pc)?String(pc):'0',txt:`Por escala: el próximo sería tu reclamo nº ${c} ${FR88[b.f]||''} → ${b.p} %${b.b==='ges'?' de lo que cobra el gestor (≈ '+b.e+' % de lo reclamado)':' de lo reclamado'}`}}
 function esc88Calc(n,r=G?.r){const E=escG88(ges88(n)).filter(e=>numS(e.p)!=='').sort((a,b)=>(+a.d||0)-(+b.d||0));if(!E.length)return null;const f=String(r?.fecha_ingreso||hoy()),k={mes:f.slice(0,7),anio:f.slice(0,4),siempre:''};
  const cnt=fr=>DB.list('RECLAMOS').filter(q=>q.id_reclamo!=r?.id_reclamo&&q.id_reclamo!=G?.id&&norm(q.gestor).trim()===norm(n).trim()&&String(q.fecha_ingreso||'').startsWith(k[fr]??'')).length+1;
  let b=null,c=0;for(const e of E){const x=cnt(e.f);if(x>=(+e.d||0)){b=e;c=x}}if(!b)return null;const pc=b.b==='ges'?numS(b.e):numS(b.p);
@@ -4304,7 +4309,7 @@ function venGes88(sel){const nv=s=>norm(s).trim();vista('Vendedores y gestores',
   $('#vB').innerHTML=tablaCat('VENDEDORES','Vendedores',['nombre','telefono','email','comision_pct','activo'],['Nombre','Teléfono','Email','% comisión','Activo'])+tablaCat('GESTORES','Gestores',['nombre','porcentaje','telefono','email','activo'],['Nombre','% que paga','Teléfono','Email','Activo'])
    +'<p class="muted">«% que paga»: el porcentaje fijo que te paga cada gestor. Se usa en los reclamos nuevos y ahí no se puede cambiar. Si lo dejás vacío, en el reclamo se escribe a mano.</p>';
   for(const g of L){const i=$(`#vB [data-cat="GESTORES|${CSS.escape(String(g.id_gestor))}|porcentaje"]`);if(!i)continue;const ne=escG88(g).length;
-   i.insertAdjacentHTML('afterend',`<button class="ib mini" data-v="esc88" data-id="${esc(g.id_gestor)}" title="Pago por escala (según cuántos reclamos le mandás)">⚖${ne?' '+ne:''}</button>`);if(ne){i.readOnly=true;i.value='';i.placeholder='por escala';i.style.width='6em'}i.inputMode='decimal';if(!i.value){const u=recPctGes(g.nombre);if(u!=null)i.placeholder='último: '+u}
+   const w=document.createElement('span');w.style.cssText='display:flex;gap:4px;align-items:center;flex-wrap:nowrap';i.before(w);w.append(i);i.style.minWidth='0';i.insertAdjacentHTML('afterend',`<button class="ib mini" data-v="esc88" data-id="${esc(g.id_gestor)}" title="Pago por escala (según cuántos reclamos le mandás)">⚖${ne?' '+ne:''}</button>`);if(ne){const x=escNx95(g.nombre);i.readOnly=true;i.value=x.pc;i.style.width='5em';i.title=x.txt}i.inputMode='decimal';if(!i.value){const u=recPctGes(g.nombre);if(u!=null)i.placeholder='último: '+u}
    if(sel&&nv(g.nombre)===nv(sel)){const tr=i.closest('tr');tr.style.outline='2px solid var(--ac,#c80)';setTimeout(()=>tr.scrollIntoView({block:'center'}),50)}}},
  change(e){if(!e.dataset.cat)return;const[t,id,f]=e.dataset.cat.split('|'),r=DB.get(t,id);let v=e.type==='checkbox'?(e.checked?'TRUE':'FALSE'):e.value.trim();
   if(f==='porcentaje'&&v!==''){v=numS(v);if(isNaN(v)||v<0||v>100){toast('Poné un número entre 0 y 100.');e.value=r.porcentaje||'';return}}DB.save(t,{...r,[f]:v});toast('Guardado')},
@@ -4941,7 +4946,7 @@ async function gmTok85(){if(gtk85&&gtk85.exp-Date.now()>60000)return gtk85.t;awa
  gtc85.p={res,rej};gtc85.requestAccessToken({prompt:'',login_hint:user?.email||''})})}
 const b64u85=s=>btoa(unescape(encodeURIComponent(s))),hdr85=s=>/^[\x20-\x7e]*$/.test(s)?s:'=?UTF-8?B?'+b64u85(s)+'?=';
 const blob64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.slice(f.result.indexOf(',')+1));f.readAsDataURL(b)});
-function mime85(to,as,tx,A){const bd='pas85'+Math.random().toString(36).slice(2),L=[`To: ${to}`,`Subject: ${hdr85(as)}`,'MIME-Version: 1.0',`Content-Type: multipart/mixed; boundary="${bd}"`,'',`--${bd}`,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',b64u85(tx).replace(/.{76}/g,'$&\r\n')];
+function mime85(to,as,tx,A){const bd='pas85'+Math.random().toString(36).slice(2),L=[...(user?.email?[`From: ${user.email}`]:[]),`To: ${to}`,`Subject: ${hdr85(as)}`,'MIME-Version: 1.0',`Content-Type: multipart/mixed; boundary="${bd}"`,'',`--${bd}`,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',b64u85(tx).replace(/.{76}/g,'$&\r\n')];
  for(const a of A)L.push(`--${bd}`,`Content-Type: ${a.t}; name="${hdr85(a.n)}"`,'Content-Transfer-Encoding: base64',`Content-Disposition: attachment; filename="${hdr85(a.n)}"`,'',a.d.replace(/.{76}/g,'$&\r\n'));
  L.push(`--${bd}--`,'');return L.join('\r\n')}
 async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!navigator.onLine)return toast('Necesitás conexión para enviar.');
