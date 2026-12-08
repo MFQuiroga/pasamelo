@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='103', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='104', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5067,5 +5067,25 @@ async function lim101(){let m;try{m=JSON.parse(cfgV('mudanza','')||'null')}catch
 
 /* v102: cartel grande «esperá» */
 function esp102(m){let o=$('#esp102');if(!m){o?.remove();return}if(!o){o=document.createElement('div');o.id='esp102';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';o.innerHTML='<div style="background:var(--marfil);color:var(--tinta);padding:2rem 2.5rem;border-radius:14px;text-align:center;max-width:90vw;box-shadow:0 10px 40px rgba(0,0,0,.3)"><div style="font-size:2.6rem">⏳</div><b style="font-size:1.4rem;display:block;margin:.4rem 0">Esperá, no cierres la app</b><div class="m" style="font-size:1.05rem"></div></div>';document.body.append(o)}o.querySelector('.m').textContent=m}
+
+/* v104: «Olvidé la contraseña» = código por mail (al Gmail de la cuenta) + contraseña nueva */
+$('#bOlvido').title='Te mando un código a tu Gmail para poner una contraseña nueva';
+$('#bOlvido').onclick=async()=>{if(!navigator.onLine)return toast('Necesitás conexión.');
+ if(await ask('Te mando un código a tu Gmail para poner una contraseña nueva.',['Mandar código','Cancelar']))return;
+ let u,c;try{tok=null;await token(true,'select_account');u=await api('https://www.googleapis.com/oauth2/v3/userinfo');
+  const g=await api(`${SH}/${sid}/values/${encodeURIComponent("'_cfg'!A1")}`);c=JSON.parse(g.values?.[0]?.[0]||'null')||cfgDef()}
+ catch(e){return $('#lockErr').textContent='No pude entrar a la hoja con esa cuenta. '+errMsg(e)}
+ const cod=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),vence=Date.now()+15*60000;let tries=0;
+ try{const gt=await gmTok85();const raw=[`To: ${u.email}`,`Subject: ${hdr85('PASamelo · código '+cod)}`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',b64u85(`Tu código para cambiar la contraseña de PASamelo: ${cod}\n\nVence en 15 minutos. Si no lo pediste vos, ignoralo.`)].join('\r\n');
+  const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:'Bearer '+gt,'Content-Type':'application/json'},body:JSON.stringify({raw:b64u85(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')})});if(!r.ok)throw new Error('Gmail '+r.status)}
+ catch(e){return ask('No pude mandar el mail. '+(/gmail/.test(e.message)?'Tildá el permiso de «enviar correo» y probá de nuevo.':errMsg(e)),['Aceptar'])}
+ const d=document.createElement('dialog');d.innerHTML=`<form method="dialog" style="display:grid;gap:.5rem;min-width:260px"><b>Te mandé un código a ${esc(u.email)}</b><input id="c104" inputmode="numeric" maxlength="6" placeholder="Código" autocomplete="one-time-code"><input id="p104a" type="password" placeholder="Contraseña nueva (mín. 6)" autocomplete="new-password"><input id="p104b" type="password" placeholder="Repetila" autocomplete="new-password"><p class="err" id="e104"></p><div class="bar"><button class="btn" value="ok">Guardar</button><button class="btn sec" value="x" formnovalidate>Cancelar</button></div></form>`;
+ document.body.append(d);d.showModal();const E=m=>d.querySelector('#e104').textContent=m;
+ d.querySelector('form').onsubmit=async ev=>{if(ev.submitter?.value==='x')return d.remove();ev.preventDefault();
+  if(Date.now()>vence||tries>=5){d.remove();return ask('El código venció. Pedí otro.',['Aceptar'])}
+  if(d.querySelector('#c104').value.trim()!==cod){tries++;return E('Código incorrecto')}
+  const a=d.querySelector('#p104a').value;if(a.length<6)return E('Mínimo 6 caracteres');if(a!==d.querySelector('#p104b').value)return E('Las dos no coinciden');
+  try{const n={salt:b64(rnd(16)),iter:310000};n.hash=(await derive(a,n)).hash;c.verificador=n;await putCfg(c);
+   await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());ss.set('pas_msg','Contraseña nueva guardada ✓');location.reload()}catch(e){E(errMsg(e))}}};
 </script>
 </body></html>
