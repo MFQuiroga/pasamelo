@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='101', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='102', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5027,23 +5027,23 @@ async function mud100(){if(!navigator.onLine)return toast('Necesitás conexión 
  try{tok=null;user=null;await token(true,'select_account consent');const u=await api('https://www.googleapis.com/oauth2/v3/userinfo');U1={email:u.email,name:u.given_name||u.name||''}}
  catch(e){volver();return ask('No se pudo entrar con la cuenta nueva. Si Google dijo «acceso bloqueado», hay que agregar ese Gmail como usuario de prueba en Google Cloud (te guío).',['Aceptar'])}
  if(U1.email===U0.email){volver();return ask('Elegiste la misma cuenta. Para mudarte, elegí otra.',['Aceptar'])}
- try{toast('Ordenando tu Drive…');const t1=T1,R0=D.cfg.whatsapp?.raiz;
+ try{esp102('Ordenando tu Drive…');const t1=T1,R0=D.cfg.whatsapp?.raiz;
   {const t=tok;tok=TK0;try{await ord100()}finally{tok=t;clearTimeout(syncT)}}
   const all=await lst100(t1),pa=new Map(all.map(f=>[f.id,f.parents||[]])),dep=id=>{let n=0;for(let x=id;n<40;n++){if(x===R0)return n;const q=pa.get(x);if(!q?.length)return-1;x=q[0]}return-1};
   const arbol=all.filter(f=>f.id!==R0&&dep(f.id)>0),dirs=arbol.filter(f=>f.mimeType===FD100).sort((a,b)=>dep(a.id)-dep(b.id)),fils=arbol.filter(f=>!/^application\/vnd\.google-apps/.test(f.mimeType));
   const mp=new Map(),R1=await dir100(RZ100);mp.set(R0,R1);for(const f of dirs)mp.set(f.id,await dir100(f.name,mp.get(f.parents[0])||R1));
   let i=0,omit=arbol.filter(f=>/^application\/vnd\.google-apps/.test(f.mimeType)&&f.mimeType!==FD100&&f.id!==sid).length;
-  for(const f of fils){toast(`Copiando archivos ${++i}/${fils.length}…`);const b=await(await fetch(`${DV85}/${f.id}?alt=media`,{headers:{Authorization:'Bearer '+t1}})).blob();
+  for(const f of fils){esp102(`Copiando archivos ${++i}/${fils.length}…`);const b=await(await fetch(`${DV85}/${f.id}?alt=media`,{headers:{Authorization:'Bearer '+t1}})).blob();
    const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify({name:f.name,mimeType:f.mimeType,parents:[mp.get(f.parents[0])||R1]})],{type:'application/json'}));fd.append('file',b);
    const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{Authorization:'Bearer '+await token()},body:fd});if(!r.ok)throw new Error(`no se pudo copiar «${f.name}» (Drive ${r.status})`);mp.set(f.id,(await r.json()).id)}
-  toast('Armando la hoja con tus datos…');let js=JSON.stringify({tabs:D.tabs,cfg:D.cfg});for(const[a,b]of mp)js=js.split(a).join(b);const N=JSON.parse(js);(N.cfg.whatsapp??={}).raiz=R1;N.cfg.whatsapp.mudanza=JSON.stringify({de:U0.email,raiz:R0,hoja:sid,fecha:hoy()});
+  esp102('Armando la hoja con tus datos…');let js=JSON.stringify({tabs:D.tabs,cfg:D.cfg});for(const[a,b]of mp)js=js.split(a).join(b);const N=JSON.parse(js);(N.cfg.whatsapp??={}).raiz=R1;N.cfg.whatsapp.mudanza=JSON.stringify({de:U0.email,raiz:R0,hoja:sid,fecha:hoy()});
   const sheets=Object.keys(T).map((t,k)=>{const h=[...new Set([...(D.heads[t]||[]),...cols(t)])],rows=(N.tabs[t]||[]);return{properties:{title:t,index:k,gridProperties:{frozenRowCount:1,columnCount:Math.max(26,h.length),rowCount:Math.max(1000,rows.length+50)}},
    data:[{rowData:[{values:h.map(v=>({...txt(v),userEnteredFormat:{textFormat:{bold:true}}}))},...rows.map(r=>({values:h.map(c=>txt(String(r[c]??'')))}))]}]}});
   sheets.push({properties:{title:'_cfg',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(N.cfg))]}]}]},{properties:{title:'_meta',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(metaDef()))]}]}]});
   const sh=await api(SH,{method:'POST',body:JSON.stringify({properties:{title:'PASamelo · Datos',locale:'es_AR',timeZone:'America/Argentina/Buenos_Aires'},sheets})});await mover100(sh.spreadsheetId,R1);
   user=U1;LS.set('pas_user',U1);LS.set('pas_sheet_'+U1.email,sh.spreadsheetId);ss.set('pas_on',1);
-  await ask(`✅ Mudanza lista: todo quedó en ${U1.email}${omit?` (salvo ${omit} hoja(s) o documento(s) de Google viejos, que no se copian)`:''}.\n\nAhora la app entra con la cuenta nueva${N.cfg.verificador?' y te pide tu contraseña de siempre':''}. Revisá que esté todo.\nLa cuenta vieja (${U0.email}) quedó igual. Cuando estés segura, en Herramientas › Migración de datos tocá «🧹 Limpiar la cuenta vieja»: compara todo y recién después la manda a la papelera.`,['Entrar con la cuenta nueva']);location.reload()}
- catch(e){volver();ask(`No se completó la mudanza: ${errMsg(e)}\nTu cuenta (${U0.email}) está intacta y seguís en ella. Si en la cuenta nueva quedó una carpeta «${RZ100}» a medias, mandala a la papelera y probá de nuevo.`,['Aceptar'])}}
+  esp102();await ask(`✅ Listo: todo está en ${U1.email}.\n${N.cfg.verificador?'Entrá con tu contraseña de siempre y r':'R'}evisá que esté todo.`,['Entrar con la cuenta nueva']);location.reload()}
+ catch(e){esp102();volver();ask(`No se completó la mudanza: ${errMsg(e)}\nTu cuenta (${U0.email}) está intacta y seguís en ella. Si en la cuenta nueva quedó una carpeta «${RZ100}» a medias, mandala a la papelera y probá de nuevo.`,['Aceptar'])}}
 /* ==== v101: «🧹 Limpiar la cuenta vieja» después de mudarse: entra a la vieja, compara y recién ahí la manda a la papelera ==== */
 const arb101=(L,R)=>{const pa=new Map(L.map(f=>[f.id,f.parents||[]])),den=id=>{for(let i=0,x=id;i<40;i++){if(x===R)return true;const q=pa.get(x);if(!q?.length)return false;x=q[0]}return false};return L.filter(f=>f.id!==R&&den(f.id))};
 const nArch101=L=>L.filter(f=>!/^application\/vnd\.google-apps/.test(f.mimeType)).length;
@@ -5052,17 +5052,20 @@ async function lim101(){let m;try{m=JSON.parse(cfgV('mudanza','')||'null')}catch
  const U=user,TK=tok,volver=()=>{tok=TK;user=U;LS.set('pas_tok',TK);LS.set('pas_user',U)};let t0;
  try{tok=null;user={email:m.de};await token(true,'select_account');const u=await api('https://www.googleapis.com/oauth2/v3/userinfo');t0=tok.access_token;if(u.email!==m.de)throw new Error(`entraste con ${u.email}, no con ${m.de}`)}
  catch(e){volver();return ask('No pude entrar a la cuenta vieja: '+errMsg(e),['Aceptar'])}
- volver();toast('Comparando las dos cuentas…');const H={Authorization:'Bearer '+t0},dif=[];let nReg=0,nA0=0,nA1=0;
+ volver();esp102('Comparando las dos cuentas…');const H={Authorization:'Bearer '+t0},dif=[];let nReg=0,nA0=0,nA1=0;
  try{const tabs=Object.keys(T),r=await fetch(`${SH}/${m.hoja}/values:batchGet?`+rng(tabs.map(t=>`'${t}'`)),{headers:H});
   if(r.ok){const g=await r.json();tabs.forEach((t,i)=>{const v=g.valueRanges[i].values||[],k=(v[0]||[]).indexOf(pk(t));if(k<0)return;const ids=v.slice(1).map(f=>f[k]).filter(Boolean);nReg+=ids.length;const fa=ids.filter(id=>!DB.get(t,id)).length;if(fa)dif.push(`• ${t}: faltan ${fa} de ${ids.length}`)})}
   else if(r.status!==404)throw new Error('no pude leer la hoja vieja ('+r.status+')');
   nA0=nArch101(arb101(await lst100(t0),m.raiz));nA1=nArch101(arb101(await lst100(),cfgV('raiz','')));if(nA0>nA1)dif.push(`• Archivos: en la vieja hay ${nA0} y acá ${nA1}`)}
- catch(e){return ask('No pude comparar: '+errMsg(e)+'\nNo se tocó nada.',['Aceptar'])}
- const res=dif.length?`⚠ Encontré diferencias:\n${dif.join('\n')}\n\nSi son cosas que borraste vos en esta cuenta, podés seguir. Si no, mejor no borres y avisame.`:`✅ Está todo copiado: ${nReg} registros y ${nA0} archivos.`;
+ catch(e){esp102();return ask('No pude comparar: '+errMsg(e)+'\nNo se tocó nada.',['Aceptar'])}
+ esp102();const res=dif.length?`⚠ Encontré diferencias:\n${dif.join('\n')}\n\nSi son cosas que borraste vos en esta cuenta, podés seguir. Si no, mejor no borres y avisame.`:`✅ Está todo copiado: ${nReg} registros y ${nA0} archivos.`;
  if((await ask(`${res}\n\n¿Mando a la papelera la carpeta «${RZ100}» de ${m.de}? (incluye la hoja y todos los archivos). Después vaciás la papelera de esa cuenta.`,['No','Mandar a la papelera']))!==1)return;
  const tr=id=>fetch(`${DV85}/${id}`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({trashed:true})}).then(q=>q.ok||q.status===404).catch(()=>false);
  const ok=(await tr(m.raiz))&&(await tr(m.hoja));if(!ok)return ask('No pude mandar todo a la papelera de la cuenta vieja (¿pasó más de una hora?). Volvé a tocar «🧹 Limpiar la cuenta vieja».',['Aceptar']);
  delete D.cfg.whatsapp.mudanza;cfgDirty();
  if((await ask(`Listo: la carpeta «${RZ100}» de ${m.de} está en su papelera.\nPara liberar el espacio, entrá a esa cuenta y vaciá la papelera cuando lo revises.`,['Abrir la papelera de esa cuenta','Después']))===0)window.open('https://drive.google.com/drive/trash?authuser='+encodeURIComponent(m.de),'_blank','noopener')}
+
+/* v102: cartel grande «esperá» */
+function esp102(m){let o=$('#esp102');if(!m){o?.remove();return}if(!o){o=document.createElement('div');o.id='esp102';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';o.innerHTML='<div style="background:var(--marfil);color:var(--tinta);padding:2rem 2.5rem;border-radius:14px;text-align:center;max-width:90vw;box-shadow:0 10px 40px rgba(0,0,0,.3)"><div style="font-size:2.6rem">⏳</div><b style="font-size:1.4rem;display:block;margin:.4rem 0">Esperá, no cierres la app</b><div class="m" style="font-size:1.05rem"></div></div>';document.body.append(o)}o.querySelector('.m').textContent=m}
 </script>
 </body></html>
