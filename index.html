@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='89', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='90', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3748,21 +3748,23 @@ function tarj48(){vista('Tarjeta de cumpleaños',{pinta(){const t=cumTipo48()||'
 
 /* 5) ENVÍO: imagen lista de antemano (caché), ⏳ y un solo envío por toque */
 const CUMC48=new Map();let CB48=0,PRE48=0;
-function cumKey48(n){const w=D?.cfg?.whatsapp||{};return['gen',n,hoy(),...['cum_diseno','cum_saludo','cum_msj','marca_firma','marca_nombre','marca_ft','marca_fx',...Object.keys(MARCA46).map(k=>'marca_'+k)].map(k=>w[k]||''),LS.get('pas_logo_v')||'',(LS.get('pas_logo')||'').length].join('|')}
+function cumKey48(n,f=hoy()){const w=D?.cfg?.whatsapp||{};return['gen',n,f,...['cum_diseno','cum_saludo','cum_msj','marca_firma','marca_nombre','marca_ft','marca_fx',...Object.keys(MARCA46).map(k=>'marca_'+k)].map(k=>w[k]||''),LS.get('pas_logo_v')||'',(LS.get('pas_logo')||'').length].join('|')}
 async function imgBlob48(){const d=LS.get('pas_tarjeta');if(!d)throw new Error('Sin imagen');let b=await(await fetch(d)).blob();if(b.type==='image/png')return b;
  const bm=await createImageBitmap(b),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}
-function cumBlob48(n){const img=cumTipo48()==='img',k=img?'img|'+(LS.get('pas_tarjeta_v')||'')+'|'+(LS.get('pas_tarjeta')||'').length:cumKey48(n);let p=CUMC48.get(k);
- if(!p){if(CUMC48.size>30)CUMC48.clear();p=img?imgBlob48():tarjeta48(n,cfgV('cum_diseno','')||'5',hoy());CUMC48.set(k,p);p.catch(()=>CUMC48.delete(k))}return p}
+/* fecha del cumpleaños (el más cercano a hoy), no la de hoy */
+function cumF88(p){const m=String(p?.fecha_nacimiento||'').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);if(!m)return hoy();const h=new Date(),y=h.getFullYear(),mk=a=>new Date(a,+m[2]-1,+m[3]);let d=mk(y);if(d-h>182*864e5)d=mk(y-1);else if(h-d>182*864e5)d=mk(y+1);return d.toLocaleDateString('sv').replace(/-/g,'/')}
+function cumBlob48(n,f=hoy()){const img=cumTipo48()==='img',k=img?'img|'+(LS.get('pas_tarjeta_v')||'')+'|'+(LS.get('pas_tarjeta')||'').length:cumKey48(n,f);let p=CUMC48.get(k);
+ if(!p){if(CUMC48.size>30)CUMC48.clear();p=img?imgBlob48():tarjeta48(n,cfgV('cum_diseno','')||'5',f);CUMC48.set(k,p);p.catch(()=>CUMC48.delete(k))}return p}
 function cumPre48(){clearTimeout(PRE48);PRE48=setTimeout(async()=>{try{if(!D||!cumTipo48())return;if(cumTipo48()==='img'){if(LS.get('pas_tarjeta'))await cumBlob48('');return}
- for(const y of(HL.cum||[]).filter(x=>!x.ok).slice(0,4)){const p=DB.get('PERSONAS',y.id);if(p)await cumBlob48(nom48(p))}}catch(e){console.warn('pre48',e)}},700)}
+ for(const y of(HL.cum||[]).filter(x=>!x.ok).slice(0,4)){const p=DB.get('PERSONAS',y.id);if(p)await cumBlob48(nom48(p),cumF88(p))}}catch(e){console.warn('pre48',e)}},700)}
 function wait48(on){document.body.classList.toggle('w48',on);if(on&&!$('#w48')){const e=document.createElement('div');e.id='w48';e.textContent='⏳ Preparando la tarjeta…';document.body.append(e)}}
 async function cumElegir48(n){const r=await dlgX('¿Qué tarjeta usás para saludar?',`<p class="muted">Tocá la que quieras. Después la cambiás en «🎂 Ajustes de tarjeta».</p>${mini48('',LS.get('pas_tarjeta')||'')}`,{no:'Cancelar',init:()=>{$('#xF').lastChild.remove();miniPinta48(n)}});
  if(r?.b!=='pick')return false;const w=(D.cfg.whatsapp??={});if(r.id==='img')w.cum_tipo='img';else{w.cum_tipo='gen';w.cum_diseno=r.id}cfgDirty();return true}
 async function cumSend48(id,mob){if(CB48)return;CB48=1;try{const p=DB.get('PERSONAS',id);if(!p)return;const t=waTel(p.telefono);if(!t)return toast('Esta persona no tiene un teléfono válido. Completalo en su ficha.');
  if(!cumTipo48()&&!await cumElegir48(nom48(p)))return;
  if(cumTipo48()==='img'&&!LS.get('pas_tarjeta')){await img46Sync();if(!LS.get('pas_tarjeta')){if(await ask('Todavía no elegiste tu imagen de cumpleaños.',['🎂 Ajustes de tarjeta','Cerrar'])===0)tarj48();return}}
- let n=nom48(p);if(cumTipo48()==='gen'){cumBlob48(n);const r=await dlgX('Tarjeta para '+nomPer(p),fx('Saludar a',`<input data-v="n" value="${esc(n)}" title="Apodo o nombre que va en la tarjeta">`),{ok:'✈ Enviar',no:'Cancelar'});if(!r)return;n=r.v.n||n}
- const t0=Date.now();wait48(true);let b;try{b=await cumBlob48(n)}catch(e){return toast('No pude armar la tarjeta: '+(e.message||e))}finally{wait48(false)}
+ let n=nom48(p);if(cumTipo48()==='gen'){cumBlob48(n,cumF88(p));const r=await dlgX('Tarjeta para '+nomPer(p),fx('Saludar a',`<input data-v="n" value="${esc(n)}" title="Apodo o nombre que va en la tarjeta">`),{ok:'✈ Enviar',no:'Cancelar'});if(!r)return;n=r.v.n||n}
+ const t0=Date.now();wait48(true);let b;try{b=await cumBlob48(n,cumF88(p))}catch(e){return toast('No pude armar la tarjeta: '+(e.message||e))}finally{wait48(false)}
  if(Date.now()-t0>1500&&await ask(`La tarjeta de ${nomPer(p)} está lista.`,['✈ Enviar','Cancelar'])!==0)return;
  let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}
  if(!mob){if(cp){window.open('https://wa.me/'+t,'_blank');await ask(`Copié la tarjeta. En el chat de ${nomPer(p)} pegala con Ctrl+V y enviala.`,['Aceptar'])}
