@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='90', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='91', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2167,7 +2167,7 @@ function renderHoy(){const L=hoyListas(),t=IS.tab,a=L[t],sel=IS.hs[t];HL=L;
  $('#hL').innerHTML=`<table class="tb hl"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${a.slice(0,300).map(x=>`<tr data-id="${esc(x.id)}" class="${x.id==sel?'on':''}${x.fin||x.ok?' fin':''}">${x.c.map((c,i)=>`<td${t==='cum'&&i===5?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
  const b={ren:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="tom">Ver tomador</button>',ref:'<button class="btn sec" data-h="abr">Abrir póliza</button>',env:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="envh" title="Marcar la póliza y sus endosos como enviados hoy">✔ Enviado hoy</button>',
   not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><div class="hPos"><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><span class="muted">días</span><button class="btn sec" data-h="posp">Posponer</button></div><button class="btn sec" data-h="nnota">+ Nota</button>',
-  cum:'<button class="btn sec" data-h="tarj" title="Copia la tarjeta y abre el chat de WhatsApp: pegala con Ctrl+V">✈ Enviar tarjeta</button><button class="btn sec" data-h="sal" title="Marcar saludado / anular">✓ Saludado / anular</button><button class="btn sec" data-h="fic">Ver ficha</button>'}[t];
+  cum:'<button class="btn sec" data-h="tarj" title="Copia la tarjeta y abre el chat de WhatsApp: pegala con Ctrl+V">✈ Enviar tarjeta</button><button class="btn sec" data-h="sal" title="Marcar saludado / anular">✓ Saludado / anular</button><button class="btn sec" data-h="fic">Ver ficha</button><button class="btn sec" data-p91="1" title="Tarjeta y texto de los cumpleaños de los próximos 7 días, para programarlos en WhatsApp">📅 Preparar la semana</button>'}[t];
  $('#hB').innerHTML=b+(t==='ren'?'<p class="muted" style="margin:.3rem 0 0;font-size:.85rem">Para renovar: abrí la póliza y tocá «Renovar».</p>':'');const cm=$('#hMsg');cm.classList.add('hide');if(t==='cum'){const p=DB.get('PERSONAS',sel);if(p&&cm.dataset.id!==sel){cm.dataset.id=sel;$('#hTxt').value=msjCumple(p)}
   $('#hTel').textContent=p?`Mensaje para ${nomPer(p)} · ${waTel(p.telefono)?'WhatsApp +'+waTel(p.telefono)+' · podés editarlo antes de enviar.':'sin teléfono válido: completalo en su ficha.'}`:'Elegí un cumpleaños de la lista para ver su mensaje.'}}
 let HL={};
@@ -4331,6 +4331,23 @@ async function esp88(){const e=$('#esp88');if(!e)return;if(!navigator.onLine){e.
   let tot='';try{const q=(await api('https://www.googleapis.com/drive/v3/about?fields=storageQuota')).storageQuota;if(+q.limit)tot=` · tu Drive: ${mb85(+q.usage)} usados de ${mb85(+q.limit)}`}catch{}
   e.textContent=`💾 PASamelo ocupa ${mb85(b)} en tu Drive (${n} archivo${n===1?'':'s'})${tot}.`}catch(x){e.textContent='No pude ver el espacio en el Drive: '+errMsg(x)}}
 {const _a=herAbrir;herAbrir=function(){_a.apply(this,arguments);const p=VW.pinta,ad=()=>{if(!$('#esp88'))$('#vB').insertAdjacentHTML('beforeend','<p class="muted" id="esp88">💾 Calculando el espacio en tu Drive…</p>');esp88()};ad();VW.pinta=function(){p.apply(this,arguments);ad()}}}
+
+/* ==== v91: aviso de cumpleaños al abrir (una vez por día) · preparar los cumpleaños de la semana (tarjeta + texto para programar en WhatsApp) ==== */
+const cumPend91=(dias=0)=>{const h=hoy(),z=addD(h,dias);return DB.list('PERSONAS').filter(p=>{const f=prox(p.fecha_nacimiento);return f&&si(p.saludar_cumple)&&f<=z&&f>=(dias?h:addD(h,-1))&&+p.ultimo_saludo_anio!==+f.slice(0,4)}).sort((a,b)=>prox(a.fecha_nacimiento).localeCompare(prox(b.fecha_nacimiento)))};
+async function cumAviso91(){const k='pas_cumav_'+(user?.email||'');if(!D||LS.get(k)===hoy())return;const A=cumPend91(0);if(!A.length)return;LS.set(k,hoy());
+ const L=A.slice(0,4),i=await ask(`🎂 ${A.length===1?'Cumple':'Cumplen'} años:\n${A.map(p=>`• ${nomPer(p)}${prox(p.fecha_nacimiento)<hoy()?' (fue ayer)':''}`).join('\n')}`,[...L.map(p=>'✈ Saludar a '+nom48(p)),'📅 Preparar los de la semana','Después']);
+ if(i<L.length)return cumSend48(L[i].id,MOB());if(i===L.length)return cumSemana91()}
+{const _r=renderIni;let av=0;renderIni=function(){const x=_r.apply(this,arguments);if(!av&&D){av=1;setTimeout(()=>cumAviso91().catch(e=>console.warn('cum91',e)),1500)}return x}}
+function cumSemana91(){const A=cumPend91(7);let d=$('#dCum91');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="dCum91"><div class="top"><h2>Cumpleaños de la semana</h2><button class="ib" data-c91="x" title="Cerrar">✕</button></div><div id="cum91B"></div></dialog>');d=$('#dCum91');d.addEventListener('click',cumClick91)}
+ $('#cum91B').innerHTML=(A.length?`<p class="muted">Para cada uno: copiá la tarjeta y el texto, pegalos en su chat de WhatsApp y programá el envío para el día del cumple.</p>`+A.map(p=>{const f=prox(p.fecha_nacimiento),tl=waTel(p.telefono);return`<div class="i85" style="display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid #8883"><span><b>${esc(fmtD(f))}</b> · ${esc(nomPer(p))}${tl?'':' <small class="muted">(sin teléfono)</small>'}</span><span>${cumTipo48()?`<button class="btn sec" data-c91="img" data-id="${esc(p.id_persona)}" title="Copia la tarjeta con la fecha del cumple">🖼 Tarjeta</button>`:''}<button class="btn sec" data-c91="txt" data-id="${esc(p.id_persona)}" title="Copia el mensaje de cumpleaños">📋 Texto</button>${tl?`<button class="btn sec" data-c91="wa" data-id="${esc(p.id_persona)}" title="Abre su chat de WhatsApp">💬 Chat</button>`:''}<button class="btn sec" data-c91="ok" data-id="${esc(p.id_persona)}" title="Marcar como saludado (ya lo programaste)">✓ Listo</button></span></div>`}).join('')
+  :'<p>No hay cumpleaños sin saludar en los próximos 7 días. 🎉</p>');d.open||d.showModal()}
+async function cumClick91(e){const b=e.target.closest('[data-c91]');if(!b)return;const a=b.dataset.c91,p=DB.get('PERSONAS',b.dataset.id);if(a==='x')return $('#dCum91').close();if(!p)return;
+ if(a==='txt'){copiar(msjCumple(p));return toast('Mensaje copiado.')}
+ if(a==='wa'){const t=waTel(p.telefono);return t&&window.open('https://wa.me/'+t,'_blank','noopener')}
+ if(a==='ok'){marcarSaludo(p.id_persona,1);renderIni();return cumSemana91()}
+ if(a==='img'){if(cumTipo48()==='img'&&!LS.get('pas_tarjeta'))return toast('Todavía no elegiste tu imagen de cumpleaños.');let bl;wait48(true);try{bl=await cumBlob48(nom48(p),prox(p.fecha_nacimiento))}catch(x){return toast('No pude armar la tarjeta: '+(x.message||x))}finally{wait48(false)}
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);toast('Tarjeta copiada: pegala en el chat con Ctrl+V.')}catch{bajar(`feliz-cumple-${nom48(p)}.png`,bl);toast('Descargué la tarjeta: adjuntala en el chat.')}}}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-p91]'))return;e.preventDefault();e.stopPropagation();cumSemana91()},true);
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
