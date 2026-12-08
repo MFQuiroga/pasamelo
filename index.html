@@ -438,6 +438,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 #dCfg.s84>button,#dCfg.s84 #secSeg>h3{display:none!important}.f84l{display:flex;flex-wrap:wrap;gap:.3rem;flex:1}.f84b{border:1px solid var(--borde,#e3ddcc);background:#fff;border-radius:6px;padding:.25rem .6rem;font-size:1.05rem;cursor:pointer;color:inherit}.f84b:hover{border-color:var(--verde2,#2e6b52)}.f84b.on{border-color:var(--verde,#1f4d3a);background:#e3f1e6;box-shadow:0 0 0 2px #bcd9c4}.f84o{font-family:inherit!important;font-size:.85rem;color:var(--verde,#1f4d3a)}.m48l img,.m46h img{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/12px 12px}.l84{margin:.2rem 0 0;font-size:.8rem}.h84{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.4rem 0 .8rem;padding:.6rem .8rem;border:1px solid var(--borde,#e3ddcc);border-radius:8px;background:var(--papel,#fffdf8)}.h84>span{flex:1}#h84c{margin-left:.5rem}
 .ck85,.ck85b{margin-left:.6rem;font-size:.85rem!important}#dCk85{width:min(760px,96vw);max-width:none;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1rem 1.2rem}.bar85{display:flex;gap:.5rem;margin:.3rem 0 .6rem}.bar85 .btn{flex:1 1 0!important;width:auto!important;margin:0!important}.l85{display:flex;flex-direction:column;gap:.15rem}.i85{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.25rem .4rem;border-radius:6px;background:#fbeeee}.i85.on{background:#eaf4ec}.i85>label{flex:1 1 16rem;margin:0}.a85{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.f85{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--borde,#e3ddcc);background:#fff;border-radius:6px;padding:.1rem .3rem;font-size:.8rem;max-width:15rem}.f85 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f85 img{width:30px;height:30px;object-fit:cover;border-radius:4px}.b85{color:#777}.ok85{background:#eaf4ec;color:#1f5f33;padding:.3rem .6rem;border-radius:6px;margin:.2rem 0 .5rem}
 .sg86{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 .5rem}.sg86 .btn{width:auto!important;flex:none!important;margin:0!important}.sg86 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.h86{margin:.6rem 0 .2rem;font:600 .85rem Georgia,serif;color:var(--verde,#1f4d3a)}
+.o109{float:right;background:none;border:0;cursor:pointer;font-size:.95rem;padding:0 .2rem;opacity:.7}.o109:hover{opacity:1}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -515,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='108', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='109', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4411,7 +4412,7 @@ function cob62(r,f){if(!r.id_cobertura||!f)return;const c=DB.get('COBERTURAS',r.
   DB.save('COBERTURAS',{...DB.get('COBERTURAS',COB),vigente_hasta:addD(f,-1),id_reemplazo:n.id_cobertura});
   COB=n.id_cobertura;this.pinta();toast(`Listo: versión nueva desde el ${fmtD(f)}. Editá lo que cambió. La anterior queda hasta el ${fmtD(addD(f,-1))}.`)}}
 /* --- v63: «Publicar en el sistema» (solo la dueña) + «Publicar catálogo» (catalogo.json) · «Borrar todo» = hoja a la papelera + dispositivo en blanco + sin permiso --- */
-const DUE63='a622b72caf48772e1c4590be56e9df21a66f3e9999f3e4abb176a8a0207c0ea6';let DUE63E=null,DUE63V=false;
+const DUE63='5de810fc1ddaa2a953a9cb9e67c97fecb1d7b5ff1234f1ff471065d389625fd1';let DUE63E=null,DUE63V=false;
 function esDue(){const e=String(user?.email||'').trim().toLowerCase();if(e!==DUE63E){DUE63E=e;DUE63V=false;if(e&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)).then(b=>{if(DUE63E===e)DUE63V=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===DUE63}).catch(()=>{})}return DUE63V}
 {const _r=renderIni;renderIni=function(){esDue();return _r.apply(this,arguments)}}
 const pub63=(on,t)=>`<label class="pub63" title="${t}"><input type="checkbox" data-c="publicar"${on?' checked':''}> Publicar en el sistema</label>`;
@@ -4718,7 +4719,7 @@ function rf69(v){return lindo(String(v||'').replace(/^\s*\d+\s*-\s*/,'')).replac
 
 /* v78: panel de compañías a la izquierda (Coberturas y Compañías), en lugar del buscador: primero las que tienen código abierto, después las que no */
 function cias71(cur,act){const L=[...DB.list('COMPANIAS')].sort(byN('nombre')),g=[['Con código',L.filter(c=>si(c.codigo_abierto))],['Sin código',L.filter(c=>!si(c.codigo_abierto))]];
- return`<aside class="sd69 sc71"><b class="sdt69">Compañías</b>${g.filter(x=>x[1].length).map(([t,cs])=>`<div class="sdg69">${t}</div>`+cs.map(c=>`<button class="sdi69${c.id_compania==cur?' on':''}${si(c.codigo_abierto)?'':' nc71'}" data-v="${act}" data-id="${esc(c.id_compania)}" title="${esc(c.nombre)}">${si(c.favorita)?'★ ':''}${esc(c.nombre)}</button>`).join('')).join('')}</aside>`}
+ return`<aside class="sd69 sc71"><b class="sdt69">Compañías${act!=='cia71b'?`<button type="button" class="o109" data-o109="${esc(cur||'')}" title="Abrir el formulario Compañías">👁</button>`:''}</b>${g.filter(x=>x[1].length).map(([t,cs])=>`<div class="sdg69">${t}</div>`+cs.map(c=>`<button class="sdi69${c.id_compania==cur?' on':''}${si(c.codigo_abierto)?'':' nc71'}" data-v="${act}" data-id="${esc(c.id_compania)}" title="${esc(c.nombre)}">${si(c.favorita)?'★ ':''}${esc(c.nombre)}</button>`).join('')).join('')}</aside>`}
 {const p0=VCIA.pinta,k0=VCIA.click;
  VCIA.pinta=function(){const v=p0.apply(this,arguments),R=$('#vB');if(MOB()){R.classList.remove('w71');return v}
   R.querySelector('.bar [data-c="_buscar"]')?.remove();const bd=R.querySelector('.bar [data-v="cdel"]');if(bd){bd.textContent='🗑 Eliminar';bd.style.marginLeft='auto'}const M=document.createElement('div');M.className='mn69';M.append(...R.childNodes);R.append(M);R.insertAdjacentHTML('afterbegin',cias71(CIA,'cia71b'));R.classList.add('w71');R.querySelector('.sdi69.on')?.scrollIntoView({block:'nearest'});return v};
@@ -5117,5 +5118,12 @@ async function pap108q(id){try{if(!navigator.onLine||!user)return false;const r=
 {const _s=start;start=async function(){if(user&&!LS.get(sheetKey())&&navigator.onLine){try{const q=encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and name contains 'PASamelo'"),
   r=await api(`${DV85}?q=${q}&fields=files(id,trashed)&orderBy=modifiedTime desc&pageSize=20`),f=r.files||[],t=f.find(x=>x.trashed&&x.id!==LS.get('pas_cero108_'+user.email));
   if(t&&!f.some(x=>!x.trashed)){$('#who').textContent=user.email;ss.set('pas_on',1);const k=await pap108(t.id);if(k===1)return conectar(t.id);if(k===2)return}}catch{}}return _s.apply(this,arguments)}}
+/* ==== v109: el token tiene que ser de la cuenta con la que entraste (si Google da otra, pide elegir) + ojito Compañías ==== */
+{const _t=token;let elegir=false;token=async function(force,prompt){if(prompt||!user?.email)return _t.apply(this,arguments);
+ const a=elegir?await _t(true,'select_account'):await _t.apply(this,arguments);if(tok?.ok109===user.email)return a;
+ const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+a}})).json().catch(()=>({}));
+ if(!u.email||u.email.toLowerCase()===user.email.toLowerCase()){elegir=false;if(u.email){tok.ok109=user.email;LS.set('pas_tok',tok)}return a}
+ tok=null;LS.del('pas_tok');elegir=true;throw new Error(`Google te dio la cuenta ${u.email}. Tocá ⟳ de nuevo y elegí ${user.email}.`)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o109]');if(!b)return;e.preventDefault();e.stopPropagation();abrirCia(b.dataset.o109||null)},true);
 </script>
 </body></html>
