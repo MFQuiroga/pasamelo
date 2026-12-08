@@ -511,7 +511,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='81', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='82', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2075,7 +2075,14 @@ function tbNom(k){const id=tbId(k);if(!id)return'(nuevo)';const r=DB.get(KT[k],i
 function tbNotas(k,x,cw,H,NH,GAP){const id=tbId(k),a=id?notasDe(NF[k],id).sort((p,q)=>sy(p.hecho)-sy(q.hecho)||String(q.fecha||'').localeCompare(String(p.fecha||''))):[];
  return`<div class="tbn" style="left:${x}px;top:${H-NH-GAP}px;width:${cw}px;height:${NH}px"><div class="tbnh"><b>Notas</b><span class="muted">${a.length||''}</span><span class="sp"></span>${id?`<button class="lnk" data-nn="${k}" title="Nota nueva para este registro">+ Nota</button>`:''}</div>`
   +(a.map(n=>`<div class="tbni${sy(n.hecho)?' fin':''}" data-nota="${esc(n.id_seguimiento)}" title="${esc(notaA(n)+' · '+(n.texto||''))}"><span>${esc(segEst(n))}</span> ${esc(String(n.texto||'').slice(0,160))}</div>`).join('')||'')+'</div>'}
-function tbPop(k,R){const a=R?[...R[k]]:[];return`<div class="tbp">${a.length?a.slice(0,80).map(([id,rol])=>`<button data-ab="${k}" data-id="${esc(id)}">${esc(k==='per'?perLin(DB.get('PERSONAS',id)):iniDesc(k,id))}${rol?` <small>· ${esc(rol)}</small>`:''}</button>`).join(''):'<p class="muted">No hay relacionados.</p>'}<button class="nv" data-nv="${k}">+ Agregar ${WNOM[k].toLowerCase()}</button></div>`}
+/* v82: en la pestaña Pólizas, estado de cada una y orden futuras › vigentes › resto (fin más reciente primero) */
+function polEst82(id){const p=DB.get('POLIZAS',id)||{},H=hoy(),d=v=>fmtD(v).replace(/\/\d\d(\d\d)$/,'/$1'),fin=p.fin||'',an=anul(p);
+ if(an&&!(fin>H))return{g:2,f:fin,t:'Anulada el '+d(fin),c:'#b5473a'};
+ if((p.inicio||'')>H)return{g:0,f:fin,t:'Próx. inicio '+d(p.inicio),c:'#d08a3c'};
+ if(fin>=H)return{g:1,f:fin,t:'VIGENTE hasta '+d(fin)+(an?' (se anula)':''),c:'#2e6b52'};
+ return{g:2,f:fin,t:fin?'Vencida el '+d(fin):'Sin fecha de fin',c:'#7a776e'}}
+function tbPop(k,R){let a=R?[...R[k]]:[];if(k==='pol'){const E=new Map(a.map(([id])=>[id,polEst82(id)]));a.sort((x,y)=>{const A=E.get(x[0]),B=E.get(y[0]);return A.g-B.g||(B.f>A.f?1:B.f<A.f?-1:0)});a=a.map(([id,rol])=>[id,rol,E.get(id)])}
+ return`<div class="tbp">${a.length?a.slice(0,80).map(([id,rol,e])=>`<button data-ab="${k}" data-id="${esc(id)}">${esc(k==='per'?perLin(DB.get('PERSONAS',id)):iniDesc(k,id))}${rol?` <small>· ${esc(rol)}</small>`:''}${e?`<br><small style="color:${e.c};font-weight:${e.g<2?700:400}">${esc(e.t)}</small>`:''}</button>`).join(''):'<p class="muted">No hay relacionados.</p>'}<button class="nv" data-nv="${k}">+ Agregar ${WNOM[k].toLowerCase()}</button></div>`}
 /* Si abro una póliza, siniestro o reclamo con una persona abierta, el objeto se abre solo en su espacio */
 async function tbAuto(k,id){if(!DESK()||!id||!['pol','sin','rec'].includes(k)||!W.per?.el.open||W.obj?.el.open)return;const r=DB.get(KT[k],id);if(!r)return;
  const o=k==='pol'?r.id_objeto:k==='sin'?(r.id_objeto||DB.get('POLIZAS',r.id_poliza)?.id_objeto):r.id_objeto_cliente;if(!o||!DB.get('OBJETOS',o))return;await abrirF('OBJETOS',o);if(W[k]?.el.open){useW(k);wFront(W[k])}}
