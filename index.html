@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='87', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='88', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4258,6 +4258,58 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v61],[da
  if(b.dataset.v61e){if(t.value.trim()&&!confirm('¿Reemplazar lo que escribiste por el ejemplo?'))return;t.value=WAEJ[t.dataset.k2]}else{const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.v61+t.value.slice(z);t.focus();t.selectionStart=t.selectionEnd=a+b.dataset.v61.length}
  t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))},true);
 
+/* ==== v88: mail al gestor con todos los datos · Gmail sin «Failed to fetch» · pedir lo que falta + corroborar datos · siniestros del tablero ordenados · gestores con % fijo y ventana propia · contraseña: destildar = quitar · espacio en Drive ==== */
+T.GESTORES+=',porcentaje';
+const pN88=id=>id?String(pNom(id)||'').trim():'';
+function txGes88(r,ges,cl,ob,sn,R){const lc=DB.list('LOCALIDADES').find(l=>norm(l.localidad).trim()===norm(r.localidad).trim()&&(!r.cp||String(l.cp)==String(r.cp))),ln=(k,v)=>`${k}: ${String(v??'').trim()}`,cia=r.compania_contraria;
+ const loc=[r.cp?`(${r.cp}) ${r.localidad||''}`.trim():r.localidad,lc?.provincia].filter(x=>String(x||'').trim()).join(', ');
+ return[`Hola ${ges.split(/\s+/)[0]}, ¿cómo estás?`,`Te mando la documentación del reclamo${cia?' a '+cia:''}.`,'',ln('Cliente',cl),ln('Vehículo / objeto',ob),ln('Nº de siniestro',sn?.siniestro_nro||sn?.denuncia_nro||''),...(r.reclamo_nro?[ln('Nº de reclamo',r.reclamo_nro)]:[]),
+  ln('Fecha del hecho',fmtD(r.fecha_hecho||sn?.fecha_siniestro)),ln('Hora',r.hora_hecho||sn?.hora),ln('Calle y altura',[r.calle,r.numero].filter(Boolean).join(' ')),ln('(CP) Localidad, Provincia',loc),'',
+  ln('Relato',r.relato),ln('Daños',r.danos_reclamante),ln('Conductor',pN88(r.id_conductor)),ln('Titular registral',pN88(titObj(r.id_objeto_cliente))),'',
+  ln('Tercero a reclamar',pN88(r.id_persona_contraria)),ln('Compañía',cia),ln('Póliza',r.poliza_contraria),'','Adjunto requisitos:',...R.map(i=>ok85(r,i.k)?'✓ '+i.t:'✗ '+i.t+' — falta'),'','Saludos,',firma48()].join('\n')}
+/* Gmail: JSON (sin preflight raro) y, si es grande o falla, el endpoint de subida */
+async function gmSend88(raw,gt){const H={Authorization:'Bearer '+gt},big=raw.length>4.5e6;
+ const js=()=>fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({raw:b64u85(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')})});
+ const up=()=>fetch('https://www.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media',{method:'POST',headers:{...H,'Content-Type':'message/rfc822'},body:raw});
+ try{return await(big?up():js())}catch{try{return await(big?js():up())}catch{throw new Error('no hubo conexión con Gmail. Revisá internet y volvé a tocar «Enviar»')}}}
+/* lo que ya tengo cargado, para que el cliente lo corrobore */
+function conf88(r){const c=[['Relato',r.relato],['Daños',r.danos_reclamante],['Conductor',pN88(r.id_conductor)],['Titular registral',pN88(titObj(r.id_objeto_cliente))],['Tercero a reclamar',pN88(r.id_persona_contraria)],['Compañía del tercero',r.compania_contraria]].filter(([,v])=>String(v||'').trim());
+ return c.length?`\n\nY corroborame que estos datos estén bien:\n${c.map(([k,v])=>`• ${k}: ${String(v).trim()}`).join('\n')}`:''}
+/* Tablero › Siniestros: fecha y (estado); abiertos primero, del más reciente al más antiguo; cerrados abajo */
+{const _t=tbPop;tbPop=function(k,R){if(k!=='sin'||!R)return _t.apply(this,arguments);
+ const a=[...R.sin].map(([id,rol])=>[id,rol,DB.get('SINIESTROS',id)]).sort((x,y)=>(sinC(x[2])-sinC(y[2]))||String(y[2]?.fecha_siniestro||'').localeCompare(String(x[2]?.fecha_siniestro||'')));
+ return`<div class="tbp">${a.length?a.slice(0,80).map(([id,rol,s])=>`<button data-ab="sin" data-id="${esc(id)}"${sinC(s)?' style="opacity:.6"':''}>${esc(sinN(s)||id)} · ${esc(fmtD(s?.fecha_siniestro)||'sin fecha')} <small>(${esc(String(s?.estado||'').trim()||'sin estado')})</small>${rol?` <small>· ${esc(rol)}</small>`:''}</button>`).join(''):'<p class="muted">No hay relacionados.</p>'}<button class="nv" data-nv="sin">+ Agregar ${WNOM.sin.toLowerCase()}</button></div>`}}
+/* Gestores: % fijo (se carga en Vendedores y gestores; en el reclamo no se cambia) */
+const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>norm(g.nombre).trim()===norm(n).trim()):null,gPct88=n=>{const v=numS(ges88(n)?.porcentaje);return v!==''&&!isNaN(v)?v:''};
+{const S=GS.RECLAMOS,R0=S.render,C0=S.cambio,K0=S.click;
+ S.render=function(){const r=G.r,pc=gPct88(r.gestor);if(pc!==''&&numS(r.porcentaje_acordado)==='')r.porcentaje_acordado=pc;let h=R0.call(this);
+  h=h.replace(gx('gestor','Gestor',{req:1,dl:'dlGes'}),gx('gestor','Gestor',{req:1,dl:'dlGes',b:gb('verges','👁','Ver el gestor (datos y % que paga)')}));
+  if(pc!=='')h=h.replace(gx('porcentaje_acordado','% del gestor',{t:'num',req:1}),gx('pct88','% del gestor',{t:'ro',v:numS(r.porcentaje_acordado)+' %'}));return h};
+ S.cambio=async function(f,el,prev){const x=await C0.call(this,f,el,prev);if(f==='gestor'){const pc=gPct88(G.r.gestor);if(pc!==''){G.r.porcentaje_acordado=pc;G.x.nPct='% fijo del gestor (se cambia en ⚙️ › Vendedores y gestores).'}return true}return x};
+ S.click=async function(a,id,b){if(a==='verges'){gLeer();return herCfg('ven',G.r.gestor)}return K0?.call(this,a,id,b)}}
+/* Vendedores y gestores: ventana aparte de «Mis datos y mensajes» */
+function venGes88(sel){const nv=s=>norm(s).trim();vista('Vendedores y gestores',{pinta(){const L=DB.list('GESTORES');
+  $('#vB').innerHTML=tablaCat('VENDEDORES','Vendedores',['nombre','telefono','email','comision_pct','activo'],['Nombre','Teléfono','Email','% comisión','Activo'])+tablaCat('GESTORES','Gestores',['nombre','porcentaje','telefono','email','activo'],['Nombre','% que paga','Teléfono','Email','Activo'])
+   +'<p class="muted">«% que paga»: el porcentaje fijo que te paga cada gestor. Se usa en los reclamos nuevos y ahí no se puede cambiar. Si lo dejás vacío, en el reclamo se escribe a mano.</p>';
+  for(const g of L){const i=$(`#vB [data-cat="GESTORES|${CSS.escape(String(g.id_gestor))}|porcentaje"]`);if(!i)continue;i.inputMode='decimal';if(!i.value){const u=recPctGes(g.nombre);if(u!=null)i.placeholder='último: '+u}
+   if(sel&&nv(g.nombre)===nv(sel)){const tr=i.closest('tr');tr.style.outline='2px solid var(--ac,#c80)';setTimeout(()=>tr.scrollIntoView({block:'center'}),50)}}},
+ change(e){if(!e.dataset.cat)return;const[t,id,f]=e.dataset.cat.split('|'),r=DB.get(t,id);let v=e.type==='checkbox'?(e.checked?'TRUE':'FALSE'):e.value.trim();
+  if(f==='porcentaje'&&v!==''){v=numS(v);if(isNaN(v)||v<0||v>100){toast('Poné un número entre 0 y 100.');e.value=r.porcentaje||'';return}}DB.save(t,{...r,[f]:v});toast('Guardado')},
+ async click(a,id){if(a==='catadd'){const n=await pTxt('Agregar','Nombre:');if(!n)return;DB.save(id,{nombre:n.trim(),activo:'TRUE',...(id==='VENDEDORES'?{comision_pct:'14'}:{})});return this.pinta()}
+  if(a==='catdel'){const[t,i]=id.split('|'),r=DB.get(t,i);if(await ask(`¿Borrar a ${r.nombre}?`,['Borrar','No']))return;DB.del(t,i);this.pinta()}}})}
+{const _h=herCfg;herCfg=function(m,sel){if(m==='ven')return venGes88(sel);_h.apply(this,arguments);const strip=()=>{for(const f of document.querySelectorAll('#vB fieldset'))if(/^(Vendedores|Gestores)$/.test(f.querySelector('legend')?.textContent||''))f.remove()};strip();const p=VW.pinta;VW.pinta=function(){p.apply(this,arguments);strip()}}}
+/* Contraseña: destildar «Pedir contraseña al abrir» = quitarla (para no olvidarla). «Mantener sesión» explica que es solo de este equipo */
+$('#cPedir').onchange=async e=>{const el=e.target;if(el.checked){LS.set('pas_prefs',{...prefs(),pedir_clave:true});LS.del(kk());return}
+ el.checked=true;if(await ask('Si no la pide al abrir, la contraseña se QUITA (así no te la olvidás).\nSe quita en todos tus dispositivos: la contraseña es una sola para tu cuenta. La podés volver a poner cuando quieras.',['Quitar contraseña','Cancelar']))return;
+ D.cfg??=cfgDef();D.cfg.verificador=null;olvidarKey();LS.del(bk());LS.set('pas_prefs',{...prefs(),pedir_clave:false});cfgDirty();cfgUI();toast('Contraseña quitada')};
+$('#cKeep').onchange=async e=>{LS.set('pas_prefs',{...prefs(),mantener_sesion:e.target.checked});if(e.target.checked)ask('Sesión iniciada solo en ESTE equipo.\nEn tus otros dispositivos se sigue pidiendo (Google y, si tenés, la contraseña).\nLa contraseña es una sola para tu cuenta: la misma en todos los equipos.',['Entendido'])};
+/* Espacio que ocupa la app en tu Drive (hoja + archivos de reclamos) */
+async function esp88(){const e=$('#esp88');if(!e)return;if(!navigator.onLine){e.textContent='Sin conexión: no puedo ver el espacio en el Drive.';return}
+ try{let n=0,b=0,pt='';do{const j=await api(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent('trashed=false')}&fields=nextPageToken,files(quotaBytesUsed,size,mimeType)&pageSize=1000${pt?'&pageToken='+pt:''}`);for(const f of j.files||[]){if(f.mimeType==='application/vnd.google-apps.folder')continue;n++;b+=+(f.quotaBytesUsed||f.size||0)}pt=j.nextPageToken||''}while(pt);
+  let tot='';try{const q=(await api('https://www.googleapis.com/drive/v3/about?fields=storageQuota')).storageQuota;if(+q.limit)tot=` · tu Drive: ${mb85(+q.usage)} usados de ${mb85(+q.limit)}`}catch{}
+  e.textContent=`💾 PASamelo ocupa ${mb85(b)} en tu Drive (${n} archivo${n===1?'':'s'})${tot}.`}catch(x){e.textContent='No pude ver el espacio en el Drive: '+errMsg(x)}}
+{const _a=herAbrir;herAbrir=function(){_a.apply(this,arguments);const p=VW.pinta,ad=()=>{if(!$('#esp88'))$('#vB').insertAdjacentHTML('beforeend','<p class="muted" id="esp88">💾 Calculando el espacio en tu Drive…</p>');esp88()};ad();VW.pinta=function(){p.apply(this,arguments);ad()}}}
+
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
 
@@ -4772,7 +4824,7 @@ const REQ86=[
  ['t_dan','t','Qué daños tiene el tercero',r=>okV86(DB.get('SINIESTROS',r.id_siniestro)?.tercero_danos)],
  ['t_lic','t','Licencia del conductor del tercero (2 lados) — o sus datos',r=>{const p=DB.get('PERSONAS',r.id_persona_contraria);return!!p&&okV86(p.apellido,p.nombre,p.dni,p.fecha_nacimiento,p.calle,p.numero,p.localidad,p.licencia_tipo,p.licencia_vto)},'per'],
  ['t_tv','t','Tarjeta verde del tercero (2 lados) — o datos del vehículo y su titular',r=>{const v=DB.get('RODADOS',r.id_objeto_contrario),t=DB.get('PERSONAS',v?.id_titular_registral||r.id_persona_contraria);return!!v&&!!t&&okV86(v.marca,v.modelo,v.anio,v.patente,t.apellido,t.dni)},'obj'],
- ['a_f1','a','Foto de cerca de los daños propios'],['a_f2','a','Foto de los daños + patente'],['a_lic','a','Licencia (2 lados)'],['a_tv','a','Tarjeta verde (2 lados)'],['a_tit','a','Título del auto'],['a_dni','a','DNI del titular (frente y dorso)'],['a_cbu','a','Constancia de CBU del titular'],
+ ['a_f1','a','Foto de cerca de los daños propios'],['a_f2','a','Foto de los daños + patente'],['a_lic','a','Licencia (2 lados)'],['a_tv','a','Tarjeta verde (2 lados)'],['a_tit','a','Título del vehículo'],['a_dni','a','DNI del titular (frente y dorso)'],['a_cbu','a','Constancia de CBU del titular'],
  ['a_pre','a','Presupuesto de arreglos (desglosado, con la patente y a nombre del titular)']];
 const GRP86={c:'Del seguro propio',a:'Tenga o no tenga seguro',s:'Si no tenía seguro · datos del hecho',t:'Si no tenía seguro · datos del tercero'},ORD86={c:0,a:1,s:2,t:3};
 /* texto para el cliente (si no está, va el del checklist) */
@@ -4832,7 +4884,7 @@ async function ckWa85(){const r=G.r,R=req85(r),F=R.filter(i=>!ok85(r,i.k));if(!F
  const p=DB.get('PERSONAS',r.id_persona_cliente),tel=waTel(p?.telefono),nom=String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim(),L=i=>'• '+(MSG86[i.k]||i.t);
  const A=F.filter(i=>i.g==='c'||i.g==='a'),S=F.filter(i=>i.g==='s'||i.g==='t');
  let t=`Hola${nom?' '+nom:''}! Para avanzar con el reclamo${r.compania_contraria?' a '+r.compania_contraria:''} necesito que me mandes:\n${A.map(L).join('\n')}`;
- if(S.length)t+=`${A.length?'\n\n':''}> En caso de no contar con seguro activo al momento del siniestro:\n${S.map(L).join('\n')}`;t+='\n\n¡Gracias!';
+ if(S.length)t+=`${A.length?'\n\n':''}> En caso de no contar con seguro activo al momento del siniestro:\n${S.map(L).join('\n')}`;t+=conf88(r)+'\n\n¡Gracias!';
  const x=await dlgX('Pedir lo que falta',fx('Mensaje',`<textarea data-v="t" rows="16">${esc(t)}</textarea>`),{ok:tel?'✈ Enviar por WhatsApp':'📋 Copiar',extra:tel?['📋 Copiar']:[],info:tel?'':'El cliente no tiene teléfono cargado: copialo y mandalo vos.'});useW('rec');if(!x)return;
  if(x.b!=='ok'||!tel){copiar(x.v.t);return toast('Mensaje copiado.')}window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
 /* Gmail: permiso aparte, solo para enviar (se pide la primera vez) */
@@ -4852,13 +4904,13 @@ async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!n
   if(g){g.email=to;mark('GESTORES',g.id_gestor,'up')}else DB.save('GESTORES',{nombre:ges,email:to,activo:'TRUE'})}
  const cl=pNom(r.id_persona_cliente),ob=objName(DB.get('OBJETOS',r.id_objeto_cliente)),sn=DB.get('SINIESTROS',r.id_siniestro);
  const as=`Reclamo${r.compania_contraria?' a '+r.compania_contraria:''}${cl?' · '+cl:''}${ob?' · '+ob:''}`;
- const tx=`Hola ${ges.split(/\s+/)[0]}, ¿cómo estás?\nTe mando la documentación del reclamo${r.compania_contraria?' a '+r.compania_contraria:''}.\n\nCliente: ${cl||'—'}\nVehículo / objeto: ${ob||'—'}\nFecha del hecho: ${fmtD(r.fecha_hecho||sn?.fecha_siniestro)||'—'}${sn?.siniestro_nro?'\nNº de siniestro: '+sn.siniestro_nro:''}${r.reclamo_nro?'\nNº de reclamo: '+r.reclamo_nro:''}\n\nRequisitos:\n${R.map(i=>{const n=A.filter(a=>a.k===i.k).length;return(ok85(r,i.k)?'✓ ':'✗ ')+i.t+(n?` (${n} adjunto${n>1?'s':''})`:ok85(r,i.k)?'':' — falta')}).join('\n')}\n\nSaludos,\n${firma48()}`;
- const x=await dlgX('Enviar al gestor',fx('Para',`<input data-v="to" value="${esc(to)}">`)+fx('Asunto',`<input data-v="as" value="${esc(as)}">`)+fx('Mensaje',`<textarea data-v="tx" rows="12">${esc(tx)}</textarea>`),{ok:`✉ Enviar${A.length?' con '+A.length+' adjunto(s)':''}`,info:`${A.length} archivo(s) · ${mb85(A.reduce((s,a)=>s+(a.s||0),0))}. Sale desde tu Gmail.`,chk:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.to)?'':'Revisá el mail.'});useW('rec');if(!x)return;
+ const tx=txGes88(r,ges,cl,ob,sn,R);
+ const x=await dlgX('Enviar al gestor',fx('Para',`<input data-v="to" value="${esc(to)}">`)+fx('Asunto',`<input data-v="as" value="${esc(as)}">`)+fx('Mensaje',`<textarea data-v="tx" rows="22">${esc(tx)}</textarea>`),{ok:`✉ Enviar${A.length?' con '+A.length+' adjunto(s)':''}`,info:`${A.length} archivo(s) · ${mb85(A.reduce((s,a)=>s+(a.s||0),0))}. Sale desde tu Gmail.`,chk:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.to)?'':'Revisá el mail.'});useW('rec');if(!x)return;
  let gt;try{gt=await gmTok85()}catch(e){return ask(/gmail/.test(e.message)?'Para mandar mails, Google tiene que darte permiso de «enviar correo en tu nombre». Volvé a tocar «Enviar» y tildá ese permiso.':'No se abrió la ventana de Google (¿bloqueador de ventanas?). Volvé a tocar «Enviar».',['Aceptar'])}
  useW('rec');toast('Preparando los adjuntos…');const P=[[]];let tam=0;for(const a of A){if(tam+(a.s||0)>18e6&&P.at(-1).length){P.push([]);tam=0}P.at(-1).push(a);tam+=a.s||0}
  const ids=[];try{for(let i=0;i<P.length;i++){const F=[];for(const a of P[i])F.push({...a,d:await blob64(await bajar85(a.id))});
   const raw=mime85(x.v.to,x.v.as+(P.length>1?` (parte ${i+1} de ${P.length})`:''),x.v.tx,F);toast(`Enviando${P.length>1?` ${i+1}/${P.length}`:''}…`);
-  const rs=await fetch('https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media',{method:'POST',headers:{Authorization:'Bearer '+gt,'Content-Type':'message/rfc822'},body:raw});
+  const rs=await gmSend88(raw,gt);
   const j=await rs.json().catch(()=>({}));if(!rs.ok||!j.id||!(j.labelIds||[]).includes('SENT'))throw new Error(j.error?.message||'Gmail '+rs.status);ids.push(j.id)}}
  catch(e){useW('rec');return ask(`No se pudo enviar${ids.length?` (se enviaron ${ids.length} de ${P.length} mails)`:''}: ${/has not been used|disabled/i.test(e.message)?'falta activar la API de Gmail en Google Cloud.':errMsg(e)}\nNo se borró nada.`,['Aceptar'])}
  useW('rec');put85('enviado_gestor',`${fmtD(hoy())} ${hhmm()} a ${x.v.to} (${A.length} archivo${A.length===1?'':'s'})`);ckPinta85();
