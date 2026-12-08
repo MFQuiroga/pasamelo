@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='91', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='92', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4348,6 +4348,11 @@ async function cumClick91(e){const b=e.target.closest('[data-c91]');if(!b)return
  if(a==='img'){if(cumTipo48()==='img'&&!LS.get('pas_tarjeta'))return toast('Todavía no elegiste tu imagen de cumpleaños.');let bl;wait48(true);try{bl=await cumBlob48(nom48(p),prox(p.fecha_nacimiento))}catch(x){return toast('No pude armar la tarjeta: '+(x.message||x))}finally{wait48(false)}
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);toast('Tarjeta copiada: pegala en el chat con Ctrl+V.')}catch{bajar(`feliz-cumple-${nom48(p)}.png`,bl);toast('Descargué la tarjeta: adjuntala en el chat.')}}}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-p91]'))return;e.preventDefault();e.stopPropagation();cumSemana91()},true);
+
+/* ==== v92: borra en TODAS las tablas las marcas «Importación dd/mm/aaaa: ORIGEN › TABLA fila N» (una vez por sesión) ==== */
+{let m92=0;const RX92=/[ \t]*(\/\/[ \t]*)?Importaci[oó]n \d{2}\/\d{2}\/\d{4}:[^\n]*?›[^\n]*?fila \d+[ \t]*(\/\/[ \t]*)?/g;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&!m92){m92=1;let n=0;
+ for(const t of Object.keys(T))for(const r of DB.list(t)){let c=0;for(const[k,v]of Object.entries(r)){if(typeof v!=='string'||!/Importaci/.test(v))continue;const z=v.replace(RX92,(m,a,b)=>a&&b?' // ':' ').replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').replace(/^\s*\/\/\s*|\s*\/\/\s*$/g,'').trim();if(z!==v){r[k]=z;c=1}}if(c){mark(t,r[pk(t)],'up');n++}}
+ if(n)toast(`Limpié las marcas de importación en ${n} registro(s).`)}return x}}
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 start();
