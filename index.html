@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='102', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='103', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -843,7 +843,7 @@ const prfIn=s=>({prf:{eval:{first:s}}});
 $('#bLockBio').onclick=async()=>{try{const b=LS.get(bk()),a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(b.cred)}],userVerification:'required',timeout:60000,extensions:prfIn(unb64(b.salt))}});
  desbloq(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(b.iv)},await aes(a.getClientExtensionResults().prf.results.first),unb64(b.w))))}
  catch{$('#lockErr').textContent='No se pudo con la huella. Probá con la contraseña.'}};
-$('#bOlvido').onclick=async()=>{if(await ask('Vas a entrar de nuevo con Google y se quita la contraseña en todos tus dispositivos. Se borra la copia de este dispositivo: lo que no se subió se pierde. Después podés poner una nueva en ⚙️.',['Seguir','No']))return;
+$('#bOlvido').onclick=async()=>{if(await ask('Se quita la contraseña. Tus datos no se borran: quedan en tu Google.\nDespués podés poner una nueva en ⚙️.',['Seguir','No']))return;
  try{await token(true,'select_account');const g=await api(`${SH}/${sid}/values/${encodeURIComponent("'_cfg'!A1")}`);
   const c=JSON.parse(g.values?.[0]?.[0]||'null')||cfgDef();c.verificador=null;await putCfg(c);
   await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());ss.set('pas_msg','Contraseña quitada. Podés poner una nueva en ⚙️');location.reload()}catch(e){$('#lockErr').textContent=errMsg(e)}};
