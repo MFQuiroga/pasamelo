@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='96', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='97', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4285,7 +4285,7 @@ function conf88(r){const c=[['Relato',r.relato],['Daños',r.danos_reclamante],['
  const a=[...R.sin].map(([id,rol])=>[id,rol,DB.get('SINIESTROS',id)]).sort((x,y)=>(sinC(x[2])-sinC(y[2]))||String(y[2]?.fecha_siniestro||'').localeCompare(String(x[2]?.fecha_siniestro||'')));
  return`<div class="tbp">${a.length?a.slice(0,80).map(([id,rol,s])=>`<button data-ab="sin" data-id="${esc(id)}"${sinC(s)?' style="opacity:.6"':''}>${esc(sinN(s)||id)} · ${esc(fmtD(s?.fecha_siniestro)||'sin fecha')} <small>(${esc(String(s?.estado||'').trim()||'sin estado')})</small>${rol?` <small>· ${esc(rol)}</small>`:''}</button>`).join(''):'<p class="muted">No hay relacionados.</p>'}<button class="nv" data-nv="sin">+ Agregar ${WNOM.sin.toLowerCase()}</button></div>`}}
 /* Gestores: % fijo (se carga en Vendedores y gestores; en el reclamo no se cambia) */
-const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>norm(g.nombre).trim()===norm(n).trim()):null;
+const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>nm96(g.nombre)===nm96(n)):null;
 const escG88=g=>{try{const a=JSON.parse(g?.escala||'[]');return Array.isArray(a)?a:[]}catch{return[]}},FR88={mes:'por mes',anio:'por año',siempre:'en total'};
 /* escala: fila que corresponde según cuántos reclamos van con ese gestor (este incluido) en el mes/año/total de la fecha de envío */
 /* v95: % que cobraría si le mando un reclamo más ahora (para la tabla de gestores) */
@@ -4951,7 +4951,7 @@ function mime85(to,as,tx,A){const bd='pas85'+Math.random().toString(36).slice(2)
  L.push(`--${bd}--`,'');return L.join('\r\n')}
 async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!navigator.onLine)return toast('Necesitás conexión para enviar.');
  const ges=String(r.gestor||'').trim();if(!ges)return ask('El reclamo no tiene gestor elegido. Elegilo en «Gestión» y guardá.',['Aceptar']);
- let g=DB.list('GESTORES').find(x=>norm(x.nombre)===norm(ges)),to=String(g?.email||'').trim();
+ let g=DB.list('GESTORES').find(x=>nm96(x.nombre)===nm96(ges)),to=String(g?.email||'').trim();if(!/@/.test(to))to=String(DB.list('VENDEDORES').find(x=>nm96(x.nombre)===nm96(ges))?.email||'').trim()||to;
  if(!/@/.test(to)){to=String(await pTxt('Mail del gestor',`¿Cuál es el mail de ${ges}? (queda guardado en Vendedores y gestores)`)||'').trim();useW('rec');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return to&&toast('Ese mail no parece válido.');
   if(g){g.email=to;mark('GESTORES',g.id_gestor,'up')}else DB.save('GESTORES',{nombre:ges,email:to,activo:'TRUE'})}
  const cl=pNom(r.id_persona_cliente),ob=objName(DB.get('OBJETOS',r.id_objeto_cliente)),sn=DB.get('SINIESTROS',r.id_siniestro);
@@ -4975,5 +4975,7 @@ async function ckMail85(){const r=G.r,A=adj85(r).filter(a=>!a.b),R=req85();if(!n
 {const _r=renderIni;let hecho=0;renderIni=function(){if(!hecho&&D){hecho=1;const L=DB.list('LISTAS').filter(l=>l.lista===LREQ85);if(L.length&&L.every(l=>REQ85.includes(l.valor)))L.forEach(l=>DB.del('LISTAS',l.id))}return _r.apply(this,arguments)}}
 /* ==== v96: cada ventana #dV arranca sin el diseño de Compañías/Coberturas (w69/w71 quedaban pegadas) ==== */
 {const _v=vista;vista=function(t,o){$('#vB').classList.remove('w69','w71');return _v.apply(this,arguments)}}
+/* ==== v97: nombres de gestor/vendedor se comparan sin espacios de más (el mail al gestor no encontraba el email cargado) ==== */
+function nm96(x){return norm(x).replace(/\s+/g,' ').trim()}
 </script>
 </body></html>
