@@ -512,7 +512,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='82', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='83', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1436,9 +1436,9 @@ const modoDe=r=>si(r.enviar_refacturaciones)?MODOS[0]:si(r.informar_refacturacio
 const copiaP=(f,ks)=>Object.fromEntries(ks.split(',').map(k=>[k,f[k]||'']));
 const KC='seguro_tipo,id_tomador,id_objeto,refacturacion,cuotas,forma_pago,enviar_refacturaciones,informar_refacturaciones,vendedor';
 async function e0Pedir(f,tit,msgSa,vtoDef){const U=ultEnd(P.id),e={};
- e.e_sa=await pNum(tit,msgSa+'\n(vacío = la cargás después)',U?.sa||'');
- e.e_gnc_sa=conGnc(f.id_objeto)?await pNum(tit,'Endoso 0 · SUMA ASEGURADA del GNC:',U?.gnc_sa||''):'';
- e.e_cuota_monto=await pNum(tit,'Endoso 0 · CUOTA:','');e.e_vto_cuota=await pFec(tit,'Endoso 0 · VENCIMIENTO de la 1ª cuota:',vtoDef)||'';return e}
+ e.e_sa=await pNum(tit,'¿Cuál es la SUMA ASEGURADA de la póliza nueva? (si no la sabés, dejala vacía)',U?.sa||'');
+ e.e_gnc_sa=conGnc(f.id_objeto)?await pNum(tit,'¿Cuál es la suma asegurada del GNC?',U?.gnc_sa||''):'';
+ e.e_cuota_monto=await pNum(tit,'¿Cuánto es cada cuota?','');e.e_vto_cuota=await pFec(tit,'¿Cuándo vence la 1ª cuota?',vtoDef)||'';return e}
 async function nuevaDe(pre,ext){/* v41: si hay una póliza abierta, primero se guarda */if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');abrirP(null,pre,{antM:true,finM:!!pre.fin,modo:modoDe(pre),...ext})}
 /* PolRenovar */
 async function polRenovar(){if(await guardarP(true)!==true)return;const f={...P.r},id=P.id,tit='Renovar '+(f.nro_poliza||id),ren=polSig(id);
@@ -1451,8 +1451,7 @@ async function polRenovar(){if(await guardarP(true)!==true)return;const f={...P.
   if(d){await ask(`Ya existe una póliza con el Nº ${nro} en esta compañía (${polN(d)}). Revisá el número.`,['Aceptar']);continue}break}
  const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yes(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
  const kr=await yes(`¿Conserva la refacturación (${f.refacturacion||'sin dato'}) y la vigencia (${P.dur==='Por días'?m+' meses':P.dur})?`);
- let com='';if(String(f.comentarios||'').trim()&&await yes('¿Heredar los comentarios de la póliza anterior?\n(Sí = te los muestro para que los corrijas antes)')){
-  const r=await dlgX('Comentarios de la póliza anterior',fx('Corregí los comentarios que va a heredar la renovación',`<textarea data-v="t" rows="8">${esc(f.comentarios)}</textarea>`),{no:'No copiar',ok:'Usar este texto'});if(r)com=r.v.t}
+ const com=await com82(f);
  const e0=await e0Pedir(f,tit,'Endoso 0 · SUMA ASEGURADA de la póliza nueva:',f.fin);
  const pre={...copiaP(f,KC+',id_compania,id_cobertura,bonif_desc'),nro_poliza:nro,comentarios:com,id_poliza_anterior:id,tipo_emision:'Renovación',estado_manual:'activa',fecha_envio:'',inicio:f.fin||'',fin:kr&&f.fin?addM(f.fin,m):''};
  if(!kc)pre.id_cobertura='';if(!kr)pre.refacturacion='';nuevaDe(pre,{e0});
@@ -1963,7 +1962,7 @@ function terceros(k,x,R,M,TER){if(k==='sin'){const e=' · siniestro '+sinN(DB.ge
  if(k==='rec'){const r=DB.get('RECLAMOS',x)||{},e=' · reclamo '+recN(r);for(const[f,l]of[['id_persona_contraria','Tercero'],['id_persona_cliente','Reclamante'],['id_conductor','Conductor']])if(r[f]){R.per.add(String(r[f]));TER.per.add(String(r[f]));rolAdd(M,r[f],l+e)}
   for(const f of['id_objeto_contrario','id_objeto_cliente'])if(r[f]){R.obj.add(String(r[f]));TER.obj.add(String(r[f]))}}}
 function iniCalc(){const h=hoy(),w=norm($('#iq').value).split(/\s+/).filter(Boolean),marcas=IS.m,manda=[...marcas.keys()].at(-1)||'',md=IS.vig,ps=IS.cia||IS.ven||md;
- const pf=p=>(!IS.cia||p.id_compania==IS.cia)&&(!IS.ven||norm(p.vendedor)===norm(IS.ven)),pv=p=>md==='vig'?p.inicio&&p.inicio<=h&&p.fin>=h&&!anul(p):md==='fut'?p.inicio>h&&!anul(p):true;
+ const pf=p=>(!IS.cia||p.id_compania==IS.cia)&&(!IS.ven||norm(p.vendedor)===norm(IS.ven)),pv=p=>md==='vig'?p.inicio&&p.inicio<=h&&p.fin>=h:md==='fut'?p.inicio>h&&!anul(p):true;
  const PS=DB.list('POLIZAS').filter(p=>pf(p)&&pv(p)),PF=new Set(DB.list('POLIZAS').filter(pf).map(p=>String(p.id_poliza))),PSid=new Set(PS.map(p=>String(p.id_poliza))),tomS=new Set(PS.map(p=>String(p.id_tomador))),objS=new Set(PS.map(p=>String(p.id_objeto)));
  let uni=null;if(md==='vig'){uni=new Map;for(const p of PS){const o=String(p.id_objeto||p.id_poliza),q=uni.get(o);if(!q||p.fin>q.fin||(p.fin===q.fin&&(p.inicio>q.inicio||(p.inicio===q.inicio&&String(p.id_poliza)>String(q.id_poliza)))))uni.set(o,p)}uni=new Set([...uni.values()].map(p=>String(p.id_poliza)))}
  const filt={pol:p=>!ps||(PSid.has(String(p.id_poliza))&&(!uni||uni.has(String(p.id_poliza)))),per:p=>!ps||tomS.has(String(p.id_persona)),obj:o=>!ps||objS.has(String(o.id_objeto)),
@@ -4672,6 +4671,10 @@ const preCob80=async()=>{const c=cob80();if(!c)return;if(!dv80()||VW!==VCOB||COB
   demo:async tok=>{const e=cb();if(e)await T52.raton(e.closest('label'),tok,undefined,true)},
   undo:async()=>{CIA=null;if(VW===VCIA)VCIA.pinta()},fin:()=>{}})}}
 /* ==== v82 (08/12/2026): cuotas por refacturación + botón Anula-emite ==== */
+function refOps82(cur){const L=DB.list('LISTAS').filter(l=>l.lista==='refacturacion'&&!/^(false|0)$/i.test(l.activo)).sort((a,b)=>(+a.orden||0)-(+b.orden||0)).map(l=>String(l.valor).trim()).filter(Boolean),o=[];
+ for(const v of[...L,String(cur||'').trim()])if(v&&!o.some(x=>norm(x)===norm(v))&&!(!/^\d/.test(v)&&L.some(x=>norm(x).endsWith('- '+norm(v)))))o.push(v);return o}
+async function com82(f){const c=String(f.comentarios||'').trim();if(!c)return'';
+ const r=await dlgX('Comentarios',fx('La póliza actual tenía estos comentarios en su historial. ¿Querés heredarlos? (podés corregirlos acá)',`<textarea data-v="t" rows="8">${esc(c)}</textarea>`),{no:'No heredar',ok:'Heredar'});return r?r.v.t:''}
 const cuoDef82=r=>parseInt(String(r?.refacturacion||''))||'',cuoP82=r=>+r?.cuotas||+cuoDef82(r)||0;
 function cuoAuto82(){if(!P)return;const d=cuoDef82(P.r),c=P.r.cuotas;if(!c||+c===+P.cuoTag){setP('cuotas',d?String(d):'');P.cuoTag=d}const i=$('#pB [data-p="cuotas"]');if(i)i.placeholder=d||''}
 {const _r=renderP;renderP=function(){_r();const B=$('#pB');if(!B)return;const rf=B.querySelector('[data-f="refacturacion"]');if(!rf||B.querySelector('[data-f="cuotas"]'))return;
@@ -4680,8 +4683,8 @@ function cuoAuto82(){if(!P)return;const d=cuoDef82(P.r),c=P.r.cuotas;if(!c||+c==
 document.addEventListener('input',e=>{const i=e.target;if(i.dataset?.p==='cuotas'){const v=i.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,2);if(v!==i.value)i.value=v}},true);
 async function polAE82(){if(norm(P.r.estado_manual)==='anulada')return toast('Esta póliza está anulada.');if(await guardarP(true)!==true)return;
  const f={...P.r},id=P.id,tit='Anula-emite '+(f.nro_poliza||id),nv=String(f.nro_poliza||'').trim(),fo=f.fin||'';
- dl('refacturacion');let tag=cuoP82(f);
- const r=await dlgX(tit,`<div class="grid">${fx('Inicio de la póliza nueva (y fin de esta)',`<input type="date" data-v="fecha" value="${toIn(hoy())}">`)}${fx('Refacturación',`<input data-v="ref" list="dl_refacturacion" value="${esc(f.refacturacion||'')}">`)}${fx('Cuotas por refacturación',`<input data-v="cuo" inputmode="numeric" maxlength="2" value="${tag||''}">`)}</div>`,{ok:'Seguir',
+ let tag=cuoP82(f);
+ const r=await dlgX(tit,`<div class="grid">${fx('Inicio de la póliza nueva (y fin de esta)',`<input type="date" data-v="fecha" value="${toIn(hoy())}">`)}${fx('Refacturación',`<select data-v="ref">${refOps82(f.refacturacion).map(x=>`<option${x===f.refacturacion?' selected':''}>${esc(x)}</option>`).join('')}</select>`)}${fx('Cuotas por refacturación',`<input data-v="cuo" inputmode="numeric" maxlength="2" value="${tag||''}">`)}</div>`,{ok:'Seguir',
   info:'Misma compañía. Esta póliza queda anulada desde esa fecha.',
   chk:v=>!v.fecha?'Indicá la fecha.':f.inicio&&v.fecha<f.inicio?`No puede ser anterior al inicio (${fmtD(f.inicio)}).`:fo&&v.fecha>fo?`No puede ser posterior al fin (${fmtD(fo)}).`:!/^[1-9]\d?$/.test(v.cuo)?'Las cuotas van de 1 a 99.':'',
   on:(v,I)=>{const d=parseInt(v.ref)||'',c=I.closest('dialog').querySelector('[data-v=cuo]');if(d&&(!c.value||+c.value===+tag)){c.value=d;tag=d}}});
@@ -4692,8 +4695,7 @@ async function polAE82(){if(norm(P.r.estado_manual)==='anulada')return toast('Es
   const d=DB.list('POLIZAS').find(p=>String(p.nro_poliza||'').trim()===nro&&p.id_compania==f.id_compania);
   if(d){await ask(`Ya existe una póliza con el Nº ${nro} en esta compañía (${polN(d)}). Revisá el número.`,['Aceptar']);continue}break}
  const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yes(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
- let com='';if(String(f.comentarios||'').trim()&&await yes('¿Heredar los comentarios de la póliza actual?\n(Sí = te los muestro para que los corrijas antes)')){
-  const x=await dlgX('Comentarios de la póliza actual',fx('Corregí los comentarios que va a heredar la póliza nueva',`<textarea data-v="t" rows="8">${esc(f.comentarios)}</textarea>`),{no:'No copiar',ok:'Usar este texto'});if(x)com=x.v.t}
+ const com=await com82(f);
  const e0=await e0Pedir(f,tit,'Endoso 0 · SUMA ASEGURADA de la póliza nueva:',fecha);
  const nota=`Anulada desde las 12:00 hs del ${fmtD(fecha)} (fin original: ${fmtD(fo)}). Causa: anula y emite.`,c0=String(f.comentarios||'').trim();
  P.r.estado_manual='anulada';setP('fin',fecha);setP('causa_fin','anula y emite');setP('comentarios',c0?c0+'\n'+nota:nota);P.finM=true;upP();
