@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='98', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='99', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4987,13 +4987,13 @@ function putR98(rid,f,v){const row=rowR98(rid);if(row){row[f]=v;mark('RECLAMOS',
  const j=await api(DV85,{method:'POST',body:JSON.stringify({name:nom,mimeType:'application/vnd.google-apps.folder',parents:[base]})});putR98(rid,'carpeta_drive',j.id);return j.id}}
 async function borrar98(rid,pre){const row=rowR98(rid);if(!row)return;const A=adj85(row).filter(a=>!a.b),cd=String(row.carpeta_drive||'');
  if(!A.length&&!cd)return ask('Este reclamo ya no tiene archivos en tu Drive.',['Aceptar']);
- if(pre&&(await ask(`¿Borrar de tu Drive ${cd?'la carpeta de este reclamo con ':''}${A.length} archivo(s)?\nSe borran para siempre (no van a la papelera). El gestor los sigue teniendo en el mail y vos en tus «Enviados».`,['No','Borrar']))!==1)return;
- if(!navigator.onLine)return toast('Necesitás conexión para borrar del Drive.');toast('Borrando del Drive…');
- const del=async id=>{try{const q=await fetch(`${DV85}/${id}`,{method:'DELETE',headers:{Authorization:'Bearer '+await token()}});return q.ok||q.status===404}catch{return false}};
+ if(pre&&(await ask(`¿Borrar de tu Drive ${cd?'la carpeta de este reclamo con ':''}${A.length} archivo(s)?\nVan a la papelera de tu Drive: después la vaciás vos. El gestor los sigue teniendo en el mail y vos en tus «Enviados».`,['No','Borrar']))!==1)return;
+ if(!navigator.onLine)return toast('Necesitás conexión para borrar del Drive.');toast('Pasando a la papelera del Drive…');
+ const del=async id=>{try{const q=await fetch(`${DV85}/${id}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});return q.ok||q.status===404}catch{return false}};
  let mal=0;const ok=new Set();for(const a of A){if(await del(a.id))ok.add(a.id);else mal++}
  let cOk=!cd;if(cd&&!mal)cOk=await del(cd);
  const r2=rowR98(rid)||row;putR98(rid,'adjuntos',JSON.stringify(adj85(r2).map(a=>ok.has(a.id)?{k:a.k,n:a.n,t:a.t,s:a.s,b:1}:a)));if(cd&&cOk)putR98(rid,'carpeta_drive','');
- toast(mal||!cOk?`No pude borrar ${mal||'la carpeta'}${mal?' archivo(s)':''}; queda en tu Drive.`:'Borrado del Drive. En el checklist quedan los nombres como «enviado».')}
+ if(mal||!cOk)toast(`No pude borrar ${mal||'la carpeta'}${mal?' archivo(s)':''}; queda en tu Drive.`);if(!mal&&cOk&&(await ask('Listo: quedó en la papelera de tu Drive (en el checklist quedan los nombres como «enviado»).\nPara liberar el espacio, vaciá la papelera cuando lo revises.',['Abrir la papelera','Después']))===0)window.open('https://drive.google.com/drive/trash','_blank','noopener')}
 {const _p=ckPinta85;ckPinta85=function(){_p.apply(this,arguments);const r=G.r,b=$('#ck85B .bar85');if(!b||!r?.enviado_gestor)return;$('#ck85B .ok85')?.remove();
  const f=String(r.enviado_gestor).split(' a ')[0],viv=adj85(r).some(a=>!a.b)||!!r.carpeta_drive;
  b.insertAdjacentHTML('beforeend',`<button class="btn sec warn2" data-c98="del"${viv?'':' disabled'} title="${esc('Enviado al gestor: '+r.enviado_gestor)}">✉ Enviado el ${esc(f)} · ${viv?'🗑 Borrar carpeta de Drive':'Drive ya borrado'}</button>`)}}
