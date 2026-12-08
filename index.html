@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='93', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='94', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3693,9 +3693,8 @@ const nom48=p=>String(p?.apodo||'').trim()||lindo(String(p?.nombre||'').trim().s
 function fecha48(d){const[y,m,dd]=String(d).split(/[\/-]/);return`${+dd} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de ${y}`}
 function rng48(s){return()=>(s=s*16807%2147483647)/2147483647}
 /* v93: firma en dos renglones: corta en « · », «, » o « - » (o a la mitad si no entra); el 2º renglón queda donde iba la firma */
-function fir88(x,t,F,max,w,X,Y){t=String(t||'');let L=t.split(/\s*\n\s*|\s+[·|–-]\s+|,\s+/).filter(Boolean);if(L.length>2)L=[L[0],L.slice(1).join(' · ')];
- if(L.length<2){x.font=F(max);if(x.measureText(t).width<=w)return x.fillText(t,X,Y);const sp=[...t.matchAll(/\s/g)].map(m=>m.index);if(!sp.length){fitS48(x,t,F,max,w);return x.fillText(t,X,Y)}const c=sp.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);L=[t.slice(0,c),t.slice(c+1)]}
- const lg=L[0].length>L[1].length?L[0]:L[1],s=fitS48(x,lg,F,max,w);x.fillText(L[0],X,Y-Math.round(s*1.2));x.fillText(L[1],X,Y)}
+function fir88(x,t,F,max,w,X,Y){t=String(t||'');const sz=fitS48(x,t,F,max,w);let L=t.split(/\s*\n\s*|\s+[·|–-]\s+|,\s+/).filter(Boolean);if(L.length>2)L=[L[0],L.slice(1).join(' · ')];
+ if(L.length<2)return x.fillText(t,X,Y);x.font=F(sz);x.fillText(L[0],X,Y-Math.round(sz*1.2));x.fillText(L[1],X,Y)}
 function fitS48(x,t,F,max,w){let s=max;x.font=F(s);while(s>18&&x.measureText(t).width>w){s-=2;x.font=F(s)}return s}
 function wrap48(x,t,max){const L=[];let l='';for(const p of String(t).split(/\s+/).filter(Boolean)){const q=l?l+' '+p:p;if(l&&x.measureText(q).width>max){L.push(l);l=p}else l=q}l&&L.push(l);return L}
 function globo48(x,cx,cy,r,col){x.save();x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy+r*1.3);x.bezierCurveTo(cx-r*.4,cy+r*1.9,cx+r*.4,cy+r*2.4,cx-r*.1,cy+r*3.1);x.stroke();
