@@ -516,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='109', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='110', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5058,9 +5058,10 @@ async function lim101(){let m;try{m=JSON.parse(cfgV('mudanza','')||'null')}catch
   nA0=nArch101(arb101(await lst100(t0),m.raiz));nA1=nArch101(arb101(await lst100(),cfgV('raiz','')));if(nA0>nA1)dif.push(`• Archivos: en la vieja hay ${nA0} y acá ${nA1}`)}
  catch(e){esp102();return ask('No pude comparar: '+errMsg(e)+'\nNo se tocó nada.',['Aceptar'])}
  esp102();const res=dif.length?`⚠ Encontré diferencias:\n${dif.join('\n')}\n\nSi son cosas que borraste vos en esta cuenta, podés seguir. Si no, mejor no borres y avisame.`:`✅ Está todo copiado: ${nReg} registros y ${nA0} archivos.`;
- if((await ask(`${res}\n\n¿Mando a la papelera la carpeta «${RZ100}» de ${m.de}? (incluye la hoja y todos los archivos). Después vaciás la papelera de esa cuenta.`,['No','Mandar a la papelera']))!==1)return;
- const tr=id=>fetch(`${DV85}/${id}`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({trashed:true})}).then(q=>q.ok||q.status===404).catch(()=>false);
- const ok=(await tr(m.raiz))&&(await tr(m.hoja));if(!ok)return ask('No pude mandar todo a la papelera de la cuenta vieja (¿pasó más de una hora?). Volvé a tocar «🧹 Limpiar la cuenta vieja».',['Aceptar']);
+ if((await ask(`${res}\n\n¿Mando a la papelera la carpeta «${RZ100}» de ${m.de}?\n\nLa papelera se vacía sola a los 30 días y después no se puede recuperar. Mientras tanto ocupa espacio: si querés liberarlo ya, vaciala a mano.`,['No','Mandar a la papelera']))!==1)return;
+ const er=[],tr=async(id,n)=>{if(!id)return true;try{const q=await fetch(`${DV85}/${id}`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});if(q.ok||q.status===404)return true;const j=await q.json().catch(()=>({}));er.push(`• ${n}: ${q.status} ${j.error?.message||''}`)}catch(e){er.push(`• ${n}: ${errMsg(e)}`)}return false};
+ const a1=await tr(m.hoja,'la hoja'),a2=await tr(m.raiz,'la carpeta');
+ if(!(a1&&a2)){if((await ask(`No pude mandar todo a la papelera:\n${er.join('\n')}\n\nMandalo vos desde el Drive de esa cuenta.`,['Abrir ese Drive','Cerrar']))===0)window.open(`https://drive.google.com/drive/${m.raiz&&!a2?'folders/'+m.raiz:'my-drive'}?authuser=${encodeURIComponent(m.de)}`,'_blank','noopener');return}
  delete D.cfg.whatsapp.mudanza;cfgDirty();
  if((await ask(`Listo: la carpeta «${RZ100}» de ${m.de} está en su papelera.\nPara liberar el espacio, entrá a esa cuenta y vaciá la papelera cuando lo revises.`,['Abrir la papelera de esa cuenta','Después']))===0)window.open('https://drive.google.com/drive/trash?authuser='+encodeURIComponent(m.de),'_blank','noopener')}
 
