@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='107', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='108', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5042,7 +5042,7 @@ async function mud100(){if(!navigator.onLine)return toast('Necesitás conexión 
   sheets.push({properties:{title:'_cfg',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(N.cfg))]}]}]},{properties:{title:'_meta',hidden:true},data:[{rowData:[{values:[txt(JSON.stringify(metaDef()))]}]}]});
   const sh=await api(SH,{method:'POST',body:JSON.stringify({properties:{title:'PASamelo · Datos',locale:'es_AR',timeZone:'America/Argentina/Buenos_Aires'},sheets})});await mover100(sh.spreadsheetId,R1);
   user=U1;LS.set('pas_user',U1);LS.set('pas_sheet_'+U1.email,sh.spreadsheetId);ss.set('pas_on',1);
-  esp102();await ask(`✅ Listo: todo está en ${U1.email}.\n${N.cfg.verificador?'Entrá con tu contraseña de siempre y r':'R'}evisá que esté todo.`,['Entrar con la cuenta nueva']);location.reload()}
+  const msg=await fin108(t1,JSON.parse(N.cfg.whatsapp.mudanza),sh.spreadsheetId,N,fils.length,U1);await ask(msg+(N.cfg.verificador?'\nEntrá con tu contraseña de siempre.':''),['Entrar con la cuenta nueva']);location.reload()}
  catch(e){esp102();volver();ask(`No se completó la mudanza: ${errMsg(e)}\nTu cuenta (${U0.email}) está intacta y seguís en ella. Si en la cuenta nueva quedó una carpeta «${RZ100}» a medias, mandala a la papelera y probá de nuevo.`,['Aceptar'])}}
 /* ==== v101: «🧹 Limpiar la cuenta vieja» después de mudarse: entra a la vieja, compara y recién ahí la manda a la papelera ==== */
 const arb101=(L,R)=>{const pa=new Map(L.map(f=>[f.id,f.parents||[]])),den=id=>{for(let i=0,x=id;i<40;i++){if(x===R)return true;const q=pa.get(x);if(!q?.length)return false;x=q[0]}return false};return L.filter(f=>f.id!==R&&den(f.id))};
@@ -5053,9 +5053,7 @@ async function lim101(){let m;try{m=JSON.parse(cfgV('mudanza','')||'null')}catch
  try{tok=null;user={email:m.de};await token(true,'select_account');const u=await api('https://www.googleapis.com/oauth2/v3/userinfo');t0=tok.access_token;if(u.email!==m.de)throw new Error(`entraste con ${u.email}, no con ${m.de}`)}
  catch(e){volver();return ask('No pude entrar a la cuenta vieja: '+errMsg(e),['Aceptar'])}
  volver();esp102('Comparando las dos cuentas…');const H={Authorization:'Bearer '+t0},dif=[];let nReg=0,nA0=0,nA1=0;
- try{const tabs=Object.keys(T),r=await fetch(`${SH}/${m.hoja}/values:batchGet?`+rng(tabs.map(t=>`'${t}'`)),{headers:H});
-  if(r.ok){const g=await r.json();tabs.forEach((t,i)=>{const v=g.valueRanges[i].values||[],k=(v[0]||[]).indexOf(pk(t));if(k<0)return;const ids=v.slice(1).map(f=>f[k]).filter(Boolean);nReg+=ids.length;const fa=ids.filter(id=>!DB.get(t,id)).length;if(fa)dif.push(`• ${t}: faltan ${fa} de ${ids.length}`)})}
-  else if(r.status!==404)throw new Error('no pude leer la hoja vieja ('+r.status+')');
+ try{const c=await cmp108(t0,m.hoja,D.tabs);dif.push(...c.dif);nReg=c.n;
   nA0=nArch101(arb101(await lst100(t0),m.raiz));nA1=nArch101(arb101(await lst100(),cfgV('raiz','')));if(nA0>nA1)dif.push(`• Archivos: en la vieja hay ${nA0} y acá ${nA1}`)}
  catch(e){esp102();return ask('No pude comparar: '+errMsg(e)+'\nNo se tocó nada.',['Aceptar'])}
  esp102();const res=dif.length?`⚠ Encontré diferencias:\n${dif.join('\n')}\n\nSi son cosas que borraste vos en esta cuenta, podés seguir. Si no, mejor no borres y avisame.`:`✅ Está todo copiado: ${nReg} registros y ${nA0} archivos.`;
@@ -5093,5 +5091,31 @@ $('#bOtra105').onclick=()=>{tok=null;user=null;LS.del('pas_tok');LS.del('pas_use
 
 /* v107: sin recorrido mientras la app está bloqueada (todavía no cargó los datos) */
 {const _t=tourMenu;tourMenu=function(){if(!$('#vLock').classList.contains('hide'))return;return _t.apply(this,arguments)}}
+/* ==== v108: la mudanza compara sola y manda la cuenta vieja a la papelera; al entrar, si la hoja está en la papelera: recuperar o empezar de cero ==== */
+const k108=r=>r.id_cobertura+'|'+norm(r.concepto||'');
+/* compara la hoja vieja con los datos nuevos; los ítems de cobertura se comparan por cobertura+concepto y los vacíos no cuentan */
+async function cmp108(t0,hoja,tabs){const ts=Object.keys(T),r=await fetch(`${SH}/${hoja}/values:batchGet?`+rng(ts.map(t=>`'${t}'`)),{headers:{Authorization:'Bearer '+t0}});
+ if(r.status===404)return{dif:[],n:0};if(!r.ok)throw new Error('no pude leer la hoja vieja ('+r.status+')');const g=await r.json(),dif=[];let n=0;
+ ts.forEach((t,i)=>{const v=g.valueRanges[i].values||[],h=v[0]||[],k=h.indexOf(pk(t)),it=t==='COBERTURA_ITEMS';if(k<0)return;const L=tabs[t]||[],ids=new Set(L.map(x=>String(x[pk(t)]))),ks=it?new Set(L.map(k108)):null;let tot=0,fa=0;
+  for(const f of v.slice(1)){if(!f[k])continue;const o=Object.fromEntries(h.map((c,j)=>[c,f[j]??'']));if(it&&itVacio(o))continue;tot++;if(!ids.has(String(f[k]))&&!(it&&ks.has(k108(o))))fa++}
+  n+=tot;if(fa)dif.push(`• ${t}: faltan ${fa} de ${tot}`)});return{dif,n}}
+const tr108=(t0,id)=>fetch(`${DV85}/${id}`,{method:'PATCH',headers:{Authorization:'Bearer '+t0,'Content-Type':'application/json'},body:JSON.stringify({trashed:true})}).then(q=>q.ok||q.status===404).catch(()=>false);
+async function fin108(t0,m,nueva,N,nA,U1){let msg,fallo=`✅ Listo: todo está en ${U1.email}.\nLa cuenta vieja quedó igual: limpiala desde Herramientas › 🧹.`;
+ try{esp102('Comparando las dos cuentas…');const{dif,n}=await cmp108(t0,m.hoja,N.tabs);let ir=!dif.length;
+  if(!ir){esp102();ir=(await ask(`⚠ Copié todo, pero hay diferencias:\n${dif.join('\n')}\n\n¿Mando igual la cuenta vieja a la papelera?`,['No','Mandar a la papelera']))===1;esp102('Terminando…')}
+  if(ir&&(await tr108(t0,m.raiz))&&(await tr108(t0,m.hoja))){delete N.cfg.whatsapp.mudanza;await api(`${SH}/${nueva}/values/${encodeURIComponent("'_cfg'!A1")}?valueInputOption=RAW`,{method:'PUT',body:JSON.stringify({values:[[JSON.stringify(N.cfg)]]})});
+   msg=`✅ Listo: ${n} registros y ${nA} archivos en ${U1.email}.\nLa cuenta vieja (${m.de}) quedó en su papelera.`}else msg=fallo}
+ catch(e){msg=fallo}esp102();return msg}
+/* hoja en la papelera → recuperar o empezar de cero (nunca borra definitivo) */
+async function pap108(id){const i=await ask('🗑 Tus datos de PASamelo de esta cuenta están en la papelera de Drive.',['Recuperarlos','Empezar de cero']);
+ if(i===0){busy(true);try{const H={Authorization:'Bearer '+await token(),'Content-Type':'application/json'},un=x=>fetch(`${DV85}/${x}`,{method:'PATCH',headers:H,body:'{"trashed":false}'});
+   const p=(await(await fetch(`${DV85}/${id}?fields=parents`,{headers:H})).json()).parents||[];for(const x of p)await un(x);await un(id);toast('Recuperados ✓')}catch(e){toast('No pude recuperarlos: '+errMsg(e))}busy(false);return 1}
+ if(i===1){LS.set('pas_cero108_'+user.email,id);await idb.set('d:'+id,null);LS.del(sheetKey());await crear();
+  if((await ask('Empezaste de cero ✓\nLo viejo sigue en la papelera: Google lo borra solo a los 30 días, o vaciala vos.',['Abrir la papelera','Listo']))===0)window.open('https://drive.google.com/drive/trash','_blank','noopener');return 2}}
+async function pap108q(id){try{if(!navigator.onLine||!user)return false;const r=await fetch(`${DV85}/${id}?fields=trashed`,{headers:{Authorization:'Bearer '+await token()}});return r.ok&&(await r.json()).trashed===true}catch{return false}}
+{const _b=boot;boot=async function(id){const tr=await pap108q(id);if(tr)ss.set('pas_ord100_'+id,1);const v=await _b.apply(this,arguments);if(tr)await pap108(id);return v}}
+{const _s=start;start=async function(){if(user&&!LS.get(sheetKey())&&navigator.onLine){try{const q=encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and name contains 'PASamelo'"),
+  r=await api(`${DV85}?q=${q}&fields=files(id,trashed)&orderBy=modifiedTime desc&pageSize=20`),f=r.files||[],t=f.find(x=>x.trashed&&x.id!==LS.get('pas_cero108_'+user.email));
+  if(t&&!f.some(x=>!x.trashed)){$('#who').textContent=user.email;ss.set('pas_on',1);const k=await pap108(t.id);if(k===1)return conectar(t.id);if(k===2)return}}catch{}}return _s.apply(this,arguments)}}
 </script>
 </body></html>
