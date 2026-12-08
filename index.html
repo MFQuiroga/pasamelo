@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='86', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='87', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4774,11 +4774,15 @@ const REQ86=[
  ['t_tv','t','Tarjeta verde del tercero (2 lados) — o datos del vehículo y su titular',r=>{const v=DB.get('RODADOS',r.id_objeto_contrario),t=DB.get('PERSONAS',v?.id_titular_registral||r.id_persona_contraria);return!!v&&!!t&&okV86(v.marca,v.modelo,v.anio,v.patente,t.apellido,t.dni)},'obj'],
  ['a_f1','a','Foto de cerca de los daños propios'],['a_f2','a','Foto de los daños + patente'],['a_lic','a','Licencia (2 lados)'],['a_tv','a','Tarjeta verde (2 lados)'],['a_tit','a','Título del auto'],['a_dni','a','DNI del titular (frente y dorso)'],['a_cbu','a','Constancia de CBU del titular'],
  ['a_pre','a','Presupuesto de arreglos (desglosado, con la patente y a nombre del titular)']];
-const GRP86={c:'Tiene seguro',s:'No tiene seguro · datos del hecho',t:'No tiene seguro · datos del tercero',a:'Tenga o no tenga seguro'};
+const GRP86={c:'Del seguro propio',a:'Tenga o no tenga seguro',s:'Si no tenía seguro · datos del hecho',t:'Si no tenía seguro · datos del tercero'},ORD86={c:0,a:1,s:2,t:3};
+/* texto para el cliente (si no está, va el del checklist) */
+const MSG86={a_lic:'Foto de tu licencia (2 lados)',a_tv:'Foto de tu tarjeta verde (2 lados)',s_nos:'Certificado de no seguro',s_fh:'Fecha y hora del hecho',s_ca:'Dirección donde fue (calle y altura)',s_lo:'Localidad donde fue',s_re:'Relato de cómo fue el choque',s_da:'Qué daños tiene tu vehículo',t_tel:'Teléfono del tercero',t_cia:'Compañía de seguros del tercero',t_pol:'Nº de póliza del tercero',t_dan:'Qué daños tiene el vehículo del tercero',t_lic:'Foto de la licencia del conductor del tercero (2 lados), o sus datos',t_tv:'Foto de la tarjeta verde del tercero (2 lados), o los datos del vehículo y su titular'};
+/* ¿se sabe que tiene seguro? sí, si el reclamo tiene siniestro o el cliente tiene pólizas con vos */
+const segS86=r=>!!r?.id_siniestro||(!!r?.id_persona_cliente&&DB.list('POLIZAS').some(p=>p.id_tomador==r.id_persona_cliente))||(!!r?.id_objeto_cliente&&DB.list('POLIZAS').some(p=>p.id_objeto==r.id_objeto_cliente));
 /* ¿tiene seguro? lo elegido a mano (seg:1/seg:0 en checklist) o: con siniestro o con póliza del objeto → sí */
-function seg86(r){const c=String(r?.checklist||'');if(/(^|\|)seg:1(\||$)/.test(c))return true;if(/(^|\|)seg:0(\||$)/.test(c))return false;return!!r?.id_siniestro||(!!r?.id_objeto_cliente&&DB.list('POLIZAS').some(p=>p.id_objeto==r.id_objeto_cliente))}
+function seg86(r){if(segS86(r))return true;const c=String(r?.checklist||'');if(/(^|\|)seg:1(\||$)/.test(c))return true;return false}
 function req85(r=G?.r){const sg=seg86(r),X=DB.list('LISTAS').filter(l=>l.lista===LREQ85&&!/^(false|0)$/i.test(l.activo)).sort((a,b)=>(+a.orden||999)-(+b.orden||999)).map(l=>{const m=String(l.valor).match(/^\[(con|sin) seguro\]\s*(.*)$/i);return{k:String(l.id),g:m?(/con/i.test(m[1])?'c':'s'):'a',t:m?m[2]:l.valor}});
- return[...REQ86.map(([k,g,t,au,v])=>({k,g,t,au,v})),...X].filter(i=>i.g==='a'||(sg?i.g==='c':i.g==='s'||i.g==='t'))}
+ return[...REQ86.map(([k,g,t,au,v])=>({k,g,t,au,v})),...X].filter(i=>i.g==='a'||i.g==='c'||(!sg&&(i.g==='s'||i.g==='t'))).sort((x,y)=>ORD86[x.g]-ORD86[y.g])}
 const adj85=r=>{try{return JSON.parse(r?.adjuntos||'[]')}catch{return[]}},ck85=r=>new Set(String(r?.checklist||'').split('|').filter(Boolean));
 const ok85=(r,k)=>ck85(r).has(k)||adj85(r).some(a=>a.k===k)||!!REQ86.find(x=>x[0]===k)?.[3]?.(r);
 function estCk85(r){const R=req85(r),n=R.filter(i=>ok85(r,i.k)).length;return`☑ Checklist ${n}/${R.length}`+(r.enviado_gestor?' · ✉':'')}
@@ -4807,7 +4811,7 @@ function ckPinta85(){const r=G.r,R=req85(),A=adj85(r),C=ck85(r),fal=R.filter(i=>
  $('#dCk85 h2').textContent='Checklist · '+(GS.RECLAMOS.tit?.()||'reclamo');
  $('#ck85B').innerHTML=`<div class="bar85"><button class="btn sec" data-c85="wa" title="Le manda al cliente por WhatsApp la lista de lo que falta">✈ Pedir lo que falta (${fal})</button><button class="btn" data-c85="mail" title="Manda un mail al gestor con todo lo cargado adjunto">✉ Enviar todo al gestor</button></div>
  ${r.enviado_gestor?`<p class="ok85">✉ Enviado al gestor: ${esc(r.enviado_gestor)}</p>`:''}
- <div class="sg86"><b>¿El cliente tiene seguro?</b><button class="btn sec${seg86(r)?' on':''}" data-c85="seg1">Sí</button><button class="btn sec${seg86(r)?'':' on'}" data-c85="seg0">No</button></div>
+ ${segS86(r)?'':`<div class="sg86"><b>¿Tenía seguro al momento del hecho?</b><button class="btn sec${seg86(r)?' on':''}" data-c85="seg1">Sí</button><button class="btn sec${seg86(r)?'':' on'}" data-c85="seg0">No</button></div>`}
  <div class="l85">${R.map((i,n)=>{const a=A.filter(x=>x.k===i.k),au=!!i.au?.(r),on=ok85(r,i.k),hd=i.g!==R[n-1]?.g?`<h4 class="h86">${GRP86[i.g]}</h4>`:'';return`${hd}<div class="i85${on?' on':''}"><label class="chk"><input type="checkbox" data-ck="${esc(i.k)}"${on?' checked':''}${a.length||au?' disabled':''}${a.length?' title="Tiene archivos: está entregado"':au?' title="Ya está cargado en el reclamo"':''}> ${esc(i.t)}${au?' <small class="muted">(cargado)</small>':''}</label>
   <span class="a85">${a.map(x=>x.b?`<span class="f85 b85" title="Enviado al gestor y borrado del Drive">✉ ${esc(x.n)}</span>`:`<span class="f85">${/^image/.test(x.t)?`<img data-th="${x.id}" alt="">`:'📄'}<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener" title="Abrir ${esc(x.n)}">${esc(x.n.replace(/^.* · /,''))}</a><button class="ib mini" data-c85="del" data-id="${x.id}" title="Quitar este archivo">✕</button></span>`).join('')}
   ${i.v?`<button class="ib mini" data-c85="dat" data-id="${i.v}" title="Cargar los datos en vez de la foto">✏️</button>`:''}<button class="ib mini" data-c85="add" data-id="${esc(i.k)}" title="Adjuntar fotos o PDF de este requisito">📎</button></span></div>`}).join('')}</div>
@@ -4824,10 +4828,13 @@ async function ckClick85(e){const b=e.target.closest('[data-c85]');if(!b)return;
 async function ckSubir85(fs){if(!fs.length)return;const r=G.r,it=req85().find(i=>i.k===K85);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
  for(const f of fs){try{const x=await subir85(f,`${GS.RECLAMOS.tit?.()||'Reclamo'} · ${it.t}${fs.length>1?' '+(++n):''}`);useW('rec');put85('adjuntos',JSON.stringify([...adj85(G.r),{k:it.k,...x}]))}catch(e){toast('No pude subir «'+f.name+'»: '+errMsg(e))}}
  ckPinta85();toast('Guardado en tu Drive.')}
-function ckWa85(){const r=G.r,F=req85().filter(i=>!ok85(r,i.k));if(!F.length)return ask('No falta nada: está todo entregado. 🎉',['Aceptar']);
- const p=DB.get('PERSONAS',r.id_persona_cliente),tel=waTel(p?.telefono),nom=String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim();
- const t=`Hola${nom?' '+nom:''}! Para avanzar con el reclamo${r.compania_contraria?' a '+r.compania_contraria:''} necesito que me mandes:\n${F.map(i=>'• '+i.t).join('\n')}\n\n¡Gracias!`;
- if(!tel){copiar(t);return ask('El cliente no tiene un teléfono cargado. Copié el mensaje para que lo pegues.',['Aceptar'])}window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(t),'_blank','noopener')}
+async function ckWa85(){const r=G.r,R=req85(r),F=R.filter(i=>!ok85(r,i.k));if(!F.length)return ask('No falta nada: está todo entregado. 🎉',['Aceptar']);
+ const p=DB.get('PERSONAS',r.id_persona_cliente),tel=waTel(p?.telefono),nom=String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim(),L=i=>'• '+(MSG86[i.k]||i.t);
+ const A=F.filter(i=>i.g==='c'||i.g==='a'),S=F.filter(i=>i.g==='s'||i.g==='t');
+ let t=`Hola${nom?' '+nom:''}! Para avanzar con el reclamo${r.compania_contraria?' a '+r.compania_contraria:''} necesito que me mandes:\n${A.map(L).join('\n')}`;
+ if(S.length)t+=`${A.length?'\n\n':''}> En caso de no contar con seguro activo al momento del siniestro:\n${S.map(L).join('\n')}`;t+='\n\n¡Gracias!';
+ const x=await dlgX('Pedir lo que falta',fx('Mensaje',`<textarea data-v="t" rows="16">${esc(t)}</textarea>`),{ok:tel?'✈ Enviar por WhatsApp':'📋 Copiar',extra:tel?['📋 Copiar']:[],info:tel?'':'El cliente no tiene teléfono cargado: copialo y mandalo vos.'});useW('rec');if(!x)return;
+ if(x.b!=='ok'||!tel){copiar(x.v.t);return toast('Mensaje copiado.')}window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
 /* Gmail: permiso aparte, solo para enviar (se pide la primera vez) */
 const GMAIL85='https://www.googleapis.com/auth/gmail.send';let gtc85,gtk85=null;
 async function gmTok85(){if(gtk85&&gtk85.exp-Date.now()>60000)return gtk85.t;await gsi();return new Promise((res,rej)=>{
