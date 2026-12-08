@@ -482,7 +482,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
  <button class="btn sec hide" id="bHer" title="Respaldo, revisar, listas y mensajes">Herramientas</button><button class="btn sec" id="bMsj" title="Textos de WhatsApp, cumpleaños, PAS, vendedores y gestores">Mensajes y ajustes</button>
  <button class="btn sec" id="bHoja2" title="Crear otra hoja o elegir una existente">Cambiar hoja</button>
  <button class="btn sec" id="bUpd" title="Borra la caché y recarga, sin tocar tus datos">Actualizar app</button>
- <button class="btn sec" id="bSalir" title="Cerrar sesión en este dispositivo">Cerrar sesión</button>
+ <button class="btn sec" id="bSalir" title="Cerrar sesión en este dispositivo">Cerrar sesión</button> <button class="btn sec" id="bSalirB" title="Para compus prestadas: borra tus datos de este dispositivo (siguen en tu cuenta)">Cerrar sesión y borrar de este dispositivo</button>
  <div id="secSeg"><h3>Seguridad</h3>
   <button class="btn sec" id="bPw" title="Contraseña para abrir la app en tus dispositivos">Poner contraseña</button>
   <button class="btn sec hide" id="bPwQ" title="Quitar la contraseña en todos tus dispositivos">Quitar contraseña</button>
@@ -516,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='111', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='112', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2381,10 +2381,10 @@ function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||
   <section><h2>🔄 Migración de datos</h2><p>Importar, exportar y copias de seguridad.</p>${B('imp','📥 Importar archivos CSV…','CSV exportados del Access, de esta app o armados con la plantilla')}${B('pla','🤖 Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('bak','💾 Descargar copia','Un solo archivo con todo (para restaurar)')}${B('mud','📦 Mudar a otra cuenta de Gmail','Copia TODO (hoja, contraseña, marca, ajustes y archivos) a otra cuenta de Google')}${cfgV('mudanza','')?B('lim','🧹 Limpiar la cuenta vieja','Compara la cuenta vieja con esta y, si está todo, manda su carpeta APP PASAMELO a la papelera'):''}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
   <section><h2>📚 Listas</h2><p>Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('ven','👥 Vendedores y gestores','Las personas que venden o gestionan por vos')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago…')}</section>
   <section><h2>🎨 Personalizar</h2><p>Tu marca y tus mensajes.</p>${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, tarjeta de cumpleaños, datos del PAS y logo')}</section></div><div>
-  <section><h2>⚙️ Configurar</h2><p>Cómo funciona la app en este dispositivo.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande y avisos más simples (en la compu)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}</section></div>
+  <section><h2>⚙️ Configurar</h2><p>Cómo funciona la app en este dispositivo.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande y avisos más simples (en la compu)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Salir en este dispositivo')}${B('salb','🧽 Cerrar sesión y borrar de este dispositivo','Para compus prestadas: tus datos siguen en tu cuenta')}</section></div>
   </div>
   <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0]);updChk()},
- click(a){if(a==='mud'){$('#dV').close();return mud100()}if(a==='lim'){$('#dV').close();return lim101()}if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
+ click(a){if(a==='mud'){$('#dV').close();return mud100()}if(a==='lim'){$('#dV').close();return lim101()}if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal','salb'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir',salb:'#bSalirB'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
 
 
 /* ==== v11: Compañías · Coberturas · Localidades · Listas desde el campo · Pasos del siniestro · Unir duplicados · Vínculos · Notas · Excel · Plantilla · Prueba · Imágenes ==== */
@@ -3811,11 +3811,12 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(
 
 $('#bHoja2').onclick=()=>{dCfg.close();show('vHoja')};
 $('#bUpd').onclick=async()=>{try{for(const r of await navigator.serviceWorker?.getRegistrations()||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch{}location.reload()};
-$('#bSalir').onclick=async()=>{dCfg.close();if(pendientes()&&navigator.onLine){toast('Subiendo los cambios…');try{await sync(true)}catch{}}
- const n=pendientes();if(n&&(await ask(`Hay ${n} cambios sin subir (¿sin conexión?). Quedan guardados en este dispositivo y se suben la próxima vez que entres.`,['Cerrar igual','Cancelar']))!==0)return;
- const i=n?1:0;clearTimeout(saveT);clearTimeout(syncT);
+$('#bSalirB').onclick=()=>salir112(1);$('#bSalir').onclick=()=>salir112(0);
+async function salir112(bo){dCfg.close();if(pendientes()&&navigator.onLine){toast('Subiendo los cambios…');try{await sync(true)}catch{}}
+ const n=pendientes();if(n&&(await ask(bo?`Hay ${n} cambios sin subir (¿sin conexión?). Si borrás, se pierden.`:`Hay ${n} cambios sin subir (¿sin conexión?). Quedan guardados en este dispositivo y se suben la próxima vez que entres.`,[bo?'Borrar igual':'Cerrar igual','Cancelar']))!==0)return;
+ const i=bo?0:1;clearTimeout(saveT);clearTimeout(syncT);
  if(i===0&&sid){await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());LS.del(sheetKey())}
- tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');location.reload()};
+ tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');location.reload()}
 $('#ver').textContent='Versión '+APP_LBL;
 $('#bLogin').onclick=login;$('#bCrear').onclick=crear;$('#bElegir').onclick=elegir;
 
