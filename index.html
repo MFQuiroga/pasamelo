@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='88', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='89', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4259,7 +4259,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v61],[da
  t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))},true);
 
 /* ==== v88: mail al gestor con todos los datos · Gmail sin «Failed to fetch» · pedir lo que falta + corroborar datos · siniestros del tablero ordenados · gestores con % fijo y ventana propia · contraseña: destildar = quitar · espacio en Drive ==== */
-T.GESTORES+=',porcentaje';
+T.GESTORES+=',porcentaje,escala';
 const pN88=id=>id?String(pNom(id)||'').trim():'';
 function txGes88(r,ges,cl,ob,sn,R){const lc=DB.list('LOCALIDADES').find(l=>norm(l.localidad).trim()===norm(r.localidad).trim()&&(!r.cp||String(l.cp)==String(r.cp))),ln=(k,v)=>`${k}: ${String(v??'').trim()}`,cia=r.compania_contraria;
  const loc=[r.cp?`(${r.cp}) ${r.localidad||''}`.trim():r.localidad,lc?.provincia].filter(x=>String(x||'').trim()).join(', ');
@@ -4280,23 +4280,43 @@ function conf88(r){const c=[['Relato',r.relato],['Daños',r.danos_reclamante],['
  const a=[...R.sin].map(([id,rol])=>[id,rol,DB.get('SINIESTROS',id)]).sort((x,y)=>(sinC(x[2])-sinC(y[2]))||String(y[2]?.fecha_siniestro||'').localeCompare(String(x[2]?.fecha_siniestro||'')));
  return`<div class="tbp">${a.length?a.slice(0,80).map(([id,rol,s])=>`<button data-ab="sin" data-id="${esc(id)}"${sinC(s)?' style="opacity:.6"':''}>${esc(sinN(s)||id)} · ${esc(fmtD(s?.fecha_siniestro)||'sin fecha')} <small>(${esc(String(s?.estado||'').trim()||'sin estado')})</small>${rol?` <small>· ${esc(rol)}</small>`:''}</button>`).join(''):'<p class="muted">No hay relacionados.</p>'}<button class="nv" data-nv="sin">+ Agregar ${WNOM.sin.toLowerCase()}</button></div>`}}
 /* Gestores: % fijo (se carga en Vendedores y gestores; en el reclamo no se cambia) */
-const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>norm(g.nombre).trim()===norm(n).trim()):null,gPct88=n=>{const v=numS(ges88(n)?.porcentaje);return v!==''&&!isNaN(v)?v:''};
+const ges88=n=>String(n||'').trim()?DB.list('GESTORES').find(g=>norm(g.nombre).trim()===norm(n).trim()):null;
+const escG88=g=>{try{const a=JSON.parse(g?.escala||'[]');return Array.isArray(a)?a:[]}catch{return[]}},FR88={mes:'por mes',anio:'por año',siempre:'en total'};
+/* escala: fila que corresponde según cuántos reclamos van con ese gestor (este incluido) en el mes/año/total de la fecha de envío */
+function esc88Calc(n,r=G?.r){const E=escG88(ges88(n)).filter(e=>numS(e.p)!=='').sort((a,b)=>(+a.d||0)-(+b.d||0));if(!E.length)return null;const f=String(r?.fecha_ingreso||hoy()),k={mes:f.slice(0,7),anio:f.slice(0,4),siempre:''};
+ const cnt=fr=>DB.list('RECLAMOS').filter(q=>q.id_reclamo!=r?.id_reclamo&&q.id_reclamo!=G?.id&&norm(q.gestor).trim()===norm(n).trim()&&String(q.fecha_ingreso||'').startsWith(k[fr]??'')).length+1;
+ let b=null,c=0;for(const e of E){const x=cnt(e.f);if(x>=(+e.d||0)){b=e;c=x}}if(!b)return null;const pc=b.b==='ges'?numS(b.e):numS(b.p);
+ return{pc:pc!==''&&!isNaN(pc)?pc:'',txt:`Escala: ${c} reclamo${c>1?'s':''} ${FR88[b.f]||''} → ${b.p} %${b.b==='ges'?' de lo que cobra el gestor (≈ '+b.e+' % de lo reclamado)':' de lo reclamado'}`}}
+const gPct88=n=>{const x=esc88Calc(n);if(x)return x.pc;const v=numS(ges88(n)?.porcentaje);return v!==''&&!isNaN(v)?v:''};
 {const S=GS.RECLAMOS,R0=S.render,C0=S.cambio,K0=S.click;
  S.render=function(){const r=G.r,pc=gPct88(r.gestor);if(pc!==''&&numS(r.porcentaje_acordado)==='')r.porcentaje_acordado=pc;let h=R0.call(this);
   h=h.replace(gx('gestor','Gestor',{req:1,dl:'dlGes'}),gx('gestor','Gestor',{req:1,dl:'dlGes',b:gb('verges','👁','Ver el gestor (datos y % que paga)')}));
   if(pc!=='')h=h.replace(gx('porcentaje_acordado','% del gestor',{t:'num',req:1}),gx('pct88','% del gestor',{t:'ro',v:numS(r.porcentaje_acordado)+' %'}));return h};
- S.cambio=async function(f,el,prev){const x=await C0.call(this,f,el,prev);if(f==='gestor'){const pc=gPct88(G.r.gestor);if(pc!==''){G.r.porcentaje_acordado=pc;G.x.nPct='% fijo del gestor (se cambia en ⚙️ › Vendedores y gestores).'}return true}return x};
+ S.cambio=async function(f,el,prev){const x=await C0.call(this,f,el,prev);if(f==='gestor'||(f==='fecha_ingreso'&&esc88Calc(G.r.gestor))){const pc=gPct88(G.r.gestor);if(pc!==''){G.r.porcentaje_acordado=pc;G.x.nPct=esc88Calc(G.r.gestor)?.txt||'% fijo del gestor (se cambia en ⚙️ › Vendedores y gestores).'}return true}return x};
  S.click=async function(a,id,b){if(a==='verges'){gLeer();return herCfg('ven',G.r.gestor)}return K0?.call(this,a,id,b)}}
 /* Vendedores y gestores: ventana aparte de «Mis datos y mensajes» */
 function venGes88(sel){const nv=s=>norm(s).trim();vista('Vendedores y gestores',{pinta(){const L=DB.list('GESTORES');
   $('#vB').innerHTML=tablaCat('VENDEDORES','Vendedores',['nombre','telefono','email','comision_pct','activo'],['Nombre','Teléfono','Email','% comisión','Activo'])+tablaCat('GESTORES','Gestores',['nombre','porcentaje','telefono','email','activo'],['Nombre','% que paga','Teléfono','Email','Activo'])
    +'<p class="muted">«% que paga»: el porcentaje fijo que te paga cada gestor. Se usa en los reclamos nuevos y ahí no se puede cambiar. Si lo dejás vacío, en el reclamo se escribe a mano.</p>';
-  for(const g of L){const i=$(`#vB [data-cat="GESTORES|${CSS.escape(String(g.id_gestor))}|porcentaje"]`);if(!i)continue;i.inputMode='decimal';if(!i.value){const u=recPctGes(g.nombre);if(u!=null)i.placeholder='último: '+u}
+  for(const g of L){const i=$(`#vB [data-cat="GESTORES|${CSS.escape(String(g.id_gestor))}|porcentaje"]`);if(!i)continue;const ne=escG88(g).length;
+   i.insertAdjacentHTML('afterend',`<button class="ib mini" data-v="esc88" data-id="${esc(g.id_gestor)}" title="Pago por escala (según cuántos reclamos le mandás)">⚖${ne?' '+ne:''}</button>`);if(ne){i.readOnly=true;i.value='';i.placeholder='por escala';i.style.width='6em'}i.inputMode='decimal';if(!i.value){const u=recPctGes(g.nombre);if(u!=null)i.placeholder='último: '+u}
    if(sel&&nv(g.nombre)===nv(sel)){const tr=i.closest('tr');tr.style.outline='2px solid var(--ac,#c80)';setTimeout(()=>tr.scrollIntoView({block:'center'}),50)}}},
  change(e){if(!e.dataset.cat)return;const[t,id,f]=e.dataset.cat.split('|'),r=DB.get(t,id);let v=e.type==='checkbox'?(e.checked?'TRUE':'FALSE'):e.value.trim();
   if(f==='porcentaje'&&v!==''){v=numS(v);if(isNaN(v)||v<0||v>100){toast('Poné un número entre 0 y 100.');e.value=r.porcentaje||'';return}}DB.save(t,{...r,[f]:v});toast('Guardado')},
- async click(a,id){if(a==='catadd'){const n=await pTxt('Agregar','Nombre:');if(!n)return;DB.save(id,{nombre:n.trim(),activo:'TRUE',...(id==='VENDEDORES'?{comision_pct:'14'}:{})});return this.pinta()}
+ async click(a,id){if(a==='esc88'){await esc88(id);return this.pinta()}if(a==='catadd'){const n=await pTxt('Agregar','Nombre:');if(!n)return;DB.save(id,{nombre:n.trim(),activo:'TRUE',...(id==='VENDEDORES'?{comision_pct:'14'}:{})});return this.pinta()}
   if(a==='catdel'){const[t,i]=id.split('|'),r=DB.get(t,i);if(await ask(`¿Borrar a ${r.nombre}?`,['Borrar','No']))return;DB.del(t,i);this.pinta()}}})}
+/* ventanita de la escala de un gestor: filas «desde N reclamos por mes/año/en total → paga X % sobre lo reclamado / lo que cobra el gestor» */
+function esc88(id){const g=DB.get('GESTORES',id);if(!g)return;let E=escG88(g).map(e=>({...e}));if(!E.length)E=[{d:'0',f:'mes',p:'',b:'rec',e:''}];
+ let d=$('#dEsc88');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="dEsc88"><div class="top"><h2></h2><button class="ib" data-e="x" title="Cerrar">✕</button></div><div id="esc88B"></div><p class="muted">Se usa la fila más alta que se cumple. Ej.: desde 0 por mes paga 25 % de lo que cobra el gestor (≈ 2 % de lo reclamado) · desde 6 por mes paga 1 % de lo reclamado.</p><div class="add"><button class="btn sec" data-e="add" title="Agregar una fila">+ Fila</button><button class="btn" data-e="ok" title="Guardar la escala">Guardar</button><button class="btn sec" data-e="clr" title="Volver al % fijo">Quitar escala</button></div></dialog>');d=$('#dEsc88')}
+ $('#dEsc88 h2').textContent='Escala de '+g.nombre;const B=$('#esc88B'),o=(v,L)=>Object.entries(L).map(([k,t])=>`<option value="${k}"${v===k?' selected':''}>${t}</option>`).join('');
+ const lee=()=>{E=[...B.querySelectorAll('.e88')].map(x=>{const q=n=>x.querySelector(`[data-q=${n}]`).value.trim();return{d:numS(q('d'))||'0',f:q('f'),p:numS(q('p')),b:q('b'),e:numS(q('e'))}})};
+ const pinta=()=>{B.innerHTML=E.map((e,i)=>`<div class="e88" style="display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.3rem 0">Desde <input data-q="d" inputmode="numeric" style="width:3.5em" value="${esc(e.d)}"> reclamos <select data-q="f">${o(e.f,FR88)}</select> paga <input data-q="p" inputmode="decimal" style="width:4em" value="${esc(e.p)}"> % de <select data-q="b">${o(e.b,{rec:'lo reclamado',ges:'lo que cobra el gestor'})}</select><span${e.b==='ges'?'':' hidden'}>≈ <input data-q="e" inputmode="decimal" style="width:4em" value="${esc(e.e)}" title="A cuánto equivale sobre lo reclamado"> % de lo reclamado</span><button class="ib mini" data-e="del" data-i="${i}" title="Quitar fila">✕</button></div>`).join('')};
+ pinta();return new Promise(res=>{d.onchange=e=>{if(e.target.dataset.q==='b'){lee();pinta()}};d.oncancel=e=>{e.preventDefault();d.close();res()};
+  d.onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;if(a==='x'){d.close();return res()}lee();
+   if(a==='add'){const u=E.at(-1);E.push({d:String((+u?.d||0)+1),f:u?.f||'mes',p:'',b:'rec',e:''});return pinta()}if(a==='del'){E.splice(+b.dataset.i,1);return pinta()}
+   if(a==='clr'){DB.save('GESTORES',{...g,escala:''});d.close();toast('Escala quitada: usa el % fijo.');return res()}
+   const m=E.find(x=>x.p===''||isNaN(x.p)||+x.p<0||+x.p>100||(x.b==='ges'&&(x.e===''||isNaN(x.e))));if(m)return toast(m.b==='ges'&&m.p!==''?'Completá a cuánto equivale sobre lo reclamado.':'Revisá los %: números entre 0 y 100.');
+   DB.save('GESTORES',{...g,escala:E.length?JSON.stringify(E.sort((a,b)=>+a.d-+b.d)):''});d.close();toast('Escala guardada');res()};d.open||d.showModal()})}
 {const _h=herCfg;herCfg=function(m,sel){if(m==='ven')return venGes88(sel);_h.apply(this,arguments);const strip=()=>{for(const f of document.querySelectorAll('#vB fieldset'))if(/^(Vendedores|Gestores)$/.test(f.querySelector('legend')?.textContent||''))f.remove()};strip();const p=VW.pinta;VW.pinta=function(){p.apply(this,arguments);strip()}}}
 /* Contraseña: destildar «Pedir contraseña al abrir» = quitarla (para no olvidarla). «Mantener sesión» explica que es solo de este equipo */
 $('#cPedir').onchange=async e=>{const el=e.target;if(el.checked){LS.set('pas_prefs',{...prefs(),pedir_clave:true});LS.del(kk());return}
