@@ -515,7 +515,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='92', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='93', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3692,6 +3692,10 @@ const cumTipo48=()=>cfgV('cum_tipo','');
 const nom48=p=>String(p?.apodo||'').trim()||lindo(String(p?.nombre||'').trim().split(/\s+/)[0]||'')||lindo(nomPer(p));
 function fecha48(d){const[y,m,dd]=String(d).split(/[\/-]/);return`${+dd} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]} de ${y}`}
 function rng48(s){return()=>(s=s*16807%2147483647)/2147483647}
+/* v93: firma en dos renglones: corta en « · », «, » o « - » (o a la mitad si no entra); el 2º renglón queda donde iba la firma */
+function fir88(x,t,F,max,w,X,Y){t=String(t||'');let L=t.split(/\s*\n\s*|\s+[·|–-]\s+|,\s+/).filter(Boolean);if(L.length>2)L=[L[0],L.slice(1).join(' · ')];
+ if(L.length<2){x.font=F(max);if(x.measureText(t).width<=w)return x.fillText(t,X,Y);const sp=[...t.matchAll(/\s/g)].map(m=>m.index);if(!sp.length){fitS48(x,t,F,max,w);return x.fillText(t,X,Y)}const c=sp.reduce((a,b)=>Math.abs(b-t.length/2)<Math.abs(a-t.length/2)?b:a);L=[t.slice(0,c),t.slice(c+1)]}
+ const lg=L[0].length>L[1].length?L[0]:L[1],s=fitS48(x,lg,F,max,w);x.fillText(L[0],X,Y-Math.round(s*1.2));x.fillText(L[1],X,Y)}
 function fitS48(x,t,F,max,w){let s=max;x.font=F(s);while(s>18&&x.measureText(t).width>w){s-=2;x.font=F(s)}return s}
 function wrap48(x,t,max){const L=[];let l='';for(const p of String(t).split(/\s+/).filter(Boolean)){const q=l?l+' '+p:p;if(l&&x.measureText(q).width>max){L.push(l);l=p}else l=q}l&&L.push(l);return L}
 function globo48(x,cx,cy,r,col){x.save();x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy+r*1.3);x.bezierCurveTo(cx-r*.4,cy+r*1.9,cx+r*.4,cy+r*2.4,cx-r*.1,cy+r*3.1);x.stroke();
@@ -3718,13 +3722,13 @@ async function tarjeta48(nombre,dis,fecha){await fonts48();const c=document.crea
   x.textAlign='center';x.fillStyle='#fff';const s=fitS48(x,sal,FT,100,880);x.fillText(sal,540,565);const sn=Math.min(s,fitS48(x,nombre,FT,100,880));x.font=FT(sn);x.fillText(nombre,540,565+sn*1.1);
   const fy=565+sn*1.1+48;x.fillStyle=C('c3');x.fillRect(450,fy,70,2);x.fillRect(560,fy,70,2);x.beginPath();x.arc(540,fy+1,5,0,7);x.fill();
   const[ms,L]=msjL(760,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,540,fy+66+i*ms*1.5));
-  x.textAlign='right';x.fillStyle='#fff';fitS48(x,fir,s=>FX(s,500),30,640);x.fillText(fir,1005,972);x.fillStyle=C('c3');x.font=FX(24,500);x.fillText(fe,1005,1012)}
+  x.textAlign='right';x.fillStyle='#fff';fir88(x,fir,s=>FX(s,500),30,640,1005,972);x.fillStyle=C('c3');x.font=FX(24,500);x.fillText(fe,1005,1012)}
  else if(dis==='4'){x.fillStyle=C('c4');x.fillRect(0,0,1080,1080);confeti48(x,30,30,1020,240,80,[C('c3'),C('c5'),C('c1'),C('c2')],11);
   globo48(x,850,245,55,C('c3'));globo48(x,965,290,62,C('c5'));globo48(x,900,380,66,C('c1'));copas48(x,190,545,.9,C('c1'),C('c3'),C('c5'));
   x.fillStyle=C('c3');x.fillRect(400,318,90,4);const[ms,L]=msjL(380,28,6);x.font=FX(ms);x.fillStyle=C('c7');L.forEach((l,i)=>x.fillText(l,400,370+i*ms*1.5));
   x.fillStyle=C('c2');x.font=FT(90);x.fillText(s1,80,665);const s=fitS48(x,s2,FT,132,920),sn=Math.min(s,fitS48(x,nombre,FT,132,920));x.fillStyle=C('c1');x.font=FT(s);x.fillText(s2,80,665+s*1.05);
   x.fillStyle=C('c5');x.font=FT(sn);x.fillText(nombre,80,665+s*1.05+sn*1.08);
-  x.textAlign='right';x.fillStyle=C('c7');fitS48(x,fir,s=>FX(s,500),28,700);x.fillText(fir,1010,1000);x.fillStyle=C('c5');x.font=FX(23,500);x.fillText(fe,1010,1038)}
+  x.textAlign='right';x.fillStyle=C('c7');fir88(x,fir,s=>FX(s,500),28,700,1010,1000);x.fillStyle=C('c5');x.font=FX(23,500);x.fillText(fe,1010,1038)}
  else{x.fillStyle=C('c4');x.fillRect(0,0,360,1080);x.fillStyle=C('c2');x.fillRect(360,0,720,1080);confeti48(x,15,15,330,1050,70,[C('c3'),C('c5'),C('c1'),C('c6')],7);
   globo48(x,105,185,60,C('c1'));globo48(x,240,140,54,C('c3'));globo48(x,185,300,50,C('c5'));copas48(x,180,1010,1.3,C('c1'),C('c3'),C('c3'));
   const X=420,W=600;x.fillStyle=C('c6');x.font=FT(80);x.fillText(s1,X,290);const s=Math.min(fitS48(x,s2,FT,122,W),fitS48(x,nombre,FT,122,W));x.font=FT(s);x.fillStyle='#fff';
@@ -3732,7 +3736,7 @@ async function tarjeta48(nombre,dis,fecha){await fonts48();const c=document.crea
   const[ms,L]=msjL(W,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,X,y+62+i*ms*1.5));
   let lw=0;const ly=900;if(lg){const h=66,w=Math.min(130,lg.naturalWidth*h/lg.naturalHeight);x.drawImage(lg,X,ly,w,w*lg.naturalHeight/lg.naturalWidth);lw=w}
   else{const ini=String(cfgV('marca_nombre','')||cfgV('pas_nombre','')||'PAS').split(/\s+/).slice(0,2).map(v=>v[0]).join('').toUpperCase();x.fillStyle=C('c6');x.beginPath();x.arc(X+33,ly+33,33,0,7);x.fill();x.fillStyle=C('c2');x.font=FT(28);x.textAlign='center';x.fillText(ini,X+33,ly+43);x.textAlign='left';lw=66}
-  const fx0=X+lw+26;x.fillStyle='#fff';fitS48(x,fir,s=>FX(s,500),28,W-lw-26);x.fillText(fir,fx0,ly+30);x.fillStyle=C('c3');x.font=FX(23,500);x.fillText(fe,fx0,ly+66)}
+  const fx0=X+lw+26;x.fillStyle='#fff';fir88(x,fir,s=>FX(s,500),28,W-lw-26,fx0,ly+30);x.fillStyle=C('c3');x.font=FX(23,500);x.fillText(fe,fx0,ly+66)}
  return new Promise(r=>c.toBlob(r,'image/png'))}
 async function prev48(force){const im=$('#t48p');if(!im)return;if(cumTipo48()==='img'){im.src=LS.get('pas_tarjeta')||'';return}
  try{const b=await tarjeta48('Juan',cfgV('cum_diseno','')||'5',hoy());if($('#t48p')===im){URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b)}}catch(e){console.warn('prev48',e)}}
