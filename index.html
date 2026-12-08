@@ -516,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='110', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='111', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3811,8 +3811,9 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-a]');if(
 
 $('#bHoja2').onclick=()=>{dCfg.close();show('vHoja')};
 $('#bUpd').onclick=async()=>{try{for(const r of await navigator.serviceWorker?.getRegistrations()||[])await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch{}location.reload()};
-$('#bSalir').onclick=async()=>{dCfg.close();const n=pendientes(),i=await ask((n?`Hay ${n} cambios sin subir. `:'')+'¿Borro también la copia de este dispositivo?',['Cerrar y borrar la copia','Cerrar y dejar la copia','Cancelar']);
- if(i===2)return;clearTimeout(saveT);clearTimeout(syncT);
+$('#bSalir').onclick=async()=>{dCfg.close();if(pendientes()&&navigator.onLine){toast('Subiendo los cambios…');try{await sync(true)}catch{}}
+ const n=pendientes();if(n&&(await ask(`Hay ${n} cambios sin subir (¿sin conexión?). Quedan guardados en este dispositivo y se suben la próxima vez que entres.`,['Cerrar igual','Cancelar']))!==0)return;
+ const i=n?1:0;clearTimeout(saveT);clearTimeout(syncT);
  if(i===0&&sid){await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());LS.del(sheetKey())}
  tok=null;user=null;sid=null;D=null;KEY=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');location.reload()};
 $('#ver').textContent='Versión '+APP_LBL;
