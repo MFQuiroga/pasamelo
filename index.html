@@ -516,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='115', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='116', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4136,7 +4136,7 @@ function tourDlg(){let d=document.getElementById('dTour');if(d)return d;d=docume
  document.addEventListener('keydown',e=>{if(!TR||!d.open)return;if(e.target.matches?.('input,textarea')&&e.key!=='Enter')return;if(['Enter','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i+1)}else if(['Backspace','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();tourIr(TR.i-1)}},true);
  addEventListener('resize',()=>{if(d.open&&TR&&!TR.L[TR.i]?.card)tourPos(TR.L[TR.i])});return d}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ayu]');if(!b||TR)return;e.stopPropagation();const k=b.closest('dialog')?.dataset.k;if(k)tourForm(k)},true);
-let TOUROF=0;{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!TOUROF&&!localStorage.getItem('pas_tour')&&D&&datos61()){TOUROF=1;localStorage.setItem('pas_tour','1');setTimeout(()=>{if(!document.querySelector('dialog[open]'))tourMenu()},1500)}return r}}
+let TOUROF=0;/* v116: el recorrido se ofrece una sola vez por cuenta (ver bloque v116) */
 
 /* --- v57: 🏠 cierra todo y va al Inicio; datos de prueba completos --- */
 $('#bIni').onclick=async()=>{try{cie41()}catch{}if(!await wTodas(true))return;wTask();TB.ini=true;TB.pop=null;tbLay();try{cot44Ui()}catch{}show('vInicio');renderIni()};
@@ -4250,7 +4250,10 @@ function marca61(){return new Promise(res=>{const w=D?.cfg?.whatsapp||{};if(dato
  d.onclick=e=>{const a=e.target.dataset?.m61;if(!a)return;if(a==='ok'){const W=(D.cfg.whatsapp??={});d.querySelectorAll('[data-m]').forEach(i=>{const v=i.value.trim();if(v)W[i.dataset.m]=v});cfgDirty()}d.close();res()};
  d.addEventListener('cancel',()=>res(),{once:true});d.showModal();d.querySelector('input').focus()})}
 /* el recorrido se ofrece si no hay datos propios (los de prueba no cuentan); antes, la marca */
-{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!TOUROF&&D&&!datos61()){TOUROF=1;setTimeout(()=>{if(document.querySelector('dialog[open]'))return;marca61().then(()=>{if(!document.querySelector('dialog[open]'))tourMenu()})},1600)}return r}}
+/* v116: el recorrido se ofrece UNA sola vez: la primera vez que se abre una cuenta sin datos propios. Queda anotado en la hoja (cfg tour_ofrecido) y en el dispositivo (pas_tour); con datos propios nunca se ofrece. Siempre está en ⚙️ › «🧭 Ver recorrido». */
+const tourYa116=()=>!!(localStorage.getItem('pas_tour')||D?.cfg?.whatsapp?.tour_ofrecido||datos61());
+const tourMarca116=()=>{localStorage.setItem('pas_tour','1');if(D?.cfg&&!D.cfg.whatsapp?.tour_ofrecido){(D.cfg.whatsapp??={}).tour_ofrecido='1';cfgDirty()}};
+{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!TOUROF&&D){TOUROF=1;setTimeout(()=>{if(document.querySelector('dialog[open]'))return;if(datos61()){if(D.cfg)tourMarca116();return}marca61().then(()=>{if(tourYa116()||document.querySelector('dialog[open]'))return;tourMarca116();tourMenu()})},1600)}return r}}
 /* mensajes: ejemplos y botones con las variables */
 const WAEJ={wa_msj_nueva:'¡Hola {nombre}! Te paso tu póliza {poliza} de {compania} para {objeto}.\nCobertura: {cobertura}\nVigencia: del {desde} al {hasta}\nCuota: {cuota}\nGrúa: {grua}\nEmergencias: {emergencias}\nCualquier duda, escribime. {PAS}',
  wa_msj_ref_docum:'¡Hola {nombre}! Te paso la refacturación de tu póliza {poliza} de {compania} ({objeto}), del {desde} al {hasta}.\nCuota: {cuota}\n{PAS}',
