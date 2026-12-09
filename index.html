@@ -516,7 +516,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='114', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='115', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2378,13 +2378,12 @@ const tablaCat=(t,g,F,H)=>`<fieldset><legend>${g}</legend><div class="tw"><table
 function herAbrir(){vista('Herramientas',{pinta(){const pend=D?Object.keys(D.q||{}).length:0,B=(a,t,ti,c='sec')=>`<button class="btn ${c}" data-v="${a}" title="${ti}">${t}</button>`;$('#vB').innerHTML=`
   ${pend?`<div class="h24p">${B('sync',`⟳ Subir ${pend} cambio(s) pendiente(s)`,'Subir los cambios pendientes y bajar lo último de la hoja','')}</div>`:''}
   <div class="h52"><div>
-  <section><h2>🔄 Migración de datos</h2><p>Importar, exportar y copias de seguridad.</p>${B('imp','📥 Importar archivos CSV…','CSV exportados del Access, de esta app o armados con la plantilla')}${B('pla','🤖 Plantilla para cargar con IA','Un CSV por tabla con un ejemplo e instrucciones para que una IA los complete')}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('bak','💾 Descargar copia','Un solo archivo con todo (para restaurar)')}${B('mud','📦 Mudar a otra cuenta de Gmail','Copia TODO (hoja, contraseña, marca, ajustes y archivos) a otra cuenta de Google')}${cfgV('mudanza','')?B('lim','🧹 Limpiar la cuenta vieja','Compara la cuenta vieja con esta y, si está todo, manda su carpeta APP PASAMELO a la papelera'):''}${B('res','⬆ Restaurar una copia…','Reemplaza los datos de la hoja con una copia descargada')}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
+  <section><h2>🔄 Migración de datos</h2><p>Importar y exportar.</p>${B('imp','📥 Importar…','Listados de las compañías, pólizas, Access u otra app: suma a lo que ya tenés, no borra ni duplica','')}${D?.imp115?B('undo','↩ Deshacer última importación','Importación del '+D.imp115.fecha):''}${B('rev','🔎 Revisar datos','Duplicados, registros sueltos y datos que faltan')}${B('mud','📦 Mudar a otra cuenta de Gmail','Copia TODO (hoja, contraseña, marca, ajustes y archivos) a otra cuenta de Google')}${cfgV('mudanza','')?B('lim','🧹 Limpiar la cuenta vieja','Compara la cuenta vieja con esta y, si está todo, manda su carpeta APP PASAMELO a la papelera'):''}${B('exp','📊 Exportar a Excel (CSV)','Un archivo por pestaña, en un .zip')}${B('pru','🧪 Cargar datos de prueba','5 personas con auto y póliza, para probar')}${B('prub','🧹 Borrar datos de prueba','Borra solo los datos de prueba')}${B('cero','⚠ Borrar todo y empezar de cero','Borra TODOS los datos de la hoja','sec warn2')}</section></div><div>
   <section><h2>📚 Listas</h2><p>Lo que elegís en los formularios.</p>${B('cia','🏢 Compañías','Datos, web, app, grúa, emergencias y sus coberturas')}${B('cob','🛡 Coberturas','Lo que cubre cada una, texto e imagen para el cliente')}${B('ven','👥 Vendedores y gestores','Las personas que venden o gestionan por vos')}${B('req','📝 Requisitos para cotizar','Qué datos de la persona y del objeto hacen falta para cotizar cada tipo de seguro')}${B('loc','📍 Localidades','Localidades con su código postal')}${B('lis','☰ Listas desplegables','Opciones de las listas: tipos de seguro, formas de pago…')}</section>
   <section><h2>🎨 Personalizar</h2><p>Tu marca y tus mensajes.</p>${B('marca','🎨 Manual de marca','Logo, letras, colores y firma de todo lo que genera la app (comparativa, cobertura, tarjeta)')}${B('cfg','💬 Mis datos y mensajes','Textos de WhatsApp, tarjeta de cumpleaños, datos del PAS y logo')}</section></div><div>
   <section><h2>⚙️ Configurar</h2><p>Cómo funciona la app en este dispositivo.</p>${B('tour','🧭 Ver recorrido','Te muestra paso a paso cómo usar la app')}${B('simple','👓 Modo simple: '+(simpleOn()?'activado':'desactivado'),'Letra más grande y avisos más simples (en la compu)')}${B('seg','🔒 Contraseña y huella','Contraseña para abrir la app, huella y sesión')}${B('upd','🔄 Actualizar la app','Trae la última versión. No toca tus datos')}${B('hoja','📄 Cambiar de hoja','Crear otra hoja de Google o elegir una existente')}${B('sal','🚪 Cerrar sesión','Sale y borra tus datos de esta compu (siguen en tu cuenta)')}</section></div>
-  </div>
-  <input type="file" id="fRes" accept=".json,application/json" hidden>`;$('#fRes').onchange=e=>e.target.files[0]&&herRestaurar(e.target.files[0]);updChk()},
- click(a){if(a==='mud'){$('#dV').close();return mud100()}if(a==='lim'){$('#dV').close();return lim101()}if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal','salb'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir',salb:'#bSalirB'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp')return $('#fImp').click();if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
+  </div>`;updChk()},
+ click(a){if(a==='mud'){$('#dV').close();return mud100()}if(a==='lim'){$('#dV').close();return lim101()}if(a==='req')return req44Abrir();if(a==='marca')return marca46();if(a==='seg'){cfgUI();$('#dCfg').classList.add('s84');$('#dCfg h2').textContent='Contraseña y huella';$('#dCfg').showModal();return}if(['sync','hoja','upd','sal','salb'].includes(a)){$('#dV').close();return $({sync:'#bSyncNow',hoja:'#bHoja2',upd:'#bUpd',sal:'#bSalir',salb:'#bSalirB'}[a]).click()}if(a==='exp')return herExportar();if(a==='bak')return herRespaldo();if(a==='res')return $('#fRes').click();if(a==='rev')return herRevisar();if(a==='lis')return herListas();if(a==='cfg')return herCfg();if(a==='imp'){$('#dV').close();return I115.abrir()}if(a==='undo'){$('#dV').close();return I115.deshacer()}if(a==='cero')return herCero();if(a==='cia')return abrirCia(null);if(a==='cob')return abrirCob(null);if(a==='loc')return abrirLoc();if(a==='pla')return plantilla();if(a==='pru'){pruebaCargar();return this.pinta()}if(a==='prub')return pruebaBorrar()}})}
 
 
 /* ==== v11: Compañías · Coberturas · Localidades · Listas desde el campo · Pasos del siniestro · Unir duplicados · Vínculos · Notas · Excel · Plantilla · Prueba · Imágenes ==== */
@@ -2616,7 +2615,7 @@ function plantilla(){const ej={PERSONAS:['per_ej1','Pérez','Juan Carlos','30111
   OBJETO_PERSONA:['obj_ej1','per_ej1','Titular','2024/01/10'],POLIZAS:['pol_ej1',DB.list('COMPANIAS')[0]?.id_compania||'CIA-00001','123456','AUTO','per_ej1','obj_ej1','','2026/01/10','2027/01/10','3 - trimestral','Tj Credito','','Nueva'],ENDOSOS:['pol_ej1-0','pol_ej1','0','2026/01/10','2026/04/10','15000000','45000','2026/01/10']};
  const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
  bajar('PASamelo plantilla.zip',new Blob([zip([...Object.entries(PLA).map(([t,c])=>[t+'.csv',csvDe([c.split(','),ej[t]])]),['LEEME - instrucciones para la IA.txt',pr]])],{type:'application/zip'}));
- copiar(pr);ask('Bajé «PASamelo plantilla.zip» (un CSV por tabla con un ejemplo) y copié las instrucciones para la IA.\n\n1. Pegale las instrucciones a la IA junto con tus documentos.\n2. Guardá cada CSV que te devuelva con el nombre de la tabla.\n3. Cargalos con Herramientas › Importar CSV.',['Entendido'])}
+ copiar(pr);ask('Bajé «PASamelo plantilla.zip» (un CSV por tabla con un ejemplo) y copié las instrucciones para la IA.\n\n1. Pegale las instrucciones a la IA junto con tus documentos.\n2. Guardá cada CSV que te devuelva con el nombre de la tabla.\n3. Cargalos con Herramientas › 📥 Importar (suma a lo que ya tenés, no borra).',['Entendido'])}
 const PRUEBA='DATO DE PRUEBA';
 function pruebaCargar(){const N=['Gómez Ana','Ruiz Pablo','Díaz Lucía','Sosa Martín','Paz Carla'],M=[['Fiat','Cronos'],['Ford','Ka'],['VW','Gol'],['Toyota','Etios'],['Renault','Kwid']],cia=DB.list('COMPANIAS')[0];
  N.forEach((n,i)=>{const[a,b]=n.split(' '),p=DB.save('PERSONAS',{apellido:a,nombre:b,dni:String(40000000+i),localidad:'Córdoba Capital',cp:'5000',provincia:'Córdoba',telefono:'351555000'+i,historial:PRUEBA,saludar_cumple:'FALSE',fecha_nacimiento:i<4?(1960+i*7)+'/0'+(i+3)+'/1'+i:''});
@@ -4067,11 +4066,10 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {h:'Lo que te recomiendo',x:'<ol class="tO"><li>Cargá tu <b>logo</b> y tus <b>datos de PAS</b>: salen en las comparativas.</li><li>Revisá los <b>textos de WhatsApp</b> con tu forma de hablar.</li><li>Elegí tu <b>tarjeta de cumpleaños</b>.</li><li>Cargá tus <b>vendedores</b>, si tenés.</li><li>Si otra persona usa tu compu, poné <b>contraseña</b> (en Configurar).</li></ol>'},
   {e:sec('Configurar'),h:'Configurar',x:'El Modo simple (letra más grande), la contraseña para abrir la app, actualizarla y este recorrido.',pre:async()=>{document.getElementById('dV')?.close();await her()}}]},
  imp:{t:'Importar listados de las compañías',s:[
-  {h:'Las planillas de las compañías',x:'Desde el portal de productores de cada compañía podés bajar tu cartera (clientes, pólizas, siniestros) en Excel o CSV. Poné el nombre de la compañía en el nombre del archivo (ej. Polizas_Zurich.xls).'},
-  {e:q('#dV [data-v=bak]'),h:'Primero, una copia',x:'En ⚙️ Ajustes › Migración de datos, antes de importar tocá «Descargar copia»: si algo sale mal, la restaurás.',pre:her},
-  {e:q('#dV [data-v=pla]'),h:'Plantilla',x:'«Plantilla para cargar con IA» te baja un archivo por tabla con las columnas exactas y las instrucciones.',pre:her},
-  {h:'Que la IA los arme',x:'Pasale a Claude la plantilla y las planillas de la compañía. Te devuelve un archivo CSV por tabla (Personas, Objetos, Pólizas…), relacionados y sin duplicados.'},
-  {e:q('#dV [data-v=imp]'),h:'Importar',x:'Con «Importar archivos CSV…» elegís esos archivos y quedan cargados.',pre:her},
+  {h:'Las planillas de las compañías',x:'Desde el portal de productores de cada compañía bajás tu cartera (clientes, pólizas, siniestros) en Excel o CSV. Cada compañía usa un formato distinto.'},
+  {h:'Preparador PASamelo',x:'Subí esos archivos (y también PDF o fotos de pólizas) al Preparador PASamelo, con tu cuenta de Claude. Ordena todo para PASamelo y te hace preguntas cortas si algo no está claro.'},
+  {e:q('#dV [data-v=imp]'),h:'Importar',x:'Con «📥 Importar» elegís el archivo que te dio el Preparador. Antes de guardar te muestro qué es nuevo, qué ya tenías y qué es distinto.',pre:her},
+  {h:'Sin borrar, sin duplicar',x:'Podés importar todas las veces que quieras, de distintas compañías: suma a lo que ya tenés. Si algo salió mal, «↩ Deshacer última importación».'},
   {e:q('#dV [data-v=rev]'),h:'Revisar',x:'Al final tocá «Revisar datos» para encontrar duplicados o datos que faltan.',pre:her}]}}})();
 const TFORM={nota:[{e:T52.leg('nota','Asociada'),h:'Asociada a',x:'A qué persona, objeto, póliza, siniestro o reclamo pertenece la nota. Si ponés una fecha de aviso, aparece en «Recordatorios» ese día.'}]};
 let TR=null;
@@ -5128,5 +5126,137 @@ async function pap108q(id){try{if(!navigator.onLine||!user)return false;const r=
  if(!u.email||u.email.toLowerCase()===user.email.toLowerCase()){elegir=false;if(u.email){tok.ok109=user.email;LS.set('pas_tok',tok)}return a}
  tok=null;LS.del('pas_tok');elegir=true;throw new Error(`Google te dio la cuenta ${u.email}. Tocá ⟳ de nuevo y elegí ${user.email}.`)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-o109]');if(!b)return;e.preventDefault();e.stopPropagation();abrirCia(b.dataset.o109||null)},true);
+
+/* ==== v115: un solo «📥 Importar» = AGREGAR SIN BORRAR (sin duplicar) + «↩ Deshacer última importación».
+ Entra: archivo del Preparador PASamelo (.json o texto «PASAMELO1:…»), CSV con el nombre de la tabla en el nombre del archivo (plantilla / Access / exportar),
+ o un respaldo viejo de PASamelo. Reconoce lo que ya existe: personas por DNI/CUIT (o nombre + nacimiento), objetos por patente/chasis/motor/domicilio/serie,
+ pólizas por compañía + nº, endosos por póliza + nº, siniestros por nº de siniestro o denuncia. Completa solo lo vacío; las diferencias las elige el usuario. ==== */
+const I115={
+ PREP:'https://claude.ai/artifact/2r5VfWoNjZWj6HTf3wQ3e5',
+ ORD:['PERSONAS','OBJETOS','RODADOS','EDIFICIOS','BIENES','CAUCIONES','OBJETO_PERSONA','VINCULOS','POLIZAS','ENDOSOS','SINIESTROS','SEGUIMIENTO'],
+ SUB:['RODADOS','EDIFICIOS','BIENES','CAUCIONES'],
+ FK:{PERSONAS:{id_enviar_a:'PERSONAS'},OBJETOS:{id_enviar_a:'PERSONAS'},RODADOS:{id_objeto:'OBJETOS',id_titular_registral:'PERSONAS'},EDIFICIOS:{id_objeto:'OBJETOS',id_titular_registral:'PERSONAS'},BIENES:{id_objeto:'OBJETOS'},CAUCIONES:{id_objeto:'OBJETOS'},
+  OBJETO_PERSONA:{id_objeto:'OBJETOS',id_persona:'PERSONAS'},VINCULOS:{id_persona:'PERSONAS',id_vinculado:'PERSONAS'},POLIZAS:{id_compania:'COMPANIAS',id_tomador:'PERSONAS',id_objeto:'OBJETOS',id_enviar_a:'PERSONAS',id_poliza_anterior:'POLIZAS'},
+  ENDOSOS:{id_poliza:'POLIZAS'},SINIESTROS:{id_poliza:'POLIZAS',id_objeto:'OBJETOS'},SEGUIMIENTO:{id_persona:'PERSONAS',id_poliza:'POLIZAS',id_siniestro:'SINIESTROS',id_objeto:'OBJETOS'}},
+ NOM:{PERSONAS:'Personas',OBJETOS:'Objetos',RODADOS:'Datos de vehículos',EDIFICIOS:'Datos de inmuebles',BIENES:'Datos de bienes',CAUCIONES:'Datos de cauciones',OBJETO_PERSONA:'Personas de cada objeto',VINCULOS:'Vínculos',POLIZAS:'Pólizas',ENDOSOS:'Endosos',SINIESTROS:'Siniestros',SEGUIMIENTO:'Notas'},
+ nn:s=>norm(s).replace(/[^a-z0-9]/g,''),dig:s=>String(s??'').replace(/\D/g,''),
+ /* claves para reconocer un registro (las del existente y las del importado se arman igual) */
+ keys(t,r,s){const nn=I115.nn,dig=I115.dig,k=[];
+  if(t==='PERSONAS'){const d=dig(r.dni),c=dig(r.cuit);d.length>5&&k.push('d:'+d.replace(/^0+/,''));c.length===11&&k.push('c:'+c,'d:'+c.slice(2,10).replace(/^0+/,''));
+   const n=nn((r.apellido||'')+(r.nombre||''));if(n&&r.fecha_nacimiento)k.push('nf:'+n+'|'+dig(r.fecha_nacimiento));if(n&&!k.length)k.push('n:'+n)}
+  else if(t==='OBJETOS'){s=s||{};const p=nn(s.patente),ch=nn(s.chasis),m=nn(s.motor);p.length>4&&k.push('p:'+p);ch.length>5&&k.push('ch:'+ch);m.length>4&&k.push('m:'+m);
+   s.calle&&k.push('e:'+nn((s.calle||'')+(s.numero||'')+(s.localidad||'')));nn(s.serie).length>3&&k.push('s:'+nn(s.serie));!k.length&&nn(r.descripcion)&&k.push('o:'+nn(r.descripcion))}
+  else if(t==='OBJETO_PERSONA')k.push(r.id_objeto+'|'+r.id_persona+'|'+nn(r.rol));
+  else if(t==='VINCULOS')k.push(r.id_persona+'|'+r.id_vinculado+'|'+nn(r.vinculo));
+  else if(t==='POLIZAS'){nn(r.nro_poliza)&&k.push(r.id_compania+'|'+nn(r.nro_poliza).replace(/^0+/,''))}
+  else if(t==='ENDOSOS')k.push(r.id_poliza+'|'+(+r.nro_endoso||0));
+  else if(t==='SINIESTROS'){nn(r.siniestro_nro)&&k.push('s:'+nn(r.siniestro_nro));nn(r.denuncia_nro)&&k.push('d:'+nn(r.denuncia_nro))}
+  else if(t==='SEGUIMIENTO')k.push((r.fecha||'')+'|'+r.id_persona+'|'+nn(r.texto).slice(0,60));
+  return k},
+ /* lee los archivos elegidos o el texto pegado → {tabs, notas} */
+ async leer(fs,texto){const tabs={},notas=[],add=(t,rows)=>{(tabs[t]??=[]).push(...rows)},
+   json=(s,nom)=>{s=String(s).trim().replace(/^PASAMELO1:\s*/,'');let j;try{j=JSON.parse(s)}catch{notas.push(`${nom}: no lo pude leer.`);return}
+    const tb=j?.tabs||j;if(!tb||typeof tb!=='object'){notas.push(`${nom}: no tiene datos para PASamelo.`);return}
+    for(const[t,rows]of Object.entries(tb)){const T2=String(t).toUpperCase();if(I115.ORD.includes(T2)&&Array.isArray(rows))add(T2,rows.map(r=>({...r})));else if(Array.isArray(rows)&&rows.length&&T2!=='COMPANIAS'&&T[T2])notas.push(`${I115.NOM[T2]||T2}: esa tabla no se importa acá (${rows.length} filas).`)}
+    for(const n of j.notas||[])notas.push(String(n))};
+  if(texto&&texto.trim())json(texto,'Lo pegado');
+  const ts=[...I115.ORD].sort((a,b)=>b.length-a.length);
+  for(const f of fs||[]){const nom=f.name,low=nom.toLowerCase();
+   if(/\.json$/.test(low)||/^\s*(PASAMELO1:|\{)/.test((await f.slice(0,20).text()))){json(await f.text(),nom);continue}
+   if(/\.(xlsx?|ods|pdf|jpe?g|png|heic|docx?)$/.test(low)){notas.push(`${nom}: pasalo primero por el Preparador PASamelo (la app no lee ese formato).`);continue}
+   const up=norm(nom).toUpperCase().replace(/[^A-Z_]/g,'_'),t=ts.find(x=>up.includes(x));
+   if(!t){notas.push(`${nom}: no sé a qué tabla va. Si es el listado de una compañía, pasalo primero por el Preparador PASamelo.`);continue}
+   const v=parseCSV(await f.text());if(v.length<2){notas.push(`${nom}: está vacío.`);continue}
+   const h=v[0].map(c=>c.trim());add(t,v.slice(1).map(x=>nRow(h,x)).filter(r=>Object.values(r).some(x=>x!=='')))}
+  return{tabs,notas}},
+ /* arma el plan: qué se crea, qué se completa y qué es distinto */
+ plan(tabs,notas){const dig=I115.dig,M={},nuevos={},upd=[],ciasN=new Map(),usados={},nueva={},sinRef={};
+  const sub=(t,id,src)=>{for(const s of I115.SUB){const x=src==='imp'?(tabs[s]||[]).find(r=>String(r.id_objeto)===String(id)):DB.get(s,id);if(x)return x}};
+  const cia=v=>{v=String(v??'').trim();if(!v)return'';if(DB.get('COMPANIAS',v))return v;const n=I115.nn(v);if(!n)return'';
+   const c=DB.list('COMPANIAS').find(c=>I115.nn(c.nombre)===n)||DB.list('COMPANIAS').find(c=>{const m=I115.nn(c.nombre);return m.length>3&&n.length>3&&(m.startsWith(n)||n.startsWith(m))});if(c)return c.id_compania;
+   if(!ciasN.has(n))ciasN.set(n,{id_compania:newId('COMPANIAS'),nombre:v});return ciasN.get(n).id_compania};
+  const tr=(t,f,v)=>{const dt=I115.FK[t]?.[f];if(!dt||v==null||v==='')return v;if(dt==='COMPANIAS')return cia(v);const m=M[dt]?.get(String(v));if(m)return m;if(DB.get(dt,v))return v;(sinRef[t]??=new Set()).add(f);return''};
+  const vac=x=>x==null||String(x).trim()==='',igual=(a,b)=>{a=String(a??'').trim();b=String(b??'').trim();if(a===b||I115.nn(a)===I115.nn(b))return true;return!!dig(a)&&!/[a-z]/i.test(a+b)&&dig(a).replace(/^0+/,'')===dig(b).replace(/^0+/,'')};
+  for(const t of I115.ORD){const rows=tabs[t];if(!rows?.length)continue;const k0=pk(t),m=M[t]=new Map(),ix=new Map(),self=I115.FK[t]?.id_poliza_anterior&&t==='POLIZAS';
+   if(I115.SUB.includes(t)){ /* datos del objeto: van con su objeto */
+    for(const r0 of rows){const id=M.OBJETOS?.get(String(r0.id_objeto))||(DB.get('OBJETOS',r0.id_objeto)?String(r0.id_objeto):'');if(!id)continue;const r={...r0,id_objeto:id};
+     for(const f of Object.keys(r))if(f!=='id_objeto')r[f]=tr(t,f,r[f]);
+     const pl=(nuevos[t]||[]).find(x=>x.id_objeto===id);if(pl){for(const f in r)vac(pl[f])&&!vac(r[f])&&(pl[f]=r[f]);continue}
+     const ex=DB.get(t,id);if(!ex){(nuevos[t]??=[]).push(r);continue}I115.cmp(t,id,ex,r,upd,vac,igual)}continue}
+   for(const x of DB.list(t))for(const k of I115.keys(t,x,t==='OBJETOS'&&sub('',x.id_objeto,'db')))ix.has(k)||ix.set(k,{id:String(x[k0]),ex:x});
+   const plan=[];
+   for(const r0 of rows){const r={...r0},idIn=String(r0[k0]??'').trim();
+    for(const f of Object.keys(r))if(f!==k0&&!(self&&f==='id_poliza_anterior'))r[f]=tr(t,f,r[f]);
+    if(t==='ENDOSOS'&&vac(r.nro_endoso))r.nro_endoso='0';
+    if(t==='OBJETOS'&&!vac(r.categoria))r.categoria=I115.cat(r.categoria);
+    const ks=I115.keys(t,r,t==='OBJETOS'&&sub('',idIn,'imp'));let hit=ks.map(k=>ix.get(k)).find(Boolean);
+    if(!hit&&!ks.length&&idIn&&DB.get(t,idIn))hit={id:idIn,ex:DB.get(t,idIn)};
+    if(hit){idIn&&m.set(idIn,hit.id);if(hit.ex)plan.push({ex:hit.ex,id:hit.id,r});else{const pl=hit.pl;for(const f in r)f!==k0&&vac(pl[f])&&!vac(r[f])&&(pl[f]=r[f])}continue}
+    let id=t==='ENDOSOS'?r.id_poliza+'-'+(+r.nro_endoso||0):idIn&&!/^[a-z]{2,4}_\d{1,6}$/.test(idIn)&&!DB.get(t,idIn)&&!(usados[t]??=new Set()).has(idIn)?idIn:newId(t);
+    if(t==='ENDOSOS'&&(DB.get(t,id)||usados[t]?.has(id)))id=newId(t);(usados[t]??=new Set()).add(id);
+    r[k0]=id;delete r.fecha_modificacion;idIn&&m.set(idIn,id);const pl=r;(nuevos[t]??=[]).push(pl);(nueva[t]??=new Set()).add(id);for(const k of ks)ix.has(k)||ix.set(k,{id,pl})}
+   if(self)for(const r of[...(nuevos[t]||[]),...plan.map(p=>p.r)])r.id_poliza_anterior=vac(r.id_poliza_anterior)?r.id_poliza_anterior:(m.get(String(r.id_poliza_anterior))||(DB.get(t,r.id_poliza_anterior)?r.id_poliza_anterior:''));
+   for(const p of plan)I115.cmp(t,p.id,p.ex,p.r,upd,vac,igual)}
+  for(const[t,s]of Object.entries(sinRef))notas.push(`${I115.NOM[t]}: algunas referencias (${[...s].join(', ')}) no se encontraron y quedan vacías.`);
+  return{nuevos,upd,cias:[...ciasN.values()],notas}},
+ cmp(t,id,ex,r,upd,vac,igual){const k0=pk(t),fill={},dif=[];
+  for(const[f,v]of Object.entries(r)){if(f===k0||f==='fecha_creacion'||f==='fecha_modificacion'||vac(v))continue;if(vac(ex[f])){fill[f]=v;continue}
+   if(!igual(ex[f],v)&&!I115.FK[t]?.[f])dif.push({f,old:ex[f],nue:v})}
+  const u=upd.find(x=>x.t===t&&x.id===id);if(u){for(const f in fill)u.fill[f]??=fill[f];for(const d of dif)u.dif.some(x=>x.f===d.f)||u.dif.push(d)}
+  else if(Object.keys(fill).length||dif.length)upd.push({t,id,fill,dif});else upd.push({t,id,fill:{},dif:[],igual:1})},
+ cat(c){const L=DB.list('LISTAS').filter(r=>r.lista=='categoria').map(r=>r.valor),n=norm(c).trim(),ya=L.find(v=>norm(v).trim()===n);if(ya)return ya;
+  if(/moto|cuatri/.test(n)){const m=L.find(v=>norm(v).startsWith('moto'));if(m)return m}
+  let tp=TIPO(c);if(!tp||tp==='otro')tp=/auto|camion|pick|utilit|vehic|rodado|moto/.test(n)?'rodado':/hogar|casa|vivien|depart|comercio|edif|local|inmueb|consorc|incend/.test(n)?'edificio':/vida|accid|sepel|salud|persona/.test(n)?'personas':/cauci/.test(n)?'caucion':'';
+  return tp?catVal(tp):c},
+ nomReg(t,id){const r=DB.get(t,id)||{};return t==='PERSONAS'?perName(r):t==='OBJETOS'?objName(r):t==='POLIZAS'?`${ciaN(r.id_compania)} ${r.nro_poliza||''}`:I115.SUB.includes(t)?objName(DB.get('OBJETOS',id)):t==='SINIESTROS'?'Siniestro '+(r.siniestro_nro||r.denuncia_nro||''):String(id)},
+ dlg(){let d=$('#dI115');if(!d){d=document.createElement('dialog');d.id='dI115';d.innerHTML='<div class="top"><h2>📥 Importar</h2><button class="ib" data-i="x" title="Cerrar">✕</button></div><div id="i115B"></div><p class="muted" id="i115I"></p><div class="foot" id="i115F"></div>';document.body.append(d);
+   const st=document.createElement('style');st.textContent='#dI115{width:640px}#i115B ol{padding-left:1.2rem;margin:.4rem 0}#i115B li{margin:.25rem 0}#i115B textarea{width:100%;min-height:3.2rem;font:inherit;font-size:.85rem}#i115B .tw{max-height:16rem;overflow:auto}#i115B table{width:100%;border-collapse:collapse;font-size:.88rem}#i115B td,#i115B th{padding:.2rem .35rem;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}#i115B .num{text-align:right}#i115B .dif s{color:#b5473a}#i115B .dif b{color:#2e6b52}#i115B .nt{font-size:.85rem;margin:.2rem 0}#i115F{flex-wrap:wrap}#i115F .btn{white-space:nowrap}#i115F .sp{flex:1}';document.head.append(st);
+   d.oncancel=e=>{e.preventDefault();d.close()};d.querySelector('[data-i=x]').onclick=()=>d.close()}return d},
+ btn(l,c,fn,ti=''){const e=document.createElement('button');e.className='btn'+(c?' '+c:'');e.textContent=l;ti&&(e.title=ti);e.onclick=fn;$('#i115F').append(e);return e},
+ abrir(){if(!D)return;const d=I115.dlg(),B=$('#i115B'),F=$('#i115F');$('#i115I').textContent='';F.innerHTML='';
+  B.innerHTML=`<p><b>Cada compañía manda su listado con un formato distinto</b> y la app no puede leerlo directo. Por eso primero pasa por Claude, que lo ordena para PASamelo.</p>
+  <ol><li>Abrí el <a href="${I115.PREP}" target="_blank" rel="noopener"><b>Preparador PASamelo</b></a> (con tu cuenta de Claude) y subí todo lo que tengas: Excel, CSV, PDF de pólizas, fotos.</li>
+  <li>Respondé sus preguntas y tocá «Descargar» (o «Copiar»).</li><li>Volvé acá y elegí ese archivo (o pegalo abajo).</li></ol>
+  <textarea id="i115T" placeholder="…o pegá acá lo que copiaste del Preparador"></textarea>
+  <p class="muted">Podés importar todas las veces que quieras: <b>suma a lo que ya tenés, no borra y no duplica</b>. Antes de guardar te muestro qué encontré.</p>
+  <input type="file" id="i115Fi" multiple accept=".json,.csv,.tsv,.txt,application/json,text/csv" hidden>`;
+  const go=async(fs,txt)=>{const{tabs,notas}=await I115.leer(fs,txt);if(!Object.keys(tabs).length){$('#i115I').textContent=notas.join(' ')||'No encontré datos para importar.';$('#i115I').className='err';return}I115.previa(I115.plan(tabs,notas))};
+  $('#i115Fi').onchange=e=>{const fs=[...e.target.files];e.target.value='';fs.length&&go(fs)};
+  D.imp115&&I115.btn('↩ Deshacer última importación','sec',()=>{d.close();I115.deshacer()},`Importación del ${D.imp115.fecha}`);
+  I115.btn('🤖 Usar otra IA','sec',()=>plantilla(),'Instrucciones y plantillas para pegar en cualquier IA (devuelve CSV que también se cargan acá)');
+  F.append(Object.assign(document.createElement('span'),{className:'sp'}));
+  I115.btn('Revisar lo pegado','sec',async()=>{let t=$('#i115T').value;if(!t.trim()){try{t=await navigator.clipboard.readText()}catch{}}if(!t.trim())return $('#i115I').textContent='No hay nada pegado.';go([],t)},'Lee el texto pegado arriba (si está vacío, el portapapeles)');
+  I115.btn('📂 Elegir archivo…','',()=>$('#i115Fi').click());
+  d.open||d.showModal()},
+ previa(P){const B=$('#i115B'),F=$('#i115F'),nN=Object.fromEntries(Object.entries(P.nuevos).map(([t,a])=>[t,a.length])),ya={},com={};
+  for(const u of P.upd){ya[u.t]=(ya[u.t]||0)+1;(Object.keys(u.fill).length)&&(com[u.t]=(com[u.t]||0)+1)}
+  const ts=I115.ORD.filter(t=>nN[t]||ya[t]),dif=P.upd.filter(u=>u.dif.length);
+  if(!ts.length&&!P.cias.length){$('#i115I').textContent='No encontré datos para importar.';return}
+  B.innerHTML=`<table><tr><th></th><th class="num">Nuevos</th><th class="num">Ya estaban</th><th class="num">Se completan</th></tr>${ts.map(t=>`<tr><td>${I115.NOM[t]}</td><td class="num">${nN[t]||0}</td><td class="num">${ya[t]||0}</td><td class="num">${com[t]||0}</td></tr>`).join('')}</table>
+  ${P.cias.length?`<p class="nt">🏢 Compañías nuevas: <b>${P.cias.map(c=>esc(c.nombre)).join(', ')}</b></p>`:''}
+  ${dif.length?`<p class="nt"><b>${dif.reduce((a,u)=>a+u.dif.length,0)} dato(s) distintos</b> en registros que ya tenías. Se deja lo tuyo; tildá los que querés cambiar por el nuevo:</p><div class="tw"><table>${dif.map((u,i)=>u.dif.map((x,j)=>`<tr class="dif"><td><input type="checkbox" data-d="${i}|${j}"></td><td>${esc(I115.nomReg(u.t,u.id))}</td><td>${esc(x.f.replace(/_/g,' '))}</td><td><s>${esc(x.old)}</s> → <b>${esc(x.nue)}</b></td></tr>`).join('')).join('')}</table></div>`:''}
+  ${P.notas.length?`<details${P.notas.length<4?' open':''}><summary>⚠ ${P.notas.length} aviso(s)</summary>${P.notas.map(n=>`<p class="nt">• ${esc(n)}</p>`).join('')}</details>`:''}
+  <label class="chk"><input type="checkbox" id="i115Bk" checked> Bajar una copia de lo que tengo antes de importar</label>`;
+  F.innerHTML='';$('#i115I').textContent='';I115.btn('← Volver','sec',()=>I115.abrir());F.append(Object.assign(document.createElement('span'),{className:'sp'}));
+  const nTot=Object.values(nN).reduce((a,b)=>a+b,0)+Object.keys(com).reduce((a,t)=>a+com[t],0);
+  I115.btn(`✓ Importar`,'',async()=>{const ch=[...B.querySelectorAll('[data-d]:checked')].map(e=>e.dataset.d.split('|').map(Number));for(const[i,j]of ch){const x=dif[i].dif[j];dif[i].fill[x.f]=x.nue}
+   if($('#i115Bk').checked)await herRespaldo();$('#dI115').close();I115.aplicar(P)}).disabled=!nTot&&!dif.length&&!P.cias.length},
+ aplicar(P){const log={fecha:new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}),creados:[],cambios:[]};let n=0,c=0;
+  for(const ci of P.cias){DB.save('COMPANIAS',ci);log.creados.push(['COMPANIAS',ci.id_compania])}
+  for(const t of I115.ORD)for(const r of P.nuevos[t]||[]){const x=DB.save(t,r);log.creados.push([t,x[pk(t)]]);n++}
+  for(const u of P.upd){const f=Object.keys(u.fill);if(!f.length)continue;const ex=DB.get(u.t,u.id);if(!ex)continue;const old={};for(const k of f)old[k]=ex[k]??'';DB.save(u.t,{[pk(u.t)]:u.id,...u.fill});log.cambios.push([u.t,u.id,old]);c++}
+  for(const r of P.nuevos.OBJETOS||[])descFor(r.id_objeto);for(const s of I115.SUB)for(const r of P.nuevos[s]||[])descFor(r.id_objeto);
+  D.imp115=log;persist();ixv++;relSync();try{renderLista()}catch{}toast(`Listo: ${n} registro(s) nuevo(s) y ${c} completado(s). Si algo no te gusta: 📥 Importar › Deshacer.`);sync(true)},
+ async deshacer(){const L=D?.imp115;if(!L)return toast('No hay importación para deshacer.');
+  if(await ask(`¿Deshacer la importación del ${L.fecha}?\nBorra los ${L.creados.length} registro(s) que creó y deja como estaban los ${L.cambios.length} que completó. Lo que hayas cambiado después en esos registros se pierde.`,['Deshacer','No']))return;
+  for(const[t,id]of[...L.creados].reverse())DB.get(t,id)&&DB.del(t,id);
+  for(const[t,id,old]of L.cambios)DB.get(t,id)&&DB.save(t,{[pk(t)]:id,...old});
+  delete D.imp115;persist();ixv++;relSync();try{renderLista()}catch{}toast('Importación deshecha.');sync(true)}};
+/* Botones viejos → el nuevo */
+$('#bImp').textContent='📥 Importar';$('#bImp').title='Agregar datos de compañías, del Access o de otra app (no borra ni duplica)';$('#bImp').onclick=()=>{$('#dCfg').close?.();I115.abrir()};
+/* Portapapeles: al volver a la app, si hay algo del Preparador (solo si el navegador ya dio permiso, sin preguntar) */
+window.addEventListener('focus',async()=>{try{if(!D||$('#dI115')?.open||!navigator.clipboard?.readText)return;const p=await navigator.permissions?.query({name:'clipboard-read'}).catch(()=>null);if(p?.state!=='granted')return;
+ const t=await navigator.clipboard.readText();if(!/^\s*PASAMELO1:/.test(t))return;const h=t.length+':'+t.slice(-40);if(sessionStorage.getItem('i115clip')===h)return;sessionStorage.setItem('i115clip',h);
+ if(await ask('Copiaste datos del Preparador PASamelo. ¿Los reviso para importar?',['Revisar','Ahora no']))return;const{tabs,notas}=await I115.leer([],t);I115.dlg();I115.abrir();I115.previa(I115.plan(tabs,notas))}catch{}});
 </script>
 </body></html>
