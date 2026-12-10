@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='121', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='122', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -578,7 +578,7 @@ const WKE={per:'F',obj:'F',pol:'P',sin:'G',rec:'G',nota:'G',cot:'G'},WTPL={F:'dF
 const WCOL={per:[0,1],obj:[1,1],pol:[2,1],sin:[2,1],rec:[2,1],nota:[1,1],cot:[1,2]};
 const engDe=id=>/^d[FPG]$/.test(id)?id[1]:/^[fpg][A-Z]/.test(id)&&!/^(fImp|fLock|fPw|fRes)$/.test(id)?id[0].toUpperCase():'';
 const $=s=>{if(s[0]==='#'){const id=s.slice(1).split(/[\s.\[:>,]/)[0],e=engDe(id);
-  if(e){const w=CW[e];if(w){if(s==='#'+id&&id[0]==='d')return w;const r=id[0]==='d'?w.querySelector(s.slice(id.length+1).trim()):w.querySelector(s);if(r)return r}}
+  if(e){const w=CW[e];if(w){if(s==='#'+id&&id[0]==='d')return w;const r=id[0]==='d'?w.querySelector(s.slice(id.length+1).trim()):w.querySelector(s);if(r)return r;if(id[0]!=='d'&&s!=='#'+id&&w.querySelector('#'+id))return null}}
   else{if(ACT?.el.open){const r=ACT.el.querySelector(s);if(r)return r}for(const k in W)if(W[k].el.open){const r=W[k].el.querySelector(s);if(r)return r}}}
  return document.querySelector(s)};
 const WB=sel=>new Proxy({},{set(_,p,v){WBL.push([sel,p.slice(2),v]);return true},get(_,p){if(p==='addEventListener')return(ev,fn)=>WBL.push([sel,ev,fn])}});
@@ -5539,8 +5539,13 @@ const RV121={
   <div class="dlg v" id="ud"><div><h2>Unir registros</h2><p class="nt">¿Cuál queda? Los demás se borran y todo lo que tienen pasa al que queda.</p><p class="nt"><span class="rd sel" id="q1"></span>Pérez, Juan Carlos · DNI 30111222</p><p class="nt"><span class="rd" id="q2"></span>Perez, Juan C. · DNI 30111222</p><div class="ft"><span class="sp"></span><span class="btn sec">Cancelar</span><span class="btn" id="uu">Unir</span></div></div></div><div class="toast v" id="tt">Listo: quedó uno solo.</div>`,
   [{m:'#p2',s:'La misma persona, cargada dos veces.',w:1600},{m:'#un',c:1,on:'#ud',s:'Tocá <b>«⇄ Unir»</b>.',w:600},{m:'#q1',c:1,s:'Elegí cuál queda (la más completa).',w:1200},{m:'#uu',c:1,off:'#ud',on:'#p2|#un|#tt',s:'Tocá <b>«Unir»</b> (te pregunto una vez más).',w:1600},{s:'Queda uno solo, con todas sus pólizas y objetos.',w:2000}]),
  fa:()=>rv121(`<div class="card"><b>Tomadores con datos faltantes (DNI, localidad o CP)</b> (1)<div class="fr x" id="g1"><span>Gómez, Ana</span><span class="btn sec" id="oj">👁</span></div><div class="mu v" id="ok">✓ Todo en orden.</div></div>
-  <div class="dlg v" id="fm"><div><div class="tp"><h2>👤 Gómez, Ana</h2><span class="btn" id="gu">✓</span></div><p class="nt">DNI<br><span class="inp fx" id="fd"></span></p><p class="nt">Localidad<br><span class="inp fx" id="fl"></span></p><p class="nt">CP<br><span class="inp fx" id="fc"></span></p></div></div>`,
-  [{m:'#g1',s:'Tomadores a los que les falta DNI, localidad o CP.',w:1600},{m:'#oj',c:1,on:'#fm',s:'Tocá <b>👁</b> para abrirlo.',w:600},{m:'#fd',c:1,s:'Completá lo que está en rojo.',t:['#fd','28444555'],k:['#fd','okk']},{m:'#fl',c:1,t:['#fl','Córdoba'],k:['#fl','okk']},{m:'#fc',c:1,t:['#fc','5000'],k:['#fc','okk']},{m:'#gu',c:1,off:'#fm',on:'#g1|#ok',s:'Tocá <b>✓</b> y volvés a la lista.',w:2200}])};
+  <div class="dlg v" id="fm"><div style="width:min(700px,96%);display:flex;gap:14px;align-items:flex-start"><div class="card hl" id="fa" style="flex:0 0 150px;margin:0"><b>Falta completar</b><br><span class="btn sec x" id="cd">DNI</span><span class="btn sec x" id="cl">Localidad</span><span class="btn sec x" id="cc">CP</span><span class="mu v" id="ok2">✓ Ya está todo. Tocá ✓ para guardar.</span></div>
+  <div style="flex:1"><div class="tp"><h2>👤 Gómez, Ana</h2><span class="btn" id="gu">✓</span></div><p class="nt">Apellido y nombre<br><span class="inp">Gómez Ana</span></p><p class="nt">DNI<br><span class="inp fx hl" id="fd"></span></p><p class="nt">Teléfono<br><span class="inp">3515550000</span></p><p class="nt">Localidad<br><span class="inp fx hl" id="fl"></span> &nbsp;CP <span class="inp fx hl" id="fc" style="min-width:70px"></span></p></div></div></div>`,
+  [{m:'#g1',s:'Tomadores a los que les falta DNI, localidad o CP.',w:1600},{m:'#oj',c:1,on:'#fm',s:'Tocá <b>👁</b>: se abre su perfil.',w:600},{m:'#fa',on:'#fa',s:'Al costado te muestro lo que le falta (y está en rojo en el formulario).',w:2000},
+   {m:'#cd',c:1,off:'#fa',on:'#fd',s:'Tocá uno y te lleva a ese campo. Completalo y desaparece de la lista.'},{m:'#fd',t:['#fd','28444555']},{k:['#fd','okk'],off:'#fd',on:'#cd',w:500},
+   {m:'#cl',c:1,on:'#fl'},{m:'#fl',t:['#fl','Córdoba']},{k:['#fl','okk'],off:'#fl',on:'#cl',w:500},
+   {m:'#cc',c:1,on:'#fc'},{m:'#fc',t:['#fc','5000']},{k:['#fc','okk'],off:'#fc',on:'#cc|#ok2',w:1200},
+   {m:'#gu',c:1,off:'#fm',on:'#g1|#ok',s:'Tocá <b>✓</b>: se guarda y volvés a la lista, donde ya no aparece.',w:2400}])};
 /* pasos del recorrido */
 {const dv=()=>$('#dV')?.open&&/Herramientas/.test($('#vT')?.textContent||'')?$('#dV'):null,
  cl=()=>{$('#dI115')?.open&&$('#dI115').close();$('#dV')?.open&&$('#dV').close();const x=$('#dX[open]');if(x)[...x.querySelectorAll('button')].at(-1)?.click()},
@@ -5572,9 +5577,29 @@ const RV121={
   her('rev','🔎 Revisar datos','Después de importar, tocá ⚙️ y, en Herramientas, «🔎 Revisar datos». Ahí está todo lo que conviene corregir.'),
   pan('Datos en conflicto','Lo que quedó de la importación: «Dejar este» o «Usar este».',RV121.cf),
   pan('Duplicados','Misma persona, misma patente o mismo Nº de póliza. «⇄ Unir» deja uno solo y le pasa todo lo del otro.',RV121.du),
-  pan('Datos que faltan','Con 👁 abrís el registro, completás lo que falta y volvés a la lista.',RV121.fa),
+  pan('Datos que faltan','Con 👁 abrís el perfil: al costado ves lo que falta (en rojo en el formulario). Al completarlo desaparece; con ✓ volvés a la lista.',RV121.fa),
   {e:()=>$('#dV')?.open?$('#dV'):null,h:'Tu lista',x:'Esta es la tuya, con tus datos de verdad.',pre:async()=>{cl();herRevisar();await T52.sl(500)},fin:cl}]}}
 /* menú del recorrido: cada tema en una sola fila (el cartel se ensancha) */
 document.head.insertAdjacentHTML('beforeend','<style>@media(min-width:601px){#dTourM{width:fit-content!important;max-width:96vw!important}#dTourM>p{width:0;min-width:100%}#dTourM .tmL{grid-template-columns:auto auto!important}#dTourM .chk span{white-space:nowrap}}</style>');
+
+/* ==== v122: Revisar · panel «Falta completar» al costado del perfil · Checklist/Drive del reclamo en una fila · $('#gB …') ya no cae en otra ventana ==== */
+const FA122=[['dni','DNI'],['localidad','Localidad'],['cp','CP']];
+function fa122(k){let n=0;const go=()=>{const w=W[k]?.el;if(!w?.open||!w.querySelector('[data-k="m:dni"]')){if(++n<30)setTimeout(go,150);return}
+ w.querySelector('.fa122')?.remove();w.insertAdjacentHTML('beforeend','<aside class="fa122"><b>Falta completar</b><div></div><p class="ok122">✓ Ya está todo. Tocá ✓ para guardar.</p></aside>');
+ const a=w.querySelector('.fa122'),inp=f=>w.querySelector(`[data-k="m:${f}"]`);let h0='';
+ const pinta=()=>{if(!w.open||!a.isConnected){clearInterval(t);a.remove();w.querySelectorAll('.fa122r').forEach(e=>e.classList.remove('fa122r'));return}
+  const q=FA122.filter(([f])=>{const e=inp(f);return e&&!e.value.trim()}),h=q.map(([f,l])=>`<button type="button" class="btn sec" data-fa122="${f}" title="Ir al campo">${l}</button>`).join('');
+  if(h!==h0){a.querySelector('div').innerHTML=h;h0=h}a.classList.toggle('lis',!q.length);FA122.forEach(([f])=>inp(f)?.classList.toggle('fa122r',q.some(x=>x[0]===f)));
+  const r=w.getBoundingClientRect(),c=r.left>=200;a.classList.toggle('in',!c);a.style.left=(c?r.left-192:r.right-196)+'px';a.style.top=(c?r.top+70:r.bottom-a.offsetHeight-12)+'px'};
+ a.addEventListener('click',e=>{const b=e.target.closest('[data-fa122]');if(!b)return;const i=inp(b.dataset.fa122);if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}});
+ const t=setInterval(pinta,300);pinta()};go()}
+document.addEventListener('click',e=>{const b=e.target.closest('#dV [data-v=abr]');if(!b)return;const g=b.closest('details')?.querySelector('summary')?.textContent||'';
+ if(/datos faltantes/i.test(g)&&/^per\|/.test(b.dataset.id||'')){rv119Volver();fa122('per')}},true);
+{const _e=est24;est24=function(){_e.apply(this,arguments);if(G?.t!=='RECLAMOS')return;const p=$('#gB .st24');if(!p)return;p.classList.add('r122');let d=p.querySelector('.b119');
+ const bs=[...p.querySelectorAll(':scope>.ck85,:scope>.ck85b')];if(!bs.length)return;if(!d){d=document.createElement('div');d.className='b119';p.append(d)}bs.forEach(b=>d.append(b))}}
+document.head.insertAdjacentHTML('beforeend',`<style>.st24.r122{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem}.st24.r122 .b119{flex:0 0 100%;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem}.st24.r122 .btn{margin-left:0!important;width:auto!important;flex:none!important}
+.fa122{position:fixed;z-index:5;width:180px;background:var(--papel,#fffdf8);border:1.5px solid var(--dorado,#b8954a);border-radius:10px;padding:.55rem .65rem;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.85rem}
+.fa122>div{display:flex;flex-direction:column;gap:.3rem;margin-top:.35rem}.fa122 .btn{width:100%!important;margin:0!important;text-align:left}.fa122 .ok122{display:none;margin:.3rem 0 0;color:var(--verde2,#2e6b52)}.fa122.lis .ok122{display:block}
+.fa122r{border-color:#b5473a!important;background:#fdf0ee!important}</style>`);
 </script>
 </body></html>
