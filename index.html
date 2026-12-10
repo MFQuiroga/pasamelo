@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='119', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='120', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -548,7 +548,7 @@ POLIZAS:'id_poliza,id_compania,nro_poliza,seguro_tipo,id_tomador,id_objeto,id_co
 ENDOSOS:'id_endoso,id_poliza,nro_endoso,cubre_desde,cubre_hasta,sa,gnc_sa,cuota_monto,vto_cuota,detalle,fecha_envio',
 SINIESTROS:'id_siniestro,id_poliza,id_objeto,fecha_denuncia,fecha_siniestro,hora,calle,numero,entrecalle1,entrecalle2,localidad,cp,sentido,relato_cliente,danos_asegurado,quien_choco,circula,denuncia_nro,siniestro_nro,tramitador,fecha_pago_estimada,pagado,estado,tercero_compania,tercero_poliza,tercero_danos,recordatorio,fecha_modificacion,provincia,checklist',
 SINIESTRO_PARTICIPANTES:'id,id_siniestro,id_persona,rol,id_objeto,compania_tercero,poliza_tercero,danos,lesiones',
-RECLAMOS:'id_reclamo,id_siniestro,tipo,id_persona_contraria,compania_contraria,fecha_ingreso,gestor,monto_reclamar,monto_indemnizado,porcentaje_acordado,monto_esperado,fecha_pago,pagado,cerrado,poliza_contraria,pas_cobro,id_persona_cliente,id_objeto_cliente,id_objeto_contrario,fecha_hecho,hora_hecho,relato,danos_reclamante,calle,numero,localidad,cp,id_conductor,reclamo_nro,rechazado,no_acepto',
+RECLAMOS:'id_reclamo,id_siniestro,tipo,id_persona_contraria,compania_contraria,fecha_ingreso,gestor,monto_reclamar,monto_indemnizado,porcentaje_acordado,monto_esperado,fecha_pago,pagado,cerrado,poliza_contraria,pas_cobro,id_persona_cliente,id_objeto_cliente,id_objeto_contrario,fecha_hecho,hora_hecho,relato,danos_reclamante,calle,numero,localidad,cp,id_conductor,reclamo_nro,rechazado,no_acepto,acepto,fecha_aceptacion',
 SEGUIMIENTO:'id_seguimiento,fecha,id_persona,id_poliza,id_siniestro,texto,fecha_aviso,hecho,fecha_modificacion,id_reclamo,id_objeto',
 COTIZACIONES:'id_cotizacion,fecha,valida_hasta,id_persona,id_objeto,localidad,cp,forma_pago,obj_detalle,notas,fecha_modificacion,hora,inicia_desde',
 COT_ALTERNATIVAS:'id,id_cotizacion,id_compania,id_cobertura,sa,cuota,refacturacion,mostrar,otros,recomendada',
@@ -797,7 +797,7 @@ function parseCSV(s){s=s.replace(/^﻿/,'');const l0=s.slice(0,s.indexOf('\n')>>
   else if(c==='\n'){r.push(f.replace(/\r$/,''));R.push(r);r=[];f=''}else f+=c}
  if(f||r.length){r.push(f.replace(/\r$/,''));R.push(r)}
  return R.filter(x=>x.some(v=>v!==''))}
-const BOOLX={has:f=>BOOL.has(f)||/^(favorita|codigo_abierto|adherida_cleas|limitrofes|incluido|visible|activo|mostrar|recomendada|rechazado|no_acepto)$/.test(f)};
+const BOOLX={has:f=>BOOL.has(f)||/^(favorita|codigo_abierto|adherida_cleas|limitrofes|incluido|visible|activo|mostrar|recomendada|rechazado|no_acepto|acepto)$/.test(f)};
 const isDateX=f=>isDate(f)||/^(fecha|inicio|fin|desde|hasta|cubre_desde|cubre_hasta|vto_cuota|valida_hasta|flota_desde|flota_hasta)$/.test(f);
 const p2=n=>String(n).padStart(2,'0');
 function nFecha(v){v=String(v).trim();let m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return`${m[1]}/${p2(m[2])}/${p2(m[3])}`;
@@ -1571,7 +1571,7 @@ WB('#pCp').onclick=()=>{if(!P)return;leerP();const r=P.r,v=x=>x==null||String(x)
 const sy=v=>/^s[ií]$/i.test(String(v??'').trim())||si(v);
 const sinN=s=>s?String(s.denuncia_nro||s.siniestro_nro||s.id_siniestro):'';
 const sinC=s=>/^\s*cerrado\s*-/i.test(s?.estado||'');
-const recC=r=>(sy(r.pagado)&&sy(r.pas_cobro))||si(r.rechazado);
+const recC=r=>(sy(r.pagado)&&sy(r.pas_cobro))||si(r.rechazado)||si(r.no_acepto);
 const recN=r=>r?String(r.reclamo_nro||r.id_reclamo):'';
 const anul=p=>norm(p.estado_manual).trim()==='anulada';
 const cfgV=(k,d='')=>{const w=D?.cfg?.whatsapp,v=w?.[k];if(v!=null&&v!=='')return v;if(k==='marca_nombre')return w?.pas_nombre||w?.nombre_pas||'Marca';if(k==='marca_bajada')return'PAS';if(k==='marca_firma')return'Tu firma aquí';return d},cfgN=(k,d)=>{const n=parseInt(cfgV(k,''));return n>0?n:d};
@@ -1759,7 +1759,7 @@ GS.RECLAMOS={k:'rec',nuevo:()=>({pagado:'No',pas_cobro:'No'}),
   S('m_esp',o&&numS(r.porcentaje_acordado)!==''?pesos(o*pc/100):'');S('p_este',o&&q?(o/q*100).toFixed(1).replace('.',',')+' %':'');S('p_cia',recPctCia(r.compania_contraria));
   S('d_este',r.fecha_ingreso&&r.fecha_pago?difD(r.fecha_ingreso,r.fecha_pago)+' días':'');const[d,n]=recDiasCia(r.compania_contraria);S('d_cia',d==null?'':`${d} días (en ${n} cobrado${n>1?'s':''})`);
   const np=$('#gNPago');if(np)np.textContent=x.autoPago&&r.fecha_pago?'Estimada con el promedio de la compañía. Podés cambiarla.':'';
-  const c=$('#gCie');if(c)c.textContent=si(r.rechazado)?'Reclamo CERRADO: rechazado.':sy(r.pagado)&&sy(r.pas_cobro)?'Reclamo CERRADO: el cliente y el PAS ya cobraron.':'Reclamo ABIERTO: se cierra cuando «Cliente cobró» y «PAS cobró» están marcados (o si se rechaza).';
+  const c=$('#gCie');if(c)c.textContent=si(r.rechazado)?'Reclamo CERRADO: rechazado por la compañía.':si(r.no_acepto)?'Reclamo CERRADO: el cliente no aceptó (va por vía civil).':sy(r.pagado)&&sy(r.pas_cobro)?'Reclamo CERRADO: el cliente y el PAS ya cobraron.':'Reclamo ABIERTO: se cierra cuando «Cliente cobró» y «PAS cobró» están marcados (o si se rechaza o el cliente no acepta).';
   const p=$('#gPct');if(p&&x.nPct!=null)p.textContent=x.nPct},
  async cambio(f,el,prev){const r=G.r,x=G.x;
   if(f==='id_siniestro'){await recSin();return true}
@@ -2060,7 +2060,10 @@ function relSets(k,x){const r=rel2(k,x),o={};for(const t of IK)o[t]=new Set(r[t]
 const NF={per:'id_persona',obj:'id_objeto',pol:'id_poliza',sin:'id_siniestro',rec:'id_reclamo'};
 function notaA(n){for(const[k,l]of[['rec','Reclamo'],['sin','Siniestro'],['pol','Póliza'],['obj','Objeto'],['per','Persona']])if(rx(n[NF[k]])){const r=DB.get(KT[k],n[NF[k]]);return l+' '+(!r?n[NF[k]]:k==='pol'?(r.nro_poliza||'s/n'):k==='per'?nomPer(r):k==='obj'?objName(r):k==='sin'?sinN(r):recN(r))}return''}
 const perLin=p=>{if(!p)return'';const a=String(p.apellido||'').trim(),n=String(p.nombre||'').trim(),ap=String(p.apodo||'').trim();let s=a&&n?a+', '+n:(a||n||p.tomador||'(sin nombre)');if(ap)s+=` (${ap})`;if(p.dni)s+=' - '+p.dni;return s};
-const recEst=r=>si(r.rechazado)?'Rechazado':si(r.no_acepto)?'No aceptó':recC(r)?'Cerrado':sy(r.pagado)?'Cliente cobró':sy(r.pas_cobro)?'PAS cobró':r.fecha_ingreso?'Enviado':'Sin enviar';
+/* v120: estados del reclamo (orden = recN120) */
+const REST120=['Faltan datos','Enviado a gestor - en revisión','Ofrecimiento en espera de aceptación','En espera de indemnización','En espera de cobro del PAS','Cerrado: Rechazado por compañía','Cerrado: Rechazado por el cliente - va por vía civil','Cerrado y cobrado'];
+const recAc120=r=>si(r.acepto)||!!r.fecha_pago||sy(r.pagado),recN120=r=>si(r.rechazado)?5:si(r.no_acepto)?6:sy(r.pagado)&&sy(r.pas_cobro)?7:sy(r.pagado)?4:!r.fecha_ingreso?0:recAc120(r)?3:numS(r.monto_indemnizado)>0?2:1;
+const recEst=r=>REST120[recN120(r)],recCol120=r=>{const n=recN120(r);return n===5||n===6?' off':n===7?'':' fut'};
 /* Lo que se copia al tocar un registro (y el botón Copiar: reclamo / siniestro / póliza / objeto / persona) */
 function cpFrase(){return['rec','sin','pol','obj','per'].filter(k=>IS.m.has(k)).map(k=>{const r=DB.get(KT[k],IS.m.get(k));return k==='per'?(r?perName(r):''):cpDe(k,IS.m.get(k))}).filter(Boolean).join(' / ')}
 function cpDe(k,id,multi){const r=DB.get(KT[k],id);if(!r)return'';if(k==='per')return perName(r);if(k==='obj')return objName(r);
@@ -2295,14 +2298,15 @@ function estAbrir(){vista('Estadísticas',{pinta(){const{X,M,C,all}=estDatos(),i
   if(ES.v==='rec'){const R=DB.list('RECLAMOS').filter(r=>!ES.cia||norm(r.compania_contraria)===norm(ciaN(ES.cia))),fc=r=>r.fecha_pago||r.fecha_modificacion||'',cer=r=>recC(r)||si(r.no_acepto),tipoR=r=>si(r.rechazado)?'ro':si(r.no_acepto)?'na':'do';
    const re=M.map(m=>R.filter(r=>inM(r.fecha_ingreso,m)).length),ce=M.map(m=>R.filter(r=>cer(r)&&inM(fc(r),m)).length);
    h+=`<h3>Reclamos por mes</h3><p class="muted">Arriba los realizados (envío del reclamo), abajo los cerrados de ese mes.</p>`+barras(M,re,ce,'Realizados','Cerrados','#2e6b52','#b8954a');
-   const CE=R.filter(r=>cer(r)&&mm.some(m=>inM(fc(r),m)));h+=`<h3>Cerrados${sel?' en '+mesL(sel):''} (${CE.length})</h3><div class="lg"><span><i style="background:#b8954a"></i>Cobrados</span><span><i style="background:#b5473a"></i>Rechazados</span><span><i style="background:#d08a3c"></i>No aceptó</span></div>
+   const CE=R.filter(r=>cer(r)&&mm.some(m=>inM(fc(r),m)));h+=`<h3>Cerrados${sel?' en '+mesL(sel):''} (${CE.length})</h3><div class="lg"><span><i style="background:#b8954a"></i>Cobrados</span><span><i style="background:#b5473a"></i>Rechazados</span><span><i style="background:#d08a3c"></i>Rechazado por el cliente</span></div>
     ${CE.map(r=>fila(`<i class="dot ${tipoR(r)}"></i> ${esc(recN(r))} · ${esc(pNom(r.id_persona_cliente))} · ${esc(r.compania_contraria||'')} · ${pesos(r.monto_indemnizado)}`,'')).join('')||'<p class="muted">Ninguno.</p>'}`;
    const G2={};for(const r of R){const k=String(r.compania_contraria||'(sin compañía)').trim(),g=G2[k]??={n:0,d:[],p:[]};g.n++;if(sy(r.pagado)&&r.fecha_ingreso&&r.fecha_pago)g.d.push(difD(r.fecha_ingreso,r.fecha_pago));if(+numS(r.monto_reclamar)>0&&numS(r.monto_indemnizado)!=='')g.p.push(numS(r.monto_indemnizado)/numS(r.monto_reclamar))}
    const av=a=>a.length?a.reduce((t,x)=>t+x,0)/a.length:null,pc=(x,n)=>n?Math.round(x/n*100)+' %':'—',O=ES.ro||={k:'n',d:-1};
    for(const r of R){const g=G2[String(r.compania_contraria||'(sin compañía)').trim()];g.ro=(g.ro||0)+(si(r.rechazado)?1:0);g.na=(g.na||0)+(si(r.no_acepto)?1:0);g.ab=(g.ab||0)+(cer(r)?0:1)}
    const V={cia:([k])=>k,n:([,g])=>g.n,d:([,g])=>av(g.d)??-1,p:([,g])=>av(g.p)??-1,ro:([,g])=>g.ro/g.n,na:([,g])=>g.na/g.n,ab:([,g])=>g.ab/g.n},L=Object.entries(G2).sort((a,b)=>{const x=V[O.k](a),y=V[O.k](b);return(typeof x==='string'?x.localeCompare(y,'es'):x-y)*O.d});
    const th=(k,t,ti)=>`<th data-v="rord" data-id="${k}" title="${ti||'Tocá para ordenar'}">${t}${O.k===k?(O.d>0?' ▲':' ▼'):''}</th>`;
-   h+=`<h3>Por compañía</h3><div class="tw"><table class="tb c23t"><tr>${th('cia','Compañía')}${th('n','Reclamos')}${th('d','Demora promedio','Días desde el envío del reclamo hasta el cobro (solo los cobrados)')}${th('p','% cobrado','Ofrecido / a reclamar')}${th('ro','% rechazado','Rechazados por la compañía / reclamos')}${th('na','% no aceptó','El cliente no aceptó la oferta / reclamos')}${th('ab','% abiertos','Abiertos, en espera de resolución / reclamos')}</tr>${L.map(([k,g])=>`<tr><td>${esc(k)}</td><td>${g.n}</td><td>${av(g.d)==null?'—':Math.round(av(g.d))+' días'}</td><td>${av(g.p)==null?'—':(av(g.p)*100).toFixed(1).replace('.',',')+' %'}</td><td>${pc(g.ro,g.n)}</td><td>${pc(g.na,g.n)}</td><td>${pc(g.ab,g.n)}</td></tr>`).join('')}</table></div><p class="muted">Demora = días desde el envío del reclamo hasta el cobro.</p>`}
+   {const N=REST120.map(()=>0);for(const r of R)N[recN120(r)]++;h+=`<h3>Por estado (${R.length})</h3><div class="tw"><table class="tb c23t"><tr><th style="text-align:left">Estado</th><th>Reclamos</th></tr>${REST120.map((e,i)=>`<tr><td style="text-align:left"><span class="pill${i===5||i===6?' off':i===7?'':' fut'}" style="cursor:default">${esc(e)}</span></td><td>${N[i]}</td></tr>`).join('')}</table></div>`}
+   h+=`<h3>Por compañía</h3><div class="tw"><table class="tb c23t"><tr>${th('cia','Compañía')}${th('n','Reclamos')}${th('d','Demora promedio','Días desde el envío del reclamo hasta el cobro (solo los cobrados)')}${th('p','% cobrado','Ofrecido / a reclamar')}${th('ro','% rechazado','Rechazados por la compañía / reclamos')}${th('na','% rechazado por el cliente','El cliente no aceptó la oferta (va por vía civil) / reclamos')}${th('ab','% abiertos','Abiertos, en espera de resolución / reclamos')}</tr>${L.map(([k,g])=>`<tr><td>${esc(k)}</td><td>${g.n}</td><td>${av(g.d)==null?'—':Math.round(av(g.d))+' días'}</td><td>${av(g.p)==null?'—':(av(g.p)*100).toFixed(1).replace('.',',')+' %'}</td><td>${pc(g.ro,g.n)}</td><td>${pc(g.na,g.n)}</td><td>${pc(g.ab,g.n)}</td></tr>`).join('')}</table></div><p class="muted">Demora = días desde el envío del reclamo hasta el cobro.</p>`}
   $('#vB').innerHTML=h},
  change(e){const k=e.dataset.e;if(!k)return;ES[k]=e.value||(k==='mes'?null:'');this.pinta()},
  click(a,id){if(a==='rord'){const O=ES.ro;O.d=O.k===id?-O.d:id==='cia'?1:-1;O.k=id}if(a==='v')ES.v=id;if(a==='mes'){if(ES.mes===id)ES.det=ES.det==='cia'?'tipo':'cia';else ES.mes=id}if(a==='fcia')ES.cia=ES.cia===id?'':id;if(a==='ftipo')ES.tipo=ES.tipo===id?'':id;if(a==='limp')ES={ro:ES.ro,v:ES.v,mes:null,cia:'',tipo:'',det:'cia'};
@@ -2898,7 +2902,7 @@ Object.assign(GS.RECLAMOS,{tit(){const r=G.r;return r.compania_contraria?`Reclam
   h+=gset('Tercero',gx('compania_contraria','Compañía',{req:1,dl:'dlCia'})+gx('poliza_contraria','Póliza',{req:1})+gx('id_persona_contraria','Tercero',{t:'per',req:1,b:pb('id_persona_contraria')})+gx('id_objeto_contrario','Objeto',{t:'obj',dl:'dlObjTer',req:1,b:ob('id_objeto_contrario','id_persona_contraria')}));
   h+=gset('Gestión',gx('fecha_ingreso','Envío reclamo',{req:1})+gx('gestor','Gestor',{req:1,dl:'dlGes'})+gx('porcentaje_acordado','% del gestor',{t:'num',req:1})+gx('reclamo_nro','Nº de reclamo')+'<p class="muted" id="gPct"></p>');
   h+=gset('Montos y cobro',gx('monto_reclamar','A reclamar',{t:'num'})+gx('monto_indemnizado','Ofrecido',{t:'num'})+gx('p_este','% ofrecido',{t:'ro'})+gx('p_cia','Suele pagar la cía.',{t:'ro'})+gx('d_este','Días envío → cobro',{t:'ro'})+gx('d_cia','Suele tardar',{t:'ro'})
-   +gx('fecha_pago','Cobro estimado')+'<p class="muted" id="gNPago"></p>'+gx('pagado','Cliente cobró',{t:'bool'})+gx('pas_cobro','PAS cobró',{t:'bool'})+gx('rechazado','Rechazado por la cía.',{t:'bool'})+gx('no_acepto','Cliente no acepta',{t:'bool'})+'<p class="ley" id="gCie"></p>'+gx('m_esp','Esperando PAS',{t:'ro'}));
+   +gx('acepto','Cliente aceptó',{t:'bool'})+gx('fecha_aceptacion','Fecha de aceptación')+gx('fecha_pago','Cobro estimado')+'<p class="muted" id="gNPago"></p>'+gx('pagado','Cliente cobró',{t:'bool'})+gx('pas_cobro','PAS cobró',{t:'bool'})+gx('rechazado','Rechazado por la cía.',{t:'bool'})+gx('no_acepto','Cliente no acepta',{t:'bool'})+'<p class="ley" id="gCie"></p>'+gx('m_esp','Esperando PAS',{t:'ro'}));
   return h+secNotasG('id_reclamo','addnota')}});
 {const S=GS.RECLAMOS,_c=S.cambio,_u=S.up;S.cambio=async function(f,el,prev){const x=await _c.call(this,f,el,prev),R=G.r;if((f==='id_objeto_cliente'||f==='id_persona_cliente')&&!R.id_conductor){const c=titObj(R.id_objeto_cliente)||R.id_persona_cliente;if(c){R.id_conductor=c;return true}}return x};
  S.up=function(){_u.call(this);const e=$('#gr_m_esp');if(e&&e.value)e.value=m$(e.value)}}
@@ -3168,10 +3172,10 @@ const BICI=/^bici(cleta)?s?$/i;
   const LB=DB.list('LISTAS').filter(l=>l.lista==='denominacion'&&BICI.test(String(l.valor||'').trim()));LB.forEach((l,i)=>{if(i){DB.del('LISTAS',l.id);return}if(l.valor!=='bicicleta'){l.valor='bicicleta';mark('LISTAS',l.id,'up')}});ixv++}
  return _r.apply(this,arguments)}}
 /* Reclamos del Inicio: sin enviar › enviados › esperando indemnización › esperando cobrar PAS › cerrados y rechazados; dentro de cada estado, fecha del siniestro (más nueva primero) */
-const rec25=r=>si(r.rechazado)||si(r.no_acepto)||recC(r)?4:!r.fecha_ingreso?0:sy(r.pagado)?3:(numS(r.monto_indemnizado)>0||r.fecha_pago)?2:1;
+const rec25=r=>Math.min(recN120(r),5);
 const recF25=r=>String(r.fecha_hecho||DB.get('SINIESTROS',r.id_siniestro)?.fecha_siniestro||'');
 {const _o=iniOrd;iniOrd=function(k,a){a=_o(k,a);if(k==='rec')a.sort((x,y)=>rec25(x)-rec25(y)||recF25(y).localeCompare(recF25(x))||String(y.id_reclamo).localeCompare(String(x.id_reclamo)));return a}}
-{const _c=iniCol;iniCol=function(k,r){const c=_c(k,r);if(k==='rec'&&rec25(r)===2)c[2]='Esperando indemn.';if(k==='rec'&&rec25(r)===3&&!sy(r.pas_cobro))c[2]='Esperando PAS';return c}}
+{const _c=iniCol;iniCol=function(k,r){const c=_c(k,r);return c}}
 /* 📋 entre la etiqueta y el campo de toda persona u objeto (copia solo el nombre, sin DNI) */
 function cp25(){for(const l of document.querySelectorAll('dialog.fw[open] label.fld')){const i=l.querySelector(':scope>input[data-m="per"],:scope>input[data-m="obj"]'),s=l.querySelector(':scope>span');
  if(!i||!s||s.querySelector('.cp25'))continue;s.classList.add('s25');s.insertAdjacentHTML('beforeend','<span class="cp25" data-c25="1" role="button" title="Copiar">📋</span>')}}
@@ -4226,7 +4230,7 @@ estado:'En qué etapa está: denunciado, en trámite, cerrado…',tramitador:'Qu
 'rec:persona':'Quien reclama: tu cliente o alguien que te pidió el reclamo.','rec:cliente:objeto':'El vehículo o bien dañado de quien reclama.',siniestro:'Si viene de un siniestro tuyo, elegilo y se completa casi todo.','rec:conductor':'Quién manejaba el vehículo de quien reclama.','rec:titular registral':'El dueño del vehículo de quien reclama.',danos:'Qué se le rompió.',
 'rec:compania':'La compañía del otro, a la que le reclamás.','rec:poliza':'La póliza del otro vehículo.',tercero:'El otro: quien causó el daño.','rec:tercero:objeto':'El vehículo del otro.','envio reclamo':'Cuándo mandaste el reclamo. Desde ahí se cuenta la demora.',gestor:'Si le pasaste el caso a un gestor, quién es.','del gestor':'Lo que el gestor te paga a vos por pasarle el caso.',
 'n de reclamo':'El número que le dio la compañía al reclamo.','a reclamar':'Cuánta plata se reclama.',ofrecido:'Cuánto ofreció pagar la compañía.','ofrecido %':'Qué parte de lo reclamado ofrecieron.','suele pagar la cia':'Lo que esa compañía suele ofrecer, según tus reclamos.','dias envio cobro':'Días desde que mandaste el reclamo hasta el cobro.','suele tardar':'Lo que esa compañía suele tardar, según tus reclamos.',
-'cobro estimado':'Cuándo se espera cobrar.','cliente cobro':'Tildalo cuando el cliente cobró.','pas cobro':'Tildalo cuando vos cobraste tu parte.','rechazado por la cia':'Si la compañía rechazó el reclamo.','cliente no acepta':'Si el cliente no aceptó lo que ofrecieron.','esperando pas':'Lo que te falta cobrar a vos.',
+'cobro estimado':'Cuándo se espera cobrar.','cliente acepto':'Tildalo cuando el cliente aceptó el ofrecimiento: se pone la fecha de hoy (la podés cambiar).','fecha de aceptacion':'Cuándo el cliente aceptó el ofrecimiento.','cliente cobro':'Tildalo cuando el cliente cobró.','pas cobro':'Tildalo cuando vos cobraste tu parte.','rechazado por la cia':'Si la compañía rechazó el reclamo.','cliente no acepta':'Si el cliente no aceptó lo que ofrecieron.','esperando pas':'Lo que te falta cobrar a vos.',
 creada:'Cuándo se escribió la nota.',texto:'Lo que te querés anotar o recordar.','nota:recordatorio':'Día en que querés que te avise. Aparece en «Recordatorios».','nota:siniestro':'El siniestro al que se refiere la nota.','nota:reclamo':'El reclamo al que se refiere la nota.','nota:objeto':'El objeto al que se refiere la nota.',
 'cot:persona':'El cliente al que le cotizás.','cot:objeto':'Lo que vas a cotizar.','valida hasta':'Hasta cuándo valen los precios cotizados.',notas:'Anotaciones sobre la cotización.'};
 const ayN=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
@@ -5456,5 +5460,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('.cp119');if(!b)r
   {e:()=>dv()?.querySelector('[data-v=rev]'),h:'🔎 Revisar datos',x:'Después de importar, entrá a ⚙️ Herramientas › «Revisar datos»: ahí está todo lo que conviene corregir.',pre:her},
   {e:()=>dv(),h:'Lo que encontré',x:'Arriba, los <b>datos en conflicto</b> de la importación: «Dejar este» o «Usar este». Después, los <b>duplicados</b> (misma persona, misma patente, misma póliza: «⇄ Unir» deja uno solo y le pasa todo lo del otro), los registros sueltos y los datos que faltan.',pre:async()=>{herRevisar();await T52.sl(500)}},
   {h:'👁 Abrir y corregir',x:'Con 👁, a la derecha de cada registro, lo abrís y lo corregís a mano. Al cerrar el formulario volvés a esta lista. Cuando terminás con uno, «✓ Listo».'}]}}
+document.head.insertAdjacentHTML('beforeend','<style>#gB .par.pc:has(.chk)>.chk.hide.hide{display:none!important}</style>');
+/* ==== v120: reclamo · «Cliente aceptó» + fecha de aceptación (se pone hoy al tildar, editable) ==== */
+{const S=GS.RECLAMOS,_c=S.cambio;S.cambio=async function(f,el,prev){const x=await _c?.apply(this,arguments);if(f!=='acepto')return x;const R=G.r,ok=si(R.acepto);
+ if(ok&&!R.fecha_aceptacion){R.fecha_aceptacion=hoy();return true}if(!ok&&R.fecha_aceptacion){R.fecha_aceptacion='';return true}return x}}
+{const _r=renderG;renderG=function(){const x=_r.apply(this,arguments);if(G?.t==='RECLAMOS')requestAnimationFrame(al120);return x}}
+{const _e=est24;est24=function(){_e.apply(this,arguments);if(G?.t!=='RECLAMOS')return;const i=$('#gB .st24 .pill');if(i)i.className='pill'+recCol120(G.r)}}
+{const S=GS.RECLAMOS,_u=S.up;S.up=function(){_u.call(this);const c=f=>$(`#gB [data-g="${f}"]`),hd=(f,h)=>{const e=c(f)?.closest('label');if(e)e.classList.toggle('hide',h&&!c(f).checked)};
+ hd('no_acepto',!!c('acepto')?.checked);hd('acepto',!!(c('no_acepto')?.checked||c('rechazado')?.checked));const fa=c('fecha_aceptacion')?.closest('label');if(fa)fa.classList.toggle('hide',!c('acepto')?.checked&&!c('fecha_aceptacion').value);try{est24()}catch{}}}
+function al120(){const c=$('#gB [data-g=acepto]'),l=c?.closest('label'),i=$('#gB [data-g=fecha_aceptacion]');if(!l||!i)return;l.style.marginLeft='';c.style.setProperty('width','auto','important');c.style.setProperty('flex','none','important');c.style.setProperty('min-width','0','important');const d=i.getBoundingClientRect().left-c.getBoundingClientRect().left;if(d>2)l.style.marginLeft=d+'px'}
 </script>
 </body></html>
