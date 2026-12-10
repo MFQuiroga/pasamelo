@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='118', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='119', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2627,7 +2627,7 @@ function plantilla(){const ej={PERSONAS:['per_ej1','Pérez','Juan Carlos','30111
   OBJETO_PERSONA:['obj_ej1','per_ej1','Titular','2024/01/10'],POLIZAS:['pol_ej1',DB.list('COMPANIAS')[0]?.id_compania||'CIA-00001','123456','AUTO','per_ej1','obj_ej1','','2026/01/10','2027/01/10','3 - trimestral','Tj Credito','','Nueva'],ENDOSOS:['pol_ej1-0','pol_ej1','0','2026/01/10','2026/04/10','15000000','45000','2026/01/10']};
  const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
  bajar('PASamelo plantilla.zip',new Blob([zip([...Object.entries(PLA).map(([t,c])=>[t+'.csv',csvDe([c.split(','),ej[t]])]),['LEEME - instrucciones para la IA.txt',pr]])],{type:'application/zip'}));
- copiar(pr);ask('Bajé «PASamelo plantilla.zip» (un CSV por tabla con un ejemplo) y copié las instrucciones para la IA.\n\n1. Pegale las instrucciones a la IA junto con tus documentos.\n2. Guardá cada CSV que te devuelva con el nombre de la tabla.\n3. Cargalos con Herramientas › 📥 Importar (suma a lo que ya tenés, no borra).',['Entendido'])}
+ pla119(pr)}
 const PRUEBA='DATO DE PRUEBA';
 function pruebaCargar(){const N=['Gómez Ana','Ruiz Pablo','Díaz Lucía','Sosa Martín','Paz Carla'],M=[['Fiat','Cronos'],['Ford','Ka'],['VW','Gol'],['Toyota','Etios'],['Renault','Kwid']],cia=DB.list('COMPANIAS')[0];
  N.forEach((n,i)=>{const[a,b]=n.split(' '),p=DB.save('PERSONAS',{apellido:a,nombre:b,dni:String(40000000+i),localidad:'Córdoba Capital',cp:'5000',provincia:'Córdoba',telefono:'351555000'+i,historial:PRUEBA,saludar_cumple:'FALSE',fecha_nacimiento:i<4?(1960+i*7)+'/0'+(i+3)+'/1'+i:''});
@@ -5355,5 +5355,106 @@ function fr117(){const B=$('#gB .fr117');if(!B)return;const v=id=>String($('#'+i
  set('pe',v('gr_p_este'));set('pc',v('gr_p_cia'));set('de',v('gr_d_este'));set('dc',v('gr_d_cia'));
  if(!v('gr_p_cia')){const p=B.querySelector('[data-r=pc]');p.hidden=false;p.innerHTML='📊 Esta cía. todavía no tiene reclamos con ofrecimiento para comparar.'}}
 {const _u=gUp;gUp=function(){_u.apply(this,arguments);if(G?.t==='RECLAMOS')fr117()}}
+/* ==== v119: siniestros según el objeto (motorizado o no) · responsable 0-4 · pasos a seguir según el responsable · botonera debajo del estado · importar: conflictos por registro y «Revisar después» · Revisar datos vuelve al cerrar · recorrido 18-19 · plantilla IA con campo y Copiar ==== */
+document.head.insertAdjacentHTML('beforeend',`<style>.st24.s117 .b119{flex:0 0 100%;display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem}
+.p119{position:relative}.p119 textarea{width:100%;font:inherit;font-size:.85rem;padding:.4rem 6.8rem .4rem .5rem;resize:vertical;box-sizing:border-box}.p119 .cp119{position:absolute;top:.35rem;right:1.1rem;width:auto!important;flex:none!important;margin:0!important;padding:.15rem .55rem;min-height:0}.o119{padding-left:1.2rem;margin:.5rem 0}
+#i115B .c119 label.chk{display:flex;gap:.3rem;align-items:flex-start;margin:0}#i115B .c119 table{margin-bottom:.5rem}#i115B .c119 th{font-weight:600}
+.t119{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.3rem}.t119 td,.t119 th{padding:.2rem .35rem;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}.t119 .btn,.t119 button{font-size:.78rem;padding:.05rem .4rem;margin-left:.3rem}</style>`);
+const QC0='0 - Tercero no identificado',QC4='4 - Sin responsables / Adicionales / Fast track';
+/* migración (idempotente): «0 - Sin responsable / Desconocido» → 4; la lista: 0 = tercero no identificado, 4 = sin responsables */
+let MIG119=false;function mig119(){if(MIG119||!D?.tabs||!DB.list('LISTAS').length)return;MIG119=true;
+ for(const s of DB.list('SINIESTROS')){const v=String(s.quien_choco||'').trim();if((/^0\s*-\s*sin respons/i.test(v)||/^4\s*-/.test(v))&&v!==QC4){s.quien_choco=QC4;mark('SINIESTROS',s.id_siniestro,'up')}}
+ const L=DB.list('LISTAS').filter(l=>l.lista==='quien_choco');if(!L.length)return;
+ for(const l of L){const v=String(l.valor||'').trim(),n=/^0\s*-/.test(v)?QC0:/^4\s*-/.test(v)?QC4:'';if(n&&v!==n){l.valor=n;mark('LISTAS',l[pk('LISTAS')],'up')}}
+ if(!L.some(l=>/^0\s*-/.test(l.valor)))DB.save('LISTAS',{lista:'quien_choco',valor:QC0,orden:'0',activo:'1'});
+ if(!L.some(l=>/^4\s*-/.test(l.valor)))DB.save('LISTAS',{lista:'quien_choco',valor:QC4,orden:'4',activo:'1'});ixv++}
+{const _r=renderIni;renderIni=function(){try{mig119()}catch(e){console.warn('v119',e)}return _r.apply(this,arguments)}}
+/* responsable: 0 no identificado · 1 propio asegurado · 2 mutua · 3 tercero · 4 sin responsables */
+function resp119(r){const v=String(r?.quien_choco||'').trim(),m=/^(\d)/.exec(v);if(m)return+m[1];if(/sin respons|fast|adicional/i.test(v))return 4;if(/tercer/i.test(v))return 3;if(/mutu/i.test(v))return 2;if(/propio|asegurad/i.test(v))return 1;if(/descono|identific|ignorad/i.test(v))return 0;return-1}
+/* ¿el objeto del siniestro es un vehículo motorizado? (sin póliza todavía = sí) */
+function mot119(r){const p=DB.get('POLIZAS',r?.id_poliza),o=DB.get('OBJETOS',p?.id_objeto||r?.id_objeto);if(!o)return true;const tp=TIPO(o.categoria);if(tp!=='rodado'&&tp!=='flota')return false;
+ return!/bici|monopat/i.test((DB.get('RODADOS',o.id_objeto)?.denominacion||'')+' '+(o.categoria||''))}
+const qc4V=()=>DB.list('LISTAS').find(l=>l.lista==='quien_choco'&&/^4\s*-/.test(l.valor))?.valor||QC4;
+const hayT119=r=>{let t=null;try{t=ppDe('tercero titular')||ppDe('tercero conductor')}catch{}return!!(t?.id_persona||t?.id_objeto||[r.tercero_compania,r.tercero_poliza,r.tercero_danos].some(v=>String(v||'').trim()))};
+/* Pasos a seguir según el responsable */
+sinPasos=function(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),tp=String(DB.get('COBERTURAS',p?.id_cobertura)?.tipo||'').trim().toUpperCase(),rs=resp119(r),hayT=hayT119(r);
+ const INS='@ Proceso de inspección/peritaje: estar atento a llamadas, wpp y correos',
+  NOID=rs===0?['> ~ No se identificó al responsable. Si aparece, deberá hacerse cargo de los daños (conductor y/o titular, por vía civil). Si no se lo encuentra, no hay a quién reclamar.']:[],
+  SUYO=(rs===1||rs===2)&&hayT?['@ El tercero debe iniciar un RECLAMO DE TERCERO para poder ser indemnizado por los daños que se le causaron.']:[],
+  FIN=rs===3?'@ Aguardar la evaluación del reclamo. Si es aceptado, la compañía del tercero realizará un ofrecimiento de indemnización.':'@ Aguardar la determinación de la compañía.';let L;
+ if(/^ESTE SINIESTRO VA POR CLEAS/.test(evalCleas()))L=['Siniestro Cleas - pasos a seguir:','# Tener pagos al día','# Realizar denuncia de siniestro dentro de las 72 hs','# Corroborar coberturas propias','# Este siniestro cumple condiciones de CLEAS: No es necesario iniciar un reclamo de tercero.','> Ambos asegurados deben denunciar en sus respectivas compañías. Una vez determinadas las responsabilidades, la compañía del damnificado gestionará la reparación de su vehículo. El responsable deberá cubrir sus propios daños, salvo que tenga una cobertura que los ampare.',INS,'@ Si corresponde, aguardar las indicaciones de la compañía para continuar con la reparación'];
+ else if(tp==='D')L=['Siniestro CON cobertura de daños parciales – PASOS A SEGUIR','# Tener los pagos al día.','# Realizar la denuncia del siniestro dentro de las 72 hs.','# Corroborar cobertura y franquicias, si corresponde.',INS,'@ Seguir las indicaciones de la compañía para gestionar la reparación.','> No reparar antes de la inspección o autorización',
+  ...(rs===3?['@ El tercero fue responsable: iniciar RECLAMO DE TERCERO para reclamar el importe de la franquicia','> ~ Si el tercero no tiene seguro, se podrá reclamar al responsable (conductor y/o titular), por vía civil']:[]),...NOID,...SUYO,FIN];
+ else L=['Tuve un siniestro – PASOS A SEGUIR','# Tener los pagos al día.','# Realizar la denuncia del siniestro dentro de las 72 hs.','# Corroborar coberturas propias',
+  ...(rs===3?['@ El tercero fue responsable: iniciar RECLAMO DE TERCERO ante su compañía de seguros','> ~ Si el tercero NO tiene seguro, reclamar al responsable (conductor y/o titular), por vía civil']:[]),...NOID,...SUYO,INS,FIN];
+ return L.join('|').replace(/#/g,'✅').replace(/@/g,'👉').replace(/~/g,'⚠️').replace(/\|/g,'\n')};
+/* Formulario: objeto NO motorizado → sin «¿Circula?» ni Conductor; Tercero = persona y objeto involucrados, cerrado con ➕ si está vacío */
+function sin119(){if(G?.t!=='SINIESTROS')return;const B=$('#gB');if(!B)return;const r=G.r,mot=mot119(r),hide=(e,h)=>e&&(h?e.style.setProperty('display','none','important'):e.style.removeProperty('display'));
+ const qc=B.querySelector('[data-g=quien_choco]');if(!mot&&qc&&!String(qc.value||r.quien_choco||'').trim()){qc.value=qc4V();r.quien_choco=qc.value}
+ hide(B.querySelector('[data-g=circula]')?.closest('.fld'),!mot);
+ const fs=[...B.querySelectorAll('fieldset')],leg=t=>fs.find(f=>f.querySelector(':scope>legend')?.textContent.trim().startsWith(t));
+ hide(leg('Conductor (nuestro)'),!mot);
+ const T=leg('Tercero')||leg('Persona y objeto involucrados');if(!T)return;const lg=T.querySelector(':scope>legend');
+ const sl=k=>T.querySelector(`[data-slot=${k}]`)?.closest('.fld'),txt=(k,t)=>{const s=sl(k)?.querySelector(':scope>span');const n=s&&[...s.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=t+' '};
+ if(lg.firstChild?.nodeType!==3)lg.prepend(document.createTextNode('Tercero'));if(!T.dataset.l119){T.dataset.l119=lg.firstChild?.textContent||'Tercero'}
+ if(mot){lg.firstChild.textContent=T.dataset.l119;txt('ttit','Titular');txt('tobj','Vehículo');hide(sl('tcon'),0);[...T.children].forEach(c=>c!==lg&&hide(c,0));lg.querySelector('[data-t119]')?.remove();return}
+ lg.firstChild.textContent='Persona y objeto involucrados ';txt('ttit','Persona');txt('tobj','Objeto');hide(sl('tcon'),1);
+ const ab=G.x.t119||hayT119(r);[...T.children].forEach(c=>c!==lg&&hide(c,!ab));
+ if(!ab&&!lg.querySelector('[data-t119]'))lg.insertAdjacentHTML('beforeend',' <button type="button" class="ib" data-t119="1" title="Agregar la persona o el objeto involucrado">➕</button>');if(ab)lg.querySelector('[data-t119]')?.remove()}
+document.addEventListener('click',e=>{const b=e.target.closest('#gB [data-t119]');if(!b)return;e.preventDefault();e.stopPropagation();G.x.t119=1;sin119();$('#gB [data-slot=ttit]')?.focus()},true);
+{const _r=renderG;renderG=function(){const x=_r.apply(this,arguments);try{sin119()}catch(e){console.warn('v119',e)}return x}}
+{const _u=gUp;gUp=function(){_u.apply(this,arguments);try{sin119()}catch(e){}}}
+/* objeto involucrado que no existe: en un siniestro no motorizado se crea como objeto genérico (no como vehículo) */
+{const S=GS.SINIESTROS,_cx=S.cambioX;S.cambioX=async function(el){if(el?.dataset?.slot==='tobj'&&el.value.trim()&&!readG('obj',el.value,'')&&!mot119(G.r)){const n=el.value.trim();
+  if(!await yes(`«${n}» no está. ¿Lo agrego como objeto?`,['Agregar','No'])){useW('sin');el.value='';return true}useW('sin');const o=DB.save('OBJETOS',{descripcion:n,nombre_referencia:n});descFor(o.id_objeto);gMaps();await slotSet('tobj',o.id_objeto);return true}
+ return _cx.call(this,el)}}
+/* Pasos a seguir · Checklist · Drive en una fila, debajo del estado */
+{const _e=est24;est24=function(){_e.apply(this,arguments);const p=$('#gB .st24.s117');if(!p||p.querySelector('.b119'))return;const bs=[...p.querySelectorAll(':scope>.ck85b')];if(!bs.length)return;
+ const d=document.createElement('div');d.className='b119';p.append(d);bs.forEach(b=>d.append(b))}}
+/* ---- Importar: conflictos agrupados por registro ---- */
+function k119(t,id){const r=DB.get(t,id)||{};return t==='PERSONAS'?['per',id]:t==='POLIZAS'?['pol',id]:t==='SINIESTROS'?['sin',id]:t==='RECLAMOS'?['rec',id]:t==='ENDOSOS'?['pol',r.id_poliza]:t==='OBJETO_PERSONA'?['obj',r.id_objeto]:['obj',id]}
+const QUE119={per:'A la persona',obj:'Al objeto',pol:'A la póliza',sin:'Al siniestro',rec:'Al reclamo'},UNO119={per:'la misma persona',obj:'el mismo objeto',pol:'la misma póliza',sin:'el mismo siniestro',rec:'el mismo reclamo'};
+const lbl119=f=>{let t;try{t=LBL[f]}catch{}t=t||f.replace(/_/g,' ');return t[0].toUpperCase()+t.slice(1)};
+const nom119=(k,id)=>{try{return k==='per'?perName(DB.get('PERSONAS',id)):k==='obj'?objName(DB.get('OBJETOS',id)):k==='pol'?polN(DB.get('POLIZAS',id)):k==='sin'?sinN(DB.get('SINIESTROS',id)):recN(DB.get('RECLAMOS',id))}catch{return String(id)}};
+{const _p=I115.previa;I115.previa=function(P){_p.apply(this,arguments);const B=$('#i115B'),tw=B?.querySelector('.tw');if(!tw)return;const dif=P.upd.filter(u=>u.dif.length),G9={};
+ dif.forEach((u,i)=>{const[k,id]=k119(u.t,u.id);(G9[k+'|'+id]??={k,id,a:[]}).a.push(...u.dif.map((x,j)=>({i,j,x})))});
+ const pv=tw.previousElementSibling;pv?.remove();
+ tw.outerHTML=`<p class="nt"><b>Datos en conflicto:</b> por defecto queda lo que tenés y lo importado se guarda para que lo corrijas en <b>🔎 Revisar datos</b>.</p><div class="tw c119">${Object.values(G9).map(g=>`<p class="nt">${QUE119[g.k]} <b>${esc(nom119(g.k,g.id))}</b> se le encontraron datos en conflicto (${UNO119[g.k]} tiene dos registros que se superponen). Elegí cuál conservar:</p>
+  <table><tr><th></th><th>Lo que tenés</th><th>Lo importado</th><th></th></tr>${g.a.map(({i,j,x})=>{const n='r119_'+i+'_'+j;return`<tr><td><b>${esc(lbl119(x.f))}</b></td><td><label class="chk"><input type="radio" name="${n}"> ${esc(x.old)}</label></td><td><label class="chk"><input type="radio" name="${n}" data-d="${i}|${j}"> ${esc(x.nue)}</label></td><td><label class="chk"><input type="radio" name="${n}" data-r119="${i}|${j}" checked> Conservar ambos y corregir a mano</label></td></tr>`}).join('')}</table>`).join('')}</div>`;
+ const ok=[...$('#i115F').querySelectorAll('button')].find(b=>/Importar/.test(b.textContent));if(!ok)return;
+ ok.addEventListener('click',()=>{const R=[...B.querySelectorAll('[data-r119]:checked')].map(e=>e.dataset.r119.split('|').map(Number)).map(([i,j])=>{const u=dif[i],x=u.dif[j],[k,id]=k119(u.t,u.id);return{t:u.t,id:u.id,k,oid:id,f:x.f,old:String(x.old??''),nue:String(x.nue??'')}});
+  if(!R.length)return;D.rev119=[...(D.rev119||[]).filter(a=>!R.some(b=>b.t===a.t&&b.id===a.id&&b.f===a.f)),...R];persist();
+  const w=setInterval(()=>{if($('#dI115')?.open||$('#dAsk')?.open)return;clearInterval(w);setTimeout(()=>herRevisar(),400)},300)})}}
+/* ---- Revisar datos: conflictos de la importación arriba, 👁 a la derecha y volver al cerrar el formulario ---- */
+let RV119=null;function rv119Volver(){clearInterval(RV119);let vio=false,n=0;RV119=setInterval(()=>{const ab=!!document.querySelector('dialog.fw[open]');if(ab)vio=true;if(++n>4000)return clearInterval(RV119);
+ if(vio&&!ab&&!$('#dV')?.open&&!$('#dAsk')?.open&&!$('#dX')?.open){clearInterval(RV119);setTimeout(()=>herRevisar(),250)}},300)}
+function rv119Html(){const A=(D?.rev119||[]).filter(a=>DB.get(a.t,a.id));if(!A.length)return'';const G9={};A.forEach(a=>(G9[a.k+'|'+a.oid]??=[]).push(a));
+ return`<details open class="c119"><summary><b>Datos en conflicto de la importación</b> (${Object.keys(G9).length})</summary><p class="muted">Elegí con qué dato quedarte, o abrí el registro con 👁, corregilo y tocá «✓ Listo». Al cerrar el formulario volvés acá.</p>${Object.entries(G9).map(([g,a])=>`<div class="card" style="padding:.4rem .6rem;margin:.4rem 0">${fila(`<b>${esc(nom119(a[0].k,a[0].oid))}</b>`,vb('r119o','👁','Abrir y corregir',g)+vb('r119x','✓ Listo','Ya lo corregí: sacarlo de la lista',g))}
+  <table class="t119"><tr><th>Dato</th><th>Lo que tenés</th><th>Lo importado</th></tr>${a.map(x=>{const i=D.rev119.indexOf(x),cur=String(DB.get(x.t,x.id)?.[x.f]??'');return`<tr><td>${esc(lbl119(x.f))}</td><td>${esc(cur)} ${vb('r119a','Dejar este','Quedarme con lo que tengo',i)}</td><td>${esc(x.nue)} ${vb('r119n','Usar este','Cambiar por lo importado',i)}</td></tr>`}).join('')}</table></div>`).join('')}</details>`}
+{const _h=herRevisar;herRevisar=function(){_h.apply(this,arguments);const o=VW;if(!o||o.r119)return;o.r119=1;const p0=o.pinta,c0=o.click;
+ o.pinta=function(){p0.call(this);const h=rv119Html();if(h){const vB=$('#vB'),ok=vB.firstElementChild?.matches('p')&&/Todo en orden/.test(vB.textContent);if(ok)vB.innerHTML='';vB.insertAdjacentHTML('afterbegin',h)}};
+ o.click=async function(a,id){const L=D?.rev119||[],fin=()=>{persist();o.pinta()};
+  if(a==='r119a'){L.splice(+id,1);return fin()}if(a==='r119n'){const x=L[+id];if(x&&DB.get(x.t,x.id))DB.save(x.t,{[pk(x.t)]:x.id,[x.f]:x.nue});L.splice(+id,1);toast('Listo, quedó lo importado.');return fin()}
+  if(a==='r119x'){D.rev119=L.filter(x=>x.k+'|'+x.oid!==id);return fin()}
+  if(a==='r119o'){const[k,i]=id.split('|');$('#dV').close();VW=null;rv119Volver();return abrirK(k,i)}
+  if(a==='abr')rv119Volver();return c0.call(this,a,id)};o.pinta()}}
+/* ---- Usar otra IA: las instrucciones en un campo con «Copiar» ---- */
+function pla119(pr){dlgX('Plantilla para otra IA',`<p>Bajé <b>«PASamelo plantilla.zip»</b>: un CSV por tabla, con un ejemplo.</p><div class="p119"><textarea readonly rows="4">${esc(pr)}</textarea><button type="button" class="btn sec cp119" title="Copiar las instrucciones">⧉ Copiar</button></div>
+ <ol class="o119"><li>Tocá <b>⧉ Copiar</b> y pegale las instrucciones a la IA junto con tus documentos.</li><li>Guardá cada CSV que te devuelva con el nombre de la tabla.</li><li>Cargalos con ⚙️ Herramientas › 📥 Importar (suma a lo que ya tenés, no borra).</li></ol>`,{ok:'Listo',no:'Cerrar'})}
+document.addEventListener('click',e=>{const b=e.target.closest('.cp119');if(!b)return;copiar(b.parentElement.querySelector('textarea').value);b.textContent='✓ Copiado';setTimeout(()=>b.textContent='⧉ Copiar',2500)});
+/* ---- Recorrido: 17 Importar desde listados de compañías (las dos formas) · 18 Corregir duplicados y datos con errores ---- */
+{const dv=()=>$('#dV')?.open?$('#dV'):null,her=async()=>{if(!dv()||!/Herramientas/.test($('#vT').textContent))herAbrir();await T52.sl(450)};
+ TOUR.imp={t:'Importar desde listados de compañías',s:[
+  {h:'Traer tu cartera de las compañías',x:'Desde el portal de productores de cada compañía bajás tu cartera (clientes, pólizas, siniestros) en Excel o CSV. También sirven PDF o fotos de pólizas. Cada compañía usa un formato distinto, por eso primero pasan por una IA que los ordena para PASamelo.'},
+  {e:()=>dv()?.querySelector('[data-v=imp]'),h:'📥 Importar',x:'Todo empieza en ⚙️ Herramientas › «📥 Importar». Ahí tenés las dos formas de hacerlo.',pre:her},
+  {h:'Forma 1 · Preparador PASamelo (recomendada)',x:'<ol class="tO"><li>En la ventana de Importar, paso 1, tocá el link <b>«Preparador PASamelo»</b>: se abre en claude.ai con tu cuenta de Claude.</li><li>Subí todos tus archivos (podés mezclar compañías) y tocá «Ordenar todo». Si algo no está claro, te hace preguntas cortas.</li><li>Tocá «⬇ Descargar para PASamelo» o «📋 Copiar».</li><li>Volvé a PASamelo › 📥 Importar: «📂 Elegir archivo…» o pegalo y tocá «Revisar lo pegado». Si lo copiaste, al volver a la app te pregunto solo si lo reviso.</li></ol>'},
+  {h:'Forma 2 · 🤖 Usar otra IA',x:'Si preferís ChatGPT, Gemini u otra IA:<ol class="tO"><li>En la ventana de Importar tocá <b>«🤖 Usar otra IA»</b>: baja «PASamelo plantilla.zip» (un CSV por tabla, con un ejemplo) y te muestra las instrucciones.</li><li>Tocá <b>«⧉ Copiar»</b> y pegale las instrucciones a la IA junto con tus documentos.</li><li>Guardá cada CSV que te devuelva con el nombre de la tabla (PERSONAS.csv, POLIZAS.csv…).</li><li>Cargalos en 📥 Importar › «📂 Elegir archivo…» (podés elegir varios juntos).</li></ol>'},
+  {h:'Antes de guardar',x:'Con cualquiera de las dos formas te muestro una tabla con lo nuevo, lo que ya tenías y lo que se completa. Suma a lo que ya tenés: nada se borra y nada se duplica, aunque importes muchas veces o de distintas compañías.'},
+  {h:'Datos en conflicto',x:'Si un mismo cliente, objeto o póliza trae un dato distinto del tuyo, te muestro los dos y elegís: <b>lo que tenés</b>, <b>lo importado</b> o <b>«Conservar ambos y corregir a mano»</b> (viene marcado así). Esos te esperan en «Revisar datos»: lo ves en el tema siguiente.'},
+  {h:'Una copia por las dudas',x:'Dejá tildado «Bajar una copia de lo que tengo antes de importar». Y si algo no te gusta, «↩ Deshacer última importación».'}]};
+ TOUR.rev={t:'Corregir duplicados y datos con errores',s:[
+  {e:()=>dv()?.querySelector('[data-v=rev]'),h:'🔎 Revisar datos',x:'Después de importar, entrá a ⚙️ Herramientas › «Revisar datos»: ahí está todo lo que conviene corregir.',pre:her},
+  {e:()=>dv(),h:'Lo que encontré',x:'Arriba, los <b>datos en conflicto</b> de la importación: «Dejar este» o «Usar este». Después, los <b>duplicados</b> (misma persona, misma patente, misma póliza: «⇄ Unir» deja uno solo y le pasa todo lo del otro), los registros sueltos y los datos que faltan.',pre:async()=>{herRevisar();await T52.sl(500)}},
+  {h:'👁 Abrir y corregir',x:'Con 👁, a la derecha de cada registro, lo abrís y lo corregís a mano. Al cerrar el formulario volvés a esta lista. Cuando terminás con uno, «✓ Listo».'}]}}
 </script>
 </body></html>
