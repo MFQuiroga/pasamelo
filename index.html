@@ -439,6 +439,17 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 .ck85,.ck85b{margin-left:.6rem;font-size:.85rem!important}#dCk85{width:min(760px,96vw);max-width:none;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1rem 1.2rem}.bar85{display:flex;gap:.5rem;margin:.3rem 0 .6rem}.bar85 .btn{flex:1 1 0!important;width:auto!important;margin:0!important}.l85{display:flex;flex-direction:column;gap:.15rem}.i85{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.25rem .4rem;border-radius:6px;background:#fbeeee}.i85.on{background:#eaf4ec}.i85>label{flex:1 1 16rem;margin:0}.a85{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.f85{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--borde,#e3ddcc);background:#fff;border-radius:6px;padding:.1rem .3rem;font-size:.8rem;max-width:15rem}.f85 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f85 img{width:30px;height:30px;object-fit:cover;border-radius:4px}.b85{color:#777}.ok85{background:#eaf4ec;color:#1f5f33;padding:.3rem .6rem;border-radius:6px;margin:.2rem 0 .5rem}
 .sg86{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 .5rem}.sg86 .btn{width:auto!important;flex:none!important;margin:0!important}.sg86 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.h86{margin:.6rem 0 .2rem;font:600 .85rem Georgia,serif;color:var(--verde,#1f4d3a)}
 .o109{float:right;background:none;border:0;cursor:pointer;font-size:.95rem;padding:0 .2rem;opacity:.7}.o109:hover{opacity:1}
+/* v117 */
+.st24.s117 .pill{cursor:pointer}.st24.s117 .pill::after{content:' ▾';opacity:.6}.st24.s117{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem}.st24.s117 .btn{margin-left:0!important;width:auto!important;flex:none!important}
+#dCkS{width:min(760px,96vw);max-width:none;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1rem 1.2rem}
+.bar85 .btn[disabled]{opacity:.5;cursor:default}
+#gB [data-a=edlis][data-f=quien_choco]{display:none!important}
+#gB label.fld:has(>[data-slot]){flex-wrap:wrap;row-gap:.15rem}#gB label.fld>[data-slot]{flex:1 1 8rem!important;min-width:8rem!important;width:auto!important}#gB label.fld:has(>[data-slot])>small{flex:0 0 100%;order:9;padding-left:6.6rem}#gB label.fld:has(>[data-slot])>small:empty{display:none}
+.fr117{grid-column:1/-1;margin:.2rem 0 .4rem;font-size:.88rem;line-height:1.35}.fr117 p{margin:.15rem 0}.fr117 b{color:var(--verde,#1f4d3a)}.fr117 small{font-size:.78rem}
+#gB .par.pc:has([data-f=pagado]),#gB .par.pc:has([data-f=rechazado]){display:grid!important;grid-template-columns:1fr 1fr;gap:.1rem 1rem!important;padding-left:6.55rem}
+#gB .par.pc:has([data-f=pagado])>.chk,#gB .par.pc:has([data-f=rechazado])>.chk,dialog .par.pc:has([data-f=tutear])>.chk{display:flex!important;justify-content:flex-start!important;gap:.4rem;padding:.15rem 0!important;width:auto!important}
+dialog .par.pc>.chk>input[type=checkbox],dialog .i85 .chk>input[type=checkbox]{margin:0!important;flex:0 0 auto!important;width:1.05rem!important;min-width:0!important}
+dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space-between!important}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -516,7 +527,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='116', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='117', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5261,5 +5272,87 @@ $('#bImp').textContent='📥 Importar';$('#bImp').title='Agregar datos de compa�
 window.addEventListener('focus',async()=>{try{if(!D||$('#dI115')?.open||!navigator.clipboard?.readText)return;const p=await navigator.permissions?.query({name:'clipboard-read'}).catch(()=>null);if(p?.state!=='granted')return;
  const t=await navigator.clipboard.readText();if(!/^\s*PASAMELO1:/.test(t))return;const h=t.length+':'+t.slice(-40);if(sessionStorage.getItem('i115clip')===h)return;sessionStorage.setItem('i115clip',h);
  if(await ask('Copiaste datos del Preparador PASamelo. ¿Los reviso para importar?',['Revisar','Ahora no']))return;const{tabs,notas}=await I115.leer([],t);I115.dlg();I115.abrir();I115.previa(I115.plan(tabs,notas))}catch{}});
+/* ==== v117: checklist del siniestro con archivos y carpeta de Drive · Pasos/Checklist/Drive arriba · estado clickeable · pedir lo que falta (WhatsApp y Copiar) · textos de Montos y cobro ==== */
+T.SINIESTROS+=',adjuntos,carpeta_drive';
+const CS117=()=>G?.t==='SINIESTROS';
+function reqS117(r=G?.r){const ok=(...a)=>a.every(v=>String(v??'').trim()),pd=x=>{try{return ppDe(x)}catch{return null}},tt=DB.get('PERSONAS',pd('tercero titular')?.id_persona),tc=DB.get('PERSONAS',pd('tercero conductor')?.id_persona),rv=DB.get('RODADOS',pd('tercero titular')?.id_objeto);
+ return[['f1','f','Foto de los daños a reclamar','Daños de tu vehículo'],['f2','f','Foto donde se vea la patente + los daños','Daños + patente'],['f3','f','Foto de la licencia (2 lados)','Licencia (2 lados)'],['f4','f','Foto de la tarjeta verde (2 lados)','Tarjeta verde (2 lados)'],['f5','f','Foto del título','Título del vehículo'],['f6','f','Foto del DNI del titular (frente y dorso)','DNI del titular (2 lados)'],
+  ['fh','h','Fecha y hora','Fecha y hora',ok(r.fecha_siniestro,r.hora)],['ca','h','Calle y altura','Calle y altura',ok(r.calle,r.numero)],['lo','h','Provincia, localidad y CP','Localidad',ok(r.provincia,r.localidad,r.cp)],['re','h','Relato','Cómo fue',ok(r.relato_cliente)],['da','h','Daños a reclamar','Qué daños tiene tu vehículo',ok(r.danos_asegurado)],
+  ['tt','t','Teléfono','Teléfono',ok((tc||tt)?.telefono)],['tc','t','Compañía aseguradora','Compañía de seguro',ok(r.tercero_compania)],['tp','t','Nº de póliza','Nº de póliza',ok(r.tercero_poliza)],['ts','t','Nº de siniestro','Nº de siniestro'],['td','t','Qué daños tiene','Qué daños tiene',ok(r.tercero_danos)],
+  ['co','t','Datos del conductor: nombre, apellido, DNI, nacimiento, domicilio, localidad, CP, provincia, tipo y vto. de licencia','Licencia del conductor (2 lados)',!!tc&&ok(tc.apellido,tc.nombre,tc.dni,tc.fecha_nacimiento,tc.calle,tc.numero,tc.localidad,tc.cp,tc.provincia,tc.licencia_tipo,tc.licencia_vto)],
+  ['ve','t','Marca y modelo del vehículo, año y color','Marca, modelo, año y color',!!rv&&ok(rv.marca,rv.modelo,rv.anio,rv.color)],['ti','t','Datos del titular','Titular: nombre y DNI',!!tt&&ok(tt.apellido,tt.dni)]].map(([k,g,t,m,au])=>({k,g,t,m,au:!!au}))}
+const GRP117={f:'📸 Fotos',h:'📍 Datos del hecho',t:'🚗 Datos del tercero'};
+const okS117=(r,i)=>i.au||ck85(r).has(i.k)||adj85(r).some(a=>a.k===i.k);
+function estS117(r){const R=reqS117(r);return`☑ Checklist ${R.filter(i=>okS117(r,i)).length}/${R.length}`}
+function putS117(f,v){G.r[f]=v;if(G.id){const row=DB.get('SINIESTROS',G.id);if(row){row[f]=v;mark('SINIESTROS',G.id,'up')}}est24()}
+/* carpeta: APP PASAMELO › Siniestros › «Siniestro · …» */
+async function carpS117(){const w=(D.cfg.whatsapp??={});let base=w.sin_carpeta;if(!await vivo100(base)){base=await dir100('Siniestros',await raiz100());w.sin_carpeta=base;cfgDirty()}
+ if(!G?.id)return base;const cur=String(DB.get('SINIESTROS',G.id)?.carpeta_drive||G.r.carpeta_drive||'');if(await vivo100(cur))return cur;
+ const nom=('Siniestro · '+(GS.SINIESTROS.tit?.()||G.id)).replace(/[\\/:*?"<>|]+/g,' ').slice(0,120),id=await dir100(nom,base);putS117('carpeta_drive',id);return id}
+{const _c=carpeta85;carpeta85=async function(){return CS117()?carpS117():_c.apply(this,arguments)}}
+function ckDlgS117(){let d=$('#dCkS');if(!d){document.body.insertAdjacentHTML('beforeend','<dialog id="dCkS" class="ck117"><div class="top"><h2>Checklist del siniestro</h2><button class="ib" data-c117="x" title="Cerrar">✕</button></div><div id="ckSB"></div><input type="file" id="ckSF" multiple accept="image/*,application/pdf" hidden></dialog>');d=$('#dCkS');
+ d.addEventListener('click',ckClickS117);d.addEventListener('change',e=>{if(e.target.dataset.ck){const C=ck85(G.r);e.target.checked?C.add(e.target.dataset.ck):C.delete(e.target.dataset.ck);putS117('checklist',[...C].join('|'));ckPintaS117()}});
+ $('#ckSF').onchange=e=>ckSubirS117([...e.target.files]);d.oncancel=e=>{e.preventDefault();if(e.target===d)d.close()}}return d}
+function ckAbrirS117(){useW('sin');if(!G.id)return ask('Primero guardá el siniestro (✓) y después abrí el checklist.',['Aceptar']);gLeer();const d=ckDlgS117();ckPintaS117();d.open||d.showModal()}
+function telS117(){return waTel(DB.get('PERSONAS',DB.get('POLIZAS',G.r.id_poliza)?.id_tomador)?.telefono)}
+function ckPintaS117(){const r=G.r,R=reqS117(r),A=adj85(r),fal=R.filter(i=>!okS117(r,i)).length,tel=telS117();
+ $('#dCkS h2').textContent='Checklist · '+(GS.SINIESTROS.tit?.()||'siniestro');
+ $('#ckSB').innerHTML=`<div class="bar85">${btnsWa117(fal,tel)}</div>
+ <div class="l85">${R.map((i,n)=>{const a=A.filter(x=>x.k===i.k),on=okS117(r,i),hd=i.g!==R[n-1]?.g?`<h4 class="h86">${GRP117[i.g]}</h4>`:'';return`${hd}<div class="i85${on?' on':''}"><label class="chk"><input type="checkbox" data-ck="${i.k}"${on?' checked':''}${a.length||i.au?' disabled':''}> ${esc(i.t)}${i.au?' <small class="muted">(cargado)</small>':''}</label>
+  <span class="a85">${a.map(x=>`<span class="f85">${/^image/.test(x.t)?`<img data-th="${x.id}" alt="">`:'📄'}<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener" title="Abrir ${esc(x.n)}">${esc(x.n.replace(/^.* · /,''))}</a><button class="ib mini" data-c117="del" data-id="${x.id}" title="Quitar este archivo">✕</button></span>`).join('')}<button class="ib mini" data-c117="add" data-id="${i.k}" title="Adjuntar fotos o PDF">📎</button></span></div>`}).join('')}</div>
+ <p class="muted">Todo queda junto en la carpeta del siniestro en tu Drive (📁 Drive): desde ahí lo ves, lo descargás todo junto y lo subís a la web de la compañía. Cuando el siniestro se cierra, la carpeta va a la papelera del Drive.</p>`;
+ for(const im of $('#ckSB').querySelectorAll('img[data-th]')){const id=im.dataset.th;(TH85[id]??=bajar85(id).then(b=>URL.createObjectURL(b)).catch(()=>'')).then(u=>u&&(im.src=u))}}
+let KS117='';
+async function ckClickS117(e){const b=e.target.closest('[data-c117]');if(!b)return;const a=b.dataset.c117;useW('sin');
+ if(a==='x')return $('#dCkS').close();if(a==='wa')return pedirS117(1);if(a==='cp')return pedirS117(0);
+ if(a==='add'){if(!navigator.onLine)return toast('Necesitás conexión para subir archivos.');KS117=b.dataset.id;$('#ckSF').value='';return $('#ckSF').click()}
+ if(a==='del'){if(await ask('¿Quitar este archivo? Va a la papelera de tu Drive.',['Quitar','No']))return;useW('sin');try{await fetch(`${DV85}/${b.dataset.id}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({trashed:true})})}catch{}putS117('adjuntos',JSON.stringify(adj85(G.r).filter(x=>x.id!==b.dataset.id)));return ckPintaS117()}}
+async function ckSubirS117(fs){if(!fs.length)return;const it=reqS117().find(i=>i.k===KS117);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
+ for(const f of fs){try{const x=await subir85(f,`${GS.SINIESTROS.tit?.()||'Siniestro'} · ${it.t.split(':')[0]}${fs.length>1?' '+(++n):''}`);useW('sin');putS117('adjuntos',JSON.stringify([...adj85(G.r),{k:it.k,...x}]))}catch(e){toast('No pude subir «'+f.name+'»: '+errMsg(e))}}
+ ckPintaS117();toast('Guardado en tu Drive.')}
+/* los dos botones: ✈ WhatsApp y 📋 Copiar */
+function btnsWa117(fal,tel){return`<button class="btn" data-c117="wa" data-c85="wa"${fal&&tel?'':' disabled'} title="${tel?'Abre WhatsApp con el mensaje para tu cliente':'El cliente no tiene teléfono cargado'}">✈ Pedir por WhatsApp (${fal})</button><button class="btn sec" data-c117="cp" data-c85="cp"${fal?'':' disabled'} title="Copia el mensaje para pegarlo donde quieras">📋 Copiar lo que falta</button>`}
+function nomCli117(p){return String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim()}
+async function mandar117(t,tel,env){if(!env||!tel){copiar(t);return toast('Mensaje copiado.')}
+ const x=await dlgX('Pedir por WhatsApp',fx('Mensaje',`<textarea data-v="t" rows="15">${esc(t)}</textarea>`),{ok:'✈ Enviar',info:'Podés corregirlo antes de mandarlo.'});if(!x)return;window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
+function pedirS117(env){gLeer();const r=G.r,F=reqS117(r).filter(i=>!okS117(r,i));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
+ const p=DB.get('PERSONAS',DB.get('POLIZAS',r.id_poliza)?.id_tomador),nom=nomCli117(p);let t=`Hola${nom?' '+nom:''}! 👋\nPara la denuncia del siniestro necesito:`;
+ for(const g of['f','h','t']){const L=F.filter(i=>i.g===g);if(L.length)t+=`\n\n${GRP117[g].replace('Datos del tercero','Del otro vehículo').replace('Datos del hecho','Del hecho')}\n${L.map(i=>'• '+i.m).join('\n')}`}
+ return mandar117(t+'\n\n¡Gracias! 🙌',telS117(),env)}
+/* reclamo: mismo formato y los dos botones */
+ckWa85=function(env=1){const r=G.r,F=req85(r).filter(i=>!ok85(r,i.k));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
+ const p=DB.get('PERSONAS',r.id_persona_cliente),nom=nomCli117(p),L=i=>'• '+(MSG86[i.k]||i.t),A=F.filter(i=>i.g==='c'||i.g==='a'),S=F.filter(i=>i.g==='s'||i.g==='t');
+ let t=`Hola${nom?' '+nom:''}! 👋\nPara avanzar con el reclamo${r.compania_contraria?' a '+r.compania_contraria:''} necesito:`;
+ if(A.length)t+=`\n\n📸 Fotos y papeles\n${A.map(L).join('\n')}`;if(S.length)t+=`\n\n🚫 Si no tenías seguro ese día\n${S.map(L).join('\n')}`;
+ const c=conf88(r);if(c)t+=c.replace(/\n\nY corroborame que estos datos estén bien:/,'\n\n✔️ Confirmame que esté bien');
+ return mandar117(t+'\n\n¡Gracias! 🙌',waTel(p?.telefono),env)};
+{const _p=ckPinta85;ckPinta85=function(){_p.apply(this,arguments);const b=$('#ck85B .bar85 [data-c85=wa]');if(!b)return;const r=G.r,fal=req85(r).filter(i=>!ok85(r,i.k)).length;b.outerHTML=btnsWa117(fal,waTel(DB.get('PERSONAS',r.id_persona_cliente)?.telefono)).replace(/ data-c117="\w+"/g,'')}}
+{const _k=ckClick85;ckClick85=async function(e){const b=e.target.closest('[data-c85]');if(b?.dataset.c85==='wa'){useW('rec');return ckWa85(1)}if(b?.dataset.c85==='cp'){useW('rec');return ckWa85(0)}return _k.apply(this,arguments)};
+ const d=$('#dCk85');if(d){d.removeEventListener('click',_k);d.addEventListener('click',ckClick85)}}
+sinChk=ckAbrirS117;
+/* arriba del siniestro: estado (se toca para cambiarlo) · Pasos a seguir · Checklist · Drive */
+{const _e=est24;est24=function(){_e.apply(this,arguments);if(!CS117())return;const p=$('#gB .st24');if(!p)return;p.classList.add('s117');const i=p.querySelector('.pill');i.title='Tocá para cambiar el estado';i.setAttribute('role','button');
+ if(!p.querySelector('.ckS117'))p.insertAdjacentHTML('beforeend',' <button type="button" class="btn sec ck85b" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button> <button type="button" class="btn sec ck85b ckS117" title="Lo que hay que pedirle al cliente y sus fotos"></button> <button type="button" class="btn sec ck85b" data-c117d="1" title="Abre en Google Drive la carpeta con las fotos y archivos de este siniestro">📁 Drive</button>');
+ try{p.querySelector('.ckS117').textContent=estS117(G.r)}catch{p.querySelector('.ckS117').textContent='☑ Checklist'}
+ $('#gB .add:has([data-a=sinchk])')?.remove()}}
+document.addEventListener('click',async e=>{if(!CS117())return;
+ if(e.target.closest('.ckS117')){e.preventDefault();e.stopPropagation();return ckAbrirS117()}
+ if(e.target.closest('[data-c117d]')){e.preventDefault();e.stopPropagation();const id=G.r?.carpeta_drive||D.cfg?.whatsapp?.sin_carpeta;if(!id)return toast('Este siniestro todavía no tiene archivos: subilos desde el ☑ Checklist.');window.open('https://drive.google.com/drive/folders/'+id,'_blank','noopener');if(!G.r?.carpeta_drive)toast('Este siniestro no tiene carpeta propia: se abre la carpeta general de siniestros.');return}
+ if(e.target.closest('#gB .st24.s117 .pill')){e.preventDefault();const el=$('#gB [data-g=estado]'),cur=String(G.r.estado||'').trim(),L=[...new Set([...EST46,...(cur?[cur]:[])])];
+  const x=await dlgX('Estado del siniestro',`<select data-v="e">${L.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('')}</select>`,{ok:'Cambiar'});useW('sin');if(!x||!el)return;
+  el.value=x.v.e;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));G.r.estado=x.v.e;gUp()}},true);
+/* al cerrar el siniestro, su carpeta va a la papelera del Drive */
+{const S=GS.SINIESTROS,D0=S.despues;S.despues=async function(n){const x=await D0?.apply(this,arguments),r=G?.r,id=String(r?.carpeta_drive||'');
+ if(id&&/^\s*cerrad/i.test(r.estado||'')&&navigator.onLine){const sid=G.id;(async()=>{try{const q=await fetch(`${DV85}/${id}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});
+  if(q.ok||q.status===404){const row=DB.get('SINIESTROS',sid);if(row){row.carpeta_drive='';row.adjuntos=JSON.stringify(adj85(row).map(a=>({k:a.k,n:a.n,t:a.t,s:a.s,b:1})));mark('SINIESTROS',sid,'up')}if(G?.id===sid){G.r.carpeta_drive='';G.r.adjuntos=row?.adjuntos||''}toast('Siniestro cerrado: su carpeta quedó en la papelera del Drive.')}}catch{}})()}return x}}
+/* reclamo · Montos y cobro: frases en vez de casilleros */
+{const _r=renderG;renderG=function(){const x=_r.apply(this,arguments);if(G?.t!=='RECLAMOS')return x;const B=$('#gB'),pe=B?.querySelector('#gr_p_este');if(!pe||B.querySelector('.fr117'))return x;
+ const par=pe.closest('.par')||pe.closest('.fld'),dp=B.querySelector('#gr_d_este')?.closest('.par');
+ par.insertAdjacentHTML('beforebegin',`<div class="fr117"><p data-r="pe">💬 En este reclamo, la cía. ofreció el <b></b> de lo reclamado.</p><p data-r="pc">📊 Esta cía. suele ofrecer el <b></b> de lo reclamado<small class="muted"></small>.</p><p data-r="de">⏱ En este reclamo, el cobro llegó <b></b> después del envío.</p><p data-r="dc">📊 Esta cía. suele tardar <b></b> en pagar<small class="muted"></small>.</p></div>`);
+ for(const e of[par,dp])e?.style.setProperty('display','none','important');fr117();return x}}
+function fr117(){const B=$('#gB .fr117');if(!B)return;const v=id=>String($('#'+id)?.value||'').trim(),set=(k,t)=>{const p=B.querySelector(`[data-r=${k}]`),m=t.match(/^(.*?)\s*\(en (.*)\)$/);p.hidden=!t;p.querySelector('b').textContent=m?m[1]:t;const x=p.querySelector('small');if(x)x.textContent=m?' (según '+m[2]+')':''};
+ set('pe',v('gr_p_este'));set('pc',v('gr_p_cia'));set('de',v('gr_d_este'));set('dc',v('gr_d_cia'));
+ if(!v('gr_p_cia')){const p=B.querySelector('[data-r=pc]');p.hidden=false;p.innerHTML='📊 Esta cía. todavía no tiene reclamos con ofrecimiento para comparar.'}}
+{const _u=gUp;gUp=function(){_u.apply(this,arguments);if(G?.t==='RECLAMOS')fr117()}}
 </script>
 </body></html>
