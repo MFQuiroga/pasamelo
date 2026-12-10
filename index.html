@@ -440,6 +440,7 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 .sg86{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 .5rem}.sg86 .btn{width:auto!important;flex:none!important;margin:0!important}.sg86 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.h86{margin:.6rem 0 .2rem;font:600 .85rem Georgia,serif;color:var(--verde,#1f4d3a)}
 .o109{float:right;background:none;border:0;cursor:pointer;font-size:.95rem;padding:0 .2rem;opacity:.7}.o109:hover{opacity:1}
 /* v117 */
+.st24 [hidden]{display:none!important}
 .st24.s117 .pill{cursor:pointer}.st24.s117 .pill::after{content:' ▾';opacity:.6}.st24.s117{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem}.st24.s117 .btn{margin-left:0!important;width:auto!important;flex:none!important}
 #dCkS{width:min(760px,96vw);max-width:none;border:1px solid var(--borde,#e3ddcc);border-radius:12px;padding:1rem 1.2rem}
 .bar85 .btn[disabled]{opacity:.5;cursor:default}
@@ -527,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='117', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='118', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5334,7 +5335,7 @@ sinChk=ckAbrirS117;
 {const _e=est24;est24=function(){_e.apply(this,arguments);if(!CS117())return;const p=$('#gB .st24');if(!p)return;p.classList.add('s117');const i=p.querySelector('.pill');i.title='Tocá para cambiar el estado';i.setAttribute('role','button');
  if(!p.querySelector('.ckS117'))p.insertAdjacentHTML('beforeend',' <button type="button" class="btn sec ck85b" data-a="pasos" title="Texto con los pasos a seguir, para mandarle al cliente">📋 Pasos a seguir</button> <button type="button" class="btn sec ck85b ckS117" title="Lo que hay que pedirle al cliente y sus fotos"></button> <button type="button" class="btn sec ck85b" data-c117d="1" title="Abre en Google Drive la carpeta con las fotos y archivos de este siniestro">📁 Drive</button>');
  try{p.querySelector('.ckS117').textContent=estS117(G.r)}catch{p.querySelector('.ckS117').textContent='☑ Checklist'}
- $('#gB .add:has([data-a=sinchk])')?.remove()}}
+ $('#gB .add:has([data-a=sinchk])')?.remove();const dr=p.querySelector('[data-c117d]');if(dr)dr.hidden=/^\s*cerrad/i.test(String(G.r.estado||''))&&!G.r.carpeta_drive}}
 document.addEventListener('click',async e=>{if(!CS117())return;
  if(e.target.closest('.ckS117')){e.preventDefault();e.stopPropagation();return ckAbrirS117()}
  if(e.target.closest('[data-c117d]')){e.preventDefault();e.stopPropagation();const id=G.r?.carpeta_drive||D.cfg?.whatsapp?.sin_carpeta;if(!id)return toast('Este siniestro todavía no tiene archivos: subilos desde el ☑ Checklist.');window.open('https://drive.google.com/drive/folders/'+id,'_blank','noopener');if(!G.r?.carpeta_drive)toast('Este siniestro no tiene carpeta propia: se abre la carpeta general de siniestros.');return}
