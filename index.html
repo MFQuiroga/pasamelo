@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='122', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='123', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4501,7 +4501,7 @@ const ciaLoc64=id=>DB.list('COMPANIAS').find(c=>String(c.cat_id||'')===String(id
 /* compañía del sistema → id local (busca por cat_id, CUIT o nombre y ofrece unir) */
 async function cia64(e,M){if(M[e.cat_id])return M[e.cat_id];let l=ciaLoc64(e.cat_id);
  if(!l){const cu=String(e.cuit||'').replace(/\D/g,''),o=DB.list('COMPANIAS').find(c=>(cu&&String(c.cuit||'').replace(/\D/g,'')===cu)||norm(c.nombre).trim()===norm(e.nombre).trim());
-  if(o){const i=await ask(`La compañía «${e.nombre}» del sistema parece ser tu «${o.nombre}».`,['Unir con la mía','Crear otra','Cancelar']);if(i==null||i===2)return null;if(i===0)l=o}
+  if(o)l=o
   const u={...(l||{favorita:'FALSE',codigo_abierto:'FALSE'}),cat_id:e.cat_id,cat_ver:String(e.cat_ver)};for(const k of CIAK64)if(!String(u[k]||'').trim())u[k]=e[k]||'';
   l=DB.save('COMPANIAS',u)}
  return M[e.cat_id]=l.id_compania}
@@ -4679,8 +4679,8 @@ function lado69(r){const hy=hoy(),n=nCub69(),L=DB.list('COBERTURAS').filter(c=>c
  document.getElementById('dV').addEventListener('close',()=>{HV=null;$('#vB')?.classList.remove('w69')})}
 /* v69: IMAGEN DE LA COBERTURA rediseñada: sin datos del PAS arriba ni abajo; título «Nombre (Compañía)»; barras COBERTURA y ADICIONALES (rodado/moto: núcleo de la comparativa `CROD`; en todas, lo «opcional» va a ADICIONALES); tilde y detalle en la misma fila; letra más grande */
 const CORE69=new Set(CROD.split('#Adicionales')[0].split(';').filter(x=>x&&x[0]!=='#').flatMap(x=>x.split('|')).map(norm));
-cobHtml46=function(id){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const all=cobItems(id).filter(i=>i.concepto!=='Otros'),ot=cobItems(id).find(i=>i.concepto==='Otros'),rod=/^(rodado|moto)$/i.test(norm(c.categoria||'')),det=lnSafe(c.detalles);
- const adic=i=>/opcional/i.test(i.condiciones||'')||(rod&&!CORE69.has(norm(i.concepto))),A=all.filter(i=>!adic(i)),B=all.filter(adic);if(ot&&itCond(ot))A.push({...ot,incluido:'TRUE'});
+cobHtml46=function(id){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const all=cobItems(id).filter(i=>norm(i.concepto).trim()!=='otros'),ot=cobItems(id).find(i=>norm(i.concepto).trim()==='otros'),rod=/^(rodado|moto)$/i.test(norm(c.categoria||'')),det=lnSafe(c.detalles);
+ const adic=i=>/opcional/i.test(i.condiciones||'')||(rod&&!CORE69.has(norm(i.concepto))),A=all.filter(i=>!adic(i)),B=all.filter(adic);if(ot&&itCond(ot))B.push({...ot,incluido:'TRUE'});
  const row=i=>{const v=si(i.incluido),d=v?itCond(i):(/opcional/i.test(i.condiciones||'')?'Opcional':'');return`<tr${v?'':' class="nc"'}><th>${esc(lnSafe(i.concepto))}</th><td><span class="mk">${v?'✓':'—'}</span>${d?`<span class="d">${esc(d)}</span>`:''}</td></tr>`};
  const sec=(t,L)=>L.length?`<tr class="sec"><th colspan="2">${t}</th></tr>`+L.map(row).join(''):'';
  return colorea46(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><style>*{box-sizing:border-box}body{font:14px/1.3 system-ui,"Segoe UI",Roboto,sans-serif;color:#22302a;margin:0;background:#fff}.pg{width:150mm;margin:0 auto;padding:5mm 6mm;background:#fff}
@@ -5601,5 +5601,51 @@ document.head.insertAdjacentHTML('beforeend',`<style>.st24.r122{display:flex;fle
 .fa122{position:fixed;z-index:5;width:180px;background:var(--papel,#fffdf8);border:1.5px solid var(--dorado,#b8954a);border-radius:10px;padding:.55rem .65rem;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.85rem}
 .fa122>div{display:flex;flex-direction:column;gap:.3rem;margin-top:.35rem}.fa122 .btn{width:100%!important;margin:0!important;text-align:left}.fa122 .ok122{display:none;margin:.3rem 0 0;color:var(--verde2,#2e6b52)}.fa122.lis .ok122{display:block}
 .fa122r{border-color:#b5473a!important;background:#fdf0ee!important}</style>`);
+
+/* v123: nunca compañías, coberturas ni conceptos repetidos (en ninguna cuenta). Causa del «Rivadavia (sin código abierto)»: el 08/12 el catálogo del sistema creó copias de Galicia, Rivadavia, San Cristóbal, Sancor y Zurich (sin código) con sus coberturas y conceptos. dd123 las une solas al abrir; el envoltorio de DB.save impide crear otra igual; cia64 ya no ofrece «Crear otra». */
+const N123=s=>norm(s).replace(/\s+/g,' ').trim(),CU123=s=>String(s||'').replace(/\D/g,'');
+const ciaIg123=(a,b)=>!!((a.cat_id&&String(a.cat_id)===String(b.cat_id||''))||(CU123(a.cuit).length>=8&&CU123(a.cuit)===CU123(b.cuit))||(N123(a.nombre)&&N123(a.nombre)===N123(b.nombre)));
+const cobIg123=(a,b)=>a.id_compania==b.id_compania&&String(a.vigente_desde||'')===String(b.vigente_desde||'')&&!!((a.cat_id&&String(a.cat_id)===String(b.cat_id||''))||(N123(a.nombre)&&N123(a.nombre)===N123(b.nombre)&&N123(a.categoria)===N123(b.categoria)));
+const conIg123=(a,b)=>a.clase===b.clase&&N123(a.categoria)===N123(b.categoria)&&N123(a.nombre)===N123(b.nombre);
+{const s0=DB.save;DB.save=function(t,r){const k=pk(t);
+ if(r&&!r[k]&&D){let o=null;
+  if(t==='COMPANIAS')o=DB.list(t).find(c=>ciaIg123(c,r));
+  else if(t==='COBERTURAS')o=DB.list(t).find(c=>cobIg123(c,r));
+  else if(t==='COB_CATALOGO')o=DB.list(t).find(c=>conIg123(c,r));
+  else if(t==='COBERTURA_ITEMS')o=DB.list(t).find(c=>c.id_cobertura==r.id_cobertura&&N123(c.concepto)===N123(r.concepto));
+  if(o){const u={...o};let ch=false;for(const[f,v]of Object.entries(r))if(f!==k&&!String(u[f]??'').trim()&&String(v??'').trim()){u[f]=v;ch=true}return ch?s0.call(this,t,u):o}}
+ return s0.apply(this,arguments)}}
+function dd123(){if(!D||!DB.list('COMPANIAS').length)return 0;let n=0;const T=Object.keys(D.tabs);
+ const rep=(f,de,a,no)=>{for(const t of T){if(t===no||pk(t)===f)continue;for(const r of DB.list(t))if(r&&String(r[f]??'')===String(de))DB.save(t,{...r,[f]:a})}};
+ const fc=x=>String(x.fecha_creacion||'');
+ /* compañías: se queda la que tiene pólizas, código abierto, favorita, la más vieja */
+ const np={};for(const t of['POLIZAS','COT_ALTERNATIVAS'])for(const r of DB.list(t))np[r.id_compania]=(np[r.id_compania]||0)+1;
+ const sc=c=>(np[c.id_compania]||0)*10+(si(c.codigo_abierto)?5:0)+(si(c.favorita)?3:0);
+ const C=[...DB.list('COMPANIAS')],uC=new Set();
+ for(const c of C){if(uC.has(c.id_compania))continue;const g=C.filter(x=>!uC.has(x.id_compania)&&ciaIg123(c,x));g.forEach(x=>uC.add(x.id_compania));if(g.length<2)continue;
+  g.sort((a,b)=>sc(b)-sc(a)||fc(a).localeCompare(fc(b)));const k={...g[0]};
+  for(const x of g.slice(1)){for(const[f,v]of Object.entries(x))if(!/^(id_compania|fecha_creacion|fecha_modificacion)$/.test(f)&&!String(k[f]??'').trim()&&String(v??'').trim())k[f]=v;
+   rep('id_compania',x.id_compania,k.id_compania);DB.del('COMPANIAS',x.id_compania);n++}
+  DB.save('COMPANIAS',k)}
+ /* coberturas de la misma compañía: se queda la usada en pólizas/cotizaciones, si no la más vieja */
+ const nc={};for(const t of['POLIZAS','COT_ALTERNATIVAS'])for(const r of DB.list(t))nc[r.id_cobertura]=(nc[r.id_cobertura]||0)+1;
+ const V=[...DB.list('COBERTURAS')],uV=new Set();
+ for(const c of V){if(uV.has(c.id_cobertura))continue;const g=V.filter(x=>!uV.has(x.id_cobertura)&&cobIg123(c,x));g.forEach(x=>uV.add(x.id_cobertura));if(g.length<2)continue;
+  g.sort((a,b)=>(nc[b.id_cobertura]||0)-(nc[a.id_cobertura]||0)||fc(a).localeCompare(fc(b)));const k=g[0],ki=new Set(DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==k.id_cobertura).map(i=>N123(i.concepto)));
+  for(const x of g.slice(1)){for(const i of DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==x.id_cobertura)){if(ki.has(N123(i.concepto)))DB.del('COBERTURA_ITEMS',i.id);else{ki.add(N123(i.concepto));DB.save('COBERTURA_ITEMS',{...i,id_cobertura:k.id_cobertura})}}
+   rep('id_cobertura',x.id_cobertura,k.id_cobertura,'COBERTURA_ITEMS');rep('id_reemplazo',x.id_cobertura,k.id_cobertura);DB.del('COBERTURAS',x.id_cobertura);n++}}
+ /* conceptos y tipos de cada categoría */
+ const K=[...DB.list('COB_CATALOGO')],uK=new Set(),vis=c=>/^(false|0)$/i.test(c.visible||'')?1:0;
+ for(const c of K){if(uK.has(c.id))continue;const g=K.filter(x=>!uK.has(x.id)&&conIg123(c,x));g.forEach(x=>uK.add(x.id));if(g.length<2)continue;
+  g.sort((a,b)=>vis(a)-vis(b)||fc(a).localeCompare(fc(b))||(+a.orden||5000)-(+b.orden||5000));const k=g[0];
+  for(const x of g.slice(1)){rep('id_concepto',x.id,k.id);DB.del('COB_CATALOGO',x.id);n++}}
+ if(n){polMaps();toast(`Uní ${n} registro(s) repetido(s) (compañías, coberturas o conceptos).`)}return n}
+{let s123=null;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&sid&&s123!==sid){s123=sid;const q=sid;setTimeout(()=>{if(sid===q)try{dd123()}catch(e){console.warn('dd123',e)}},3000)}return x}}
+{const a0=auto69;auto69=async function(){const r=await a0.apply(this,arguments);try{dd123()}catch(e){console.warn('dd123',e)}return r}}
+/* v123: no se puede renombrar una compañía (ni ponerle un CUIT) igual al de otra */
+{const c0=VCIA.change;VCIA.change=function(e){const f=e.dataset.c;if(CIA&&(f==='nombre'||f==='cuit')){const v=e.value.trim(),o=DB.list('COMPANIAS').find(c=>c.id_compania!=CIA&&(f==='nombre'?N123(c.nombre)===N123(v)&&N123(v):CU123(v).length>=8&&CU123(c.cuit)===CU123(v)));
+ if(o){toast(`Ya existe «${o.nombre}» con ese ${f==='nombre'?'nombre':'CUIT'}.`);e.value=DB.get('COMPANIAS',CIA)?.[f]||'';return}}return c0.apply(this,arguments)}}
+/* v123: botón visible «✏️ Editar conceptos» en el formulario Coberturas (abre la lista de conceptos de la categoría) */
+{const p0=VCOB.pinta;VCOB.pinta=function(){const v=p0.apply(this,arguments);const ac=document.querySelector('#vB .ac68');if(COB&&ac&&!ac.querySelector('.ec123'))ac.insertAdjacentHTML('afterbegin','<button class="btn sec ec123" data-v="bcat" title="Agregar, quitar, ordenar u ocultar los conceptos de esta categoría">✏️ Editar conceptos</button>');return v}}
 </script>
 </body></html>
