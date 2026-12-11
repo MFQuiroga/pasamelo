@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='123', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='124', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3003,7 +3003,7 @@ cotComparativa=function(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.most
  const pn=cfgV('pas_nombre',cfgV('nombre_pas')),lg=LS.get('pas_logo'),ini=String(pn||'PAS').split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase();
  const con2=[cfgV('pas_telefono'),cfgV('pas_mail'),cfgV('pas_web')].filter(Boolean),tt=`Comparativa ${perName(p).replace(',','')} ${ro?.patente||o&&objName(o)||''} ${hoy().replace(/\//g,'-')}`.replace(/[\\/:*?"<>|]/g,'-');
  const w=window.open('','_blank');if(!w)return toast('El navegador bloqueó la ventana nueva: permití las ventanas emergentes.');
- const dl=K=>K.filter(k=>k[1]).map(([k,v])=>`<div><i>${k}</i><span>${esc(v)}</span></div>`).join('');
+ const dl=K=>'<div>'+K.filter(k=>k[1]).map(([k,v])=>`<p><i>${k}</i> <span>${esc(v)}</span></p>`).join('')+'</div>';
  w.document.write(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><title>${esc(tt)}</title><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}
  body{font:11px/1.3 system-ui,"Segoe UI",Roboto,sans-serif;color:#22302a;margin:0;background:#fff}.pg{width:190mm;margin:0 auto}
  .top{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid #1f4d3a}.top img{max-height:54px;max-width:150px;object-fit:contain}
@@ -3011,20 +3011,20 @@ cotComparativa=function(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.most
  .who{flex:1}.who b{font:600 15px Georgia,serif;color:#1f4d3a;display:block}.who small{color:#6b726d}.tt{text-align:right}.tt h1{font:600 19px Georgia,serif;color:#1f4d3a;margin:0}.tt small{color:#6b726d}
  .gold{height:3px;background:#b8954a;margin:2px 0 10px;width:70px}
  .dat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.box{background:#faf7ef;border:1px solid #e3ddcc;border-radius:6px;padding:6px 10px}.box h2{font:600 11px system-ui;letter-spacing:.08em;color:#2e6b52;margin:0 0 3px;text-transform:uppercase}
- .box div{display:flex;gap:6px;padding:1.5px 0}.box i{font-style:normal;color:#6b726d;min-width:78px}.box span{font-weight:600}
+ .box div{display:flex;flex-wrap:wrap;gap:1px 14px}.box p{margin:0;padding:1px 0}.box i{font-style:normal;color:#6b726d}.box span{font-weight:600}
  table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border-bottom:1px solid #e3ddcc;padding:4px 6px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
- th{text-align:left;width:${n>3?24:28}%;font-weight:600}tr.sec th{background:#1f4d3a;color:#faf7ef;letter-spacing:.06em;font-size:10.5px;padding:4px 8px}
- tr.cia td{font-size:12px;color:#1f4d3a;padding-top:6px}tr.cuota td{font-size:14px;color:#1f4d3a}tr.cuota th{font-size:12px}tr.ig th{color:#6b726d}td.best{background:#f6f0df}
+ th{text-align:left;width:${n>3?19:23}%;font-weight:600}tr.sec th{background:#1f4d3a;color:#faf7ef;letter-spacing:.06em;font-size:10.5px;padding:4px 8px}
+ tr.cia td{font-size:12px;color:#1f4d3a;padding-top:6px}tr.cuota td{font-size:14px;color:#1f4d3a}tr.cuota th{font-size:12px}td.best{background:#f6f0df}
  .tag{display:block;margin:0 auto 3px;width:max-content;background:#b8954a;color:#fff;border-radius:10px;padding:0 8px;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
  .si{color:#2e6b52;font-size:12px}.no{color:#c9c4b6}small{display:block;color:#4f5a53;font-size:9.5px;line-height:1.2;margin-top:1px}
  .pie{margin-top:10px;padding-top:6px;border-top:1px solid #e3ddcc;color:#6b726d;font-size:9.5px;display:flex;justify-content:space-between;gap:16px}.pie b{color:#1f4d3a}.pie p{margin:0}
  .bar{margin:10px auto;width:190mm;text-align:right}.bar button{font:inherit;font-size:13px;background:#1f4d3a;color:#fff;border:0;border-radius:6px;padding:7px 16px;cursor:pointer}@media print{.bar{display:none}}</style></head><body>
  <div class="bar"><button onclick="print()">Imprimir / Guardar PDF</button></div><div class="pg">
- <div class="top">${lg?`<img src="${lg}" alt="">`:`<div class="mono">${esc(ini)}</div>`}<div class="who"><b>${esc(pn||'')}</b><small>${esc([cfgV('pas_matricula')&&'Productor Asesor de Seguros · Mat. '+cfgV('pas_matricula')].filter(Boolean).join(''))}</small></div>
+ <div class="top">${lg?`<img src="${lg}" alt="">`:`<div class="mono">${esc(ini)}</div>`}<div class="who"><b>${esc(pn||'')}</b><small>${esc([cfgV('pas_matricula')&&'Productor Asesor de Seguros · Mat. '+cfgV('pas_matricula')].filter(Boolean).join(''))}</small>${con2.length?`<small style="display:block">${con2.map(esc).join(' · ')}</small>`:''}</div>
  <div class="tt"><h1>Comparativa de seguros cotizados</h1><small>${fmtD(r.fecha||hoy())} · válida hasta ${fmtD(r.valida_hasta||hoy())}</small></div></div><div class="gold"></div>
  <div class="dat"><div class="box"><h2>Asegurado</h2>${dl(K1)}</div><div class="box"><h2>${ro?'Vehículo':'Bien a asegurar'}</h2>${dl(K2)}</div></div>
  <table>${rows.join('')}</table>
- <div class="pie"><p>* Refacturación: cada cuánto se actualizan la suma asegurada y la cuota (la cuota se paga todos los meses).<br>Documento comparativo, sin validez como cotización formal ni contrato. Sujeto a inspección y a las condiciones de cada compañía.</p><p style="text-align:right;white-space:nowrap">${pn?`<b>${esc(pn)}</b><br>`:''}${con2.map(esc).join('<br>')}</p></div></div>
+ <div class="pie"><p>* Refacturación: cada cuánto se actualizan la suma asegurada y la cuota (la cuota se paga todos los meses).<br>Documento comparativo, sin validez como cotización formal ni contrato. Sujeto a inspección y a las condiciones de cada compañía.</p></div></div>
  <script>addEventListener('load',()=>{const g=document.querySelector('.pg'),H=1040,h=g.scrollHeight;if(h>H)g.style.zoom=(H/h).toFixed(3)})<\/script></body></html>`);
  w.document.close();if(imprimir)setTimeout(()=>w.print(),500)};
 /* ===== v20: Cobertura = editor (alternativa C de Florencia, 30/11/2026). Franquicia y condiciones por ítem; conceptos según la categoría ===== */
