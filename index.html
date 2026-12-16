@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='125', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='126', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1433,6 +1433,8 @@ $('#eDel').onclick=async()=>{if(await ask(`¿Eliminar el endoso Nº ${E.e.nro_en
 
 /* ---- Paso 5b/5c: Anular · Rehabilitar · Renovar · Pase de cía (modPolizas) · WhatsApp (modPolV3.WaBoton) · Copiar póliza ---- */
 const yes=async(m,b=['Sí','No'])=>(await ask(m,b))===0;
+/* v126: «¿Conserva…?» → Enter y Escape valen «Sí» (antes el foco caía en «No» y se vaciaban cobertura y refacturación) */
+const yesD=async m=>{const p=ask(m,['Sí','No']),b=$('#askB').firstChild;$('#dAsk').oncancel=e=>{e.preventDefault();b.click()};b.focus();return(await p)===0};
 /* Diálogo genérico: campos con data-v. Devuelve null (Cancelar/Escape) o {b:'ok'|botón extra|'pick', v, id} */
 function dlgX(t,html,o={}){return new Promise(res=>{const d=$('#dX'),B=$('#xB'),I=$('#xI'),F=$('#xF');$('#xT').textContent=t;B.innerHTML=html;I.textContent=o.info||'';I.className='muted';F.innerHTML='';
  const val=()=>{const v={};for(const e of B.querySelectorAll('[data-v]'))v[e.dataset.v]=e.type==='date'?fromIn(e.value):e.value.trim();return v},fin=r=>{d.close();res(r)},
@@ -1455,7 +1457,9 @@ async function e0Pedir(f,tit,msgSa,vtoDef){const U=ultEnd(P.id),e={};
  e.e_sa=await pNum(tit,'¿Cuál es la SUMA ASEGURADA de la póliza nueva? (si no la sabés, dejala vacía)',U?.sa||'');
  e.e_gnc_sa=conGnc(f.id_objeto)?await pNum(tit,'¿Cuál es la suma asegurada del GNC?',U?.gnc_sa||''):'';
  e.e_cuota_monto=await pNum(tit,'¿Cuánto es cada cuota?','');e.e_vto_cuota=await pFec(tit,'¿Cuándo vence la 1ª cuota?',vtoDef)||'';return e}
-async function nuevaDe(pre,ext){/* v41: si hay una póliza abierta, primero se guarda */if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');abrirP(null,pre,{antM:true,finM:!!pre.fin,modo:modoDe(pre),...ext})}
+async function nuevaDe(pre,ext){/* v41: si hay una póliza abierta, primero se guarda */if(W.pol?.el.open&&!await wAbrir('pol'))return false;
+ const dr=LS.get(drK('POLIZAS',null));if(dr){if(await ask(`Quedó otra póliza nueva sin terminar${dr.r?.nro_poliza?` (Nº ${dr.r.nro_poliza})`:''}. ¿La descarto y sigo con esta?`,['Descartarla y seguir','Abrir la que quedó'])){wDrop('pol');await abrirP(null);return false}LS.del(drK('POLIZAS',null))}
+ wDrop('pol');await abrirP(null,pre,{antM:true,finM:!!pre.fin,modo:modoDe(pre),...ext});return true}
 /* PolRenovar */
 async function polRenovar(){if(await guardarP(true)!==true)return;const f={...P.r},id=P.id,tit='Renovar '+(f.nro_poliza||id),ren=polSig(id);
  if(ren&&!await yes(`Esta póliza ya fue renovada por ${polN(ren)}. ¿Renovar igual?`,['Renovar igual','No']))return;
@@ -1465,12 +1469,12 @@ async function polRenovar(){if(await guardarP(true)!==true)return;const f={...P.
   if(nro===nv){if(await yes('Es el MISMO número de la póliza anterior. ¿Es correcto?',['Sí','No']))break;continue}
   const d=DB.list('POLIZAS').find(p=>String(p.nro_poliza||'').trim()===nro&&p.id_compania==f.id_compania);
   if(d){await ask(`Ya existe una póliza con el Nº ${nro} en esta compañía (${polN(d)}). Revisá el número.`,['Aceptar']);continue}break}
- const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yes(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
- const kr=await yes(`¿Conserva la refacturación (${f.refacturacion||'sin dato'}) y la vigencia (${P.dur==='Por días'?m+' meses':P.dur})?`);
+ const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yesD(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
+ const kr=await yesD(`¿Conserva la refacturación (${f.refacturacion||'sin dato'}) y la vigencia (${P.dur==='Por días'?m+' meses':P.dur})?`);
  const com=await com82(f);
  const e0=await e0Pedir(f,tit,'Endoso 0 · SUMA ASEGURADA de la póliza nueva:',f.fin);
  const pre={...copiaP(f,KC+',id_compania,id_cobertura,bonif_desc'),nro_poliza:nro,comentarios:com,id_poliza_anterior:id,tipo_emision:'Renovación',estado_manual:'activa',fecha_envio:'',inicio:f.fin||'',fin:kr&&f.fin?addM(f.fin,m):''};
- if(!kc)pre.id_cobertura='';if(!kr)pre.refacturacion='';nuevaDe(pre,{e0});
+ if(!kc)pre.id_cobertura='';if(!kr)pre.refacturacion='';if(!await nuevaDe(pre,{e0}))return;
  await ask(`Renovación de ${polN(f)} lista como borrador (todavía NO está guardada).\n\n${kc?'':'• Elegí la cobertura nueva.\n'}${kr?'':'• Elegí la refacturación y la vigencia (el fin se calcula solo).\n'}Al tocar Listo se crea la póliza con su endoso 0 y la anterior queda con causa de fin «fin natural».`,['Aceptar'])}
 /* PolAnular + F_PZ_ANULAR */
 async function polAnular(){if(await guardarP(true)!==true)return;const f=P.r,id=P.id;
@@ -1484,7 +1488,7 @@ async function polAnular(){if(await guardarP(true)!==true)return;const f=P.r,id=
  const md=causa==='anula y emite'?'ae':causa==='cambio de compañía'?'cc':'';if(!md)return toast('Póliza anulada');
  if(!await yes('Póliza anulada.\n\n¿Querés crear la nueva póliza ahora?\n'+(md==='ae'?'(Anula y emite: queda en la misma compañía.)':'(Cambio de compañía: vas a elegir la nueva.)')))return;
  const pre={...copiaP(P.r,KC+',id_compania,id_cobertura'),id_poliza_anterior:id,tipo_emision:md==='ae'?'Anula-emite':'Pase',estado_manual:'activa',inicio:fecha,fin:fo};
- if(md==='cc'){pre.id_compania='';pre.id_cobertura=''}nuevaDe(pre,{});
+ if(md==='cc'){pre.id_compania='';pre.id_cobertura=''}if(!await nuevaDe(pre,{}))return;
  await ask('Póliza nueva (borrador): '+(md==='ae'?'cargá el Nº de póliza nuevo y la cuota.':'elegí la compañía nueva, la cobertura y el Nº de póliza.')+' Después tocá Listo.',['Aceptar'])}
 /* PolRehabilitar + F_PZ_REHAB */
 async function polRehab(){if(await guardarP(true)!==true)return;const f=P.r,m=[...String(f.comentarios||'').matchAll(/fin original: (\d{2})\/(\d{2})\/(\d{4})/g)].pop(),ult=m?`${m[3]}/${m[2]}/${m[1]}`:'';
@@ -1516,7 +1520,7 @@ async function polPase(){if(norm(P.r.estado_manual)==='anulada')return toast('Es
  let nro;for(;;){nro=String(await pTxt(tit,'Nº de la póliza NUEVA:\n\n(Si todavía no lo tenés, dejalo en blanco y cargalo después.)')??'').trim();
   if(!nro||!DB.list('POLIZAS').some(p=>String(p.nro_poliza||'').trim()===nro&&p.id_compania==cia))break;if(await yes(`Ya existe una póliza con el Nº ${nro} en esa compañía. ¿Usarlo igual?`,['Usarlo igual','No']))break}
  const m=mesesP(f),e0=await e0Pedir(f,tit,'Endoso 0 · SUMA ASEGURADA en la compañía nueva:',fecha);
- nuevaDe({...copiaP(f,KC),id_compania:cia,id_cobertura:cob,nro_poliza:nro,id_poliza_anterior:id,tipo_emision:'Pase',estado_manual:'activa',fecha_envio:'',inicio:fecha,fin:addM(fecha,m)},{e0,pase:{de:id,fecha}});
+ if(!await nuevaDe({...copiaP(f,KC),id_compania:cia,id_cobertura:cob,nro_poliza:nro,id_poliza_anterior:id,tipo_emision:'Pase',estado_manual:'activa',fecha_envio:'',inicio:fecha,fin:addM(fecha,m)},{e0,pase:{de:id,fecha}}))return;
  await ask(`Pase de compañía: la póliza nueva está lista como borrador (todavía NO está guardada).\n\n${nro?'':'• Sin Nº de póliza: cargalo cuando lo tengas.\n'}• Revisá la refacturación y la forma de pago.\n\nAl tocar Listo te pregunto si das de baja la póliza anterior desde el ${fmtD(fecha)}.`,['Aceptar'])}
 async function paseBaja(id,fecha){const a=DB.get('POLIZAS',id);if(!a)return;const et=polN(a),fo=a.fin||'';
  if(fo&&fecha>=fo){DB.save('POLIZAS',{...a,causa_fin:'pase de cía'});asegLista('causa_fin','pase de cía');return ask(`Pase guardado. La póliza anterior (${et}) termina el ${fmtD(fo)} con causa de fin «pase de cía».`,['Aceptar'])}
@@ -4822,14 +4826,14 @@ async function polAE82(){if(norm(P.r.estado_manual)==='anulada')return toast('Es
   if(nro===nv){if(await yes('Es el MISMO número de la póliza actual. ¿Es correcto?',['Sí','No']))break;continue}
   const d=DB.list('POLIZAS').find(p=>String(p.nro_poliza||'').trim()===nro&&p.id_compania==f.id_compania);
   if(d){await ask(`Ya existe una póliza con el Nº ${nro} en esta compañía (${polN(d)}). Revisá el número.`,['Aceptar']);continue}break}
- const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yes(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
+ const cn=DB.get('COBERTURAS',f.id_cobertura)?.nombre||'',kc=cn?await yesD(`¿Conserva la misma cobertura (${cn})?`):false,m=mesesP(f);
  const com=await com82(f);
  const e0=await e0Pedir(f,tit,'Endoso 0 · SUMA ASEGURADA de la póliza nueva:',fecha);
  const nota=`Anulada desde las 12:00 hs del ${fmtD(fecha)} (fin original: ${fmtD(fo)}). Causa: anula y emite.`,c0=String(f.comentarios||'').trim();
  P.r.estado_manual='anulada';setP('fin',fecha);setP('causa_fin','anula y emite');setP('comentarios',c0?c0+'\n'+nota:nota);P.finM=true;upP();
  if(await guardarP(true)!==true)return;upP();asegLista('causa_fin','anula y emite');ref&&asegLista('refacturacion',ref);
  const pre={...copiaP(f,KC+',id_compania,id_cobertura,bonif_desc'),nro_poliza:nro,comentarios:com,id_poliza_anterior:id,tipo_emision:'Anula-emite',estado_manual:'activa',fecha_envio:'',refacturacion:ref,cuotas:cuo,inicio:fecha,fin:addM(fecha,m)};
- if(!kc)pre.id_cobertura='';nuevaDe(pre,{e0});
+ if(!kc)pre.id_cobertura='';if(!await nuevaDe(pre,{e0}))return;
  await ask(`Póliza ${polN(f)} anulada desde el ${fmtD(fecha)}.\nLa nueva quedó lista como borrador (todavía NO está guardada).\n\n${kc?'':'• Elegí la cobertura nueva.\n'}Al tocar Listo se crea la póliza con su endoso 0.`,['Aceptar'])}
 
 /* ==== v84: logo sin fondo blanco · letras con vista previa y «Otra…» · Contraseña y huella sola · Cambiar de hoja con la actual ==== */
