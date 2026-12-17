@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='128', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='129', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1026,8 +1026,15 @@ const ROL128=(()=>{const T={Titular:['Titular'],Asegurado:['Asegurado'],Benefici
  caucion:{Tomador:['Tomador'],Asegurado:['Asegurado'],Beneficiario:['Beneficiario']},personas:{Tomador:['Tomador'],Asegurado:['Asegurado'],'Tomador y asegurado':['Tomador','Asegurado'],Beneficiario:['B']}}})();
 const rs128=()=>{const tp=TIPO(F.r.categoria);return!F.per?[]:F.rtp===tp?F.rs:{personas:['Tomador'],caucion:['Tomador'],bien:['Titular'],otro:['Titular']}[tp]||[]};
 const ben128=()=>F.ben&&TIPO(F.r.categoria)==='personas'?F.ben:'';
-async function rol128(per,tp){const O=ROL128[tp];if(!O)return{};const k=Object.keys(O),i=await ask(`¿Qué es ${perName(DB.get('PERSONAS',per)).replace(',','')} en este objeto?`,[...k,'Sin relación','Cancelar']);
- if(i>k.length)return null;if(i===k.length)return{};const a=O[k[i]];return{per,rtp:tp,tit:a.includes('T'),rs:a.filter(x=>x.length>1),ben:a[0]==='B'?per:''}}
+/* v129: «➕ Agregar rol» = escribir otro (sugiere los ya usados); si es uno de los botones, vale como ese botón */
+async function rol128(per,tp){const O=ROL128[tp];if(!O)return{};const k=Object.keys(O),q=`¿Qué es ${perName(DB.get('PERSONAS',per)).replace(',','')} en este objeto?`;
+ for(;;){const i=await ask(q,[...k,'Sin relación','➕ Agregar rol','Cancelar']);if(i>k.length+1)return null;if(i===k.length)return{};let a=O[k[i]];
+  if(i>k.length){dl('rol');const r=await dlgX('Agregar rol',fx('Rol','<input data-v="x" list="dl_rol" placeholder="Ej.: Usuario, Inquilino, Socio">'),{chk:v=>v.x?'':'Escribí el rol.'});if(!r)continue;
+   const x=r.v.x[0].toUpperCase()+r.v.x.slice(1),n=norm(x),e=k.find(y=>norm(y)===n||(n==='titular'&&y==='Titular registral'));a=e?O[e]:[x]}
+  return{per,rtp:tp,tit:a.includes('T'),rs:a.filter(x=>!/^[TB]$/.test(x)),ben:a[0]==='B'?per:''}}}
+/* Rodado / edificio: personas con otros roles (solo si hay) */
+const otras129=()=>{const no=x=>!/^conductor$/i.test(x||''),L=opsDe(F.id).filter(n=>no(n.rol)).map(n=>fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}</span>`,verP(n.id_persona)+bt('deln',n.id,'×','Quitar')));
+ if(!F.id)for(const x of rs128().filter(no))L.push(fila(`${esc(pNom(F.per))} <span class="muted">${esc(x)}</span>`,''));return L.length?'<h3>Otras personas</h3>'+L.join(''):''};
 async function abrirF(t,id,per){let ro={};if(!await wAbrir(t==='PERSONAS'?'per':'obj'))return;perMap();let r=id?{...DB.get(t,id)}:{},st='',s={};const dr=LS.get(drK(t,id));
  if(t==='PERSONAS'){delete r.estado_relacion;/* v38: persona nueva (prospecto, no tercero) → tutear y saludar en el cumpleaños */if(!id&&!dr&&!perTer38())Object.assign(r,{tutear:'TRUE',saludar_cumple:'TRUE'})}
  if(t==='OBJETOS'){if(id)st=sub(r);else if(!dr){const i=await ask('¿Qué querés agregar?',[...CATN,'Cancelar']);if(i===CATN.length)return;const tp=CATT[i];r.categoria=catVal(tp);st=TSUB[tp]||'';
@@ -1114,7 +1121,7 @@ const perObjs=id=>[...new Set([...DB.list('OBJETO_PERSONA').filter(n=>n.id_perso
 function secPerObj(){const id=F.id,rows=id?[...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>({o:n.id_objeto,rol:n.rol,fin:n.hasta})),...DB.list('OBJETO_PERSONA').filter(n=>n.id_beneficiario==id).map(n=>({o:n.id_objeto,rol:'Beneficiario de '+pNom(n.id_persona),fin:n.hasta})),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>({o:x.id_objeto,rol:'Titular registral'})))]:[];
  return`<fieldset class="rl"><legend>Objetos</legend>${rows.map(x=>{const o=DB.get('OBJETOS',x.o);return fila(`${esc(objName(o))} <span class="muted">${esc(x.rol||'')} · ${esc(o?.categoria||'')}${x.fin?' · hasta '+fmtD(x.fin):''}</span>`,verO(x.o),x.fin?' fin':'')}).join('')}
   <div class="add"><button class="btn sec" data-a="addobj" title="Crear un objeto para esta persona">+ Objeto</button></div></fieldset>`}
-function secPer(tp,C){if(tp==='rodado'||tp==='edificio')return`<div class="grid">${inp('s','id_titular_registral',F.s.id_titular_registral)}</div><p class="muted" id="titInfo"></p>`+(tp==='rodado'?'<h3>Conductores</h3>'+secOP(/^conductor$/i,0):'');
+function secPer(tp,C){if(tp==='rodado'||tp==='edificio')return`<div class="grid">${inp('s','id_titular_registral',F.s.id_titular_registral)}</div><p class="muted" id="titInfo"></p>`+(tp==='rodado'?'<h3>Conductores</h3>'+secOP(/^conductor$/i,0):'')+otras129();
  if(tp==='bien'||tp==='otro'||tp==='caucion')return secOP(/^(?!conductor$)/i,1)+(tp==='caucion'?`<p class="muted">${esc(datosCau())}</p>`:'');
  return`<p class="muted">${C[2]}</p>`}
 function secOP(re,conRol){const ns=opsDe(F.id).filter(n=>re.test(n.rol||''));
@@ -2792,7 +2799,7 @@ async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom
 /* ---- Nómina (objetos de categoría Personas): lista con ver / registrar salida / editar; ➕ en el título ---- */
 secNomina=function(){const ns=F.id?nomina(F.id):[],rk=n=>/tomador/i.test(n.rol||'')?0:/asegurad/i.test(n.rol||'')?1:2;ns.sort((a,b)=>rk(a)-rk(b)||(!!a.hasta-!!b.hasta));
  return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${nomBen(n)?' · Benef.: '+esc(nomBen(n)):''}</span>`,
-  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')+(F.id?'':rs128().map(x=>fila(`${esc(pNom(F.per))} <span class="muted">${x}</span>`,'')).join(''))
+  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')+(F.id?'':rs128().map(x=>fila(`${esc(pNom(F.per))} <span class="muted">${esc(x)}</span>`,'')).join(''))
  +(ben128()?fila(`${esc(pNom(F.ben))} <span class="muted">Beneficiario · falta el asegurado: agregalo con ➕</span>`,''):'')||'<p class="muted">Sin personas.</p>'};
 /* v127: la persona y el beneficiario se eligen de PERSONAS (o se crean); nunca se renombra a quien ya está. Beneficiario = id_beneficiario (vacío = herederos legales); beneficiario/beneficiario_dni quedan solo para lo cargado antes como texto */
 const nomBen=n=>n.id_beneficiario&&DB.get('PERSONAS',n.id_beneficiario)?pNom(n.id_beneficiario):n.beneficiario&&!/herederos/i.test(n.beneficiario)?n.beneficiario:'';
@@ -3484,7 +3491,7 @@ let MIG46=0;function mig46(){if(MIG46===sid)return;MIG46=sid;for(const b of DB.l
 {const _r=renderIni;renderIni=function(){try{mig46()}catch(e){console.warn('mig46',e)}return _r.apply(this,arguments)}}
 /* v46: objeto nuevo creado desde una persona: el titular se ve en la lista desde el principio (se guarda al guardar) */
 {const _o=secOP;secOP=function(re,conRol){const h=_o.apply(this,arguments);if(F.id)return h;
-  return rs128().filter(x=>re.test(x)).map(x=>fila(esc(pNom(F.per))+(conRol?` <span class="muted">${x}</span>`:''),'')).join('')+h}}
+  return rs128().filter(x=>re.test(x)).map(x=>fila(esc(pNom(F.per))+(conRol?` <span class="muted">${esc(x)}</span>`:''),'')).join('')+h}}
 /* v46: «Personas vinculadas», «Conductores», «Nómina», etc.: solo la lista; los campos para agregar aparecen con ➕ junto al título */
 function al46(B){if(!B)return;for(const a of B.querySelectorAll('.add:has(#aP)')){if(a.dataset.a46)continue;a.dataset.a46=1;a.classList.add('a46');
   let h=a.previousElementSibling;while(h&&!h.matches('h3'))h=h.previousElementSibling;h=h||a.closest('fieldset')?.querySelector(':scope>legend');if(!h||h.querySelector('.b46'))continue;
@@ -4024,7 +4031,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:fila('per'),h:'Marcá a la persona',x:'Tocá a la persona en la lista de Clientes. Mirá:',acts:[fila('per')]},
   nuevo('obj','Objeto','Después tocá «+ Nuevo» y elegí «Objeto»: va a quedar a nombre de la persona marcada.'),
   {pin:1,e:q('#dAsk[open]'),h:'¿Qué es?',x:'Ahora elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',skip:dX('dAsk'),acts:[dlgB('dAsk','Rodado')]},
-  {pin:1,e:q('#dAsk[open]'),h:'¿Qué es la persona?',x:'Según el tipo, elegí qué es la persona marcada: titular, conductor, tomador, asegurado… Para el ejemplo, Titular registral.',skip:dX('dAsk'),acts:[dlgB('dAsk','Titular registral')]},
+  {pin:1,e:q('#dAsk[open]'),h:'¿Qué es la persona?',x:'Según el tipo, elegí qué es la persona marcada: titular, conductor, tomador, asegurado… Si no está, «➕ Agregar rol». Para el ejemplo, Titular registral.',skip:dX('dAsk'),acts:[dlgB('dAsk','Titular registral')]},
   listo('obj','Listo: se abrió el formulario del objeto, ya a nombre de la persona.'),
   botonera('obj'),
   {f:1,e:leg('obj','Personas asociadas'),h:'Personas asociadas',x:'El <b>titular registral</b> es el dueño que figura en los papeles (puede ser otra persona). Los conductores habituales se agregan con ➕.'},
