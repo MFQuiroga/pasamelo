@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='126', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='127', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -539,7 +539,7 @@ const T={
 PERSONAS:'id_persona,fecha_creacion,estado_relacion,apellido,nombre,apodo,tutear,dni,cuit,fecha_nacimiento,calle,numero,dto,barrio,cp,localidad,provincia,actividad,email,telefono,id_enviar_a,estado_civil,licencia_tipo,licencia_vto,saludar_cumple,ultimo_saludo_anio,historial,fecha_modificacion,tomador,hijos,condicion_fiscal,ultimo_saludo_fecha',
 VINCULOS:'id_vinculo,id_persona,id_vinculado,vinculo',
 OBJETOS:'id_objeto,fecha_creacion,categoria,descripcion,actividad,uso_moto,detalles,nombre_referencia,fecha_modificacion,id_enviar_a',
-OBJETO_PERSONA:'id,id_objeto,id_persona,rol,desde,hasta,uso_moto,beneficiario,beneficiario_dni',
+OBJETO_PERSONA:'id,id_objeto,id_persona,rol,desde,hasta,uso_moto,beneficiario,beneficiario_dni,id_beneficiario',
 RODADOS:'id_objeto,denominacion,origen,uso,marca,modelo,patente,anio,motor,chasis,color,km,combustible,rastreo_satelital,id_titular_registral,id_flota,flota_desde,flota_hasta',
 EDIFICIOS:'id_objeto,denominacion,calle,numero,localidad,provincia,cp,id_titular_registral,m2_cubiertos,cantidad_pisos,tipo_construccion,rejas,cerradura_doble_paleta,linderos_riesgo,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,comunicacion_vivienda,condicion_fiscal_titular',
 BIENES:'id_objeto,denominacion,marca,modelo,anio_fabricacion,serie,suma_asegurada',
@@ -969,14 +969,14 @@ function nomPropio(v){let prev='';return String(v??'').replace(/\t/g,' ').replac
 function npAplicar(r){for(const f of['apellido','nombre','calle','barrio','provincia'])if(r[f])r[f]=nomPropio(r[f]);
  if(r.localidad){const L=DB.list('LOCALIDADES').find(x=>String(x.localidad).toLowerCase()===r.localidad.trim().toLowerCase());r.localidad=L?L.localidad:nomPropio(r.localidad)}}
 /* Relación automática (modRelacion.RelRecalcularTodo) */
-function relAll(){const H=hoy(),S=()=>new Set(),vig=S(),ant=S(),ter=S(),ase=S(),tom=S(),tit=S(),ad=(s,v)=>v&&s.add(String(v)),pv=S(),po=S();
+function relAll(){const H=hoy(),S=()=>new Set(),vig=S(),ant=S(),ter=S(),ase=S(),tom=S(),tit=S(),ben=S(),ad=(s,v)=>v&&s.add(String(v)),pv=S(),po=S();
  for(const p of DB.list('POLIZAS')){ad(tom,p.id_tomador);ad(po,p.id_objeto);if(norm(p.estado_manual||'activa')!=='anulada'&&(p.fin||'')>=H){ad(vig,p.id_tomador);ad(pv,p.id_objeto)}}
- for(const o of DB.list('OBJETO_PERSONA')){ad(ase,o.id_persona);pv.has(String(o.id_objeto))&&ad(vig,o.id_persona);po.has(String(o.id_objeto))&&ad(ant,o.id_persona);norm(o.rol)==='titular'&&ad(tit,o.id_persona)}
+ for(const o of DB.list('OBJETO_PERSONA')){ad(ben,o.id_beneficiario);ad(ase,o.id_persona);pv.has(String(o.id_objeto))&&ad(vig,o.id_persona);po.has(String(o.id_objeto))&&ad(ant,o.id_persona);norm(o.rol)==='titular'&&ad(tit,o.id_persona)}
  for(const t of['RODADOS','EDIFICIOS'])for(const r of DB.list(t))ad(tit,r.id_titular_registral);
  for(const s of DB.list('SINIESTRO_PARTICIPANTES'))ad(/^tercero/i.test(s.rol||'')?ter:ase,s.id_persona);
  for(const r of DB.list('RECLAMOS')){ad(ter,r.id_persona_contraria);ad(si(r.cerrado)||/^(cerrado|yes)$/i.test(r.cerrado)?ant:vig,r.id_persona_cliente)}
  const m=new Map();for(const p of DB.list('PERSONAS')){const k=String(p.id_persona),a=[];
-  if(vig.has(k))a.push('Cliente');else if(!tom.has(k)&&!ant.has(k)&&!ter.has(k))a.push('Prospecto');
+  if(vig.has(k))a.push('Cliente');else if(!tom.has(k)&&!ant.has(k)&&!ter.has(k)&&(ase.has(k)||tit.has(k)||!ben.has(k)))a.push('Prospecto');ben.has(k)&&a.push('Beneficiario');
   ase.has(k)&&a.push('Asegurado');tom.has(k)&&a.push('Tomador');tit.has(k)&&a.push('Titular de objeto');
   !vig.has(k)&&(tom.has(k)||ant.has(k))&&a.push('Ex-cliente');ter.has(k)&&a.push('Tercero');m.set(k,a.join(' · '))}
  return m}
@@ -1103,7 +1103,7 @@ function secVinc(){const id=F.id,ea=F.r.id_enviar_a,L=[];
   verP(v.o)+(v.k==='V'?`<button class="ib" data-a="edv" data-id="${esc(v.x)}" data-inv="${v.inv?1:0}" data-n="${esc(pNom(v.o))}" title="Cambiar el vínculo">✏️</button>`:'')+`<button class="ib" data-a="delv" data-k2="${v.k}" data-id="${esc(v.x)}" data-n="${esc(pNom(v.o))}" data-r="${esc(v.rel||'')}" title="Quitar">×</button>`)).join('')}
   ${alta('dl_vinculo','Vínculo (ej.: Referido/a)','addv','Agregar vínculo')}<div class="add"><button class="btn sec" data-a="addref" title="Crear o elegir a una persona que te recomendó esta">+ Agregar referido</button></div></fieldset>`}
 const perObjs=id=>[...new Set([...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>n.id_objeto),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>x.id_objeto))].map(String))];
-function secPerObj(){const id=F.id,rows=id?[...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>({o:n.id_objeto,rol:n.rol,fin:n.hasta})),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>({o:x.id_objeto,rol:'Titular registral'})))]:[];
+function secPerObj(){const id=F.id,rows=id?[...DB.list('OBJETO_PERSONA').filter(n=>n.id_persona==id).map(n=>({o:n.id_objeto,rol:n.rol,fin:n.hasta})),...DB.list('OBJETO_PERSONA').filter(n=>n.id_beneficiario==id).map(n=>({o:n.id_objeto,rol:'Beneficiario de '+pNom(n.id_persona),fin:n.hasta})),...['RODADOS','EDIFICIOS'].flatMap(t=>DB.list(t).filter(x=>x.id_titular_registral==id).map(x=>({o:x.id_objeto,rol:'Titular registral'})))]:[];
  return`<fieldset class="rl"><legend>Objetos</legend>${rows.map(x=>{const o=DB.get('OBJETOS',x.o);return fila(`${esc(objName(o))} <span class="muted">${esc(x.rol||'')} · ${esc(o?.categoria||'')}${x.fin?' · hasta '+fmtD(x.fin):''}</span>`,verO(x.o),x.fin?' fin':'')}).join('')}
   <div class="add"><button class="btn sec" data-a="addobj" title="Crear un objeto para esta persona">+ Objeto</button></div></fieldset>`}
 function secPer(tp,C){if(tp==='rodado'||tp==='edificio')return`<div class="grid">${inp('s','id_titular_registral',F.s.id_titular_registral)}</div><p class="muted" id="titInfo"></p>`+(tp==='rodado'?'<h3>Conductores</h3>'+secOP(/^conductor$/i,0):'');
@@ -1191,7 +1191,7 @@ WB('#fCp').onclick=()=>{leerF();const{t,r,s}=F,v=x=>x==null||String(x).trim()===
  navigator.clipboard.writeText(txt).then(()=>toast('Datos copiados'),()=>toast('No se pudo copiar'))};
 
 /* Borrar: confirmación con «No» por defecto; si se usa en otras tablas, ofrecer reemplazo. Persona: «Eliminar con todo lo suyo» (EliminarConCascada) */
-const REFS={PERSONAS:'VINCULOS.id_persona*,VINCULOS.id_vinculado*,OBJETO_PERSONA.id_persona*,POLIZAS.id_tomador,POLIZAS.id_enviar_a,PERSONAS.id_enviar_a,OBJETOS.id_enviar_a,RODADOS.id_titular_registral,EDIFICIOS.id_titular_registral,SINIESTRO_PARTICIPANTES.id_persona,RECLAMOS.id_persona_contraria,RECLAMOS.id_persona_cliente,RECLAMOS.id_conductor,SEGUIMIENTO.id_persona,COTIZACIONES.id_persona',
+const REFS={PERSONAS:'VINCULOS.id_persona*,VINCULOS.id_vinculado*,OBJETO_PERSONA.id_persona*,OBJETO_PERSONA.id_beneficiario,POLIZAS.id_tomador,POLIZAS.id_enviar_a,PERSONAS.id_enviar_a,OBJETOS.id_enviar_a,RODADOS.id_titular_registral,EDIFICIOS.id_titular_registral,SINIESTRO_PARTICIPANTES.id_persona,RECLAMOS.id_persona_contraria,RECLAMOS.id_persona_cliente,RECLAMOS.id_conductor,SEGUIMIENTO.id_persona,COTIZACIONES.id_persona',
  OBJETOS:'OBJETO_PERSONA.id_objeto*,POLIZAS.id_objeto,SINIESTROS.id_objeto,SINIESTRO_PARTICIPANTES.id_objeto,RECLAMOS.id_objeto_cliente,RECLAMOS.id_objeto_contrario,SEGUIMIENTO.id_objeto,COTIZACIONES.id_objeto,RODADOS.id_flota'};
 const usos=(t,id)=>REFS[t].split(',').flatMap(x=>{const[tt,f]=x.replace('*','').split('.');return DB.list(tt).filter(r=>r[f]==id&&!(tt===t&&r[pk(t)]==id)).map(r=>({t:tt,f,link:x.endsWith('*'),r}))});
 function juntarPer(x){const h=(S,v)=>S.has(String(v)),ids=(t,f)=>new Set(DB.list(t).filter(f).map(r=>String(r[pk(t)]))),objs=new Set(),comp=new Set();
@@ -1201,7 +1201,7 @@ function juntarPer(x){const h=(S,v)=>S.has(String(v)),ids=(t,f)=>new Set(DB.list
 function cascada({pers,objs,pols,sins,recs}){const h=(S,v)=>S.has(String(v)),nul=(t,f,S,w=()=>true)=>DB.list(t).filter(r=>h(S,r[f])&&w(r)).forEach(r=>DB.save(t,{...r,[f]:''})),del=(t,w)=>DB.list(t).filter(w).forEach(r=>DB.del(t,r[pk(t)]));
  nul('RECLAMOS','id_siniestro',sins,r=>!h(recs,r.id_reclamo));for(const f of['id_objeto_contrario','id_objeto_cliente'])nul('RECLAMOS',f,objs);for(const f of['id_persona_contraria','id_persona_cliente'])nul('RECLAMOS',f,pers);
  nul('SINIESTRO_PARTICIPANTES','id_objeto',objs);nul('POLIZAS','id_poliza_anterior',pols);nul('POLIZAS','id_tomador',pers);nul('POLIZAS','id_enviar_a',pers);nul('OBJETOS','id_enviar_a',pers);nul('PERSONAS','id_enviar_a',pers);
- nul('RODADOS','id_titular_registral',pers);nul('RODADOS','id_flota',objs);nul('EDIFICIOS','id_titular_registral',pers);nul('COTIZACIONES','id_objeto',objs);
+ nul('OBJETO_PERSONA','id_beneficiario',pers);nul('RODADOS','id_titular_registral',pers);nul('RODADOS','id_flota',objs);nul('EDIFICIOS','id_titular_registral',pers);nul('COTIZACIONES','id_objeto',objs);
  const cots=new Set(DB.list('COTIZACIONES').filter(c=>h(pers,c.id_persona)).map(c=>String(c.id_cotizacion))),cons=new Set(DB.list('COT_CONCEPTOS').filter(c=>h(cots,c.id_cotizacion)).map(c=>String(c.id_concepto)));
  del('SEGUIMIENTO',s=>h(pers,s.id_persona)||h(pols,s.id_poliza)||h(sins,s.id_siniestro)||h(recs,s.id_reclamo));del('RECLAMOS',r=>h(recs,r.id_reclamo));del('SINIESTRO_PARTICIPANTES',s=>h(sins,s.id_siniestro)||h(pers,s.id_persona));del('SINIESTROS',s=>h(sins,s.id_siniestro));
  del('ENDOSOS',e=>h(pols,e.id_poliza));del('COMISIONES',c=>h(pols,c.id_poliza));del('POLIZAS',p=>h(pols,p.id_poliza));
@@ -2630,10 +2630,10 @@ async function notasImportar(){const r=await dlgX('Importar notas',`<p class="mu
 
 /* ---- Plantilla para cargar datos (modPlantilla) y datos de prueba (HerCargarPrueba / HerBorrarPrueba) ---- */
 const PLA={PERSONAS:'id_persona,apellido,nombre,dni,cuit,fecha_nacimiento,telefono,email,calle,numero,localidad,cp,provincia',OBJETOS:'id_objeto,categoria,nombre_referencia,detalles',RODADOS:'id_objeto,denominacion,marca,modelo,anio,patente,combustible,uso,color,motor,chasis,id_titular_registral',
- OBJETO_PERSONA:'id_objeto,id_persona,rol,desde',POLIZAS:'id_poliza,id_compania,nro_poliza,seguro_tipo,id_tomador,id_objeto,id_cobertura,inicio,fin,refacturacion,forma_pago,vendedor,tipo_emision',ENDOSOS:'id_endoso,id_poliza,nro_endoso,cubre_desde,cubre_hasta,sa,cuota_monto,vto_cuota'};
+ OBJETO_PERSONA:'id_objeto,id_persona,rol,desde,hasta,uso_moto,id_beneficiario',POLIZAS:'id_poliza,id_compania,nro_poliza,seguro_tipo,id_tomador,id_objeto,id_cobertura,inicio,fin,refacturacion,forma_pago,vendedor,tipo_emision',ENDOSOS:'id_endoso,id_poliza,nro_endoso,cubre_desde,cubre_hasta,sa,cuota_monto,vto_cuota'};
 function plantilla(){const ej={PERSONAS:['per_ej1','Pérez','Juan Carlos','30111222','','1985/03/14','3515551234','juan@correo.com','San Martín','123','Córdoba Capital','5000','Córdoba'],OBJETOS:['obj_ej1','Rodado','',''],RODADOS:['obj_ej1','auto','Fiat','Cronos 1.3','2022','AB123CD','SIN GNC','Particular','Gris','','','per_ej1'],
-  OBJETO_PERSONA:['obj_ej1','per_ej1','Titular','2024/01/10'],POLIZAS:['pol_ej1',DB.list('COMPANIAS')[0]?.id_compania||'CIA-00001','123456','AUTO','per_ej1','obj_ej1','','2026/01/10','2027/01/10','3 - trimestral','Tj Credito','','Nueva'],ENDOSOS:['pol_ej1-0','pol_ej1','0','2026/01/10','2026/04/10','15000000','45000','2026/01/10']};
- const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
+  OBJETO_PERSONA:['obj_ej1','per_ej1','Titular','2024/01/10','','',''],POLIZAS:['pol_ej1',DB.list('COMPANIAS')[0]?.id_compania||'CIA-00001','123456','AUTO','per_ej1','obj_ej1','','2026/01/10','2027/01/10','3 - trimestral','Tj Credito','','Nueva'],ENDOSOS:['pol_ej1-0','pol_ej1','0','2026/01/10','2026/04/10','15000000','45000','2026/01/10']};
+ const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. En OBJETO_PERSONA va una fila por persona asegurada (vida, accidentes personales): desde = fecha de ingreso, hasta = fecha de egreso, uso_moto = TRUE o FALSE; el beneficiario designado también va en PERSONAS (con DNI y teléfono) y su código en id_beneficiario (vacío = herederos legales). Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
  bajar('PASamelo plantilla.zip',new Blob([zip([...Object.entries(PLA).map(([t,c])=>[t+'.csv',csvDe([c.split(','),ej[t]])]),['LEEME - instrucciones para la IA.txt',pr]])],{type:'application/zip'}));
  pla119(pr)}
 const PRUEBA='DATO DE PRUEBA';
@@ -2783,19 +2783,50 @@ async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom
 
 /* ---- Nómina (objetos de categoría Personas): lista con ver / registrar salida / editar; ➕ en el título ---- */
 secNomina=function(){const ns=F.id?nomina(F.id):[],rk=n=>/tomador/i.test(n.rol||'')?0:/asegurad/i.test(n.rol||'')?1:2;ns.sort((a,b)=>rk(a)-rk(b)||(!!a.hasta-!!b.hasta));
- return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${n.beneficiario&&!/herederos/i.test(n.beneficiario)?' · Benef.: '+esc(n.beneficiario):''}</span>`,
+ return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${nomBen(n)?' · Benef.: '+esc(nomBen(n)):''}</span>`,
   verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')||'<p class="muted">Sin personas.</p>'};
-function nomHtml(n,p){return fx('Apellido y nombre',`<input data-v="ap" value="${esc(p?perName(p):'')}">`)+fx('DNI',`<input data-v="dni" inputmode="numeric" value="${esc(p?.dni||'')}">`)+fx('Fecha de nacimiento',`<input type="date" data-v="fn" value="${toIn(p?.fecha_nacimiento)}">`)
- +fx('Fecha de ingreso',`<input type="date" data-v="de" value="${toIn(n?n.desde:hoy())}">`)+fx('Fecha de salida',`<input type="date" data-v="ha" value="${toIn(n?.hasta)}">`)
- +fx('¿Usa moto?',`<select data-v="mo"><option>No</option><option${si(n?.uso_moto)?' selected':''}>Sí</option></select>`)+fx('Beneficiario designado',`<input data-v="be" value="${esc(n?.beneficiario||'Herederos legales')}">`)+fx('DNI del beneficiario',`<input data-v="bd" inputmode="numeric" value="${esc(n?.beneficiario_dni||'')}">`)}
-async function nomGuardar(v,n){const d=dig(v.dni);let p=n?DB.get('PERSONAS',n.id_persona):(d.length>=7&&DB.list('PERSONAS').find(x=>x.dni==d));const[ap,...no]=v.ap.trim().split(/\s+/);
- if(!p)p=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d,fecha_nacimiento:v.fn});
- else{const u={};if(n&&v.ap&&norm(v.ap)!==norm(perName(p))){u.apellido=nomPropio(ap||'');u.nombre=nomPropio(no.join(' '))}if(d&&d!==p.dni)u.dni=d;if(v.fn&&v.fn!==p.fecha_nacimiento)u.fecha_nacimiento=v.fn;if(Object.keys(u).length)p=DB.save('PERSONAS',{...p,...u})}
- DB.save('OBJETO_PERSONA',{...(n||{id_objeto:F.id,rol:'Asegurado'}),id_persona:p.id_persona,desde:v.de||hoy(),hasta:v.ha,uso_moto:v.mo==='Sí'?'TRUE':'FALSE',beneficiario:v.be,beneficiario_dni:dig(v.bd)})}
-async function nomAdd(){if(await guardarF(true)!==true)return;const r=await dlgX('Agregar a la nómina',nomHtml(null,null),{chk:v=>!v.ap&&!v.dni?'Escribí el nombre o el DNI.':v.dni&&(dig(v.dni).length<7||dig(v.dni).length>8)?'El DNI debe tener 7 u 8 números.':''});useW('obj');if(!r)return;
- leerF();await nomGuardar(r.v,null);descFor(F.id);relSync();renderF()}
-async function nomEd(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const r=await dlgX('Persona de la nómina',nomHtml(n,DB.get('PERSONAS',n.id_persona)),{extra:['Quitar de la nómina']});useW('obj');if(!r)return;leerF();
- if(r.b!=='ok'){if(!await yes(`¿Quitar a ${pNom(n.id_persona)} de la nómina? (si salió, mejor usá ⏏)`,['Quitar','No']))return useW('obj');useW('obj');DB.del('OBJETO_PERSONA',id)}else await nomGuardar(r.v,n);descFor(F.id);relSync();renderF()}
+/* v127: la persona y el beneficiario se eligen de PERSONAS (o se crean); nunca se renombra a quien ya está. Beneficiario = id_beneficiario (vacío = herederos legales); beneficiario/beneficiario_dni quedan solo para lo cargado antes como texto */
+const nomBen=n=>n.id_beneficiario&&DB.get('PERSONAS',n.id_beneficiario)?pNom(n.id_beneficiario):n.beneficiario&&!/herederos/i.test(n.beneficiario)?n.beneficiario:'';
+const perDni=d=>{d=dig(d);return d.length>=7?DB.list('PERSONAS').find(x=>dig(x.dni)===d):null};
+const apNo=t=>{t=String(t||'').trim();const c=t.indexOf(',');if(c>0)return[t.slice(0,c).trim(),t.slice(c+1).trim()];const[a='',...n]=t.split(/\s+/);return[a,n.join(' ')]};
+async function nomDlg(n){perMap();const e=k=>$(`#xB [data-v="${k}"]`),P=id=>DB.get('PERSONAS',id),rol=n?.rol||'Asegurado',rs=[...new Set(['Tomador','Asegurado',rol])];
+ const S={p:n?.id_persona&&P(n.id_persona)?String(n.id_persona):'',b:''},bTx=n&&!n.id_beneficiario?nomBen(n):'';S.b=n?.id_beneficiario&&P(n.id_beneficiario)?String(n.id_beneficiario):String((bTx&&perDni(n.beneficiario_dni)?.id_persona)||'');
+ const b0=S.b;
+ const viejo=()=>!S.b&&bTx&&e('be').value.trim()===bTx&&dig(e('bd').value)===dig(n.beneficiario_dni)&&!e('bt').value.trim(),her=()=>!S.b&&(!e('be').value.trim()||/^herederos/i.test(e('be').value.trim()));
+ const hint=()=>{$('#n127p').textContent=S.p||!(e('pe').value.trim()||e('ap').value.trim())?'':'No está en Personas: se crea al aceptar.';$('#n127b').textContent=S.b||her()?'':viejo()?'Cargado como texto: elegilo de la lista para vincularlo.':'No está en Personas: se crea al aceptar.';
+  for(const k of['ap','no']){e(k).readOnly=!!S.p;e(k).title=S.p?'El nombre se corrige en la ficha de la persona (👁)':''}for(const k of['bd','bt'])e(k).disabled=her()};
+ const ponP=()=>{const p=P(S.p)||{};e('ap').value=p.apellido||'';e('no').value=p.nombre||'';e('dni').value=p.dni||'';e('fn').value=toIn(p.fecha_nacimiento);e('te').value=p.telefono||'';if(S.p)e('pe').value=PLR[S.p]||perName(p)};
+ const ponB=()=>{const p=P(S.b)||{};e('bd').value=p.dni||'';e('bt').value=p.telefono||'';if(S.b)e('be').value=PLR[S.b]||perName(p)};
+ const partir=()=>{if(!S.p&&e('pe').value.trim()&&!e('ap').value.trim())[e('ap').value,e('no').value]=apNo(e('pe').value)};
+ const init=()=>{ponP();ponB();if(!S.b&&bTx){e('be').value=bTx;e('bd').value=n.beneficiario_dni||''}hint();
+  e('pe').addEventListener('input',()=>{const id=PL[e('pe').value.trim()]||'',a=S.p;S.p=String(id);if(S.p||a)ponP();else e('ap').value=e('no').value='';/* otra persona en la misma fila: beneficiario y moto eran de la anterior */if(n&&S.p&&S.p!==a){const o=S.p==n.id_persona;S.b=o?b0:'';e('be').value=o&&!b0?bTx:'';ponB();if(o&&!b0&&bTx)e('bd').value=n.beneficiario_dni||'';e('mo').value=o&&si(n.uso_moto)?'Sí':'No'}hint()});e('pe').addEventListener('change',()=>{partir();hint()});
+  e('be').addEventListener('input',()=>{const id=PL[e('be').value.trim()]||'',a=S.b;S.b=String(id);if(S.b||a||her())ponB();hint()});
+  e('dni').addEventListener('change',()=>{const p=!S.p&&perDni(e('dni').value);if(p){S.p=String(p.id_persona);ponP();hint()}});e('bd').addEventListener('change',()=>{const p=!S.b&&perDni(e('bd').value);if(p){S.b=String(p.id_persona);ponB()}hint()});
+  for(const k of['ap','no','bt'])e(k).addEventListener('input',hint)};
+ const datos=(id,dni,tel,fn,q)=>{const p=P(id)||{},d=dig(dni),o=perDni(d);if(dni&&d!==dig(p.dni)){if(d.length<7||d.length>8)return`El DNI ${q} debe tener 7 u 8 números.`;if(o&&o.id_persona!=id)return`Ese DNI es de ${perName(o)}: elegila de la lista.`}
+  if(tel&&tel!==(p.telefono||'')&&(/[^\d+()\-. ]/.test(tel)||dig(tel).length<8||dig(tel).length>15))return`Teléfono ${q} inválido (8 a 15 números).`;return fn&&fn>hoy()?'La fecha de nacimiento no puede ser futura.':''};
+ const igual=(a,no)=>DB.list('PERSONAS').find(x=>norm(perName(x))===norm([a,no].filter(Boolean).join(' ')));
+ const chk=v=>{partir();v.ap=e('ap').value.trim();v.no=e('no').value.trim();if(!S.p&&!v.ap)return'Elegí la persona de la lista o escribí su apellido y nombre.';
+  let m=datos(S.p,v.dni,v.te,v.fn,'de la persona'),x;if(m)return m;if(!S.p&&!v.dni&&(x=igual(v.ap,v.no)))return`${perName(x)} ya está en Personas: elegila de la lista (o poné el DNI si es otra).`;
+  if(v.ha&&v.de&&v.ha<v.de)return'El egreso no puede ser anterior al ingreso.';
+  const ns=nomina(F.id).filter(k=>k.id!=n?.id&&!k.hasta);if(S.p&&!v.ha&&ns.some(k=>k.id_persona==S.p&&norm(k.rol)===norm(v.ro)))return`Ya está en la nómina como ${v.ro}.`;
+  if(!v.ha&&/^tomador$/i.test(v.ro)&&!/^tomador$/i.test(n?.rol||'')&&(x=ns.find(k=>/^tomador$/i.test(k.rol||''))))return`El tomador es ${pNom(x.id_persona)}: para cambiarlo, editá su fila y elegí otra persona.`;
+  if(her()||viejo())return'';const[ba,bn]=apNo(v.be);if(!S.b&&!bn)return'Beneficiario: elegilo de la lista o escribí apellido y nombre.';
+  m=datos(S.b,v.bd,v.bt,'','del beneficiario');if(m)return m;if(!S.b&&!v.bd&&(x=igual(ba,bn)))return`${perName(x)} ya está en Personas: elegilo de la lista (o poné el DNI si es otro).`;
+  if((S.b&&S.b===S.p)||(!S.b&&dig(v.bd)&&dig(v.bd)===dig(v.dni)))return'El beneficiario no puede ser la misma persona.';return''};
+ const f=(l,h)=>fx(l,h).replace(' w"','"'),html=`<div class="n127">${fx('Persona','<input data-v="pe" list="dlPer" placeholder="Buscar en Personas o escribir una nueva">')}<small class="muted" id="n127p"></small>
+  ${f('Apellido','<input data-v="ap">')}${f('Nombre','<input data-v="no">')}${f('DNI','<input data-v="dni" inputmode="numeric">')}${f('Fecha de nacimiento','<input type="date" data-v="fn">')}${f('Teléfono','<input data-v="te" inputmode="tel">')}${f('Rol',`<select data-v="ro">${rs.map(x=>`<option${x===rol?' selected':''}>${esc(x)}</option>`).join('')}</select>`)}
+  ${f('Fecha de ingreso',`<input type="date" data-v="de" value="${toIn(n?n.desde:hoy())}">`)}${f('Fecha de egreso',`<input type="date" data-v="ha" value="${toIn(n?.hasta)}">`)}${f('¿Usa moto?',`<select data-v="mo"><option>No</option><option${si(n?.uso_moto)?' selected':''}>Sí</option></select>`)}
+  ${fx('Beneficiario designado','<input data-v="be" list="dlPer" placeholder="Herederos legales">')}<small class="muted" id="n127b"></small>${f('DNI del beneficiario','<input data-v="bd" inputmode="numeric">')}${f('Teléfono del beneficiario','<input data-v="bt" inputmode="tel">')}</div>`;
+ const r=await dlgX(n?'Persona de la nómina':'Agregar a la nómina',html,{init,chk,extra:n?['Quitar de la nómina']:[]});if(r?.b==='ok')Object.assign(r,{S,her:her(),viejo:!!viejo()});return r}
+function nomPer127(id,d){const p=id?DB.get('PERSONAS',id):null;if(!p)return DB.save('PERSONAS',{apellido:nomPropio(d.ap),nombre:nomPropio(d.no),dni:dig(d.dni),fecha_nacimiento:d.fn||'',telefono:d.te||''}).id_persona;
+ const u={};if(dig(d.dni)&&dig(d.dni)!==dig(p.dni))u.dni=dig(d.dni);if(d.fn&&d.fn!==p.fecha_nacimiento)u.fecha_nacimiento=d.fn;if(d.te&&d.te!==p.telefono)u.telefono=d.te;if(Object.keys(u).length)DB.save('PERSONAS',{...p,...u});return p.id_persona}
+function nomGuardar(r,n){const v=r.v,id=nomPer127(r.S.p,v),[ba,bn]=apNo(v.be),b=r.her||r.viejo?'':nomPer127(r.S.b,{ap:ba,no:bn,dni:v.bd,te:v.bt});
+ DB.save('OBJETO_PERSONA',{...(n||{id_objeto:F.id}),id_persona:id,rol:v.ro,desde:v.de||n?.desde||hoy(),hasta:v.ha,uso_moto:v.mo==='Sí'?'TRUE':'FALSE',id_beneficiario:b,beneficiario:r.viejo?n.beneficiario:r.her?'Herederos legales':'',beneficiario_dni:r.viejo?n.beneficiario_dni:''});perMap()}
+async function nomAdd(){if(await guardarF(true)!==true)return;const r=await nomDlg(null);useW('obj');if(!r)return;leerF();nomGuardar(r,null);descFor(F.id);relSync();renderF()}
+async function nomEd(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const r=await nomDlg(n);useW('obj');if(!r)return;leerF();
+ if(r.b!=='ok'){if(!await yes(`¿Quitar a ${pNom(n.id_persona)} de la nómina? (si salió, mejor usá ⏏)`,['Quitar','No']))return useW('obj');useW('obj');DB.del('OBJETO_PERSONA',id)}else nomGuardar(r,n);descFor(F.id);relSync();renderF()}
+document.head.insertAdjacentHTML('beforeend','<style>.n127{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .7rem;align-items:end}.n127>small{grid-column:1/-1;margin-top:-.25rem}.n127>small:empty{display:none}.n127 input[readonly]{background:transparent;border-style:dashed}.n127 input:disabled{opacity:.5}</style>');
 async function nomSal(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const f=await pFec('Registrar salida',`Fecha de salida de ${pNom(n.id_persona)}`,hoy());useW('obj');if(!f)return;leerF();DB.save('OBJETO_PERSONA',{...n,hasta:f});descFor(F.id);renderF()}
 
 /* ---- Fichas: después de dibujar (pares, ➕ localidad, botones de agregar) ---- */
@@ -5159,7 +5190,7 @@ const I115={
  ORD:['PERSONAS','OBJETOS','RODADOS','EDIFICIOS','BIENES','CAUCIONES','OBJETO_PERSONA','VINCULOS','POLIZAS','ENDOSOS','SINIESTROS','SEGUIMIENTO'],
  SUB:['RODADOS','EDIFICIOS','BIENES','CAUCIONES'],
  FK:{PERSONAS:{id_enviar_a:'PERSONAS'},OBJETOS:{id_enviar_a:'PERSONAS'},RODADOS:{id_objeto:'OBJETOS',id_titular_registral:'PERSONAS'},EDIFICIOS:{id_objeto:'OBJETOS',id_titular_registral:'PERSONAS'},BIENES:{id_objeto:'OBJETOS'},CAUCIONES:{id_objeto:'OBJETOS'},
-  OBJETO_PERSONA:{id_objeto:'OBJETOS',id_persona:'PERSONAS'},VINCULOS:{id_persona:'PERSONAS',id_vinculado:'PERSONAS'},POLIZAS:{id_compania:'COMPANIAS',id_tomador:'PERSONAS',id_objeto:'OBJETOS',id_enviar_a:'PERSONAS',id_poliza_anterior:'POLIZAS'},
+  OBJETO_PERSONA:{id_objeto:'OBJETOS',id_persona:'PERSONAS',id_beneficiario:'PERSONAS'},VINCULOS:{id_persona:'PERSONAS',id_vinculado:'PERSONAS'},POLIZAS:{id_compania:'COMPANIAS',id_tomador:'PERSONAS',id_objeto:'OBJETOS',id_enviar_a:'PERSONAS',id_poliza_anterior:'POLIZAS'},
   ENDOSOS:{id_poliza:'POLIZAS'},SINIESTROS:{id_poliza:'POLIZAS',id_objeto:'OBJETOS'},SEGUIMIENTO:{id_persona:'PERSONAS',id_poliza:'POLIZAS',id_siniestro:'SINIESTROS',id_objeto:'OBJETOS'}},
  NOM:{PERSONAS:'Personas',OBJETOS:'Objetos',RODADOS:'Datos de vehículos',EDIFICIOS:'Datos de inmuebles',BIENES:'Datos de bienes',CAUCIONES:'Datos de cauciones',OBJETO_PERSONA:'Personas de cada objeto',VINCULOS:'Vínculos',POLIZAS:'Pólizas',ENDOSOS:'Endosos',SINIESTROS:'Siniestros',SEGUIMIENTO:'Notas'},
  nn:s=>norm(s).replace(/[^a-z0-9]/g,''),dig:s=>String(s??'').replace(/\D/g,''),
