@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='131', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='132', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3251,10 +3251,13 @@ function cp25(){for(const l of document.querySelectorAll('dialog.fw[open] label.
 {let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;cp25()})}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})}
 document.addEventListener('click',e=>{const c=e.target.closest?.('[data-c25]');if(!c)return;e.preventDefault();e.stopPropagation();const i=c.closest('label.fld').querySelector('input[data-m]'),v=i.value.trim();if(!v)return toast('Está vacío.');
  if(i.dataset.m==='per'){const id=readG('per',v,'');return copiar(id?perName(DB.get('PERSONAS',id)):v.replace(/\s·\s.*$/,''))}copiar(v)},true);
+/* v132: si el objeto tiene tomador cargado (nómina / personas vinculadas), es ese, aunque esté abierta la ficha de otra persona (p. ej. el asegurado) */
+const tom132=(per,obj)=>{const t=opsDe(obj).filter(n=>/^tomador/i.test(n.rol||'')&&!n.hasta&&DB.get('PERSONAS',n.id_persona)).map(n=>n.id_persona);return t.find(x=>x==per)||t[0]||per||(obj&&tomDe(obj))||''};
+const ase132=(obj,tom)=>{const a=[...new Set(opsDe(obj).filter(n=>/^asegurad/i.test(n.rol||'')&&!n.hasta).map(n=>String(n.id_persona)))].filter(x=>DB.get('PERSONAS',x));return a.some(x=>x!=tom)?a:[]};
 /* Agregar con lo abierto (tablero) o lo marcado (Inicio): pregunta antes de usarlo */
 async function nuevo25(k,c){c={...c};const N=(kk,id)=>kk==='per'?perName(DB.get('PERSONAS',id)):iniDesc(kk,id);let pre={},L=[];
  if(k==='obj'){const r=await abrirF('OBJETOS',null,c.per||undefined);tbLay();return r}/* v128: pregunta tipo y relación */
- if(k==='pol'){const t=c.per||(c.obj&&tomDe(c.obj));if(t){pre.id_tomador=t;L.push(['Tomador',N('per',t)])}if(c.obj){pre.id_objeto=c.obj;L.push(['Objeto',N('obj',c.obj)])}}
+ if(k==='pol'){const t=tom132(c.per,c.obj);if(t){pre.id_tomador=t;L.push(['Tomador',N('per',t)])}const as=ase132(c.obj,t);if(as.length)L.push([as.length>1?'Asegurados':'Asegurado',as.slice(0,3).map(x=>N('per',x)).join(' · ')+(as.length>3?` y ${as.length-3} más`:'')]);if(c.obj){pre.id_objeto=c.obj;L.push(['Objeto',N('obj',c.obj)])}}
  if(k==='sin'&&c.pol){pre.id_poliza=c.pol;L.push(['Póliza',N('pol',c.pol)])}
  if(k==='rec'){if(c.sin){pre.id_siniestro=c.sin;L.push(['Siniestro',N('sin',c.sin)])}else{const p=c.pol&&DB.get('POLIZAS',c.pol),pc=p?.id_tomador||c.per||(c.obj&&tomDe(c.obj)),oc=p?.id_objeto||c.obj;
   if(pc){pre.id_persona_cliente=pc;L.push(['Cliente',N('per',pc)])}if(oc){pre.id_objeto_cliente=oc;L.push(['Objeto',N('obj',oc)])}}}
@@ -3593,7 +3596,7 @@ async function nuevaCot46(pre={}){const own=(p,o)=>p&&o&&objsDe(p).includes(Stri
  if(!par){const p0=[pre.id_persona,tbId('per'),IS.m.get('per')].find(v=>v&&DB.get('PERSONAS',v)),os=p0?objsDe(p0).filter(o=>DB.get('OBJETOS',o)):[];if(os.length===1)par=[p0,os[0]];else if(os.length>1){const i=await ask('¿Qué objeto cotizás?',[...os.map(o=>objName(DB.get('OBJETOS',o))),'Cancelar']);if(i<0||i>=os.length)return;par=[p0,os[i]]}}
  const ir='Primero elegí la persona y el objeto: marcalos en el Inicio (o abrilos en Formularios) y después volvé a «Agregar cotización».';
  if(!par){await ask(ir,['Entendido']);return}
- const[p,o]=par;if(await ask(`¿Cotizar con estos datos?\nTomador: ${perName(DB.get('PERSONAS',p)).replace(',','')}\nObjeto: ${objName(DB.get('OBJETOS',o))}`,['Sí, seguir','No'])!==0){await ask(ir,['Entendido']);return}
+ const o=par[1],p=tom132(par[0],o);if(await ask(`¿Cotizar con estos datos?\nTomador: ${perName(DB.get('PERSONAS',p)).replace(',','')}\nObjeto: ${objName(DB.get('OBJETOS',o))}`,['Sí, seguir','No'])!==0){await ask(ir,['Entendido']);return}
  const u=DB.list('COTIZACIONES').filter(c=>c.id_persona==p&&c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))[0];
  if(u){const m=await ask(`Última cotización de este cliente y objeto: ${fmtD(u.fecha)}${u.hora?' · '+u.hora+' h':''}.`,['Nueva','Ir a la última','Cancelar']);if(m===2)return;if(m===1)return cot44A0(u.id_cotizacion)}
  return cot44A0(null,{id_persona:p,id_objeto:o})}
