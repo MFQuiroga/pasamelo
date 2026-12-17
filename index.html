@@ -528,7 +528,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='127', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='128', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1021,14 +1021,22 @@ function dl(f){let e=document.getElementById('dl_'+f);if(!e){e=document.createEl
  e.innerHTML=[...s].filter(Boolean).sort((a,b)=>String(a).localeCompare(b,'es')).map(v=>`<option value="${esc(v)}">`).join('')}
 let F=null,FLO={},FLOR={},FLR={};
 const drK=(t,id)=>'pas_dr_'+sid+'_'+t+'_'+(id||'nuevo');
-async function abrirF(t,id,per){if(!await wAbrir(t==='PERSONAS'?'per':'obj'))return;perMap();let r=id?{...DB.get(t,id)}:{},st='',s={};const dr=LS.get(drK(t,id));
+/* v128: objeto nuevo desde una persona: primero el tipo, después qué es la persona. 'T' = titular registral (subtabla); el resto son roles de OBJETO_PERSONA (F.rs); Beneficiario queda pendiente (F.ben) hasta cargar al asegurado en la nómina */
+const ROL128=(()=>{const T={Titular:['Titular'],Asegurado:['Asegurado'],Beneficiario:['Beneficiario']};return{rodado:{'Titular registral':['T'],Conductor:['Conductor'],'Titular y conductor':['T','Conductor']},edificio:{'Titular registral':['T']},bien:T,otro:T,
+ caucion:{Tomador:['Tomador'],Asegurado:['Asegurado'],Beneficiario:['Beneficiario']},personas:{Tomador:['Tomador'],Asegurado:['Asegurado'],'Tomador y asegurado':['Tomador','Asegurado'],Beneficiario:['B']}}})();
+const rs128=()=>{const tp=TIPO(F.r.categoria);return!F.per?[]:F.rtp===tp?F.rs:{personas:['Tomador'],caucion:['Tomador'],bien:['Titular'],otro:['Titular']}[tp]||[]};
+const ben128=()=>F.ben&&TIPO(F.r.categoria)==='personas'?F.ben:'';
+async function rol128(per,tp){const O=ROL128[tp];if(!O)return{};const k=Object.keys(O),i=await ask(`¿Qué es ${perName(DB.get('PERSONAS',per)).replace(',','')} en este objeto?`,[...k,'Sin relación','Cancelar']);
+ if(i>k.length)return null;if(i===k.length)return{};const a=O[k[i]];return{per,rtp:tp,tit:a.includes('T'),rs:a.filter(x=>x.length>1),ben:a[0]==='B'?per:''}}
+async function abrirF(t,id,per){let ro={};if(!await wAbrir(t==='PERSONAS'?'per':'obj'))return;perMap();let r=id?{...DB.get(t,id)}:{},st='',s={};const dr=LS.get(drK(t,id));
  if(t==='PERSONAS'){delete r.estado_relacion;/* v38: persona nueva (prospecto, no tercero) → tutear y saludar en el cumpleaños */if(!id&&!dr&&!perTer38())Object.assign(r,{tutear:'TRUE',saludar_cumple:'TRUE'})}
  if(t==='OBJETOS'){if(id)st=sub(r);else if(!dr){const i=await ask('¿Qué querés agregar?',[...CATN,'Cancelar']);if(i===CATN.length)return;const tp=CATT[i];r.categoria=catVal(tp);st=TSUB[tp]||'';
-   if(per&&tp==='rodado')s={id_titular_registral:per,combustible:'SIN GNC'};
-   if(per&&tp==='edificio')s={id_titular_registral:per,cantidad_pisos:'0',tipo_construccion:'Mampostería - techo de hormigón',provincia:'Córdoba'}}
+   if(per){ro=await rol128(per,tp);if(!ro)return}const ti=ro.tit?{id_titular_registral:per}:{};
+   if(per&&tp==='rodado')s={...ti,combustible:'SIN GNC'};
+   if(per&&tp==='edificio')s={...ti,cantidad_pisos:'0',tipo_construccion:'Mampostería - techo de hormigón',provincia:'Córdoba'}}
   if(st&&id)s={...(DB.get(st,id)||{})}}
- const o=JSON.stringify([r,s]);if(dr)({r,s,st}=dr);
- useW(t==='PERSONAS'?'per':'obj');F={t,id,r,s,st,o,per:per||'',delSub:''};$('#fDr').classList.toggle('hide',!dr);renderF();if(!dr)F.o=JSON.stringify([F.r,F.s]);wShow(t==='PERSONAS'?'per':'obj')}
+ const o=JSON.stringify([r,s]);if(dr){({r,s,st}=dr);if(!id&&t==='OBJETOS'){if(dr.per)ro=dr;else if(per&&!s.id_titular_registral){ro=await rol128(per,TIPO(r.categoria));if(!ro)return;if(ro.tit)s.id_titular_registral=per}}}
+ useW(t==='PERSONAS'?'per':'obj');F={t,id,r,s,st,o,per:ro.per||'',rs:ro.rs||[],rtp:ro.rtp||'',ben:ro.ben||'',delSub:''};$('#fDr').classList.toggle('hide',!dr);renderF();if(!dr)F.o=JSON.stringify([F.r,F.s]);wShow(t==='PERSONAS'?'per':'obj')}
 const grupo=(g,k,fs,o)=>`<fieldset><legend>${g}</legend><div class="grid">${fs.split(',').map(f=>inp(k,f,o[f])).join('')}</div></fieldset>`;
 const area=(g,f,o)=>`<fieldset><legend>${g}</legend><div class="grid">${inp('m',f,o[f])}</div></fieldset>`;
 function renderF(){const{t,r,st}=F,P=t==='PERSONAS',tp=TIPO(r.categoria);REL=P?relAll():REL;
@@ -1051,8 +1059,8 @@ function faltan(){const{t,r,s}=F,a=[],e=(v,l)=>!String(v??'').trim()&&a.push(l);
  if(tp==='rodado'){e(s.denominacion,'Denominación');e(s.marca,'Marca');e(s.modelo,'Modelo');e(s.anio,'Año');usaComb(s.denominacion)&&e(s.combustible,'Combustible')}
  if(tp==='edificio'){e(s.cp,'Código postal');e(s.id_titular_registral,'Titular registral');e(s.localidad,'Localidad');e(s.m2_cubiertos,'m² cubiertos');e(s.cantidad_pisos,'Cantidad de pisos')}
  if(tp==='bien')e(s.denominacion,'Denominación');
- if(tp==='personas'&&!ops.length)a.push('Nómina (al menos una persona)');
- if(tp==='caucion'){e(s.tipo_caucion,'Tipo de caución');e(s.monto,'Monto');ops.some(o=>/^(tomador|titular)$/i.test(o.rol||''))||F.per||a.push('Tomador')}
+ if(tp==='personas'&&ben128())a.push(`el asegurado de quien ${pNom(F.ben)} es beneficiario`);else if(tp==='personas'&&!ops.length&&!rs128().length)a.push('Nómina (al menos una persona)');
+ if(tp==='caucion'){e(s.tipo_caucion,'Tipo de caución');e(s.monto,'Monto');ops.some(o=>/^(tomador|titular)$/i.test(o.rol||''))||rs128().includes('Tomador')||a.push('Tomador')}
  return a}
 function upVis(){const v=f=>$(`#fB [data-k$=":${f}"]`),sh=(f,on)=>{const l=$(`#fB [data-f="${f}"]`);l&&l.classList.toggle('hide',!on)};
  const tp=TIPO(v('categoria')?.value);sh('actividad',tp==='personas');sh('uso_moto',tp==='personas');
@@ -1071,18 +1079,18 @@ function valPer(r){if(!(r.apellido||r.nombre||r.dni))return'Escribí al menos el
 /* Guardar: true = guardado o sin cambios · 'dr' = quedó borrador · false = sigue abierta */
 async function guardarF(f){const r=await guardarF0(f);if(r===true)wmAviso();return r}
 async function guardarF0(force){leerF();const{t,r,s}=F;if(JSON.stringify([r,s])===F.o&&!F.delSub&&(F.id||!force)){LS.del(drK(t,F.id));return true}
- const no=async m=>{if(await ask(m,['Dejar borrador','Corregir']))return false;LS.set(drK(t,F.id),{r,s,st:F.st});return'dr'};
+ const no=async m=>{if(await ask(m,['Dejar borrador','Corregir']))return false;LS.set(drK(t,F.id),{r,s,st:F.st,per:F.per,rs:F.rs,rtp:F.rtp,ben:F.ben});return'dr'};
  if(t==='PERSONAS'){npAplicar(r);const m=valPer(r);if(m)return no(m)}
  else{if(!r.categoria)return no('Falta el campo obligatorio: Categoría.');
   if(TIPO(r.categoria)!=='personas'){r.actividad='';if(si(r.uso_moto))r.uso_moto='FALSE'}
   if(F.st==='RODADOS'){if(s.id_flota&&s.id_flota==F.id)return no('Un rodado no puede ser su propia flota.');if(!s.id_flota)s.flota_desde=s.flota_hasta=''}}
- const fa=t==='PERSONAS'||['edificio','caucion'].includes(TIPO(r.categoria))?unir(faltan()):'';
+ const fa=t==='PERSONAS'||['edificio','caucion'].includes(TIPO(r.categoria))||(force!=='nom'&&ben128())?unir(faltan()):'';
  if(fa&&await ask(`Falta completar: ${fa}.\n¿Querés guardar igual?`,['Guardar igual','No']))return false;
  LS.del(drK(t,F.id));const nuevo=!F.id;F.r={...DB.save(t,r)};F.id=F.r[pk(t)];
  if(t==='OBJETOS'){const id=F.id,tp=TIPO(F.r.categoria);
   if(F.delSub){DB.get(F.delSub,id)&&DB.del(F.delSub,id);F.delSub=''}
   if(F.st){s.id_objeto=id;F.s={...DB.save(F.st,s)}}
-  if(nuevo&&F.per&&['personas','caucion','bien','otro'].includes(tp))DB.save('OBJETO_PERSONA',{id_objeto:id,id_persona:F.per,rol:tp==='personas'||tp==='caucion'?'Tomador':'Titular',desde:hoy(),hasta:''});
+  if(nuevo)for(const rol of rs128())DB.save('OBJETO_PERSONA',{id_objeto:id,id_persona:F.per,rol,desde:hoy(),hasta:''});
   F.per='';descFor(id);if(F.s.id_flota)descFor(F.s.id_flota)}
  F.o=JSON.stringify([F.r,F.s]);$('#fDr').classList.add('hide');relSync();return true}
 async function cerrarF(){if(!F)return;if(!await guardarF())return;$('#dF').close();F=null;renderLista()}
@@ -2784,13 +2792,14 @@ async function vEd(b){const k2=b.dataset.k2,id=b.dataset.id,o=b.dataset.o,n=pNom
 /* ---- Nómina (objetos de categoría Personas): lista con ver / registrar salida / editar; ➕ en el título ---- */
 secNomina=function(){const ns=F.id?nomina(F.id):[],rk=n=>/tomador/i.test(n.rol||'')?0:/asegurad/i.test(n.rol||'')?1:2;ns.sort((a,b)=>rk(a)-rk(b)||(!!a.hasta-!!b.hasta));
  return ns.map(n=>{const p=DB.get('PERSONAS',n.id_persona);return fila(`${esc(pNom(n.id_persona))} <span class="muted">${esc(n.rol||'')}${p?.dni?' · DNI '+esc(p.dni):''}${p?.fecha_nacimiento?' · '+edad(p.fecha_nacimiento):''} · ${fmtD(n.desde)||'?'}${n.hasta?' a '+fmtD(n.hasta):''}${si(n.uso_moto)?' · 🏍':''}${nomBen(n)?' · Benef.: '+esc(nomBen(n)):''}</span>`,
-  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')||'<p class="muted">Sin personas.</p>'};
+  verP(n.id_persona)+(n.hasta?'':bt('finn',n.id,'⏏','Registrar la salida'))+bt('nomed',n.id,'✏️','Editar (o quitar)'),n.hasta?' fin':'')}).join('')+(F.id?'':rs128().map(x=>fila(`${esc(pNom(F.per))} <span class="muted">${x}</span>`,'')).join(''))
+ +(ben128()?fila(`${esc(pNom(F.ben))} <span class="muted">Beneficiario · falta el asegurado: agregalo con ➕</span>`,''):'')||'<p class="muted">Sin personas.</p>'};
 /* v127: la persona y el beneficiario se eligen de PERSONAS (o se crean); nunca se renombra a quien ya está. Beneficiario = id_beneficiario (vacío = herederos legales); beneficiario/beneficiario_dni quedan solo para lo cargado antes como texto */
 const nomBen=n=>n.id_beneficiario&&DB.get('PERSONAS',n.id_beneficiario)?pNom(n.id_beneficiario):n.beneficiario&&!/herederos/i.test(n.beneficiario)?n.beneficiario:'';
 const perDni=d=>{d=dig(d);return d.length>=7?DB.list('PERSONAS').find(x=>dig(x.dni)===d):null};
 const apNo=t=>{t=String(t||'').trim();const c=t.indexOf(',');if(c>0)return[t.slice(0,c).trim(),t.slice(c+1).trim()];const[a='',...n]=t.split(/\s+/);return[a,n.join(' ')]};
 async function nomDlg(n){perMap();const e=k=>$(`#xB [data-v="${k}"]`),P=id=>DB.get('PERSONAS',id),rol=n?.rol||'Asegurado',rs=[...new Set(['Tomador','Asegurado',rol])];
- const S={p:n?.id_persona&&P(n.id_persona)?String(n.id_persona):'',b:''},bTx=n&&!n.id_beneficiario?nomBen(n):'';S.b=n?.id_beneficiario&&P(n.id_beneficiario)?String(n.id_beneficiario):String((bTx&&perDni(n.beneficiario_dni)?.id_persona)||'');
+ const S={p:n?.id_persona&&P(n.id_persona)?String(n.id_persona):'',b:''},bTx=n&&!n.id_beneficiario?nomBen(n):'';S.b=n?.id_beneficiario&&P(n.id_beneficiario)?String(n.id_beneficiario):String((bTx&&perDni(n.beneficiario_dni)?.id_persona)||'');if(!n&&ben128())S.b=String(F.ben);
  const b0=S.b;
  const viejo=()=>!S.b&&bTx&&e('be').value.trim()===bTx&&dig(e('bd').value)===dig(n.beneficiario_dni)&&!e('bt').value.trim(),her=()=>!S.b&&(!e('be').value.trim()||/^herederos/i.test(e('be').value.trim()));
  const hint=()=>{$('#n127p').textContent=S.p||!(e('pe').value.trim()||e('ap').value.trim())?'':'No está en Personas: se crea al aceptar.';$('#n127b').textContent=S.b||her()?'':viejo()?'Cargado como texto: elegilo de la lista para vincularlo.':'No está en Personas: se crea al aceptar.';
@@ -2823,7 +2832,7 @@ function nomPer127(id,d){const p=id?DB.get('PERSONAS',id):null;if(!p)return DB.s
  const u={};if(dig(d.dni)&&dig(d.dni)!==dig(p.dni))u.dni=dig(d.dni);if(d.fn&&d.fn!==p.fecha_nacimiento)u.fecha_nacimiento=d.fn;if(d.te&&d.te!==p.telefono)u.telefono=d.te;if(Object.keys(u).length)DB.save('PERSONAS',{...p,...u});return p.id_persona}
 function nomGuardar(r,n){const v=r.v,id=nomPer127(r.S.p,v),[ba,bn]=apNo(v.be),b=r.her||r.viejo?'':nomPer127(r.S.b,{ap:ba,no:bn,dni:v.bd,te:v.bt});
  DB.save('OBJETO_PERSONA',{...(n||{id_objeto:F.id}),id_persona:id,rol:v.ro,desde:v.de||n?.desde||hoy(),hasta:v.ha,uso_moto:v.mo==='Sí'?'TRUE':'FALSE',id_beneficiario:b,beneficiario:r.viejo?n.beneficiario:r.her?'Herederos legales':'',beneficiario_dni:r.viejo?n.beneficiario_dni:''});perMap()}
-async function nomAdd(){if(await guardarF(true)!==true)return;const r=await nomDlg(null);useW('obj');if(!r)return;leerF();nomGuardar(r,null);descFor(F.id);relSync();renderF()}
+async function nomAdd(){if(await guardarF('nom')!==true)return;const r=await nomDlg(null);useW('obj');if(!r)return;leerF();nomGuardar(r,null);if(F.ben&&r.S.b===String(F.ben))F.ben='';descFor(F.id);relSync();renderF()}
 async function nomEd(id){const n=DB.get('OBJETO_PERSONA',id);if(!n)return;const r=await nomDlg(n);useW('obj');if(!r)return;leerF();
  if(r.b!=='ok'){if(!await yes(`¿Quitar a ${pNom(n.id_persona)} de la nómina? (si salió, mejor usá ⏏)`,['Quitar','No']))return useW('obj');useW('obj');DB.del('OBJETO_PERSONA',id)}else nomGuardar(r,n);descFor(F.id);relSync();renderF()}
 document.head.insertAdjacentHTML('beforeend','<style>.n127{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .7rem;align-items:end}.n127>small{grid-column:1/-1;margin-top:-.25rem}.n127>small:empty{display:none}.n127 input[readonly]{background:transparent;border-style:dashed}.n127 input:disabled{opacity:.5}</style>');
@@ -3219,14 +3228,14 @@ document.addEventListener('click',e=>{const c=e.target.closest?.('[data-c25]');i
  if(i.dataset.m==='per'){const id=readG('per',v,'');return copiar(id?perName(DB.get('PERSONAS',id)):v.replace(/\s·\s.*$/,''))}copiar(v)},true);
 /* Agregar con lo abierto (tablero) o lo marcado (Inicio): pregunta antes de usarlo */
 async function nuevo25(k,c){c={...c};const N=(kk,id)=>kk==='per'?perName(DB.get('PERSONAS',id)):iniDesc(kk,id);let pre={},L=[];
- if(k==='obj'&&c.per)L.push(['Titular',N('per',c.per)]);
+ if(k==='obj'){const r=await abrirF('OBJETOS',null,c.per||undefined);tbLay();return r}/* v128: pregunta tipo y relación */
  if(k==='pol'){const t=c.per||(c.obj&&tomDe(c.obj));if(t){pre.id_tomador=t;L.push(['Tomador',N('per',t)])}if(c.obj){pre.id_objeto=c.obj;L.push(['Objeto',N('obj',c.obj)])}}
  if(k==='sin'&&c.pol){pre.id_poliza=c.pol;L.push(['Póliza',N('pol',c.pol)])}
  if(k==='rec'){if(c.sin){pre.id_siniestro=c.sin;L.push(['Siniestro',N('sin',c.sin)])}else{const p=c.pol&&DB.get('POLIZAS',c.pol),pc=p?.id_tomador||c.per||(c.obj&&tomDe(c.obj)),oc=p?.id_objeto||c.obj;
   if(pc){pre.id_persona_cliente=pc;L.push(['Cliente',N('per',pc)])}if(oc){pre.id_objeto_cliente=oc;L.push(['Objeto',N('obj',oc)])}}}
  if(k==='nota'){const F={per:'id_persona',obj:'id_objeto',pol:'id_poliza',sin:'id_siniestro',rec:'id_reclamo'},kk=['rec','sin','pol','obj','per'].find(x=>c[x]);if(kk){pre[F[kk]]=c[kk];segCompletar(pre);L.push(['Asociada a',N(kk,c[kk])])}}
  if(L.length){const i=await ask(`¿Agregar ${(WNOM[k]||"registro").toLowerCase()} con estos datos?\n`+L.map(([a,b])=>a+': '+b).join('\n'),['Sí, usarlos','No, en blanco','Cancelar']);if(i===2)return;if(i===1){pre={};c={}}}
- if(k==='obj'){const r=await abrirF('OBJETOS',null,c.per||undefined);tbLay();return r}return abrirK(k,null,pre)}
+ return abrirK(k,null,pre)}
 {const _t=tbNuevo;tbNuevo=async function(k){if(!['obj','pol','sin','rec'].includes(k))return _t(k);return nuevo25(k,{per:tbId('per'),obj:tbId('obj'),pol:tbId('pol'),sin:tbId('sin')})}}
 {const m=$('#iNm'),_o=m.onclick;m.onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!IS.m.size||!['obj','pol','sin','rec','nota'].includes(b.dataset.n))return _o(e);ddCerrar();nuevo25(b.dataset.n,Object.fromEntries(IS.m))}}
 /* Nota: «Nota» una sola vez; Creada · Texto · Recordatorio · REALIZADO / Posponer · Asociada a (solo el dato que sirve) */
@@ -3431,7 +3440,7 @@ document.addEventListener('cancel',e=>{if(e.target.matches?.('dialog.fw,dialog[d
 {const _t=wTodas;wTodas=async function(){cie41();return _t.apply(this,arguments)}}
 /* v41: si la app se cierra o pasa a segundo plano con formularios abiertos, lo cargado queda como borrador (vuelve al reabrir ese registro) */
 function bor41(){try{const a=ACT;for(const w of Object.values(W)){if(!w.el.open)continue;useW(w.k);
-  if(w.e==='F'&&F){leerF();if(JSON.stringify([F.r,F.s])!==F.o)LS.set(drK(F.t,F.id),{r:F.r,s:F.s,st:F.st})}
+  if(w.e==='F'&&F){leerF();if(JSON.stringify([F.r,F.s])!==F.o)LS.set(drK(F.t,F.id),{r:F.r,s:F.s,st:F.st,per:F.per,rs:F.rs,rtp:F.rtp,ben:F.ben})}
   else if(w.e==='P'&&P){leerP();if(JSON.stringify([P.r,P.e0,P.modo])!==P.o)LS.set(drK('POLIZAS',P.id),{r:P.r,e0:P.e0,modo:P.modo})}
   else if(w.e==='G'&&G){gLeer();if(JSON.stringify([G.r,G.x])!==G.o)LS.set(drK(G.t,G.id),{r:G.r,x:G.x})}}
  a?.k&&useW(a.k)}catch(e){console.warn('bor41',e)}}
@@ -3474,8 +3483,8 @@ const cap46=v=>{v=String(v??'');const i=v.search(/\S/);return i<0?v:v.slice(0,i)
 let MIG46=0;function mig46(){if(MIG46===sid)return;MIG46=sid;for(const b of DB.list('BIENES')){const d=cap46(b.denominacion);if(d!==(b.denominacion??'')){b.denominacion=d;mark('BIENES',b.id_objeto,'up')}const o=DB.get('OBJETOS',b.id_objeto);if(o?.descripcion&&cap46(o.descripcion)!==o.descripcion){o.descripcion=cap46(o.descripcion);mark('OBJETOS',o.id_objeto,'up')}}ixv++}
 {const _r=renderIni;renderIni=function(){try{mig46()}catch(e){console.warn('mig46',e)}return _r.apply(this,arguments)}}
 /* v46: objeto nuevo creado desde una persona: el titular se ve en la lista desde el principio (se guarda al guardar) */
-{const _o=secOP;secOP=function(re,conRol){const h=_o.apply(this,arguments);if(F.id||!F.per||!conRol)return h;const tp=TIPO(F.r.categoria);
-  return fila(`${esc(pNom(F.per))} <span class="muted">${tp==='personas'||tp==='caucion'?'Tomador':'Titular'}</span>`,'')+h}}
+{const _o=secOP;secOP=function(re,conRol){const h=_o.apply(this,arguments);if(F.id)return h;
+  return rs128().filter(x=>re.test(x)).map(x=>fila(esc(pNom(F.per))+(conRol?` <span class="muted">${x}</span>`:''),'')).join('')+h}}
 /* v46: «Personas vinculadas», «Conductores», «Nómina», etc.: solo la lista; los campos para agregar aparecen con ➕ junto al título */
 function al46(B){if(!B)return;for(const a of B.querySelectorAll('.add:has(#aP)')){if(a.dataset.a46)continue;a.dataset.a46=1;a.classList.add('a46');
   let h=a.previousElementSibling;while(h&&!h.matches('h3'))h=h.previousElementSibling;h=h||a.closest('fieldset')?.querySelector(':scope>legend');if(!h||h.querySelector('.b46'))continue;
@@ -4014,15 +4023,15 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {h:'¿Qué es?',x:'Un objeto asegurable es lo que se asegura: un auto, una moto, una casa, un comercio… Siempre es de alguien: <b>primero elegís a la persona</b> y el objeto queda a su nombre.'},
   {e:fila('per'),h:'Marcá a la persona',x:'Tocá a la persona en la lista de Clientes. Mirá:',acts:[fila('per')]},
   nuevo('obj','Objeto','Después tocá «+ Nuevo» y elegí «Objeto»: va a quedar a nombre de la persona marcada.'),
-  {pin:1,e:q('#dAsk[open]'),h:'¿Es de esta persona?',x:'Te pregunta si el objeto es de la persona marcada. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
   {pin:1,e:q('#dAsk[open]'),h:'¿Qué es?',x:'Ahora elegí qué tipo de objeto es: Rodado (auto, moto, camión), Edificio (casa, comercio)… Para el ejemplo, Rodado.',skip:dX('dAsk'),acts:[dlgB('dAsk','Rodado')]},
+  {pin:1,e:q('#dAsk[open]'),h:'¿Qué es la persona?',x:'Según el tipo, elegí qué es la persona marcada: titular, conductor, tomador, asegurado… Para el ejemplo, Titular registral.',skip:dX('dAsk'),acts:[dlgB('dAsk','Titular registral')]},
   listo('obj','Listo: se abrió el formulario del objeto, ya a nombre de la persona.'),
   botonera('obj'),
   {f:1,e:leg('obj','Personas asociadas'),h:'Personas asociadas',x:'El <b>titular registral</b> es el dueño que figura en los papeles (puede ser otra persona). Los conductores habituales se agregan con ➕.'},
   {f:1,e:leg('obj','Datos del'),h:'Datos del objeto',x:'Cambian según el tipo. Si un auto usa GNC, marcalo: la app te avisa en la póliza si falta. Mirá:',demo:async tok=>T52.tipo(T52.inp('obj','patente'),'AB123CD',tok)},
   guardar('obj','fSv'),
   ...forma2('obj','per',perId,'objeto','Para cargar un objeto nuevo desde el tablero, abrí la ficha de la persona tomadora (su dueña). A un costado está la pestaña «Objetos».'),
-  {pin:1,e:q('#dAsk[open]'),h:'Y lo demás es igual',x:'Te hace las mismas preguntas y el objeto se abre al lado de la persona. Mirá:',acts:[dlgB('dAsk','Sí, usarlos'),dlgB('dAsk','Rodado')]},
+  {pin:1,e:q('#dAsk[open]'),h:'Y lo demás es igual',x:'Te hace las mismas preguntas y el objeto se abre al lado de la persona. Mirá:',acts:[dlgB('dAsk','Rodado'),dlgB('dAsk','Titular registral')]},
   {e:()=>T52.W('obj'),h:'Listo',x:'El objeto queda al lado de su dueña.',pre:()=>T52.esp('obj')},
   ayuda('obj')]},
  pol:{t:'Cargar una póliza',k:'pol',s:[
