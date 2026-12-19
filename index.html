@@ -625,6 +625,11 @@ body.m25 :is(#dF,#dP,#dG) .n135{display:none!important}
 .e135[data-i=menu]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16'/%3E%3Cpath d='M4 12h16'/%3E%3Cpath d='M4 19h16'/%3E%3C/svg%3E")}
 .e135[data-i=phone]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384'/%3E%3C/svg%3E")}
 .e135[data-i=ellipsis]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Ccircle cx='19' cy='12' r='1'/%3E%3Ccircle cx='5' cy='12' r='1'/%3E%3C/svg%3E")}
+/* v136 · CELULAR: listas desplegables para el dedo, títulos que faltaban y más contraste */
+body.m25 .cbx{font-size:1rem;max-height:248px;border-radius:10px;overscroll-behavior:contain}body.m25 .cbx div{padding:.5rem .8rem;min-height:2.75rem;display:flex;align-items:center;white-space:normal;line-height:1.25;border-top:1px solid var(--borde)}body.m25 .cbx div:first-child{border-top:0}
+body.m25 .h25e :is(.h25a,small){color:#545b56}body.m25 .c46p tr.ig th{color:#656b66}
+body.m25 dialog.fw .top h2[data-t136]:empty::before{content:attr(data-t136)}
+body.m25 #vLista{padding:.8rem}body.m25 #vLista #lista>*{min-height:3rem}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -702,7 +707,7 @@ body.m25 :is(#dF,#dP,#dG) .n135{display:none!important}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='135', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='136', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6015,5 +6020,12 @@ function ojo135(d){for(const l of d.querySelectorAll('.fld')){const i=l.querySel
 const todo135=d=>{if(!MOB()||!d?.matches?.('dialog.fw'))return;pie135(d);con135(d);ojo135(d)};
 {const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);todo135(R);return x}}
 for(const t of['input','change'])document.addEventListener(t,e=>todo135(e.target.closest?.('dialog.fw')));
+/* ===== v136 · Celular: detalles (Florencia 19/12/2026: «siempre buscá el 10») ===== */
+/* Título para Cotización y Nota (no tenían): al bajar se sabe de quién es */
+function tit136(d){const h=d.querySelector('.top h2');if(!h||h.textContent||!G?.r)return;const k=d.dataset.k,n=G.r.id_persona&&perName(DB.get('PERSONAS',G.r.id_persona)).replace(',','');h.dataset.t136=k==='cot'?n||'Cotización':k==='nota'?(n||'Nota'):''}
+/* El * nunca queda solo en otro renglón */
+function ast136(d){for(const s of d.querySelectorAll('.fld>span:not([data-n136])')){s.dataset.n136=1;for(const n of s.childNodes)if(n.nodeType===3&&/\s(\*|a)\s*$/.test(n.data))n.data=n.data.replace(/\s(\*|a)\s*$/,'\u00a0$1 ')}}
+{const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);if(MOB()&&R?.matches?.('dialog.fw')){tit136(R);ast136(R)}return x}}
+{const _m=mobLay;mobLay=function(){_m.apply(this,arguments);if(MOB())$('#q').placeholder='Buscar…'}}
 </script>
 </body></html>
