@@ -451,6 +451,102 @@ body.m25 :is(#dTour,#dTourG).pan .tPan{left:8px;top:8px;width:calc(100vw - 16px)
 #gB .par.pc:has([data-f=pagado])>.chk,#gB .par.pc:has([data-f=rechazado])>.chk,dialog .par.pc:has([data-f=tutear])>.chk{display:flex!important;justify-content:flex-start!important;gap:.4rem;padding:.15rem 0!important;width:auto!important}
 dialog .par.pc>.chk>input[type=checkbox],dialog .i85 .chk>input[type=checkbox]{margin:0!important;flex:0 0 auto!important;width:1.05rem!important;min-width:0!important}
 dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space-between!important}
+/* v133 · CELULAR: revisión pantalla por pantalla (todo bajo body.m25; la compu no cambia) */
+/* comunes: 16 px en los campos (el iPhone no hace zoom solo) y botones cómodos para el dedo */
+body.m25 :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea){font-size:16px!important}
+body.m25 :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select){min-height:2.6rem!important}
+body.m25 :is(main,dialog):not(.tBub) .btn{min-height:2.6rem!important}
+body.m25 :is(main,dialog) .ib:not(.ayu71){min-width:2.5rem!important;min-height:2.5rem!important;display:inline-flex;align-items:center;justify-content:center}
+body.m25 dialog input[type=checkbox]:not(.c20sw input),body.m25 main input[type=checkbox],body.m25 dialog input[type=radio]{width:1.25rem;height:1.25rem;flex:0 0 auto}
+body.m25 .foot{flex-wrap:wrap}body.m25 .foot>.btn{flex:1 1 40%;margin:0!important}body.m25 .foot>span:empty{display:none}
+body.m25 #toast{inset:auto auto calc(1.2rem + env(safe-area-inset-bottom)) 50%;width:max-content;max-width:calc(100vw - 2rem);margin:0;border:0;text-align:center}
+body.m25 dialog[open]{overscroll-behavior:contain}
+/* encabezado */
+body.m25 header{position:sticky;top:0;z-index:40;padding:.45rem .5rem .45rem 1rem;min-height:3.4rem}
+body.m25 header>:is(#bSync,#bBell):not(.hide){display:inline-flex!important;align-items:center;min-height:2.5rem;margin:0;font-size:.9rem!important;white-space:nowrap}
+body.m25 header #bMenu{min-width:2.8rem;min-height:2.6rem;font-size:1.4rem}body.m25 header .m25d{margin-left:0}
+body.m25.nolog header .m25d,body.m25:has(:is(#vLogin,#vHoja,#vLock):not(.hide)) header .m25d{display:none!important}
+body.m25 #mMenu button,body.m25 #iNm button{min-height:2.75rem}
+body.m25 main{padding:.8rem .7rem 1.5rem}
+/* Desbloquear y hoja */
+body.m25 #vLock .lnk{display:block;float:none!important;min-height:2.6rem;text-align:left}body.m25 #vHoja .btn{display:block;width:100%;margin:.4rem 0}
+/* Inicio */
+body.m25 #vInicio .icard{padding:.6rem}body.m25 #iCpD,body.m25 :is(#iCiaV,#iVenV){display:none!important}
+body.m25 #iq::-webkit-search-cancel-button{display:none}body.m25 #iLimp.no133{display:none!important}
+body.m25 :is(#iCia,#iVen){flex:1 1 40%!important;padding-left:.5rem!important;padding-right:1.3rem!important;text-overflow:ellipsis}body.m25 header #bBell{background:none!important;border:0!important;min-width:2.6rem}body.m25 header{gap:.35rem}
+body.m25 #vInicio .tool>.chk{min-height:2.2rem;display:flex;align-items:center;gap:.5rem}
+.k133{display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 0 .4rem;scrollbar-width:none}.k133::-webkit-scrollbar{display:none}
+.k133 button{flex:1 0 auto;min-height:2.5rem;min-width:3.1rem;padding:0 .5rem;border:1px solid var(--borde);border-radius:999px;background:var(--papel);font:600 .9rem system-ui;color:var(--tinta);white-space:nowrap}.k133 button.on{background:var(--verde);border-color:var(--verde);color:var(--marfil)}
+body.m25 .m25r{min-height:3rem}body.m25 .m25t{white-space:normal;line-height:1.3;overflow-wrap:anywhere}body.m25 .m25t small{font-size:.85rem}
+body.m25 .h25s{padding:.45rem .6rem}body.m25 .h25r{min-height:3.2rem;gap:.45rem}body.m25 .h25t{font-size:.95rem}body.m25 .h25t small{font-size:.85rem}body.m25 .h25e{margin:0 -.6rem;padding-left:.6rem;padding-right:.6rem}body.m25 .h25e em{font-size:.8rem}
+body.m25 .h25s h3 .lnk{min-height:2.4rem;font:600 .9rem system-ui}
+/* formularios: barra y botones siempre a la vista */
+body.m25 :is(#dF,#dP,#dG){padding:0 .6rem calc(1rem + env(safe-area-inset-bottom))!important;border:0;scroll-padding:7rem 0 1rem}
+body.m25 :is(#dF,#dP,#dG) .wb{overflow:visible!important;margin:0!important;padding:0!important}
+body.m25 :is(#dF,#dP,#dG) .wbar{position:sticky;top:0;z-index:6;margin:0 -.6rem!important;padding:0 .35rem 0 .75rem;height:2.9rem;border-radius:0}
+body.m25 :is(#dF,#dP,#dG) .wbar b{font-size:1rem}body.m25 :is(#dF,#dP,#dG) .wbar .ib:is(.wmin,.wmax){display:none!important}
+body.m25 :is(#dF,#dP,#dG) .wbar .ib{min-width:2.8rem;min-height:2.6rem;margin:0;font-size:1.15rem;border-color:#ffffff55}
+body.m25 :is(#dF,#dP,#dG) .top{position:sticky;top:2.9rem;z-index:5;background:var(--papel);margin:0 -.6rem .2rem!important;padding:.35rem .6rem;border-bottom:1px solid var(--borde)}
+body.m25 :is(#dF,#dP,#dG) .top h2{min-width:0;font-size:1.02rem;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+body.m25 :is(#dF,#dP,#dG) .top .btn{min-width:2.7rem!important;min-height:2.6rem!important;padding:0!important;font-size:1.05rem!important;display:inline-flex;align-items:center;justify-content:center}
+body.m25 :is(#dF,#dP,#dG) .top .btn.hide{display:none!important}
+/* formularios: etiqueta al lado, sin palabras partidas; los pares que no entraban van uno por fila */
+body.m25 :is(#dF,#dP,#dG) .fld>span{flex:0 0 6rem!important;width:6rem!important;min-width:6rem!important;max-width:6rem!important;font-size:.82rem!important;line-height:1.12!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none}
+body.m25 :is(#dF,#dP,#dG) .par:not(.u133)>.fld+.fld>span{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:4.6rem!important;font-size:.82rem!important;word-break:normal!important}
+body.m25 :is(#dF,#dP,#dG) :is(fieldset,.grid)>.fld{margin:.15rem 0}
+body.m25 :is(#dF,#dP,#dG) fieldset{margin:.45rem 0!important;padding:.35rem .5rem .5rem!important;min-width:0}
+body.m25 :is(#dF,#dP,#dG) input:is([type=date],[data-fd]){flex:0 0 8.4rem!important;width:8.4rem!important;font-size:16px!important}
+body.m25 :is(#dF,#dP,#dG) .u133{display:flex!important;flex-direction:column;align-items:stretch!important;gap:.5rem!important;flex-wrap:nowrap!important;padding:0!important}
+body.m25 :is(#dF,#dP,#dG) .u133>.fld{display:flex!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;align-items:center}
+body.m25 :is(#dF,#dP,#dG) .u133>.fld>span{padding-left:0!important;margin-left:0!important;flex:0 0 6rem!important;width:6rem!important;min-width:6rem!important;max-width:6rem!important}
+body.m25 :is(#dF,#dP,#dG) .u133>.fld>:is(input:not([type=date]):not([data-fd]),select){flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;text-align:left!important}
+body.m25 :is(#dF,#dP,#dG) label[data-f=edad]>input{flex:1 1 0!important;min-width:0!important;width:auto!important}
+body.m25 :is(#dF,#dP,#dG) .s25{padding-right:1.5rem}
+body.m25 :is(#dF,#dP,#dG) .cp25{font-size:.85rem;padding:.3rem .15rem}
+body.m25 :is(#dF,#dP,#dG) .chk{min-height:2.4rem;font-size:.92rem!important;white-space:normal!important;display:inline-flex;align-items:center;gap:.45rem}
+body.m25 :is(#dF,#dP,#dG) .par.pc{flex-wrap:wrap!important;gap:0 1rem!important;padding-left:0!important}
+body.m25 :is(#dF,#dP,#dG) .li{min-height:3rem;cursor:pointer}
+body.m25 :is(#dF,#dP,#dG) .ley,body.m25 #gLey{font-size:.85rem!important;line-height:1.3}
+body.m25 .id24{font-size:.78rem;white-space:normal}
+/* póliza */
+body.m25 #dP .btn{min-height:2.5rem!important;font-size:.9rem!important;padding:.3rem .7rem!important}
+body.m25 #dP .b133:not(.hide):not([hidden]):not([style*='none']){display:grid!important;grid-template-columns:1fr 1fr;gap:.4rem}body.m25 #dP .b133>.btn{width:auto!important;max-width:none!important;margin:0!important}
+/* nota */
+body.m25 #dG fieldset.asoc .fld,body.m25 .n25s .n25r{max-width:100%}.n25s .n25r>.fld{min-width:0}body.m25 .n25s .n25r :is(input,select){min-width:0;width:100%}
+/* cotización: cada alternativa es una tarjeta y la vista previa va abajo */
+body.m25 .g44{grid-template-columns:1fr 1fr;font-size:.95rem}body.m25 .g44 span{white-space:normal}
+body.m25 .c46w{display:block}body.m25 .c46p{max-height:none;min-width:0;margin-top:.7rem;font-size:.82rem;padding:.4rem .3rem}body.m25 .c46p th.h{font-size:.8rem;line-height:1.2;overflow-wrap:anywhere}body.m25 .c46p th:first-child{width:34%}body.m25 .c46p table{table-layout:fixed}
+body.m25 .c46t>.add{display:grid;gap:.45rem;margin-top:.5rem}body.m25 .c46t>.add .btn{margin:0;width:100%}
+body.m25 .t133,body.m25 .t133>tbody{display:block;width:100%!important}body.m25 .t133 colgroup,body.m25 .t133 tr.th133{display:none}
+body.m25 .t133 tr{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .6rem;border:1px solid var(--borde);border-radius:10px;padding:.55rem .6rem;margin:.5rem 0;background:var(--papel)}
+body.m25 .t133 td{display:block;border:0;padding:0!important;min-width:0;width:auto!important;text-align:left!important;white-space:normal;overflow:visible}
+body.m25 .t133 td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--gris);margin-bottom:.1rem}
+body.m25 .t133 td :is(input:not([type=checkbox]),select){width:100%!important;min-width:0;box-sizing:border-box}body.m25 .t133 td input[type=checkbox]{margin:.35rem 0!important}
+body.m25 .c19t.t133 tr{grid-template-columns:auto 1fr 1fr}body.m25 .c19t.t133 tr.c19f{border-color:var(--dorado);background:#f6f0df}body.m25 .c19t.t133 tr.c19f td{background:none}
+body.m25 .c19t.t133 td:nth-child(1){grid-row:1;align-self:center;padding-top:.9rem!important}body.m25 .c19t.t133 td:nth-child(2){grid-column:2/4}
+body.m25 .c19t.t133 td:nth-child(4){grid-column:1/4;grid-row:2}body.m25 .c19t.t133 td:nth-child(3){grid-column:1/3}body.m25 .c19t.t133 td:nth-child(5){grid-column:3}
+body.m25 .c19t.t133 td:nth-child(6){grid-column:1/3}body.m25 .c19t.t133 td:nth-child(7){grid-column:3}body.m25 .c19t.t133 td:nth-child(8){grid-column:1/4;display:flex;justify-content:flex-end;gap:.5rem}
+/* ventanas de Ajustes */
+body.m25 #dV .tw{overflow-x:auto}body.m25 #dV fieldset{min-width:0}
+body.m25 #dV>.top{position:sticky;top:-1.2rem;z-index:6;background:var(--papel);margin:-.4rem -.2rem .5rem;padding:.4rem .2rem}body.m25 #dV.full>.top{top:0}
+body.m25 #dV .bar{flex-wrap:wrap}
+body.m25 #dV .g71 .fld>span{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;font-size:.82rem!important}body.m25 #dV .g71 .fld{justify-content:flex-end}body.m25 #dV .g71{gap:.5rem .6rem}
+body.m25 #dV .h52 .btn{min-height:2.7rem!important;margin-bottom:.4rem}
+body.m25 .bar.e23{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}body.m25 .bar.e23>*{grid-column:span 2;width:100%!important;min-width:0;padding:.3rem .25rem!important;white-space:normal}body.m25 .bar.e23>select{grid-column:span 3;white-space:nowrap;text-overflow:ellipsis}body.m25 .bar.e23>.btn:last-child{grid-column:span 3}
+body.m25 .bar.c23 label{flex:1 1 100%;min-width:0}body.m25 .bar.c23 label>:is(select,input){flex:1 1 0;min-width:0;width:100%;height:auto}body.m25 .bar.c23 label>span{flex:0 0 5.5rem}
+body.m25 #dV .tw table:not(.t133) :is(th,td):first-child{position:sticky;left:0;background:var(--papel);z-index:1}
+body.m25 .c20t.t133 tr{grid-template-columns:auto 1fr;align-items:center}body.m25 .c20t.t133 td:nth-child(n+3){grid-column:1/3}body.m25 .c20t.t133 td:nth-child(-n+2)::before{display:none!important}body.m25 .c20t.t133 td:nth-child(2){font-weight:600}
+body.m25 .c20t.t133 tr.c20no td:nth-child(n+3){display:none}
+body.m25 .c19t.t133 [data-a=apol]{order:-1;margin-right:auto!important;font-size:.9rem!important;padding:0 .7rem!important}body.m25 .c19t.t133 [data-a=apol]::after{content:" Emitir póliza";font-weight:600;margin-left:.3rem}
+body.m25 #dP #pEnd table{font-size:.8rem}body.m25 #dP #pEnd :is(th,td){padding:.2rem .1rem}body.m25 #dP #pEnd .ib{min-width:2.15rem!important;margin:0!important;padding:0!important}
+body.m25 #dP .fld:has(>#pDet),body.m25 #dP .fld:has(>#pEnvA){flex-wrap:wrap!important}body.m25 #dP #pDet{order:9;flex:0 0 calc(100% - 6.3rem)!important;max-width:none!important;margin-left:auto!important;min-height:2.2rem!important}
+body.m25 #dP #pEnvA{margin:.2rem 0 0 auto!important}
+body.m25 .t133 tr.tt133{display:flex;border:0;padding:0 .6rem;margin:.6rem 0 0;background:none}body.m25 .t133 tr.tt133 th{display:none}body.m25 .t133 tr.tt133 th:has(input){display:flex;align-items:center;gap:.5rem;border:0;padding:0}body.m25 .t133 tr.tt133 th:has(input)::after{content:"Elegir todas";font-weight:600}
+body.m25 .c23t.t133 tr:not(.tt133){grid-template-columns:repeat(3,minmax(0,1fr))}body.m25 .t133 td input[type=checkbox],body.m25 .t133 th input[type=checkbox]{margin-left:0!important}
+body.m25 .st24 .b119{gap:.35rem!important;margin:.35rem 0}body.m25 .st24 .b119 .btn{margin:0!important;padding:.3rem .55rem!important;font-size:.84rem!important;flex:0 1 auto}
+body.m25 header h1{flex:1 1 auto!important}body.m25 header #bBell{position:relative}body.m25 header #bBell span{right:0!important;left:auto;top:0!important}body.m25 #dV .ac68{flex-wrap:wrap}
+@media(max-width:380px){.k133{gap:.2rem}.k133 button{min-width:2.6rem;padding:0 .35rem}}
+body.m25 #dG[data-k=cot] .c19r{display:grid!important;grid-template-columns:minmax(0,1fr);gap:.5rem}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -528,7 +624,7 @@ dialog .par.pc:has([data-f=tutear]){display:flex!important;justify-content:space
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='132', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='133', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3318,7 +3414,7 @@ async function mobVecino(k,id,d){const nk=ORD25[ORD25.indexOf(k)+d];if(!nk)retur
  const i=await ask(`${ITIT[nk]} de ${N(k,id)}:`,[...A.map(([x,rol])=>MIC[nk]+' '+N(nk,x)+(rol?' ('+String(rol).toLowerCase()+')':'')),'➕ Nuevo','Cancelar']);
  if(i==null||i===A.length+1)return;if(await cerrarTodo()===false)return;if(i<A.length)return abrirK(nk,A[i][0]);
  const c={[k]:id};if(k==='pol'){const p=DB.get('POLIZAS',id);c.per=p?.id_tomador;c.obj=p?.id_objeto}if(k==='obj')c.per=tomDe(id);return nuevo25(nk,c)}
-{let sx=0,sy0=0,sd=null;document.addEventListener('touchstart',e=>{const d=e.target.closest?.('dialog.fw[open]');sd=MOB()&&d&&!e.target.closest('input,textarea,select')?d:null;if(sd){sx=e.touches[0].clientX;sy0=e.touches[0].clientY}},{passive:true});
+{let sx=0,sy0=0,sd=null;document.addEventListener('touchstart',e=>{const d=e.target.closest?.('dialog.fw[open]');sd=MOB()&&d&&!e.target.closest('input,textarea,select,table,.tw,.c46p')?d:null;if(sd){sx=e.touches[0].clientX;sy0=e.touches[0].clientY}},{passive:true});
  document.addEventListener('touchend',e=>{if(!sd)return;const d=sd;sd=null;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy0;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
   const k=d.dataset.k;if(!ORD25.includes(k))return;useW(k);const id=k==='per'||k==='obj'?F?.id:k==='pol'?P?.id:G?.id;mobVecino(k,id,dx>0?-1:1)},{passive:true})}
 /* v35 (pedido de Florencia 30/11/2026): celular — lista de a 10, secciones de abajo sin pestañas, formularios compactos */
@@ -3595,8 +3691,9 @@ async function nuevaCot46(pre={}){const own=(p,o)=>p&&o&&objsDe(p).includes(Stri
  if(!par){const o=[pre.id_objeto,tbId('obj'),IS.m.get('obj')].find(v=>v&&DB.get('OBJETOS',v));const p=o&&(tomDe(o)||DB.list('OBJETO_PERSONA').find(n=>n.id_objeto==o)?.id_persona);if(o&&p)par=[p,o]}
  if(!par){const p0=[pre.id_persona,tbId('per'),IS.m.get('per')].find(v=>v&&DB.get('PERSONAS',v)),os=p0?objsDe(p0).filter(o=>DB.get('OBJETOS',o)):[];if(os.length===1)par=[p0,os[0]];else if(os.length>1){const i=await ask('¿Qué objeto cotizás?',[...os.map(o=>objName(DB.get('OBJETOS',o))),'Cancelar']);if(i<0||i>=os.length)return;par=[p0,os[i]]}}
  const ir='Primero elegí la persona y el objeto: marcalos en el Inicio (o abrilos en Formularios) y después volvé a «Agregar cotización».';
+ if(!par&&MOB()){par=await elige133();if(!par)return}
  if(!par){await ask(ir,['Entendido']);return}
- const o=par[1],p=tom132(par[0],o);if(await ask(`¿Cotizar con estos datos?\nTomador: ${perName(DB.get('PERSONAS',p)).replace(',','')}\nObjeto: ${objName(DB.get('OBJETOS',o))}`,['Sí, seguir','No'])!==0){await ask(ir,['Entendido']);return}
+ const o=par[1],p=tom132(par[0],o);if(await ask(`¿Cotizar con estos datos?\nTomador: ${perName(DB.get('PERSONAS',p)).replace(',','')}\nObjeto: ${objName(DB.get('OBJETOS',o))}`,['Sí, seguir','No'])!==0){if(!MOB())await ask(ir,['Entendido']);return}
  const u=DB.list('COTIZACIONES').filter(c=>c.id_persona==p&&c.id_objeto==o).sort((a,b)=>(String(b.fecha)+(b.hora||'')).localeCompare(String(a.fecha)+(a.hora||'')))[0];
  if(u){const m=await ask(`Última cotización de este cliente y objeto: ${fmtD(u.fecha)}${u.hora?' · '+u.hora+' h':''}.`,['Nueva','Ir a la última','Cancelar']);if(m===2)return;if(m===1)return cot44A0(u.id_cotizacion)}
  return cot44A0(null,{id_persona:p,id_objeto:o})}
@@ -4687,7 +4784,7 @@ const T67={mob:()=>MOB(),
   case'partes':return ok([X('Arriba',{x:'El encabezado: el nombre de la app y el menú ☰.'}),H('La barra de búsqueda'),X('Tus listas',{e:q('#m25'),x:'Tu cartera en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'}),X('Lo del día',{e:q('#h25'),mk:null,x:'Más abajo, lo que tenés que hacer hoy: renovaciones, refacturaciones, cumpleaños y recordatorios.'})]);
   case'enc':return[{e:T52.qs('#bMenu','#mMenu'),h:'El menú',x:'☰ abre el menú: 🏠 Inicio, 📈 Estadísticas, 🆚 Cotización, $ Comisiones y ⚙️ Ajustes.',pre:T67.menuOn,fin:T67.menuOff},
    {e:q('#mMenu [data-mm=cfg]'),h:'Ajustes',x:H('Ajustes')?.x||'',pre:T67.menuOn,fin:T67.menuOff}];
-  case'bus':return ok(s.map(x=>x.h==='Resultados'?{...x,e:q('#m25'),x:'La lista muestra lo que encontró.'}:x.h==='Solo vigentes'?{...x,x:'Tildalo y quedan solo las pólizas vigentes hoy. Destildalo y vuelven todas.'}:x));
+  case'bus':return ok(s.filter(x=>x.h!=='Copiar datos').map(x=>x.h==='Resultados'?{...x,e:q('#m25'),x:'La lista muestra lo que encontró.'}:x.h==='Solo vigentes'?{...x,x:'Tildalo y quedan solo las pólizas vigentes hoy. Destildalo y vuelven todas.'}:x));
   case'lis':return[{e:q('#m25'),h:'Tu lista',x:'Todo en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'},
    {e:()=>T67.row('per'),h:'Abrir',x:'Tocá una fila y se abre su formulario.'},
    {e:q('#m25more'),opt:1,h:'Ver más',x:'Abajo, «Mostrar 10 más» trae más. Para encontrar algo rápido, buscalo arriba.'}];
@@ -5760,5 +5857,41 @@ async function alta131(){const p=P,r=P.r,vac=f=>!String(r[f]??'').trim(),inp=(k,
   const q=await s.ok(x.v);if(q==='fuera'||P!==p)return algo;useW('pol');if(q===false)continue;algo=true;dir=1;i++}
  upP();const f=unir(faltanP());if(algo)toast(f?'Falta completar: '+f+'.':'Revisá los datos y guardá la póliza.');return algo}
 const $$131=q=>[...document.querySelectorAll(q)];
+/* ===== v133 · Celular: revisión pantalla por pantalla (pedido de Florencia 19/12/2026) ===== */
+/* Los avisos quedaban tapados por el formulario abierto: en el celular van en la capa de arriba */
+{const _t=toast;toast=function(){const e=$('#toast');if(MOB()&&e.showPopover){e.popover='manual';try{e.matches(':popover-open')&&e.hidePopover();e.showPopover()}catch{}}return _t.apply(this,arguments)}}
+/* Lista del Inicio: dibujito según el objeto y botones para ver un solo tipo */
+var K133='';
+const TI133=[['per','👥','Clientes'],['obj','🚗','Objetos'],['pol','📄','Pólizas'],['sin','💥','Siniestros'],['rec','🤝','Reclamos']];
+function ico133(k,r){if(k!=='obj')return MIC[k];if(esMoto46(r.id_objeto))return'🏍️';return{rodado:'🚗',edificio:'🏠',personas:'👤',persona:'👤',flota:'🚚',caucion:'📑',bien:'📦'}[norm(r.categoria||'').trim()]||'📦'}
+mobList=function(){const e=$('#m25');if(!e||!MOB())return;const{out,M}=IL;if(!out)return;const N=k=>(out[k]||[]).length;if(K133&&!N(K133))K133='';
+ let h='',n=0,tot=0;for(const k of IK){if(K133&&k!==K133)continue;tot+=N(k);for(const r of out[k]||[]){if(n>=M25N)break;const id=String(r[pk(KT[k])]);n++;h+=`<button class="m25r" data-k="${k}" data-id="${esc(id)}"><span class="m25i">${ico133(k,r)}</span><span class="m25t">${mobTxt(k,r,M[k]?.get(id))}</span></button>`}}
+ const sl=e.querySelector('.k133')?.scrollLeft||0,q=$('#iq').value.trim();
+ const tp=TI133.filter(([k])=>N(k));e.innerHTML=`<div class="k133${tp.length<2?' hide':''}"><button data-k133=""${K133?'':' class="on"'}>Todo</button>${tp.map(([k,i,l])=>`<button data-k133="${k}" title="${l}" aria-label="${l}: ${N(k)}"${K133===k?' class="on"':''}>${i} ${N(k)}</button>`).join('')}</div>`
+  +(h||`<p class="muted">${q?`No encontré «${esc(q)}».${IS.vig?' Probá destildar «Solo vigentes».':''}`:'Todavía no hay nada cargado. Tocá «+ Nuevo».'}</p>`)+(tot>n?`<button class="btn sec" id="m25more">Mostrar 10 más (quedan ${tot-n})</button>`:'');
+ e.firstChild.scrollLeft=sl;$('#iLimp').classList.toggle('no133',!(q||IS.cia||IS.ven||IS.m.size))};
+$('#vInicio').addEventListener('click',e=>{const b=e.target.closest('[data-k133]');if(!b)return;e.stopPropagation();K133=b.dataset.k133;M25N=10;mobList()},true);
+$('#iLimp').addEventListener('click',()=>{K133=''},true);
+{const _p=paint2;paint2=function(){_p.apply(this,arguments);const m=MOB();if(m){$('#iq').placeholder='Buscar en todo…';const c=$('#iCia').options[0],v=$('#iVen').options[0];if(c)c.textContent='Compañías';if(v)v.textContent='Vendedores'}}}
+/* «+ Nuevo › Cotización»: en el celular no se puede marcar, así que se elige acá */
+async function elige133(){perMap();const t=await pick('¿A quién le cotizás?','dlPer');if(t==null)return null;const p=PL[t];if(!p){toast('Elegí una persona de la lista. Si es nueva, cargala desde «+ Nuevo».');return null}
+ const os=objsDe(p).filter(o=>DB.get('OBJETOS',o)),n=perName(DB.get('PERSONAS',p));
+ if(!os.length){if(await ask(`${n} no tiene nada para cotizar cargado.`,['➕ Cargar objeto','Cancelar'])===0)nuevo25('obj',{per:p});return null}
+ if(os.length===1)return[p,os[0]];const i=await ask('¿Qué objeto cotizás?',[...os.map(o=>objName(DB.get('OBJETOS',o))),'Cancelar']);return i>=0&&i<os.length?[p,os[i]]:null}
+/* Tablas anchas como tarjetas, pares que no entraban y teclado según el dato */
+const U133=new Set(['localidad','seguro_tipo','id_compania','refacturacion','fecha_nacimiento','fecha_hecho','fecha_siniestro','dur','forma_pago','inicio','id_poliza_anterior','licencia_tipo','denuncia_nro','responsable','categoria','uso','p_este','d_este']);
+function arma133(R){if(!MOB()||!R)return;
+ for(const t of R.querySelectorAll('table.c19t:not(.t133),table.c20t:not(.t133),#vB .tw>table.tb:not(.t133)')){const H=[...t.rows].find(r=>r.querySelector('th'));if(!H||H.cells.length<4||t.querySelector('th[data-v],th [data-v=rord]'))continue;const L=[...H.cells].map(c=>c.textContent.replace(/[↕▲▼✓]/g,'').trim());
+  H.classList.add(H.querySelector('input')?'tt133':'th133');t.classList.add('t133');for(const r of t.rows)if(r!==H)[...r.cells].forEach((c,i)=>{c.dataset.l=c.querySelector('button:only-child')&&!L[i]?'':L[i]||''})}
+ for(const p of R.querySelectorAll('.par:not(.pc):not(.v133)')){p.classList.add('v133');const a=p.querySelector(':scope>.fld');if(p.classList.contains('par3')||U133.has(a?.dataset.f)||p.closest('#pB')&&a?.dataset.f!=='calle')p.classList.add('u133')}
+ for(const i of R.querySelectorAll('input:not([data-i133])')){i.dataset.i133=1;if(i.type!=='text')continue;const f=String(i.dataset.k||i.dataset.g||i.dataset.p||'').split(':').pop();
+  if(/^(dni|hijos|anio|km|cp|cuit)$/.test(f))i.inputMode='numeric';else if(/telefono|tel$/.test(f))i.inputMode='tel';else if(/email|mail$/.test(f)){i.inputMode='email';i.autocapitalize='off'}else if(/patente|motor|chasis/.test(f))i.autocapitalize='characters';else if(/^(apellido|nombre|calle|barrio)$/.test(f))i.autocapitalize='words'}
+ const an=R.querySelector('#pB [data-a=anu],#pB [data-a=reh]');an?.parentElement.classList.add('b133')}
+{let w=0;new MutationObserver(L=>{if(w||!MOB()||!L.some(m=>m.addedNodes.length&&m.target.closest?.('dialog')))return;w=1;queueMicrotask(()=>{w=0;document.querySelectorAll('dialog[open]').forEach(arma133)})}).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(L=>{if(MOB())for(const m of L)m.target.matches?.('dialog[open]')&&arma133(m.target)}).observe(document.body,{attributes:true,attributeFilter:['open'],subtree:true})}
+/* Tocar cualquier parte de un renglón relacionado lo abre (no solo el 👁) */
+document.addEventListener('click',e=>{if(!MOB())return;const l=e.target.closest?.('dialog.fw .li');if(!l||e.target.closest('button,a,input,select,label,textarea')||String(getSelection())||l.querySelector('input,select'))return;const b=[...l.querySelectorAll('button')].filter(x=>x.textContent.trim()==='👁');if(b.length===1)b[0].click()});
+/* El menú dice lo que abre */
+{const _m=mobLay;mobLay=function(){_m.apply(this,arguments);const b=document.querySelector('#mMenu [data-mm=cot]');if(b&&!b.dataset.v){b.dataset.v=1;b.textContent='🧮 Cotizaciones'}}}
 </script>
 </body></html>
