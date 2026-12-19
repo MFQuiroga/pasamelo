@@ -547,6 +547,11 @@ body.m25 .st24 .b119{gap:.35rem!important;margin:.35rem 0}body.m25 .st24 .b119 .
 body.m25 header h1{flex:1 1 auto!important}body.m25 header #bBell{position:relative}body.m25 header #bBell span{right:0!important;left:auto;top:0!important}body.m25 #dV .ac68{flex-wrap:wrap}
 @media(max-width:380px){.k133{gap:.2rem}.k133 button{min-width:2.6rem;padding:0 .35rem}}
 body.m25 #dG[data-k=cot] .c19r{display:grid!important;grid-template-columns:minmax(0,1fr);gap:.5rem}
+/* v134 · CELULAR: «Lo del día» arriba de la lista + «Más datos» plegado */
+body.m25 #vInicio:not(.hide){display:flex;flex-direction:column}body.m25 #vInicio>*{order:5}body.m25 #vInicio>.icard{order:1}body.m25 #vInicio>#hoy{order:2}body.m25 #vInicio>#m25{order:3;background:var(--papel);border:1px solid var(--borde);border-radius:10px;padding:.6rem;margin:.45rem 0}
+body.m25 #vInicio.b134>#m25{order:2}body.m25 #vInicio.b134>#hoy{order:3}
+body.m25 #h25 .x134{display:none}.v134{display:block;width:100%;min-height:2.6rem;border:0;border-top:1px solid var(--borde);background:none;color:var(--verde2);font:600 .9rem system-ui;cursor:pointer}
+body.m25 :is(#dF,#dP,#dG) :is(.p134,.par>.p134,.u133>.fld.p134){display:none!important}body.m25 #vInicio>.icard{margin-bottom:0}body.m25 #vInicio>#hoy{margin-top:.2rem}body.m25 dialog.fw .m134{display:block;width:100%;min-height:2.6rem;margin:.35rem 0 0;border:1px dashed var(--borde);border-radius:8px;background:none;color:var(--verde2);font:600 .9rem system-ui;cursor:pointer}body:not(.m25) .m134{display:none}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -624,7 +629,7 @@ body.m25 #dG[data-k=cot] .c19r{display:grid!important;grid-template-columns:minm
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='133', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='134', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4781,7 +4786,7 @@ const T67={mob:()=>MOB(),
   const abrPer=(x,idf=pp,o)=>T67.abr('per',idf,perT,'Abrí a la persona',x,o);
   const pick=(n)=>({pin:1,e:q('#dAsk[open]'),h:'¿Qué objeto?',x:'Si tiene varios, te pregunta cuál cotizás.',skip:()=>!/Qué objeto/.test(document.querySelector('#dAsk[open]')?.textContent||''),acts:[()=>{const t=objName(DB.get('OBJETOS',TR?.[n]?.[1]));return[...document.querySelectorAll('#dAsk[open] button')].find(b=>b.textContent.trim()===t)||document.querySelector('#dAsk[open] button')}]});
   switch(k){
-  case'partes':return ok([X('Arriba',{x:'El encabezado: el nombre de la app y el menú ☰.'}),H('La barra de búsqueda'),X('Tus listas',{e:q('#m25'),x:'Tu cartera en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'}),X('Lo del día',{e:q('#h25'),mk:null,x:'Más abajo, lo que tenés que hacer hoy: renovaciones, refacturaciones, cumpleaños y recordatorios.'})]);
+  case'partes':return ok([X('Arriba',{x:'El encabezado: el nombre de la app y el menú ☰.'}),H('La barra de búsqueda'),X('Tus listas',{e:q('#m25'),x:'Tu cartera en una sola lista. El dibujito dice qué es: 👥 cliente, 🚗 objeto, 📄 póliza, 💥 siniestro y 🤝 reclamo.'}),X('Lo del día',{e:q('#h25'),mk:null,x:'Lo que tenés que hacer hoy: renovaciones, refacturaciones, cumpleaños y recordatorios.'})]);
   case'enc':return[{e:T52.qs('#bMenu','#mMenu'),h:'El menú',x:'☰ abre el menú: 🏠 Inicio, 📈 Estadísticas, 🆚 Cotización, $ Comisiones y ⚙️ Ajustes.',pre:T67.menuOn,fin:T67.menuOff},
    {e:q('#mMenu [data-mm=cfg]'),h:'Ajustes',x:H('Ajustes')?.x||'',pre:T67.menuOn,fin:T67.menuOff}];
   case'bus':return ok(s.filter(x=>x.h!=='Copiar datos').map(x=>x.h==='Resultados'?{...x,e:q('#m25'),x:'La lista muestra lo que encontró.'}:x.h==='Solo vigentes'?{...x,x:'Tildalo y quedan solo las pólizas vigentes hoy. Destildalo y vuelven todas.'}:x));
@@ -5893,5 +5898,27 @@ function arma133(R){if(!MOB()||!R)return;
 document.addEventListener('click',e=>{if(!MOB())return;const l=e.target.closest?.('dialog.fw .li');if(!l||e.target.closest('button,a,input,select,label,textarea')||String(getSelection())||l.querySelector('input,select'))return;const b=[...l.querySelectorAll('button')].filter(x=>x.textContent.trim()==='👁');if(b.length===1)b[0].click()});
 /* El menú dice lo que abre */
 {const _m=mobLay;mobLay=function(){_m.apply(this,arguments);const b=document.querySelector('#mMenu [data-mm=cot]');if(b&&!b.dataset.v){b.dataset.v=1;b.textContent='🧮 Cotizaciones'}}}
+/* ===== v134 · Celular: «Lo del día» arriba y campos poco usados en «Más datos» (Florencia 19/12/2026) ===== */
+const AB134=new Set();/* secciones abiertas a mano en esta sesión */
+{const _m=mobList;mobList=function(){const e=$('#m25'),v=$('#vInicio');if(e&&MOB()&&e.parentElement!==v)v.append(e);v.classList.toggle('b134',!!($('#iq').value.trim()||IS.cia||IS.ven));return _m.apply(this,arguments)}}
+{const _h=hoy35;hoy35=function(){const x=_h.apply(this,arguments);document.querySelectorAll('#h25 .h25s').forEach(s=>{const R=[...s.querySelectorAll('.h25r')],k='h|'+(R[0]?.dataset.s||'');if(R.length<=4)return;const ab=AB134.has(k);R.forEach((r,i)=>r.classList.toggle('x134',!ab&&i>2));
+ s.insertAdjacentHTML('beforeend',`<button class="v134" data-h134="${k}">${ab?'▴ Ver menos':`▾ Ver ${R.length-3} más`}</button>`)});return x}}
+$('#hoy').addEventListener('click',e=>{const b=e.target.closest('[data-h134]');if(!b)return;e.stopPropagation();const k=b.dataset.h134;AB134.has(k)?AB134.delete(k):AB134.add(k);hoy35()},true);
+/* Solo se pliega lo que está vacío y no es obligatorio: nunca se esconde un dato cargado */
+const MD134={per:'apodo,condicion_fiscal,hijos,estado_civil,actividad,licencia_tipo,licencia_vto,id_enviar_a,dto,barrio',obj:'nombre_referencia,actividad,uso_moto,origen,color,motor,chasis,km,rastreo_satelital,id_flota,flota_desde,flota_hasta',sin:'recordatorio,entrecalle1,tramitador,fecha_pago_estimada'};
+for(const k in MD134)MD134[k]=new Set(MD134[k].split(','));
+const cam134=l=>{const i=l.querySelector('input,select,textarea');return String(l.dataset.f||i?.dataset.k||i?.dataset.p||i?.dataset.g||'').split(':').pop()},
+ vac134=u=>[...u.querySelectorAll('input,select,textarea')].every(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
+function pliega134(d){const S=MD134[d.dataset.k];if(!S||!MOB()||$('#dTour')?.open)return;
+ for(const fs of d.querySelectorAll('fieldset')){const U=new Set();
+  for(const l of fs.querySelectorAll('.fld,.chk')){const p=l.closest('.par');U.add(p&&!p.classList.contains('u133')?p:l)}
+  for(const u of U){if(u.dataset.v134){if(u.classList.contains('q134')&&!vac134(u))u.classList.remove('q134','p134');continue}u.dataset.v134=1;
+   const L=u.matches('.par')?[...u.querySelectorAll('.fld,.chk')]:[u];if(L.length&&L.every(l=>S.has(cam134(l))&&!/\*/.test(l.querySelector('span')?.textContent||''))&&vac134(u)&&!u.contains(document.activeElement))u.classList.add('q134')}
+  /* plegar un solo campo no ahorra lugar */if(!fs.querySelector(':scope>.m134')){const q=fs.querySelectorAll('.q134');if(q.length===1)q[0].classList.remove('q134')}
+  const Q=[...fs.querySelectorAll('.q134')];let b=fs.querySelector(':scope>.m134');if(!Q.length){b?.remove();continue}
+  const k=d.dataset.k+'|'+(fs.querySelector('legend')?.textContent||'').replace(/[^\p{L} ]/gu,'').trim(),ab=AB134.has(k);Q.forEach(q=>q.classList.toggle('p134',!ab));
+  if(!b){b=document.createElement('button');b.type='button';b.className='m134';fs.append(b)}b.dataset.m134=k;const t=ab?'▴ Menos datos':'▾ Más datos';if(b.textContent!==t)b.textContent=t}}
+{const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);if(R?.matches?.('dialog.fw'))pliega134(R);return x}}
+document.addEventListener('click',e=>{const b=e.target.closest?.('.m134');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.m134;AB134.has(k)?AB134.delete(k):AB134.add(k);pliega134(b.closest('dialog'))},true);
 </script>
 </body></html>
