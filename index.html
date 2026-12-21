@@ -638,6 +638,7 @@ body.m25 #dP.l137 .r137{display:grid;grid-template-columns:6.2rem 1fr;gap:.15rem
 .r137>span{color:#5c635e;font-size:.82rem;align-self:center}.r137>b{font-weight:600;min-width:0;overflow-wrap:anywhere;padding:.3rem 0}.r137>b.f{color:#9b2c2c;font-weight:500}.r137>b[data-o137]{color:var(--verde);text-decoration:underline;cursor:pointer}
 .r137>hr{grid-column:1/3;border:0;border-top:1px solid var(--borde);margin:.25rem 0}
 body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed137{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;order:2;flex:1 1 auto;min-height:2.9rem;border:1px solid var(--verde);border-radius:8px;background:var(--papel);color:var(--verde);font:600 1.05rem system-ui;cursor:pointer}
+.w138{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;align-items:flex-start}.w138r{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:6px 10px;border:1px solid rgba(128,128,128,.35);border-radius:10px;cursor:pointer}.w138r>span{flex:1;min-width:0}.w138r.on{border-color:currentColor;box-shadow:inset 3px 0 0 currentColor}.w138 input{width:100%;box-sizing:border-box}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -715,7 +716,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='137', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='138', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1771,12 +1772,28 @@ async function waBoton(tipo,idE){if(!P.id)return toast('Primero guardá la póli
   let ct='';{const c=cuoP82(f);if(e&&tipo!=='nueva'&&c&&c<M.length){M.splice(c);const n=pd(d2).toLocaleDateString('es-AR',{month:'long'});ct=` y cubre hasta el ${d2.slice(8,10)}/${n[0].toUpperCase()+n.slice(1)}`}}
   if(M.length)v.meses=M.join(', ')+ct;if(M.length>1)v.cupones='cupones'}
  const ml=t(DB.get('PERSONAS',f.id_tomador)?.email);v.email=ml;v.sin_email=ml?null:'';
- const ds=DB.get('PERSONAS',f.id_enviar_a||f.id_tomador)||{},tel=waTel(ds.telefono);v.nombre=String(ds.nombre||'').trim();v.apodo=String(ds.apodo||'').trim()||v.nombre||(esJur(ds)?perName(ds):'');v.PAS=t(W.nombre_pas);
- const r=await dlgX('Mensaje de WhatsApp',`<p class="muted">Para: ${esc(ds.tomador||pNom(ds.id_persona)||'?')}${tel?' · +'+tel:' · (sin teléfono válido: elegís el contacto en WhatsApp)'}</p>`+fx('Vista previa · podés corregir el texto antes de enviarlo',`<textarea data-v="t" rows="12">${esc(waFill(tpl,v))}</textarea>`),{no:'Cerrar',extra:['Copiar','✓ Marcar como enviado'],ok:'Abrir WhatsApp'});
- if(!r)return;useW('pol');const tx=r.v.t,cp=()=>navigator.clipboard?.writeText(tx).catch(()=>{}),mk=/Marcar/.test(r.b||'');if(!mk)cp();if(r.b==='Copiar')return toast('Mensaje copiado. Pegalo donde quieras.');
- if(!mk){window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(tx),'_blank');
- if(!await yes('¿Lo marco como enviado hoy?'))return;useW('pol')}
+ v.PAS=t(W.nombre_pas);const mk=await wa138(dst138(f),pid=>{const ds=DB.get('PERSONAS',pid)||{};v.nombre=String(ds.nombre||'').trim();v.apodo=apo138(ds);return waFill(tpl,v)});useW('pol');if(!mk)return;
  if(e&&!e.fecha_envio)DB.save('ENDOSOS',{...e,fecha_envio:hoy()});if(tipo==='nueva'&&!P.r.fecha_envio)setP('fecha_envio',hoy());await guardarP(true);renderEnd();upP()}
+/* v138: el mensaje va por defecto a quien corresponde; se puede cambiar o sumar personas (solo en este envío). WhatsApp abre un chat por vez: el aviso vuelve hasta terminar con todas. true = marcar como enviado */
+const apo138=p=>String(p?.apodo||'').trim()||String(p?.nombre||'').trim()||(p&&esJur(p)?perName(p):'');
+async function wa138(id0,fill){const S={L:id0?[{id:id0}]:[{id:''}],c:0,tx:{},ed:null,pk:null},per=i=>DB.get('PERSONAS',i),
+  txt=id=>{if(S.tx[id]!=null)return S.tx[id];const b=S.ed;if(b==null)return fill(id);let x=S.tx[b];const de=per(b),a=per(id);/* texto corregido a mano: solo cambia el nombre */
+   const N=p=>String(p?.nombre||'').trim()||apo138(p),M=new Map([[apo138(de),apo138(a)],[N(de),N(a)]].filter(([o])=>o));
+   if(M.size)x=x.replace(new RegExp('(?<!\\p{L})('+[...M.keys()].sort((p,q)=>q.length-p.length).map(o=>o.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!\\p{L})','gu'),o=>M.get(o));return x},
+  ver=()=>{const B=$('#w138');if(!B)return;const n=S.L.length;B.innerHTML=S.L.map((q,i)=>{const p=per(q.id),tl=waTel(p?.telefono);return`<div class="w138r${i===S.c?' on':''}" data-w8="ver" data-i="${i}"><span>${q.ok?'✓ ':''}<b>${esc(p?perName(p):'?')}</b> <small class="muted">${tl?'+'+tl:'sin teléfono válido: elegís el contacto en WhatsApp'}${q.ok?' · enviado':''}</small></span>${q.ok?'':`<button type="button" class="ib mini" data-w8="cam" data-i="${i}" title="Cambiar por otra persona">✏️</button>${n>1?`<button type="button" class="ib mini" data-w8="del" data-i="${i}" title="Quitar">✕</button>`:''}`}</div>`}).join('')
+    +(S.pk==null?'<button type="button" class="btn sec mini2" data-w8="add">➕ Enviar también a…</button>':`<input id="w138p" list="dlPer" placeholder="${S.pk<0?'Enviar también a…':'Cambiar por…'}">`);
+   const ok=$('#xF').lastChild,f=S.L.filter(q=>!q.ok).length;if(ok)ok.textContent='Abrir WhatsApp'+(n>1?` (${n-f+1} de ${n})`:'')},
+  ir=i=>{S.c=i;$('#xB [data-v=t]').value=txt(S.L[i].id);ver()},
+  elige=()=>{if(S.pk==null)return;const x=$('#w138p'),id=x&&PL[x.value.trim()];if(!id)return;const i=S.pk;S.pk=null;const ya=S.L.findIndex(q=>q.id==id);if(ya>=0)return S.L[ya].ok?ver():ir(ya);if(i<0){S.L.push({id});return ver()}S.L[i]={id};ir(i)};
+ for(;;){const hubo=S.L.some(q=>q.ok);S.pk=null;
+  const r=await dlgX('Mensaje de WhatsApp','<div id="w138" class="w138"></div>'+fx('Vista previa · podés corregir el texto antes de enviarlo',`<textarea data-v="t" rows="12">${esc(txt(S.L[S.c].id))}</textarea>`),{no:hubo?'Terminar':'Cerrar',extra:['Copiar','✓ Marcar como enviado'],ok:'Abrir WhatsApp',init(){ver();
+   $('#xB [data-v=t]').oninput=e=>{const id=S.L[S.c].id;S.tx[id]=e.target.value;S.ed=id};const w=$('#w138');w.oninput=w.onchange=elige;w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();elige()}};
+   w.onclick=e=>{const b=e.target.closest('[data-w8]');if(!b)return;const a=b.dataset.w8,i=+b.dataset.i;if(a==='ver')return S.L[i].ok||i===S.c?0:ir(i);if(a==='del'){S.L.splice(i,1);let c=S.c>i?S.c-1:S.c;if(!S.L[c]||S.L[c].ok)c=S.L.findIndex(q=>!q.ok);if(c<0)c=0;return ir(c)}
+    S.pk=a==='add'?-1:i;ver();$('#w138p').focus()}}});
+  if(!r){if(hubo)break;return false}if(/Marcar/.test(r.b))return true;
+  navigator.clipboard?.writeText(r.v.t).catch(()=>{});if(r.b==='Copiar'){toast('Mensaje copiado. Pegalo donde quieras.');if(S.L.length>1)continue;return false}
+  const q=S.L[S.c];window.open('https://wa.me/'+waTel(per(q.id)?.telefono)+'?text='+encodeURIComponent(r.v.t),'_blank');q.ok=1;const nx=S.L.findIndex(y=>!y.ok);if(nx<0)break;S.c=nx}
+ return yes('¿Lo marco como enviado hoy?')}
 function waEnd(id){const e=DB.get('ENDOSOS',id);if(!e)return;const mn=Math.min(...DB.list('ENDOSOS').filter(x=>x.id_poliza==P.id).map(x=>+x.nro_endoso)),fp=norm(P.r.forma_pago).trim();
  return waBoton(+e.nro_endoso===0||+e.nro_endoso===mn?'nueva':/^efectivo/.test(fp)||/cup/.test(fp)?'cupones':'notif',id)}
 /* CopiarPoliza (modCompartido) */
@@ -2167,9 +2184,9 @@ let IS={m:new Map(),vig:'',cia:'',ven:'',tab:'ren',hs:{}},IL={},HV=-1,HC={},iT,R
 function iniT(){clearTimeout(iT);iT=setTimeout(renderIni,60)}
 const nomPer=p=>p?(p.tomador||perName(p)):'';
 function hay(k,r){if(HV!==ixv){HC={};HV=ixv}const M=HC[k]??=new Map(),id=String(r[pk(KT[k])]);let h=M.get(id);if(h!=null)return h;let a;
- if(k==='per')a=[perName(r),r.tomador,r.apodo,r.dni,r.cuit,r.telefono,r.email,r.localidad,r.calle];
- else if(k==='obj'){const ro=DB.get('RODADOS',id)||{},e=DB.get('EDIFICIOS',id)||{};a=[objName(r),id,r.nombre_referencia,r.actividad,r.detalles,ro.patente,ro.marca,ro.modelo,ro.motor,ro.chasis,e.calle,e.localidad,pNom(ro.id_titular_registral||e.id_titular_registral),...nomina(id).filter(n=>/titular|tomador/i.test(n.rol||'')).map(n=>pNom(n.id_persona))]}
- else if(k==='pol')a=[r.nro_poliza,id,pNom(r.id_tomador),ciaN(r.id_compania),objName(DB.get('OBJETOS',r.id_objeto)),r.seguro_tipo];
+ if(k==='per')a=[perName(r),r.tomador,r.apodo,r.dni,r.cuit,r.telefono,r.email,r.localidad,r.calle,ctx138('per',id)];
+ else if(k==='obj'){const ro=DB.get('RODADOS',id)||{},e=DB.get('EDIFICIOS',id)||{};a=[objName(r),id,r.nombre_referencia,r.actividad,r.detalles,ro.patente,ro.marca,ro.modelo,ro.motor,ro.chasis,e.calle,e.localidad,pNom(ro.id_titular_registral||e.id_titular_registral),...nomina(id).filter(n=>/titular|tomador/i.test(n.rol||'')).map(n=>pNom(n.id_persona)),ctx138('obj',id)]}
+ else if(k==='pol')a=[ctx138('pol',id),r.nro_poliza,id,pNom(r.id_tomador),ciaN(r.id_compania),objName(DB.get('OBJETOS',r.id_objeto)),r.seguro_tipo];
  else if(k==='sin')a=[id,r.siniestro_nro,r.denuncia_nro,pNom(tomPol(r.id_poliza)),objName(DB.get('OBJETOS',r.id_objeto)),r.tramitador,r.localidad,r.calle];
  else a=[id,r.reclamo_nro,r.id_siniestro,pNom(r.id_persona_cliente),pNom(r.id_persona_contraria),r.compania_contraria,r.poliza_contraria,r.gestor];
  h=norm(a.filter(Boolean).join(' '));M.set(id,h);return h}
@@ -2178,6 +2195,7 @@ function relDe(k,x){const R={per:new Set,obj:new Set,pol:new Set,sin:new Set,rec
  if(k==='per'){for(const o of L('OBJETO_PERSONA'))o.id_persona==x&&A('obj',o.id_objeto);for(const t of['RODADOS','EDIFICIOS'])for(const o of L(t))o.id_titular_registral==x&&A('obj',o.id_objeto);
   for(const s of L('SINIESTRO_PARTICIPANTES'))if(s.id_persona==x){A('obj',s.id_objeto);A('sin',s.id_siniestro)}const op=new Set(L('OBJETO_PERSONA').filter(o=>o.id_persona==x).map(o=>String(o.id_objeto)));
   for(const p of L('POLIZAS'))if(p.id_tomador==x||op.has(String(p.id_objeto))){A('pol',p.id_poliza);p.id_tomador==x&&A('obj',p.id_objeto)}
+  for(const p of env138(x)){A('pol',p.id_poliza);A('obj',p.id_objeto);A('per',p.id_tomador)}
   for(const s of L('SINIESTROS'))R.pol.has(String(s.id_poliza))&&A('sin',s.id_siniestro);for(const r of L('RECLAMOS'))(r.id_persona_cliente==x||r.id_persona_contraria==x||R.sin.has(String(r.id_siniestro)))&&A('rec',r.id_reclamo)}
  if(k==='obj'){for(const p of L('POLIZAS'))if(p.id_objeto==x){A('pol',p.id_poliza);A('per',p.id_tomador)}for(const o of L('OBJETO_PERSONA'))o.id_objeto==x&&A('per',o.id_persona);
   for(const t of['RODADOS','EDIFICIOS']){const o=DB.get(t,x);o&&A('per',o.id_titular_registral)}for(const s of L('SINIESTROS'))(s.id_objeto==x||R.pol.has(String(s.id_poliza)))&&A('sin',s.id_siniestro);
@@ -2201,7 +2219,7 @@ function terceros(k,x,R,M,TER){if(k==='sin'){const e=' · siniestro '+sinN(DB.ge
   for(const f of['id_objeto_contrario','id_objeto_cliente'])if(r[f]){R.obj.add(String(r[f]));TER.obj.add(String(r[f]))}}}
 function iniCalc(){const h=hoy(),w=norm($('#iq').value).split(/\s+/).filter(Boolean),marcas=IS.m,manda=[...marcas.keys()].at(-1)||'',md=IS.vig,ps=IS.cia||IS.ven||md;
  const pf=p=>(!IS.cia||p.id_compania==IS.cia)&&(!IS.ven||norm(p.vendedor)===norm(IS.ven)),pv=p=>md==='vig'?p.inicio&&p.inicio<=h&&p.fin>=h:md==='fut'?p.inicio>h&&!anul(p):true;
- const PS=DB.list('POLIZAS').filter(p=>pf(p)&&pv(p)),PF=new Set(DB.list('POLIZAS').filter(pf).map(p=>String(p.id_poliza))),PSid=new Set(PS.map(p=>String(p.id_poliza))),tomS=new Set(PS.map(p=>String(p.id_tomador))),objS=new Set(PS.map(p=>String(p.id_objeto)));
+ const PS=DB.list('POLIZAS').filter(p=>pf(p)&&pv(p)),PF=new Set(DB.list('POLIZAS').filter(pf).map(p=>String(p.id_poliza))),PSid=new Set(PS.map(p=>String(p.id_poliza))),tomS=new Set([...PS.map(p=>String(p.id_tomador)),...(w.length||manda?PS.map(dst138):[])]),objS=new Set(PS.map(p=>String(p.id_objeto)));
  let uni=null;if(md==='vig'){uni=new Map;for(const p of PS){const o=String(p.id_objeto||p.id_poliza),q=uni.get(o);if(!q||p.fin>q.fin||(p.fin===q.fin&&(p.inicio>q.inicio||(p.inicio===q.inicio&&String(p.id_poliza)>String(q.id_poliza)))))uni.set(o,p)}uni=new Set([...uni.values()].map(p=>String(p.id_poliza)))}
  const filt={pol:p=>!ps||(PSid.has(String(p.id_poliza))&&(!uni||uni.has(String(p.id_poliza)))),per:p=>!ps||tomS.has(String(p.id_persona)),obj:o=>!ps||objS.has(String(o.id_objeto)),
   sin:s=>(!(IS.cia||IS.ven)||PF.has(String(s.id_poliza)))&&(!md||!sinC(s)),rec:r=>(!(IS.cia||IS.ven)||PF.has(String(DB.get('SINIESTROS',r.id_siniestro)?.id_poliza)))&&(!md||!recC(r))};
@@ -2211,12 +2229,13 @@ function iniCalc(){const h=hoy(),w=norm($('#iq').value).split(/\s+/).filter(Bool
  let R2=null;if(manda){R2=rel2(manda,marcas.get(manda));rels={};for(const t of IK){rels[t]=new Set(R2[t].keys());M[t]=R2[t]}for(const t of['per','obj'])for(const v of rels[t])TER[t].add(v)}
  const base=(k,ww)=>DB.list(KT[k]).filter(r=>filt[k](r)&&(ww.length?ww.every(p=>hay(k,r).includes(p)):!esTer[k]||!esTer[k](r)||TER[k].has(String(r[pk(KT[k])]))));
  if(!manda&&w.length){ex={per:new Set,obj:new Set,pol:new Set,sin:new Set,rec:new Set};for(const k of IK){const ids=base(k,w).slice(0,11).map(r=>String(r[pk(KT[k])]));dir.push(...ids.map(i=>[k,i]));
-   if(ids.length>=1&&ids.length<=10)for(const i of ids){const r=relDe(k,i);for(const t of IK)if(t!==k)for(const v of r[t])ex[t].add(v);rolesDe(M.per,k,i)}}}
+   if(ids.length>=1&&ids.length<=10)for(const i of ids){if(k!=='pol'&&solo138(k,i,w))continue;const r=relDe(k,i);for(const t of IK)if(t!==k)for(const v of r[t])ex[t].add(v);rolesDe(M.per,k,i)}}}
  const out={};for(const k of IK){const pkk=pk(KT[k]);let a;
   if(k===manda)a=base(k,w);else if(manda)a=base(k,[]).filter(r=>rels[k].has(String(r[pkk])));
   else if(w.length){const m=new Set(base(k,w).map(r=>String(r[pkk])));a=DB.list(KT[k]).filter(r=>filt[k](r)&&(m.has(String(r[pkk]))||ex[k].has(String(r[pkk]))))}else a=base(k,[]);
   out[k]=iniOrd(k,a);if(k===manda&&IS.fix?.k===k){const L=new Map(DB.list(KT[k]).map(r=>[String(r[pkk]),r]));out[k]=IS.fix.ids.map(i=>L.get(i)).filter(Boolean)}if(k==='per'&&!(k===manda&&IS.fix?.k===k)){const rk=p=>rk40(M.per.get(String(p.id_persona))||relC40().get(String(p.id_persona))||p.estado_relacion||''),o=R2&&manda==='pol'?[...R2.per.keys()]:null;out[k]=out[k].map((r,i)=>[r,o?(o.indexOf(String(r.id_persona))+1||999):i]).sort((a,b)=>rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])}}
  for(const[k,id]of[...marcas])if(!out[k].some(r=>String(r[pk(KT[k])])===id))marcas.delete(k);
+ if(!manda&&w.length)rol138(out,M,w);
  return{out,M,w,manda,rels,dir,md}}
 function iniOrd(k,a){const c=(x,y)=>String(y||'').localeCompare(String(x||''));a=[...a];
  /* v40: personas y objetos de la última modificación a la más antigua (el rango por importancia de personas se aplica después) */
@@ -2265,6 +2284,7 @@ function rel2(k,x){x=String(x);const R={per:new Map,obj:new Map,pol:new Map,sin:
   for(const p of L('POLIZAS'))if(rx(p.id_tomador)===x){A('obj',p.id_objeto,'Tomador');A('pol',p.id_poliza,'Tomador')}
   for(const s of L('SINIESTROS')){const p=DB.get('POLIZAS',s.id_poliza),o=rx(s.id_objeto||p?.id_objeto);rx(p?.id_tomador)===x&&A('sin',s.id_siniestro,'Asegurado');o&&tit(o)===x&&A('sin',s.id_siniestro,'Titular')}
   for(const q of L('SINIESTRO_PARTICIPANTES'))rx(q.id_persona)===x&&/^conductor( asegurado| \(nuestro\))?$/.test(norm(q.rol).trim())&&A('sin',q.id_siniestro,'Conductor');
+  const e8='Se envía a '+cor138(x);for(const p of env138(x)){A('pol',p.id_poliza,e8);A('obj',p.id_objeto,e8);A('per',p.id_tomador,e8)}for(const q of L('PERSONAS'))rx(q.id_enviar_a)===x&&A('per',q.id_persona,e8);
   for(const r of L('RECLAMOS'))rx(r.id_persona_cliente)===x&&A('rec',r.id_reclamo,'Reclamante')}
  if(k==='obj'){A('per',tit(x),'Titular');for(const o of L('OBJETO_PERSONA'))rx(o.id_objeto)===x&&A('per',o.id_persona,lb(o.rol));
   for(const p of L('POLIZAS'))if(rx(p.id_objeto)===x){A('per',p.id_tomador,'Tomador');A('pol',p.id_poliza)}
@@ -2272,12 +2292,23 @@ function rel2(k,x){x=String(x);const R={per:new Map,obj:new Map,pol:new Map,sin:
   for(const r of L('RECLAMOS'))rx(r.id_objeto_cliente)===x&&A('rec',r.id_reclamo)}
  if(k==='pol'){const p=DB.get('POLIZAS',x)||{};A('per',p.id_tomador,'Tomador');
   L('OBJETO_PERSONA').filter(o=>rx(p.id_objeto)&&rx(o.id_objeto)===rx(p.id_objeto)&&/asegurad/.test(norm(o.rol))).sort((a,b)=>String(b.desde||b.fecha_creacion||'').localeCompare(String(a.desde||a.fecha_creacion||''))).forEach(o=>A('per',o.id_persona,'Asegurado'));
-  A('per',p.id_enviar_a||DB.get('PERSONAS',p.id_tomador)?.id_enviar_a,'Enviar la póliza a');
+  {const d8=dst138(p);d8!==rx(p.id_tomador)&&A('per',d8,'Enviar la póliza a')}
   A('obj',p.id_objeto);const ss=new Set;for(const s of L('SINIESTROS'))if(rx(s.id_poliza)===x){A('sin',s.id_siniestro);ss.add(rx(s.id_siniestro))}for(const r of L('RECLAMOS'))ss.has(rx(r.id_siniestro))&&A('rec',r.id_reclamo)}
  if(k==='sin'){const s=DB.get('SINIESTROS',x)||{},p=DB.get('POLIZAS',s.id_poliza)||{};A('per',p.id_tomador,'Asegurado');A('obj',s.id_objeto||p.id_objeto);A('pol',s.id_poliza);for(const r of L('RECLAMOS'))rx(r.id_siniestro)===x&&A('rec',r.id_reclamo)}
  if(k==='rec'){const r=DB.get('RECLAMOS',x)||{},s=DB.get('SINIESTROS',r.id_siniestro);A('per',r.id_persona_cliente,'Reclamante');A('obj',r.id_objeto_cliente);A('sin',r.id_siniestro);
   if(s?.id_poliza)A('pol',s.id_poliza);else for(const p of L('POLIZAS'))p.id_objeto&&rx(p.id_objeto)===rx(r.id_objeto_cliente)&&r.fecha_hecho&&p.inicio<=r.fecha_hecho&&p.fin>=r.fecha_hecho&&A('pol',p.id_poliza)}
  return R}
+/* v138: a quién se manda cada póliza (póliza › objeto › tomador › el propio tomador) y buscar por esa persona */
+function dst138(p){const t=rx(p?.id_tomador),ok=v=>(v=rx(v),v&&v!==t&&DB.get('PERSONAS',v)?v:'');return ok(p?.id_enviar_a)||ok(DB.get('OBJETOS',p?.id_objeto)?.id_enviar_a)||ok(DB.get('PERSONAS',t)?.id_enviar_a)||t}
+const env138=x=>DB.list('POLIZAS').filter(p=>rx(p.id_tomador)!==String(x)&&dst138(p)===String(x)),cor138=x=>{const p=DB.get('PERSONAS',x)||{};return String(p.apodo||p.nombre||'').trim()||perName(p)};
+function ctc138(k,id){if(ctc138.v!==ixv){const m=ctc138.m={per:new Map,obj:new Map,pol:new Map},A=(t,i,c)=>{i=rx(i);if(i&&c&&c!==i)(m[t].get(i)||m[t].set(i,new Set).get(i)).add(c)};
+  for(const p of DB.list('PERSONAS'))DB.get('PERSONAS',p.id_enviar_a)&&A('per',p.id_persona,rx(p.id_enviar_a));
+  for(const p of DB.list('POLIZAS')){const c=dst138(p);if(c!==rx(p.id_tomador)){A('per',p.id_tomador,c);A('obj',p.id_objeto,c);A('pol',p.id_poliza,c)}}ctc138.v=ixv}return[...ctc138.m[k].get(String(id))||[]]}
+const nom138=c=>{const p=DB.get('PERSONAS',c)||{};return[perName(p),p.tomador,p.apodo].filter(Boolean).join(' ')},ctx138=(k,id)=>ctc138(k,id).map(nom138).join(' ');
+/* en la búsqueda, dice por qué aparece: «Se envía a Meli» */
+/* apareció solo por la persona a la que se le envía: no arrastra sus otras pólizas */
+const solo138=(k,id,w)=>{if(k!=='per'&&k!=='obj')return false;const c=norm(ctx138(k,id));if(!c)return false;const h=hay(k,DB.get(KT[k],id)),q=h.endsWith(c)?h.slice(0,-c.length):h;return!w.every(x=>q.includes(x))};
+function rol138(out,M,w){for(const k of['per'])for(const r of out[k].slice(0,200)){const id=String(r[pk(KT[k])]);for(const c of ctc138(k,id)){const n=norm(nom138(c));if(w.some(x=>n.includes(x)))rolAdd(M[k]??=new Map,id,'Se envía a '+cor138(c))}}}
 function relSets(k,x){const r=rel2(k,x),o={};for(const t of IK)o[t]=new Set(r[t].keys());o[k].add(String(x));return o}
 const NF={per:'id_persona',obj:'id_objeto',pol:'id_poliza',sin:'id_siniestro',rec:'id_reclamo'};
 function notaA(n){for(const[k,l]of[['rec','Reclamo'],['sin','Siniestro'],['pol','Póliza'],['obj','Objeto'],['per','Persona']])if(rx(n[NF[k]])){const r=DB.get(KT[k],n[NF[k]]);return l+' '+(!r?n[NF[k]]:k==='pol'?(r.nro_poliza||'s/n'):k==='per'?nomPer(r):k==='obj'?objName(r):k==='sin'?sinN(r):recN(r))}return''}
