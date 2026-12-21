@@ -727,7 +727,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='141', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='142', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2124,7 +2124,7 @@ GS.COTIZACIONES={k:'',nuevo:()=>({fecha:hoy(),valida_hasta:addD(hoy(),2),forma_p
   if(a==='ord'){const k={cia:b=>ciaN(b.id_compania),cob:b=>DB.get('COBERTURAS',b.id_cobertura)?.nombre||'',cuota:b=>+b.cuota||9e15}[id];x.alts.sort((p,q)=>{const u=k(p),v=k(q);return typeof u==='number'?u-v:String(u).localeCompare(v,'es')});return true}
   if(a==='addc'){x.conc.push({id_concepto:newId('COT_CONCEPTOS'),concepto:'',orden:''});return true}
   if(a==='delc'){const k=x.conc[i].id_concepto;x.conc.splice(i,1);for(const c in x.cv)c.startsWith(k+'|')&&delete x.cv[c];return true}
-  if(a==='upc'||a==='dnc'){const j=a==='upc'?i-1:i+1;if(j<0||j>=x.conc.length)return;[x.conc[i],x.conc[j]]=[x.conc[j],x.conc[i]];return true}
+  if(a==='upc'||a==='dnc'){x.man142=1;const j=a==='upc'?i-1:i+1;if(j<0||j>=x.conc.length)return;[x.conc[i],x.conc[j]]=[x.conc[j],x.conc[i]];return true}
   if(a==='vista'||a==='pdf'){if(await guardarG(true)!==true)return;return cotComparativa(a==='pdf')}
   if(a==='apol')return cotAPoliza(i)},
  async antes(){const r=G.r;if(!r.id_persona&&!r.id_objeto&&!G.x.alts.length)return'Elegí la persona o el objeto a cotizar.';return true},
@@ -3790,8 +3790,8 @@ function alts46(){const r=G.r,x=G.x,cat=catCot46(r.id_objeto),cias=ciasOrd69();
 function conc46(){const r=G.r,x=G.x;if(!r.id_objeto||DB.get('RODADOS',r.id_objeto))return;const del=x.del46||(x.del46=new Set()),ord=new Map();
  for(const a of x.alts){if(!a.id_cobertura)continue;for(const i of cobItems(a.id_cobertura)){const ot=norm(i.concepto)==='otros';if(ot?!lnSafe(i.detalle):!(si(i.incluido)||lnSafe(i.detalle)))continue;
   const k=norm(i.concepto),o=ot?99999:(+i.orden||5000);if(!ord.has(k)||ord.get(k).o>o)ord.set(k,{n:i.concepto,o})}}
- for(const[k,v]of ord)if(!del.has(k)&&!x.conc.some(c=>norm(c.concepto)===k))x.conc.push({id_concepto:newId('COT_CONCEPTOS'),concepto:v.n,orden:''});
- const ix=new Map(x.conc.map((c,i)=>[c,i])),pos=c=>ord.get(norm(c.concepto))?.o??(60000+ix.get(c));x.conc.sort((a,b)=>pos(a)-pos(b))}
+ let nu=0;for(const[k,v]of ord)if(!del.has(k)&&!x.conc.some(c=>norm(c.concepto)===k)){x.conc.push({id_concepto:newId('COT_CONCEPTOS'),concepto:v.n,orden:''});nu=1}
+ /* v142: solo ordena cuando entran conceptos nuevos y nunca después de mover a mano (↑↓) */if(!nu||x.man142)return;const ix=new Map(x.conc.map((c,i)=>[c,i])),pos=c=>ord.get(norm(c.concepto))?.o??(60000+ix.get(c));x.conc.sort((a,b)=>pos(a)-pos(b))}
 {const S=GS.COTIZACIONES,_r=S.render,_c=S.click,_x=S.cambioX;
  S.render=function(){try{conc46()}catch(e){console.warn('conc46',e)}const h=_r.apply(this,arguments),k=h.indexOf('<fieldset class="c19a">');if(k<0)return h;const e=h.indexOf('</fieldset>',k)+11;return h.slice(0,k)+alts46()+h.slice(e)};
  S.click=async function(a,id){const x=G.x;
