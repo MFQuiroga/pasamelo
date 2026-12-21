@@ -630,6 +630,14 @@ body.m25 .cbx{font-size:1rem;max-height:248px;border-radius:10px;overscroll-beha
 body.m25 .h25e :is(.h25a,small){color:#545b56}body.m25 .c46p tr.ig th{color:#656b66}
 body.m25 dialog.fw .top h2[data-t136]:empty::before{content:attr(data-t136)}
 body.m25 #vLista{padding:.8rem}body.m25 #vLista #lista>*{min-height:3rem}
+/* v137 · CELULAR: acción directa en «Lo del día» y póliza en modo lectura */
+.a137{display:none}body.m25 .a137{display:inline-flex;align-items:center;gap:.3rem;flex:0 0 auto;min-height:2.5rem;padding:0 .7rem;border:1px solid var(--verde);border-radius:8px;background:var(--papel);color:var(--verde);font:600 .85rem system-ui;cursor:pointer;white-space:nowrap}
+body.m25 .h25e .a137{background:var(--verde);color:var(--marfil)}
+.r137,.ed137{display:none}body.m25 #dP.l137 #pB>fieldset.h137{display:none!important}
+body.m25 #dP.l137 .r137{display:grid;grid-template-columns:6.2rem 1fr;gap:.15rem .6rem;margin:.45rem 0;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:10px;background:var(--papel);font-size:.95rem}
+.r137>span{color:#5c635e;font-size:.82rem;align-self:center}.r137>b{font-weight:600;min-width:0;overflow-wrap:anywhere;padding:.3rem 0}.r137>b.f{color:#9b2c2c;font-weight:500}.r137>b[data-o137]{color:var(--verde);text-decoration:underline;cursor:pointer}
+.r137>hr{grid-column:1/3;border:0;border-top:1px solid var(--borde);margin:.25rem 0}
+body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed137{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;order:2;flex:1 1 auto;min-height:2.9rem;border:1px solid var(--verde);border-radius:8px;background:var(--papel);color:var(--verde);font:600 1.05rem system-ui;cursor:pointer}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -707,7 +715,7 @@ body.m25 #vLista{padding:.8rem}body.m25 #vLista #lista>*{min-height:3rem}
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='136', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='137', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6027,5 +6035,29 @@ function tit136(d){const h=d.querySelector('.top h2');if(!h||h.textContent||!G?.
 function ast136(d){for(const s of d.querySelectorAll('.fld>span:not([data-n136])')){s.dataset.n136=1;for(const n of s.childNodes)if(n.nodeType===3&&/\s(\*|a)\s*$/.test(n.data))n.data=n.data.replace(/\s(\*|a)\s*$/,'\u00a0$1 ')}}
 {const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);if(MOB()&&R?.matches?.('dialog.fw')){tit136(R);ast136(R)}return x}}
 {const _m=mobLay;mobLay=function(){_m.apply(this,arguments);if(MOB())$('#q').placeholder='Buscar…'}}
+/* ===== v137 · Celular: «Lo del día» con acción directa y póliza en modo lectura (Florencia 21/12/2026) ===== */
+/* Cada renglón: Enviar (falta enviar) · Renovar (renovaciones) · + Endoso (refacturaciones) */
+{const _h=hoy35;hoy35=function(){const x=_h.apply(this,arguments);for(const r of document.querySelectorAll('#h25 .h25r[data-s=ren],#h25 .h25r[data-s=ref]')){if(r.querySelector('.a137'))continue;const e=r.classList.contains('h25e'),s=r.dataset.s;
+ r.insertAdjacentHTML('beforeend',`<button type="button" class="a137" data-h137="${e?'env':s}" title="${e?'Enviar por WhatsApp':s==='ren'?'Renovar esta póliza':'Cargar el endoso nuevo'}">${e?'✈ Enviar':s==='ren'?'🔄 Renovar':'➕ Endoso'}</button>`)}return x}}
+async function pol137(id,fn){if(await cerrarTodo()===false)return;abrirK('pol',id);for(let i=0;i<60&&!(CW.P?.open&&String(P.id)===String(id));i++)await new Promise(r=>setTimeout(r,50));if(!CW.P?.open)return;useW('pol');await new Promise(r=>setTimeout(r,120));useW('pol');return fn()}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-h137]');if(!b)return;e.stopPropagation();e.preventDefault();const id=b.closest('.h25r').dataset.id,a=b.dataset.h137,q=s=>CW.P.querySelector(s)?.click();
+ pol137(id,()=>{if(a==='ren')return q('[data-a=ren]');if(a==='ref')return q('[data-a=adde]');
+  if(!P.r.fecha_envio)return q('[data-a=wa][data-t=nueva]');const E=DB.list('ENDOSOS').filter(x=>x.id_poliza==id&&!x.fecha_envio).sort((x,y)=>x.nro_endoso-y.nro_endoso)[0];if(E)return waEnd(E[pk('ENDOSOS')])})},true);
+/* Póliza guardada: abre con un resumen; «Editar» muestra los campos */
+const H137=/^(Póliza|Vigencia y pago|Tomador y objeto)$/;
+function res137(){const r=P.r||{},f=v=>v==null||String(v).trim()===''?null:String(v).trim(),fe=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):null,e=P.id&&ultEnd(P.id),c=DB.get('COMPANIAS',r.id_compania),o=DB.get('OBJETOS',r.id_objeto),cb=DB.get('COBERTURAS',r.id_cobertura);
+ const fi=(l,v,o)=>`<span>${l}</span><b${v?'':' class="f"'}${o&&v?` data-o137="${o}"`:''}>${esc(v||'Falta')}</b>`,det=f(CW.P.querySelector('#pDet')?.value||CW.P.querySelector('#pDet')?.textContent);
+ return fi('Tomador',f(pNom(r.id_tomador)),'per:'+r.id_tomador)+fi('Objeto',f(o&&objName(o))&&(objName(o)+(det?' · '+det:'')),'obj:'+r.id_objeto)+'<hr>'
+  +fi('Compañía',f(c?.nombre))+fi('Nº de póliza',f(r.nro_poliza))+fi('Cobertura',f(cb?.nombre)||f(r.seguro_tipo))+'<hr>'
+  +fi('Vigencia',r.inicio||r.fin?`${fe(r.inicio)||'?'} al ${fe(r.fin)||'?'}`:null)+fi('Pago',[f(r.forma_pago),f(nomRef(r.refacturacion))].filter(Boolean).join(' · ')||null)
+  +(e?fi('Cuota',f(e.cuota_monto)&&(m$(e.cuota_monto)+(e.vto_cuota?' · vence '+fe(e.vto_cuota):'')))+fi('Suma aseg.',f(e.sa)&&m$(e.sa)):'')+(f(r.vendedor)?fi('Vendedor',r.vendedor):'')}
+function lee137(R){if(!MOB()||R!==CW.P||!R.open)return;if(!R.dataset.c137){R.dataset.c137=1;R.addEventListener('close',()=>{delete R.dataset.p137;R.classList.remove('l137')})}
+ const id=P.id?String(P.id):'';if(!id||$('#dTour')?.open){R.classList.remove('l137');return}if(R.dataset.p137!==id){R.dataset.p137=id;R.classList.add('l137')}
+ const B=R.querySelector('#pB');if(!B)return;for(const fs of B.querySelectorAll(':scope>fieldset'))fs.classList.toggle('h137',H137.test((fs.querySelector('legend')?.textContent||'').trim()));
+ const A=R.querySelector('.top .acts');if(A&&!A.querySelector('.ed137'))A.insertAdjacentHTML('beforeend','<button type="button" class="ed137" title="Ver y cambiar todos los datos">✏️ Editar</button>');
+ if(!R.classList.contains('l137'))return;let s=B.querySelector(':scope>.r137');if(!s){s=document.createElement('div');s.className='r137';const p=B.querySelector(':scope>fieldset');p?p.after(s):B.prepend(s)}const h=res137();if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h}}
+{const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);if(R?.matches?.('dialog[data-k=pol]'))try{lee137(R)}catch(e){console.warn(e)}return x}}
+document.addEventListener('click',e=>{const t=e.target.closest?.('.ed137,.r137 [data-o137]');if(!t)return;e.stopPropagation();const R=t.closest('dialog');
+ if(t.matches('.ed137')){R.classList.remove('l137');R.scrollTop=0;return}const[k,id]=t.dataset.o137.split(':');abrirK(k,id)},true);
 </script>
 </body></html>
