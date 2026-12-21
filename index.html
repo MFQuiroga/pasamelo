@@ -645,6 +645,9 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 .t139 .r139{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.t139 .r139 input[type=date]{width:auto}
 .t139p .add{flex-wrap:wrap}
 @media(max-width:899px){.t139{grid-template-columns:1fr}.t139l{flex-direction:row;flex-wrap:wrap}.t139p{order:-1}}
+/* v140 */
+.e140 .c140{margin:.4rem 0}.t140{border-collapse:collapse;width:100%}.t140 td,.t140 th{padding:.3rem .6rem;text-align:left;border-bottom:1px solid #e3ddcc}
+@media(max-width:899px){.t140 thead{display:none}.t140,.t140 tbody{display:block}.t140 tr{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .5rem;padding:.5rem 0;border-bottom:1px solid #e3ddcc}.t140 td{border:0;padding:0;font-size:.9rem}.t140 td[data-l=Nombre]{grid-column:1/-1;font-weight:600}.t140 td[data-l=Mail]{grid-column:1/-1;overflow-wrap:anywhere}.t140 select{width:100%;min-width:0}}.t140 tr.off td{opacity:.5}.t140 select{min-width:9rem}.p140{display:flex;gap:.6rem;align-items:center;margin:.4rem 0;font-weight:600}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -722,7 +725,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='139', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='140', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6155,9 +6158,9 @@ function tarjetas139(){vista('Tarjetas para ocasiones',{pinta(){const L=L139();i
    <div class="add"><button class="btn sec" data-v="dup139">⧉ Duplicar</button><button class="btn sec warn2" data-v="del139">🗑 Borrar</button></div></div>
   <div class="t139p"><img id="t139p" class="t48p" alt="Tarjeta">${t.conNom!==false?fx('Ver con el nombre',`<input id="t139n" value="Juan">`):''}
    <div class="add"><button class="btn" data-v="cp139">📋 Copiar imagen</button><button class="btn sec" data-v="dl139">⬇ Descargar</button>${navigator.share?'<button class="btn sec" data-v="sh139">📤 Compartir</button>':''}</div>
-   <p class="muted">Pronto: enviarla a todos tus clientes por mail o WhatsApp.</p></div>`:''}</div>`;prev139()},
+   <button class="btn" data-v="env140">✈ Enviar a clientes</button></div>`:''}</div>`;prev139()},
  async click(a,id){const L=L139(),t=L.find(x=>x.id===TS139);
-  if(a==='new139')return nueva139();if(a==='sel139'){TS139=id;return this.pinta()}if(a==='man139')return manual48();if(!t)return;
+  if(a==='new139')return nueva139();if(a==='env140'&&t)return env140(t.id);if(a==='sel139'){TS139=id;return this.pinta()}if(a==='man139')return manual48();if(!t)return;
   if(a==='dis139'){t.dis=id;cfgDirty();return this.pinta()}
   if(a==='dup139'){const n={...t,id:'tj_'+Math.random().toString(36).slice(2,10),nom:nom139(t)+' (copia)'};L.splice(L.indexOf(t)+1,0,n);TS139=n.id;cfgDirty();return this.pinta()}
   if(a==='del139'){if(!await yes(`¿Borrar la tarjeta «${nom139(t)}»?`))return;L.splice(L.indexOf(t),1);TS139='';cfgDirty();return this.pinta()}
@@ -6173,5 +6176,67 @@ $('#vB').addEventListener('input',e=>{if(e.target.matches('#t139n,[data-k139=sal
  o.pinta=function(){const r=p.apply(this,arguments);const s=[...$('#vB').querySelectorAll('section')].find(s=>/Personalizar/.test(s.querySelector('h2')?.textContent||''));
   s&&!s.querySelector('[data-v=tj139]')&&s.insertAdjacentHTML('beforeend','<button class="btn sec" data-v="tj139" title="Navidad, Año Nuevo, días especiales: armá la tarjeta y compartila">🎉 Tarjetas para ocasiones</button>');return r};
  o.click=function(a){if(a==='tj139')return tarjetas139();return c?.apply(this,arguments)}}return _v.apply(this,arguments)}}
+
+/* ==== v140 (EXPERIMENTO, se quita fácil): envío masivo de tarjetas por mail (automático) y WhatsApp (uno por uno).
+   Todo en este bloque. Datos SOLO en _cfg.whatsapp.env140 = {t:{tarjeta:{persona:{m,w}}},no:{persona:1},dia:{f,n}}. Sin tablas ni columnas nuevas. ==== */
+const E140=()=>{const w=(D.cfg.whatsapp??={});const e=(w.env140??={});e.t??={};e.no??={};return e},TOPE140=400;
+let S140=null;
+const mail140=p=>(String(p?.email||'').match(/[^\s,;<>]+@[^\s,;<>]+\.[^\s,;<>]+/)||[''])[0].toLowerCase();
+const yja140=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' y '+a.at(-1);
+/* destinatarios: tomadores con póliza activa / ex-clientes con póliza que terminó en los últimos 12 meses */
+function dest140(){const d=new Date();d.setFullYear(d.getFullYear()-1);const A=d.toLocaleDateString('sv').replace(/-/g,'/'),vig=new Set(),ex=new Set();
+ for(const p of DB.list('POLIZAS')){if(!p.id_tomador)continue;const v=vigPol(p);if(activaHoy(v)||v==='Próx. renovación'||v==='Programada')vig.add(p.id_tomador);else if((p.fin||'')>=A)ex.add(p.id_tomador)}
+ for(const i of vig)ex.delete(i);const R=[];
+ for(const[s,g]of[[vig,'vig'],[ex,'ex']])for(const id of s){const p=DB.get('PERSONAS',id);if(p)R.push({id,p,g,m:mail140(p),w:waTel(p.telefono)})}
+ return R.sort((a,b)=>nomPer(a.p).localeCompare(nomPer(b.p)))}
+const can140=r=>E140().no[r.id]?'b':S140.c[r.id]??(r.m?'m':r.w?'w':'x');
+/* agrupa por mail (k='m') o teléfono (k='w'): un solo envío con los nombres juntos */
+function grupos140(k){const t=E140().t[S140.tid]||{},M=new Map();
+ for(const r of S140.R){if(!S140.g[r.g]||!r[k]||!can140(r).includes(k)||t[r.id]?.[k])continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
+ return[...M.values()].map(x=>({...x,n:yja140(x.R.map(r=>nom48(r.p)))}))}
+function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},R:dest140(),run:0,stop:0};vista('Enviar tarjeta',{
+ pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=R.filter(r=>S140.g[r.g]);
+  const gm=grupos140('m'),gw=grupos140('w'),sin=V.filter(r=>can140(r)==='x'||(can140(r)==='m'&&!r.m)||(can140(r)==='w'&&!r.w)).length,hd=E.dia?.f===hoy()?E.dia.n:0;
+  const o=(r,v,l)=>`<option value="${v}"${can140(r)===v?' selected':''}${(v.includes('m')&&!r.m)||(v.includes('w')&&!r.w)?' disabled':''}>${l}</option>`;
+  $('#vB').innerHTML=`<div class="e140"><p class="muted">🧪 Prueba: si no te convence, se saca. Tarjeta: <b>${esc(nom139(t))}</b>.</p>
+  <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label></div>
+  <p class="c140">✉ <b>${gm.length}</b> mails por mandar · 💬 <b>${gw.length}</b> WhatsApp por mandar${sin?` · ${sin} sin contacto o sin enviar`:''}${hd?` · hoy ya salieron ${hd} mails`:''}</p>
+  <div class="add"><button class="btn" data-v="m140"${gm.length?'':' disabled'}>✉ Enviar ${gm.length} mail${gm.length===1?'':'s'}</button><button class="btn" data-v="w140"${gw.length?'':' disabled'}>💬 WhatsApp uno por uno (${gw.length})</button><button class="btn sec" data-v="p140" title="Te llega a ${esc(user?.email||'tu mail')} para ver cómo queda">✉ Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
+  <div id="pr140"></div>
+  <div class="tw"><table class="t140"><thead><tr><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr></thead><tbody>${V.map(r=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${c==='b'||c==='x'?'off':''}"><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}</td>
+   <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
+   <td data-l="Enviado">${[s.m&&'✉ '+fmtD(s.m),s.w&&'💬 '+fmtD(s.w)].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`},
+ async click(a){const t=L139().find(x=>x.id===S140.tid);if(!t)return;
+  if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
+  if(a==='p140')return mails140(t,[{to:user?.email,n:'Juan',R:[]}],true);
+  if(a==='m140'){const G=grupos140('m');if(await ask(`Van a salir ${G.length} mails desde ${user?.email||'tu Gmail'}, de a uno. ¿Seguimos?`,['✉ Enviar','Cancelar'])!==0)return;return mails140(t,G)}
+  if(a==='w140')return wa140(t,grupos140('w'))},
+ change(el){if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;return this.pinta()}const id=el.dataset.c140;if(!id)return;const E=E140();
+  if(el.value==='b')E.no[id]=1;else{delete E.no[id];S140.c[id]=el.value}cfgDirty();this.pinta()}})}
+function mime140(to,as,tx,html,png){const r=Math.random().toString(36).slice(2),a='a'+r,b='b'+r,B=s=>b64u85(s).replace(/.{76}/g,'$&\r\n');
+ return[...(user?.email?[`From: ${user.email}`]:[]),`To: ${to}`,`Subject: ${hdr85(as)}`,'MIME-Version: 1.0',`Content-Type: multipart/related; boundary="${a}"`,'',`--${a}`,`Content-Type: multipart/alternative; boundary="${b}"`,'',
+  `--${b}`,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',B(tx),`--${b}`,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',B(html),`--${b}--`,
+  `--${a}`,'Content-Type: image/png; name="tarjeta.png"','Content-Transfer-Encoding: base64','Content-ID: <t140>','Content-Disposition: inline; filename="tarjeta.png"','',png.replace(/.{76}/g,'$&\r\n'),`--${a}--`,''].join('\r\n')}
+function txt140(t,n){const[a,b='']=String(t.sal||'').split('/').map(s=>s.trim()),cn=t.conNom!==false,fir=t.fir||firma48();
+ return{as:cn?`${a}, ${n}`:[a,b].filter(Boolean).join(' '),tx:`Hola ${n}:\n\n${t.msj||''}\n\n${fir}\n\nSi no querés recibir más saludos, respondé este mail con la palabra BAJA.`,
+  html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px"><p>Hola ${esc(n)}:</p><img src="cid:t140" alt="${esc(a)}" width="540" style="max-width:100%;height:auto;border-radius:8px;display:block"><p>${esc(fir)}</p><p style="font-size:12px;color:#888">Si no querés recibir más saludos, respondé este mail con la palabra BAJA.</p></div>`}}
+const zz140=ms=>new Promise(r=>setTimeout(r,ms));
+async function mails140(t,G,prueba){if(!navigator.onLine)return toast('Necesitás conexión para enviar.');if(S140.run)return;S140.run=1;S140.stop=0;const E=E140(),P=$('#pr140');let ok=0,err='';
+ const pinta=i=>P&&(P.innerHTML=`<div class="p140"><span>✉ ${prueba?'Prueba':`${i} de ${G.length}`}…</span>${prueba?'':'<button class="btn sec" data-p140s>⏸ Pausar</button>'}</div>`);
+ P?.addEventListener('click',e=>{if(e.target.closest('[data-p140s]')){S140.stop=1;e.target.textContent='Pausando…'}});
+ try{for(let i=0;i<G.length;i++){if(S140.stop)break;if(!prueba){E.dia=E.dia?.f===hoy()?E.dia:{f:hoy(),n:0};if(E.dia.n>=TOPE140){err=`Llegaste a ${TOPE140} mails hoy (Gmail permite pocos más). Seguí mañana: no se repite nadie.`;break}}
+   pinta(i+1);const g=G[i],b=await tj139(t,g.n),x=txt140(t,g.n),gt=await gmTok85(),rs=await gmSend88(mime140(g.to,x.as,x.tx,x.html,await blob64(b)),gt),j=await rs.json().catch(()=>({}));
+   if(!(j.labelIds||[]).includes('SENT'))throw new Error(j.error?.message||'Gmail '+rs.status);ok++;
+   if(!prueba){E.dia.n++;const st=(E.t[t.id]??={});for(const r of g.R)(st[r.id]??={}).m=hoy();if(ok%10===0)cfgDirty()}
+   if(i<G.length-1)await zz140(1500)}}
+ catch(e){err=/gmail|popup/i.test(e.message)?'No tengo permiso de Gmail: tocá de nuevo y aceptá enviar mails.':'Se cortó: '+(e.message||e)+'. Tocá de nuevo para seguir (no se repite nadie).'}
+ finally{S140.run=0;if(!prueba)cfgDirty();VW?.pinta?.();toast(prueba?(ok?'Listo: revisá tu mail.':err):(ok?`Salieron ${ok} mails.`:'')+(err?' '+err:''))}}
+async function wa140(t,G){for(let i=0;i<G.length;i++){const g=G[i];wait48(true);let b;try{b=await tj139(t,g.n)}finally{wait48(false)}
+  const r=await ask(`💬 ${i+1} de ${G.length} · ${g.n}\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.`,['💬 Abrir chat','Saltar','Terminar']);if(r===2||r<0||r==null)break;if(r===1)continue;
+  let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+g.to,'_blank');
+  const k=await ask(cp?`Pegá la tarjeta en el chat de ${g.n} y enviala.`:`Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí el chat de ${g.n}.`,['✓ Enviada, siguiente',...(navigator.share?['📤 Compartir']:[]),'No la mandé','Terminar']);
+  let ok=k===0;if(navigator.share&&k===1){try{await navigator.share({files:[new File([b],'tarjeta.png',{type:'image/png'})]})}catch{}ok=await yes('¿La enviaste?')}
+  if(ok){const st=(E140().t[t.id]??={});for(const x of g.R)(st[x.id]??={}).w=hoy();cfgDirty()}if(k===(navigator.share?3:2))break}
+ VW?.pinta?.()}
 </script>
 </body></html>
