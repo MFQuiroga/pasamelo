@@ -639,6 +639,12 @@ body.m25 #dP.l137 .r137{display:grid;grid-template-columns:6.2rem 1fr;gap:.15rem
 .r137>hr{grid-column:1/3;border:0;border-top:1px solid var(--borde);margin:.25rem 0}
 body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed137{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;order:2;flex:1 1 auto;min-height:2.9rem;border:1px solid var(--verde);border-radius:8px;background:var(--papel);color:var(--verde);font:600 1.05rem system-ui;cursor:pointer}
 .w138{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;align-items:flex-start}.w138r{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:6px 10px;border:1px solid rgba(128,128,128,.35);border-radius:10px;cursor:pointer}.w138r>span{flex:1;min-width:0}.w138r.on{border-color:currentColor;box-shadow:inset 3px 0 0 currentColor}.w138 input{width:100%;box-sizing:border-box}
+/* v139 */
+.t139{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:1rem;align-items:start}
+.t139l{display:flex;flex-direction:column;gap:.35rem}.t139l .btn{text-align:left;white-space:normal}.t139l .btn.on{outline:2px solid var(--dorado,#b8954a)}
+.t139 .r139{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.t139 .r139 input[type=date]{width:auto}
+.t139p .add{flex-wrap:wrap}
+@media(max-width:899px){.t139{grid-template-columns:1fr}.t139l{flex-direction:row;flex-wrap:wrap}.t139p{order:-1}}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -716,7 +722,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='138', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='139', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4023,8 +4029,8 @@ function confeti48(x,X,Y,W,H,n,cols,seed){const R=rng48(seed);for(let i=0;i<n;i+
 async function logo48(){const d=LS.get('pas_logo');if(!d)return null;const im=new Image();im.src=d;try{await im.decode();return im}catch{return null}}
 async function tarjeta48(nombre,dis,fecha){await fonts48();const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),C=col46,ft=ft48(),fxx=fx48();
  const FT=s=>`500 ${s}px "${ft}", Georgia, serif`,FX=(s,w=400)=>`${w} ${s}px "${fxx}", system-ui, sans-serif`;
- const sal=String(cfgV('cum_saludo','')||'Feliz cumpleaños').trim(),sp=sal.split(/\s+/),s1=sp[0],s2=(sp.slice(1).join(' ')||'')+',';
- const msj=cfgV('cum_msj','')||MSJ48,fir=firma48(),fe=fecha48(fecha),lg=await logo48();nombre=String(nombre||'').trim()||'¡Feliz día!';x.textBaseline='alphabetic';
+ const sal=String((X139?X139.sal:cfgV('cum_saludo',''))||'Feliz cumpleaños').trim(),sp=sal.split(/\s+/),s1=sp[0],s2=(sp.slice(1).join(' ')||'')+(X139?.sc?'':',');
+ const msj=(X139?X139.msj:cfgV('cum_msj',''))||MSJ48,fir=X139?X139.fir:firma48(),fe=X139?.nofe?'':fecha48(fecha),lg=await logo48();nombre=String(nombre||'').trim()||(X139?'':'¡Feliz día!');x.textBaseline='alphabetic';
  const msjL=(w,max,n)=>{let s=max,L;do{x.font=FX(s);L=wrap48(x,msj,w);s--}while(L.length>n&&s>16);return[s+1,L.slice(0,n)]};
  if(dis==='3'){x.fillStyle=C('c2');x.fillRect(0,0,1080,1080);x.strokeStyle=C('c6');x.lineWidth=3;x.strokeRect(26,26,1028,1028);x.lineWidth=1.5;x.strokeRect(34,34,1012,1012);
   globo48(x,150,175,58,C('c6'));globo48(x,255,135,46,C('c3'));globo48(x,930,175,58,C('c3'));globo48(x,825,135,46,C('c6'));copas48(x,540,430,.8,C('c6'),C('c3'),C('c3'));
@@ -5171,7 +5177,7 @@ async function hoja84(){$('#h84')?.remove();$('#h84c')?.remove();const s=$('#vHo
 
 /* v84: tarjeta con colores invertidos (claros ↔ oscuros) */
 const INV84={n:0};
-{const _t=tarjeta48;tarjeta48=async function(){if(cfgV('cum_inv','')!=='1')return _t.apply(this,arguments);
+{const _t=tarjeta48;tarjeta48=async function(){if((X139?X139.inv:cfgV('cum_inv',''))!=='1')return _t.apply(this,arguments);
  const n=v=>String(v).toLowerCase(),c=k=>n(col46(k)),M={[c('c2')]:c('c4'),[c('c4')]:c('c2'),'#fff':c('c1'),'#ffffff':c('c1'),[c('c6')]:c('c1'),[c('c1')]:c('c6'),[c('c7')]:c('c6')};
  const P=CanvasRenderingContext2D.prototype,dF=Object.getOwnPropertyDescriptor(P,'fillStyle'),dS=Object.getOwnPropertyDescriptor(P,'strokeStyle'),w=d=>({...d,set(v){d.set.call(this,typeof v==='string'&&M[n(v)]?M[n(v)]:v)}});
  if(!INV84.n++){INV84.f=dF;INV84.s=dS;Object.defineProperty(P,'fillStyle',w(dF));Object.defineProperty(P,'strokeStyle',w(dS))}try{return await _t.apply(this,arguments)}finally{if(!--INV84.n){Object.defineProperty(P,'fillStyle',INV84.f);Object.defineProperty(P,'strokeStyle',INV84.s)}}}}
@@ -6090,5 +6096,82 @@ function lee137(R){if(!MOB()||R!==CW.P||!R.open)return;if(!R.dataset.c137){R.dat
 {const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);if(R?.matches?.('dialog[data-k=pol]'))try{lee137(R)}catch(e){console.warn(e)}return x}}
 document.addEventListener('click',e=>{const t=e.target.closest?.('.ed137,.r137 [data-o137]');if(!t)return;e.stopPropagation();const R=t.closest('dialog');
  if(t.matches('.ed137')){R.classList.remove('l137');R.scrollTop=0;return}const[k,id]=t.dataset.o137.split(':');abrirK(k,id)},true);
+
+/* ==== v139: Tarjetas para ocasiones (Navidad, Año Nuevo, días especiales…) con el mismo motor que la de cumpleaños ==== */
+let X139=null;const Q139={p:Promise.resolve()},T139=tarjeta48;
+{const _t=tarjeta48;tarjeta48=function(...a){const r=Q139.p.then(()=>_t.apply(this,a));Q139.p=r.catch(()=>{});return r}}
+const AD139={
+ navidad:{globo(x,cx,cy,r,col){x.save();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-r*1.1);x.lineTo(cx,cy-r*2.3);x.stroke();
+   const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.08,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(.3,col);g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+   x.fillStyle='#c9a24a';x.fillRect(cx-r*.24,cy-r*1.2,r*.48,r*.26);x.restore()},
+  copas(x,cx,by,s,cg,cl,ch){x.save();x.translate(cx,by);x.scale(s,s);x.fillStyle=cl;x.fillRect(-16,-44,32,44);x.fillStyle=cg;
+   for(const[w,y,h]of[[150,-44,120],[118,-124,112],[86,-200,104]]){x.beginPath();x.moveTo(-w,y);x.lineTo(w,y);x.lineTo(0,y-h-40);x.closePath();x.fill()}
+   x.fillStyle=cl;for(const[a,b]of[[-90,-70],[60,-82],[-40,-130],[75,-150],[-62,-175],[20,-215],[-25,-260],[40,-280]]){x.beginPath();x.arc(a,b,9,0,7);x.fill()}
+   x.restore();chispa48(x,cx,by-345*s,32*s,ch)},
+  confeti(x,X,Y,W,H,n,cols,seed){const R=rng48(seed);for(let i=0;i<n;i++){const c=cols[i%cols.length],t=R(),px=X+R()*W,py=Y+R()*H;x.save();x.globalAlpha=.8;x.fillStyle=c;
+   if(t<.35)chispa48(x,px,py,7+R()*7,c);else{x.beginPath();x.arc(px,py,2.5+R()*3.5,0,7);x.fill()}x.restore()}}},
+ anio:{globo(x,cx,cy,r,col){x.save();x.strokeStyle=x.fillStyle=col;x.lineWidth=3;x.lineCap='round';for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?.75:1;
+   x.beginPath();x.moveTo(cx+Math.cos(a)*r*.3,cy+Math.sin(a)*r*.3);x.lineTo(cx+Math.cos(a)*r*1.3*q,cy+Math.sin(a)*r*1.3*q);x.stroke();x.beginPath();x.arc(cx+Math.cos(a)*r*1.42*q,cy+Math.sin(a)*r*1.42*q,4,0,7);x.fill()}x.restore()}},
+ flores:{globo(x,cx,cy,r,col){x.save();x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.ellipse(cx+Math.cos(a)*r*.55,cy+Math.sin(a)*r*.55,r*.5,r*.32,a,0,7);x.fill()}
+   x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(cx,cy,r*.28,0,7);x.fill();x.restore()},
+  copas(x,cx,by,s,cg,cl,ch){x.save();x.strokeStyle=cg;x.lineWidth=6*s;x.lineCap='round';const P=[[-70,-250,cl],[0,-300,ch],[75,-240,cg]];
+   for(const[a,b]of P){x.beginPath();x.moveTo(cx,by);x.quadraticCurveTo(cx+a*s*.3,by+b*s*.5,cx+a*s,by+b*s);x.stroke()}
+   x.fillStyle=cg;for(const[a,b]of[[-30,-110],[35,-140]]){x.beginPath();x.ellipse(cx+a*s,by+b*s,22*s,9*s,a<0?-.6:.6,0,7);x.fill()}
+   for(const[a,b,c]of P)AD139.flores.globo(x,cx+a*s,by+b*s,48*s,c);x.restore()}},
+ ninguno:{globo(){},copas(){},confeti(){}}};
+const ADL139=[['cumple','🎈 Globos y copas'],['navidad','🎄 Navidad'],['anio','🎆 Año Nuevo'],['flores','🌸 Flores'],['ninguno','Sin adornos']];
+const ANIO139=()=>{const d=new Date();return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear()};
+const PL139=()=>{const y=new Date().getFullYear(),n=ANIO139();return[
+ ['Navidad',{sal:'Feliz Navidad',ad:'navidad',fecha:`${y}/12/24`,msj:'Que esta Navidad llegue con paz, salud y momentos lindos junto a los tuyos. Gracias por confiar en mí este año.'}],
+ ['Año Nuevo',{sal:'Feliz Año Nuevo',ad:'anio',fecha:`${y}/12/31`,msj:`Que el ${n} te encuentre con salud, proyectos y mucha tranquilidad. Gracias por acompañarme este año, ¡vamos por más!`}],
+ ['Felices fiestas',{sal:'Felices fiestas',ad:'navidad',fecha:`${y}/12/24`,msj:`Te deseo una feliz Navidad y un ${n} lleno de salud y buenos momentos. Gracias por elegirme para cuidar lo tuyo.`}],
+ ['Día de la Madre',{sal:'Feliz día',ad:'flores',msj:'Para vos, que cuidás a todos: que hoy te cuiden y te mimen. ¡Feliz día!'}],
+ ['Día del Padre',{sal:'Feliz día',ad:'cumple',msj:'Un saludo especial en tu día. Que lo disfrutes con los que más querés.'}],
+ ['Día del Amigo',{sal:'Feliz Día del Amigo',ad:'cumple',msj:'Gracias por la confianza de siempre. ¡Que tengas un lindo día con tus amigos!'}],
+ ['En blanco',{sal:'Hola',ad:'ninguno',msj:'Escribí acá tu mensaje.'}]]};
+const L139=()=>{const w=(D.cfg.whatsapp??={});if(!Array.isArray(w.tj139))w.tj139=[];return w.tj139};
+const nom139=t=>t.nom||t.sal||'Tarjeta';
+/* dibuja la tarjeta t; persona = apodo/nombre del cliente (null = vista previa) */
+function tj139(t,persona){const[a,b='']=String(t.sal||'').split('/').map(s=>s.trim()),cn=t.conNom!==false,nombre=cn?(persona??'Juan'):b,ad=AD139[t.ad]||{};
+ const r=Q139.p.then(async()=>{const o={globo48,copas48,confeti48};X139={sal:a,sc:!cn,msj:t.msj||'',fir:t.fir||firma48(),nofe:!t.fe,inv:t.inv?'1':''};
+  if(ad.globo)globo48=ad.globo;if(ad.copas)copas48=ad.copas;if(ad.confeti)confeti48=ad.confeti;
+  try{return await T139(nombre,t.dis||'5',t.fecha||hoy())}finally{X139=null;({globo48,copas48,confeti48}=o)}});Q139.p=r.catch(()=>{});return r}
+let TS139='',PV139=0;
+function prev139(){clearTimeout(PV139);PV139=setTimeout(async()=>{const t=L139().find(x=>x.id===TS139),im=$('#t139p');if(!t||!im)return;
+ try{const b=await tj139(t,$('#t139n')?.value.trim()||'Juan');if($('#t139p')===im){URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b)}}catch(e){console.warn('prev139',e)}
+ for(const[k]of DIS48){const i=document.querySelector(`img[data-t139="${k}"]`);if(!i)continue;try{const b=await tj139({...t,dis:k},'Juan');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b)}catch{}}},250)}
+async function nueva139(){const P=PL139(),i=await ask('¿Qué tarjeta querés armar?',[...P.map(p=>p[0]),'Cancelar']);if(!(i>=0&&i<P.length))return;
+ const[n,v]=P[i],t={id:'tj_'+Math.random().toString(36).slice(2,10),nom:n,conNom:true,dis:'5',fe:true,fecha:hoy(),fir:'',inv:'',...v};L139().unshift(t);TS139=t.id;cfgDirty();VW?.pinta?.()}
+function tarjetas139(){vista('Tarjetas para ocasiones',{pinta(){const L=L139();if(!L.find(x=>x.id===TS139))TS139=L[0]?.id||'';const t=L.find(x=>x.id===TS139),c=(k,on,l,ti='')=>`<label class="chk" title="${ti}"><input type="checkbox" data-k139="${k}"${on?' checked':''}> ${l}</label>`;
+  $('#vB').innerHTML=`<div class="t139"><div class="t139l"><button class="btn" data-v="new139">➕ Nueva tarjeta</button>${L.map(x=>`<button class="btn sec${x.id===TS139?' on':''}" data-v="sel139" data-id="${esc(x.id)}">${esc(nom139(x))}</button>`).join('')}${L.length?'':'<p class="muted">Todavía no armaste ninguna. Tocá «➕ Nueva tarjeta» y elegí la ocasión.</p>'}</div>
+  ${t?`<div class="t139e"><fieldset><legend>Tarjeta</legend>${fx('Nombre',`<input data-k139="nom" value="${esc(t.nom||'')}" title="Solo para encontrarla en la lista">`)}
+   ${fx('Adornos',`<select data-k139="ad">${ADL139.map(([k,l])=>`<option value="${k}"${(t.ad||'cumple')===k?' selected':''}>${l}</option>`).join('')}</select>`)}
+   <div class="p48">${DIS48.map(([k,l])=>`<button type="button" class="${(t.dis||'5')===k?'on':''}" data-v="dis139" data-id="${k}" title="${l}"><img data-t139="${k}" alt=""><span>${l}</span></button>`).join('')}</div></fieldset>
+   <fieldset><legend>Textos</legend>${fx('Saludo',`<input data-k139="sal" value="${esc(t.sal||'')}" title="Con «/» agregás un renglón más (se usa cuando la tarjeta no lleva nombre)">`)}
+   ${c('conNom',t.conNom!==false,'Con el nombre de cada cliente','Saluda por el apodo; si no tiene, por el primer nombre')}
+   ${fx('Mensaje',`<textarea data-k139="msj" rows="3">${esc(t.msj||'')}</textarea>`)}${fx('Firma',`<input data-k139="fir" value="${esc(t.fir||'')}" placeholder="${esc(firma48())}">`)}
+   <div class="r139">${c('fe',!!t.fe,'Fecha')}<input type="date" data-k139="fecha" value="${esc(String(t.fecha||hoy()).replace(/\//g,'-'))}"${t.fe?'':' disabled'}>${c('inv',!!t.inv,'Invertir colores','Claros ↔ oscuros (útil si el logo no se ve)')}</div>
+   <p class="muted">Colores, letras y logo: los de tu ${vb('man139','🎨 Manual de marca','Abrir el manual de marca')}</p></fieldset>
+   <div class="add"><button class="btn sec" data-v="dup139">⧉ Duplicar</button><button class="btn sec warn2" data-v="del139">🗑 Borrar</button></div></div>
+  <div class="t139p"><img id="t139p" class="t48p" alt="Tarjeta">${t.conNom!==false?fx('Ver con el nombre',`<input id="t139n" value="Juan">`):''}
+   <div class="add"><button class="btn" data-v="cp139">📋 Copiar imagen</button><button class="btn sec" data-v="dl139">⬇ Descargar</button>${navigator.share?'<button class="btn sec" data-v="sh139">📤 Compartir</button>':''}</div>
+   <p class="muted">Pronto: enviarla a todos tus clientes por mail o WhatsApp.</p></div>`:''}</div>`;prev139()},
+ async click(a,id){const L=L139(),t=L.find(x=>x.id===TS139);
+  if(a==='new139')return nueva139();if(a==='sel139'){TS139=id;return this.pinta()}if(a==='man139')return manual48();if(!t)return;
+  if(a==='dis139'){t.dis=id;cfgDirty();return this.pinta()}
+  if(a==='dup139'){const n={...t,id:'tj_'+Math.random().toString(36).slice(2,10),nom:nom139(t)+' (copia)'};L.splice(L.indexOf(t)+1,0,n);TS139=n.id;cfgDirty();return this.pinta()}
+  if(a==='del139'){if(!await yes(`¿Borrar la tarjeta «${nom139(t)}»?`))return;L.splice(L.indexOf(t),1);TS139='';cfgDirty();return this.pinta()}
+  const n=$('#t139n')?.value.trim()||'',b=await tj139(t,t.conNom!==false?(n||'Juan'):null),f=(nom139(t)+(n&&t.conNom!==false?' '+n:'')).replace(/[^\p{L}\p{N} _-]/gu,'').trim()+'.png';
+  if(a==='dl139')return bajar(f,b);
+  if(a==='cp139'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Copiada. Pegala donde quieras.')}catch{bajar(f,b);toast('Tu navegador no deja copiar imágenes: la descargué.')}return}
+  if(a==='sh139'){try{await navigator.share({files:[new File([b],f,{type:'image/png'})]})}catch{}}},
+ change(el){const k=el.dataset.k139,t=L139().find(x=>x.id===TS139);if(!k||!t)return;
+  t[k]=el.type==='checkbox'?el.checked:k==='fecha'?el.value.replace(/-/g,'/'):el.value.trim();cfgDirty();if(el.type==='checkbox')return this.pinta();
+  if(k==='nom'){const b=$(`.t139l [data-id="${CSS.escape(t.id)}"]`);b&&(b.textContent=nom139(t))}prev139()}})}
+$('#vB').addEventListener('input',e=>{if(e.target.matches('#t139n,[data-k139=sal],[data-k139=msj],[data-k139=fir]'))VW?.change?.(e.target.id==='t139n'?{dataset:{}}:e.target),e.target.id==='t139n'&&prev139()});
+{const _v=vista;vista=function(t,o){if(t==='Herramientas'&&o&&!o._139){o._139=1;const p=o.pinta,c=o.click;
+ o.pinta=function(){const r=p.apply(this,arguments);const s=[...$('#vB').querySelectorAll('section')].find(s=>/Personalizar/.test(s.querySelector('h2')?.textContent||''));
+  s&&!s.querySelector('[data-v=tj139]')&&s.insertAdjacentHTML('beforeend','<button class="btn sec" data-v="tj139" title="Navidad, Año Nuevo, días especiales: armá la tarjeta y compartila">🎉 Tarjetas para ocasiones</button>');return r};
+ o.click=function(a){if(a==='tj139')return tarjetas139();return c?.apply(this,arguments)}}return _v.apply(this,arguments)}}
 </script>
 </body></html>
