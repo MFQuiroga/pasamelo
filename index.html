@@ -655,6 +655,8 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 .e140 .tw{overflow:visible!important}.t140{border-collapse:separate!important;border-spacing:0}.t140 thead tr:first-child th{background:var(--papel)}.t140 thead{position:sticky;top:var(--t144,0px);z-index:4;background:var(--papel)}
 @media(max-width:899px){.t140 thead{display:block}.t140 thead tr{display:block;border:0;padding:.2rem 0}.t140 thead th{display:none}.t140 thead th.k144{display:block;width:auto;border:0;padding:.2rem .5rem}.t140 thead .k144 span{display:inline;margin-left:.5rem}.t140 tr.b144 td{display:block;height:auto;padding:.5rem}#vB .b144 .x144 .btn{flex:1 1 44%!important;justify-content:center}.b144 .x144 b{flex:1 0 100%}
 .t140 tbody tr{grid-template-columns:2rem 1fr 1fr!important;padding:.5rem!important}.t140 tbody td.k144{grid-row:1/span 3;position:static!important;width:auto}.t140 tbody td[data-l=Nombre],.t140 tbody td[data-l=Mail]{grid-column:2/-1!important}.t140 tbody td[data-l="Teléfono"]{grid-column:2}.t140 tbody td[data-l="Enviar por"]{grid-column:3}.t140 tbody td[data-l=Enviado]{grid-column:2/-1}}
+/* v146 */
+.t140 tbody tr.g146>td{border-top:2px solid var(--dorado)}@media(max-width:899px){.t140 tbody tr.g146>td{border-top:0}.t140 tbody tr.g146{border-top:2px solid var(--dorado)}}
 /* v141 */
 .t141{font-size:.9rem;margin:.25rem 0 0}.t141 i{font-style:normal;color:#6b7a72;margin-right:.3rem}.f141{color:#b5473a}select.h141{display:none!important}.c19cb .cb141{flex:1;min-width:0}
 </style></head><body>
@@ -734,7 +736,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='145', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='146', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6218,7 +6220,10 @@ const tjg140=(t,n)=>n?tj139(t,n):tj139({...t,conNom:false},null);
 /* v144: la forma de envío elegida queda guardada en este dispositivo, por tarjeta (no en _cfg: es una sola celda con tope) */
 const kc144=()=>'e144:'+sid+':'+S140.tid,gc144=()=>LS.set(kc144(),S140.c);
 let SH144=false;document.addEventListener('click',e=>{SH144=e.shiftKey},true);
-const vis144=()=>S140.R.filter(r=>S140.g[r.g]);
+/* v146: quiénes comparten mail o teléfono. com146 → Map id → grupo (array); vis144 los pone primero y juntos si S140.pr. Solo cambia el orden: no filtra ni cambia a quién se envía */
+function com146(V){const K=new Map(),G=new Map();for(const r of V){let g=[r];for(const k of['m','w']){if(!r[k])continue;const o=K.get(k+r[k]);if(o){const h=G.get(o.id);if(h!==g){for(const x of g)h.includes(x)||h.push(x);g=h;for(const x of g)G.set(x.id,g)}}else K.set(k+r[k],r)}G.set(r.id,g)}
+ for(const[i,g]of G)if(g.length<2)G.delete(i);return G}
+const vis144=()=>{const V=S140.R.filter(r=>S140.g[r.g]);if(!S140.pr)return V;const G=com146(V),L=[...new Set(V.map(r=>G.get(r.id)).filter(Boolean))].flatMap(g=>V.filter(r=>g.includes(r)));return[...L,...V.filter(r=>!G.has(r.id))]};
 function bar144(){const V=vis144(),n=V.filter(r=>S140.s.has(r.id)).length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=n>0&&n===V.length;a.indeterminate=n>0&&n<V.length;b.classList.toggle('on',n>0);
  b.firstElementChild.innerHTML=`<div class="x144">${n?`<b>${n} elegido${n===1?'':'s'}</b>${[['m','✉ Mail'],['w','💬 WhatsApp'],['mw','✉ + 💬 Los dos'],['x','— Esta vez no']].map(([v,l])=>`<button class="btn sec" data-v="set144" data-id="${v}">${l}</button>`).join('')}`:'Tildá contactos para cambiarles la forma de envío.'}</div>`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
@@ -6229,22 +6234,22 @@ async function enviar144(t){const gm=grupos140('m'),gw=grupos140('w'),O=[];if(gm
  const i=await ask('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar']),k=O[i]?.[0];if(!k)return;
  if(k.includes('m')&&!await mails140(t,gm))return;if(k.includes('w'))return wa140(t,gw)}
 function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140(),run:0,stop:0};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
- pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),cu={};for(const r of V)for(const k of['m','w'])if(r[k]&&can140(r).includes(k))cu[r[k]]=(cu[r[k]]||0)+1;
-  const co=v=>cu[v]>1?' <small class="muted" title="Lo comparten varias personas: sale una sola tarjeta, sin nombre">👥</small>':'',sc=$('#vB').scrollTop,sd=$('#dV').scrollTop;
+ pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(V);
+  const co=(r,k)=>{const q=(CO.get(r.id)||[]).filter(x=>x!==r&&r[k]&&x[k]===r[k]);return q.length?` <small class="muted" title="${esc('Lo comparte con '+yja140(q.map(x=>nomPer(x.p)))+'. Si les mandás a más de uno, sale una sola tarjeta, sin nombre.')}">👥</small>`:''},sc=$('#vB').scrollTop,sd=$('#dV').scrollTop;
   const gm=grupos140('m'),gw=grupos140('w'),sin=V.filter(r=>can140(r)==='x'||(can140(r)==='m'&&!r.m)||(can140(r)==='w'&&!r.w)).length,hd=E.dia?.f===hoy()?E.dia.n:0;
   const o=(r,v,l)=>`<option value="${v}"${can140(r)===v?' selected':''}${(v.includes('m')&&!r.m)||(v.includes('w')&&!r.w)?' disabled':''}>${l}</option>`;
   $('#vB').innerHTML=`<div class="e140"><p class="muted">🧪 Prueba: si no te convence, se saca. Tarjeta: <b>${esc(nom139(t))}</b>.</p>
-  <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label></div>
+  <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label>${CO.size?`<label class="chk" title="Solo cambia el orden de la lista"><input type="checkbox" data-pr146${S140.pr?' checked':''}> 👥 Ver primero los que comparten mail o teléfono (${CO.size})</label>`:''}</div>
   <p class="c140">✉ <b>${gm.length}</b> mails por mandar · 💬 <b>${gw.length}</b> WhatsApp por mandar${sin?` · ${sin} sin contacto o sin enviar`:''}${hd?` · hoy ya salieron ${hd} mails`:''}</p>
   <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar</button><button class="btn sec" data-v="p140" title="Te llega a ${esc(user?.email||'tu mail')} para ver cómo queda">✉ Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
   <div id="pr140"></div>
-  <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="6"></td></tr></thead><tbody>${V.map(r=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r.m)}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r.w)}</td>
+  <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="6"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
    <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144()},
  async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
   if(a==='p140')return mails140(t,[{to:user?.email,n:'Juan',R:[]}],true);},
- change(el){if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
+ change(el){if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
   if(el.id==='a144'){S140.s=new Set(el.checked?vis144().map(r=>r.id):[]);return bar144()}
   if(el.dataset.s144){const V=vis144().map(r=>r.id),i=el.dataset.s144,j=V.indexOf(S140.u),k=V.indexOf(i);for(const x of SH144&&j>=0?V.slice(Math.min(j,k),Math.max(j,k)+1):[i])el.checked?S140.s.add(x):S140.s.delete(x);S140.u=i;return bar144()}
   const id=el.dataset.c140;if(!id)return;const E=E140();
