@@ -749,7 +749,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='156', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='157', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6528,5 +6528,18 @@ const g155=(f,L)=>{DB.save('COMPANIAS',{...DB.get('COMPANIAS',CIA),[f]:L.length?
   const o=L.find(x=>x.id===id);if(!o)return;if((o.aviso||o.hacer||o.nombre||o.tel||o.mail)&&await ask(`¿Eliminar ${m[1]==='ct'?'el contacto':'el aviso'} «${o.aviso||o.nombre||o.area||'sin nombre'}»?`,['Eliminar','No']))return;g155(f,L.filter(x=>x!==o));this.pinta()}}
 /* al cerrar Compañías, la cotización abierta muestra lo nuevo */
 $('#dV').addEventListener('close',()=>{if(!R155)return;R155=0;setTimeout(()=>{const w=W.cot?.el;if(!w?.open||[...document.querySelectorAll('dialog[open]')].some(x=>x!==w&&x.matches(':modal')))return;useW('cot');if(G?.t!=='COTIZACIONES')return;try{gLeer();if(!G.wait)renderG()}catch(x){console.warn('v155',x)}},120)});
+/* ==== v157: CLEAS es de la compañía. Si está adherida, «Sistema CLEAS» queda como cubierto en todas sus coberturas de las categorías que tienen ese concepto (rodado, moto).
+   Se aplica al abrir la app, al abrir una cobertura y al prender/apagar CLEAS en la compañía. Conserva cat_fp para que el catálogo no lo tome como cambio de la usuaria. ==== */
+const esCl157=n=>/^(sistema )?cleas$/.test(norm(n||'').trim());
+function cleas157(c,off){const co=DB.get('COMPANIAS',c?.id_compania);if(!co||(!si(co.adherida_cleas)&&!off))return 0;const k=DB.list('COB_CATALOGO').find(x=>x.clase==='concepto'&&esCl157(x.nombre)&&norm(x.categoria)===norm(c.categoria));if(!k)return 0;
+ const L=DB.list('COBERTURA_ITEMS').filter(i=>i.id_cobertura==c.id_cobertura),i=L.find(i=>esCl157(i.concepto)),v=si(co.adherida_cleas);if(i?si(i.incluido)===v:!v)return 0;
+ const igual=c.cat_fp&&fp64(c,cobItems(c.id_cobertura))===c.cat_fp;
+ if(i)DB.save('COBERTURA_ITEMS',{...i,incluido:v?'TRUE':'FALSE'});else DB.save('COBERTURA_ITEMS',{id_cobertura:c.id_cobertura,concepto:k.nombre,id_concepto:k.id,incluido:'TRUE',detalle:'',orden:String(k.orden||5000)});
+ cobRes(c.id_cobertura,1);if(igual){const n=DB.get('COBERTURAS',c.id_cobertura);n.cat_fp=fp64(n,cobItems(n.id_cobertura));mark('COBERTURAS',n.id_cobertura,'up')}return 1}
+function cleasT157(cia,off){let n=0;for(const c of [...DB.list('COBERTURAS')])if(!cia||c.id_compania==cia)n+=cleas157(c,off);return n}
+{const s0=cobSync;cobSync=function(id){const r=s0.apply(this,arguments),c=id&&DB.get('COBERTURAS',id);if(c)cleas157(c);return r}}
+{const c0=VCOB.change;VCOB.change=async function(e){if(e.dataset.c==='_inc'&&!e.checked&&esCl157(DB.get('COBERTURA_ITEMS',e.dataset.id)?.concepto)){const co=DB.get('COMPANIAS',DB.get('COBERTURAS',COB)?.id_compania);if(si(co?.adherida_cleas)){e.checked=true;return toast(`${co.nombre} está adherida a CLEAS: va en todas sus coberturas.`)}}return c0.apply(this,arguments)}}
+{const c0=VCIA.change;VCIA.change=async function(e){const cia=CIA,r=await c0.apply(this,arguments);if(e.dataset.c==='adherida_cleas'&&cia){const n=cleasT157(cia,!e.checked);if(n)toast(`CLEAS ${e.checked?'agregado a':'quitado de'} ${n} cobertura${n===1?'':'s'}.`)}return r}}
+{let s157=null;const _r=renderIni;renderIni=function(){const x=_r.apply(this,arguments);if(D&&sid&&s157!==sid){s157=sid;const q=sid;setTimeout(()=>{if(sid===q)try{cleasT157()}catch(e){console.warn('v157',e)}},4000)}return x}}
 </script>
 </body></html>
