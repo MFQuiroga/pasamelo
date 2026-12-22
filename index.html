@@ -209,6 +209,7 @@ body.wide:not(.tb) header h1{flex:0 0 auto}
 .c23t th,.c23t td{text-align:center!important}.c23t th[data-v]{cursor:pointer;user-select:none}.c23t th[data-v]:hover{color:var(--verde)}
 #iSel{min-height:1.3em}
 .fw .fld[data-f=id_objeto]>input:not(.p23){flex:1 1 6rem!important}.fw .fld>input.p23{flex:1 1 6rem!important;background:var(--marfil,#faf7ef);color:var(--gris)}.fw .fld.p23x{display:none!important}
+body:not(.m25) .bar.c23 input[type=date]{width:9.5rem}#cs152{align-self:center;margin-right:auto}.bar.c23 .btn{width:auto;margin:0;padding:.28rem .7rem;font-size:.85rem}body.m25 #cs152{flex:1 1 100%}
 /* v24 */
 .st24{text-align:center;margin:.1rem 0 .3rem}.id24{margin-top:.6rem;opacity:.75}.id24 .fld{display:flex;align-items:center;gap:.4rem;font-size:.78rem}.id24 input{flex:1;background:transparent;border:1px dashed var(--borde);color:var(--gris);font-size:.78rem;padding:.15rem .4rem}
 .h24 .card h2{font-size:1.05rem;margin:0 0 .1rem}.h24 .card p.muted{margin:0 0 .5rem;font-size:.82rem}.h24 .card .btn{text-align:left}.h24p{margin-bottom:.6rem}
@@ -686,7 +687,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
   <div class="ihead"><h1>Inicio</h1><span id="iFecha"></span></div>
   <div class="icard"><div class="tool"><input type="search" id="iq" placeholder="Buscar en todo (todas las palabras)…" title="Escribí: cada lista muestra lo que tiene todas las palabras y lo relacionado"><button class="btn sec mini2 ic" id="iLimp" title="Borrar la búsqueda, las marcas y los filtros">✕</button>
    <div class="dd"><button class="btn sec mini2" id="iNuevo" title="Agregar persona, objeto, póliza, siniestro, reclamo, nota, cotización, compañía o cobertura">+ Nuevo ▾</button><div class="ddm hide" id="iNm"><button data-n="per">Persona</button><button data-n="obj">Objeto</button><button data-n="pol">Póliza</button><button data-n="sin">Siniestro</button><button data-n="rec">Reclamo</button><button data-n="nota">Nota / recordatorio</button><button data-n="cot">Cotización</button><button data-n="cia">Compañía</button><button data-n="cob">Cobertura</button></div></div>
-   <button class="btn sec mini2 ic" id="iEst" title="Estadísticas">📈</button><button class="btn sec mini2 ic" id="iCom" title="Comisiones de vendedores">$</button><button class="btn sec mini2 ic" id="iCot" title="Cotizaciones">🧮</button>
+   <button class="btn sec mini2 ic" id="iEst" title="Estadísticas">📈</button><button class="btn sec mini2 ic" id="iCom" title="Comisiones para dateros">$</button><button class="btn sec mini2 ic" id="iCot" title="Cotizaciones">🧮</button>
    <button class="btn sec mini2 ic" id="iHer" title="Herramientas: respaldo, revisar, listas, compañías, coberturas, localidades">🛠</button><button class="btn sec mini2 ic" id="iCfg" title="Ajustes">⚙️</button></div>
    <p class="muted ihint">Filtra las 5 listas a la vez · Enter: abrir si hay uno solo · Esc: borrar</p>
    <div class="tool f2"><label class="chk" title="Mostrar solo las pólizas vigentes hoy (una por objeto)"><input type="checkbox" id="iVigC"> <span id="iVigT">Solo vigentes</span></label>
@@ -738,7 +739,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='151', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='152', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -772,7 +773,7 @@ LISTAS:'id,lista,valor,orden,activo',
 LOCALIDADES:'id_localidad,cp,localidad,provincia',
 VENDEDORES:'id_vendedor,nombre,telefono,email,activo,notas,comision_pct',
 GESTORES:'id_gestor,nombre,tipo,telefono,email,activo,notas',
-COMISIONES:'id_poliza,vendedor,pct,monto,fecha_estimada,estado,fecha_pago,nota,fecha_mod'};
+COMISIONES:'id_poliza,vendedor,pct,monto,fecha_estimada,estado,fecha_pago,nota,fecha_mod,id_liquidacion,comprobante,detalle,adjunto,conservar'};
 /* Toda tabla lleva fecha_creacion y fecha_modificacion (al final si no estaban). */
 const cols=t=>{const a=T[t].split(',');for(const f of['fecha_creacion','fecha_modificacion'])a.includes(f)||a.push(f);return a};
 const hoy=()=>new Date().toLocaleDateString('sv').replace(/-/g,'/');
@@ -2518,33 +2519,33 @@ function comCalc(){const de=comDesde(),M=new Map(DB.list('COMISIONES').map(c=>[S
  for(const p of DB.list('POLIZAS')){if(norm(p.tipo_emision).trim()!=='nueva'||!String(p.vendedor||'').trim()||!p.inicio)continue;const m=M.get(String(p.id_poliza));if(p.inicio<de&&!m)continue;
   const v1=comVto1(p.inicio,p.forma_pago),v3=addM(v1,2),elig=!p.fin||p.fin>=v3||norm(p.causa_fin)==='anula-emite';if(!elig&&!m)continue;
   const es=E[p.id_poliza]||[],c=[comCuota(es,v1),comCuota(es,addM(v1,1)),comCuota(es,v3)],x={p,id:p.id_poliza,ven:String(p.vendedor).trim(),v3,c,nota:''};
-  if(m){x.pct=+numS(m.pct)||0;x.monto=+numS(m.monto)||0;x.nota=m.nota||'';if(m.estado==='pagada'){x.fp=m.fecha_pago;x.est=elig?'Pagada':'Pagada (¡anulada!)'}else{x.fp=dia17(v3);x.est='Excluida'}}
+  if(m){x.pct=+numS(m.pct)||0;x.monto=+numS(m.monto)||0;x.nota=m.nota||'';x.liq=m.id_liquidacion||'';x.comp=m.comprobante||'';if(m.estado==='pagada'){x.fp=m.fecha_pago;x.est=elig?'Pagada':'Pagada (¡anulada!)'}else{x.fp=dia17(v3);x.est='Excluida'}}
   else{x.pct=comPct(p.vendedor);x.monto=Math.round(x.pct*(c[0]+c[1]+c[2]))/100;x.fp=dia17(v3);if(!(c[0]+c[1]+c[2]))x.nota='Sin cuota cargada en los endosos';x.est=v3<=h?'A pagar':'En curso'}out.push(x)}
  return out.sort((a,b)=>String(a.fp).localeCompare(b.fp)||a.ven.localeCompare(b.ven)||String(a.p.inicio).localeCompare(b.p.inicio))}
 let CM={ven:'',est:'Pendientes',sel:new Set};
-function comAbrir(){CM.sel=new Set;vista('Comisiones de vendedores',{pinta(){const all=comCalc(),vs=[...new Set(all.map(x=>x.ven))].sort((a,b)=>a.localeCompare(b,'es')),F={Pendientes:x=>/^(A pagar|En curso)$/.test(x.est),'A pagar':x=>x.est==='A pagar','En curso':x=>x.est==='En curso',Pagadas:x=>x.est.startsWith('Pagada'),Excluidas:x=>x.est==='Excluida',Todas:()=>1};
-  const a=all.filter(x=>(!CM.ven||x.ven===CM.ven)&&F[CM.est](x)),wv=all.filter(x=>!CM.ven||x.ven===CM.ven),pend={};for(const x of wv)if(/^(A pagar|En curso)$/.test(x.est))(pend[x.fp]??=[0,0]),pend[x.fp][0]+=x.monto,pend[x.fp][1]++;
+function comAbrir(){CM.sel=new Set;CM.hist=0;CM.keep=new Set;vista('Comisiones para dateros',{pinta(){if(CM.hist)return hist152();const all=comCalc(),vs=[...new Set(all.map(x=>x.ven))].sort((a,b)=>a.localeCompare(b,'es')),d30=addD(hoy(),-30),F={Pendientes:x=>/^(A pagar|En curso)$/.test(x.est)||x.est.startsWith('Pagada')&&String(x.fp)>=d30,'A pagar':x=>x.est==='A pagar','En curso':x=>x.est==='En curso',Pagadas:x=>x.est.startsWith('Pagada'),Excluidas:x=>x.est==='Excluida',Todas:()=>1};
+  const a=all.filter(x=>(!CM.ven||x.ven===CM.ven)&&(F[CM.est](x)||CM.keep.has(String(x.id)))),wv=all.filter(x=>!CM.ven||x.ven===CM.ven),pend={};for(const x of wv)if(/^(A pagar|En curso)$/.test(x.est))(pend[x.fp]??=[0,0]),pend[x.fp][0]+=x.monto,pend[x.fp][1]++;
   const y=hoy().slice(0,4),pag=wv.filter(x=>x.est.startsWith('Pagada')&&String(x.fp).startsWith(y)).reduce((t,x)=>t+x.monto,0);CM.rows=a;
-  const FL={Pendientes:'Pendientes (a pagar + en curso)','A pagar':`A pagar (3ª cuota vencida al ${fmtD(hoy())})`,'En curso':'En curso (3ª cuota sin vencer)'};
+  const FL={Pendientes:'Pendientes y pagadas (30 días)','A pagar':`A pagar (3ª cuota vencida al ${fmtD(hoy())})`,'En curso':'En curso (3ª cuota sin vencer)'};
   $('#vB').innerHTML=`<div class="bar c23"><label>Vendedor <select data-c="ven"><option value="">(Todos)</option>${vs.map(v=>`<option${v===CM.ven?' selected':''}>${esc(v)}</option>`).join('')}</select></label>
-   <label>Ver <select data-c="est" title="A pagar: ya venció la 3ª cuota. En curso: todavía no. Se pagan el día 17 siguiente al vencimiento de la 3ª cuota.">${Object.keys(F).map(k=>`<option value="${k}"${k===CM.est?' selected':''}>${FL[k]||k}</option>`).join('')}</select></label><label>Liquidar desde <input type="date" data-c="desde" value="${toIn(comDesde())}" title="Se liquidan las pólizas nuevas desde esta fecha"></label></div>
+   <label>Ver <select data-c="est" title="A pagar: ya venció la 3ª cuota. En curso: todavía no. Se pagan el día 17 siguiente al vencimiento de la 3ª cuota.">${Object.keys(F).map(k=>`<option value="${k}"${k===CM.est?' selected':''}>${FL[k]||k}</option>`).join('')}</select></label><label>Liquidar desde <input type="date" data-c="desde" value="${toIn(comDesde())}" title="Se liquidan las pólizas nuevas desde esta fecha"></label><button class="btn sec" data-v="pct" title="Cambiar el % del vendedor elegido">Cambiar %</button><button class="btn sec" data-v="hist" title="Listas ya pagadas, con su comprobante">🧾 Pagos guardados</button></div>
    
-   <div class="tw"><table class="tb c23t"><tr><th><input type="checkbox" data-c="all" title="Elegir todas / ninguna"${a.length&&a.every(x=>CM.sel.has(String(x.id)))?' checked':''}></th><th>Tomador</th><th>Objeto</th><th>Compañía</th><th>Inicio</th><th>Forma pago</th><th>Cuota 1</th><th>Cuota 2</th><th>Cuota 3</th><th>%</th><th>Comisión</th><th title="Día 17 siguiente al vencimiento de la 3ª cuota">Se paga el</th><th>Estado</th><th></th></tr>
-   ${a.map(x=>`<tr class="${x.est.startsWith('Pag')||x.est==='Excluida'?'fin':''}" title="${esc(x.nota)}"><td><input type="checkbox" data-c="s" data-id="${esc(x.id)}"${CM.sel.has(String(x.id))?' checked':''}></td><td>${esc(pNom(x.p.id_tomador))}</td><td>${esc(objName(DB.get('OBJETOS',x.p.id_objeto)))}</td><td>${esc(ciaN(x.p.id_compania))}</td><td>${fmtC(x.p.inicio)}</td><td>${esc(x.p.forma_pago||'')}</td>${x.c.map(c=>`<td class="r">${fmtN(Math.round(c))}</td>`).join('')}<td class="r">${x.pct}</td><td class="r"><b>${pesos(x.monto)}</b></td><td>${fmtC(x.fp)}</td><td>${esc(x.est)}${x.nota?' ⓘ':''}</td><td>${gb('','👁','Ver póliza').replace('data-a=""',`data-v="pol" data-id="${esc(x.id)}"`)}</td></tr>`).join('')}</table></div>
-   <div class="add"><button class="btn sec" data-v="pagar" title="Marcar las elegidas como pagadas">Marcar pagadas</button><button class="btn sec" data-v="excl" title="No pagar la comisión de las elegidas">Excluir</button><button class="btn sec" data-v="desh" title="Quitar la marca de pagada o excluida">Deshacer marca</button>${CM.ven?`<button class="btn sec" data-v="pct" title="Cambiar el % de este vendedor">Cambiar %</button>`:''}<button class="btn sec" data-v="csv" title="Exportar la lista">Exportar CSV</button></div>`},
- async change(e){const c=e.dataset.c;if(c==='ven'||c==='est'){CM[c]=e.value;CM.sel.clear();this.pinta()}if(c==='desde'&&e.value){D.cfg.whatsapp.comision_desde=fromIn(e.value);cfgDirty();this.pinta()}
-  if(c==='s')e.checked?CM.sel.add(e.dataset.id):CM.sel.delete(e.dataset.id);if(c==='all'){CM.sel=new Set(e.checked?CM.rows.map(x=>String(x.id)):[]);this.pinta()}},
- async click(a,id){const S=CM.rows.filter(x=>CM.sel.has(String(x.id)));
+   <div class="tw"><table class="tb c23t"><tr><th><input type="checkbox" data-c="all" title="Elegir todas / ninguna"${a.length&&a.every(x=>CM.sel.has(String(x.id)))?' checked':''}></th><th>Tomador</th><th>Objeto</th><th>Compañía</th><th>Inicio</th><th>Forma pago</th><th>Cuota 1</th><th>Cuota 2</th><th>Cuota 3</th><th>%</th><th>Comisión</th><th title="Día 17 siguiente al vencimiento de la 3ª cuota">Se paga el</th><th>Estado</th><th>Comprobante</th><th></th></tr>
+   ${a.map(x=>`<tr class="${x.est.startsWith('Pag')||x.est==='Excluida'?'fin':''}" title="${esc(x.nota)}"><td><input type="checkbox" data-c="s" data-id="${esc(x.id)}"${CM.sel.has(String(x.id))?' checked':''}></td><td>${esc(pNom(x.p.id_tomador))}</td><td>${esc(objName(DB.get('OBJETOS',x.p.id_objeto)))}</td><td>${esc(ciaN(x.p.id_compania))}</td><td>${fmtC(x.p.inicio)}</td><td>${esc(x.p.forma_pago||'')}</td>${x.c.map(c=>`<td class="r">${fmtN(Math.round(c))}</td>`).join('')}<td class="r">${x.pct}</td><td class="r"><b>${pesos(x.monto)}</b></td><td>${fmtC(x.fp)}</td><td>${esc(x.est)}${x.nota?' ⓘ':''}</td><td>${comp152(x)}</td><td>${gb('','👁','Ver póliza').replace('data-a=""',`data-v="pol" data-id="${esc(x.id)}"`)}</td></tr>`).join('')}</table></div>
+   <div class="add"><span id="cs152" class="muted">${tot152()}</span><button class="btn" data-v="xls" title="Arma el Excel con las elegidas (o con toda la lista) para mandárselo">📗 Excel para el datero</button><button class="btn" data-v="pagar" title="Guarda la lista de lo pagado con su comprobante">✓ Marcar pagadas</button><button class="btn sec" data-v="excl" title="No pagar la comisión de las elegidas">Excluir</button><button class="btn sec" data-v="desh" title="Quitar la marca de pagada o excluida">Deshacer marca</button><button class="btn sec" data-v="csv" title="Exportar la lista">Exportar CSV</button></div>`},
+ async change(e){const c=e.dataset.c;if(c==='ven'||c==='est'){CM[c]=e.value;CM.sel.clear();CM.keep.clear();this.pinta();if(c==='ven'&&!CM.hist&&bor152())this.pinta()}if(c==='desde'&&e.value){D.cfg.whatsapp.comision_desde=fromIn(e.value);cfgDirty();this.pinta()}
+  if(c==='s')e.checked?CM.sel.add(e.dataset.id):CM.sel.delete(e.dataset.id);if(c==='s')$('#cs152').textContent=tot152();if(c==='all'){CM.sel=new Set(e.checked?CM.rows.map(x=>String(x.id)):[]);this.pinta()}},
+ async click(a,id){if(a==='hist'){CM.hist=!CM.hist;return this.pinta()}if(a[0]==='h'&&a[1]==='_')return hcl152(a,id,this);const S=CM.rows.filter(x=>CM.sel.has(String(x.id)));
   if(a==='pol'){$('#dV').close();return abrirP(id)}
   if(a==='csv')return bajar('Comisiones '+hoy().replace(/\//g,'-')+'.csv',csvDe([['Vendedor','Póliza','Tomador','Objeto','Compañía','Inicio','Forma de pago','Vto 3ª cuota','Cuota 1','Cuota 2','Cuota 3','%','Comisión','Fecha de pago','Estado','Nota'],...CM.rows.map(x=>[x.ven,polN(x.p),pNom(x.p.id_tomador),objName(DB.get('OBJETOS',x.p.id_objeto)),ciaN(x.p.id_compania),fmtD(x.p.inicio),x.p.forma_pago,fmtD(x.v3),...x.c,x.pct,x.monto,fmtD(x.fp),x.est,x.nota])]));
-  if(a==='pct'){const v=await pNum('Cambiar %',`% de comisión de ${CM.ven}:\n(las ya pagadas conservan el % con que se pagaron)`,comPct(CM.ven));if(v==='')return;const x=DB.list('VENDEDORES').find(y=>norm(y.nombre).trim()===norm(CM.ven));DB.save('VENDEDORES',{...(x||{nombre:CM.ven,activo:'TRUE'}),comision_pct:v});return this.pinta()}
+  if(a==='xls')return xls152(S.length?S:CM.rows,this);
+  if(a==='pct'){if(!CM.ven)return toast('Primero elegí un vendedor en el filtro.');const v=await pNum('Cambiar %',`% de comisión de ${CM.ven}:\n(las ya pagadas conservan el % con que se pagaron)`,comPct(CM.ven));if(v==='')return;const x=DB.list('VENDEDORES').find(y=>norm(y.nombre).trim()===norm(CM.ven));DB.save('VENDEDORES',{...(x||{nombre:CM.ven,activo:'TRUE'}),comision_pct:v});return this.pinta()}
   if(!S.length)return toast('Elegí las pólizas con la casilla.');
-  if(a==='pagar'){const p=S.filter(x=>/^(A pagar|En curso)$/.test(x.est));if(!p.length)return toast('Las elegidas ya están marcadas.');const f=await pFec('Marcar pagadas',`Fecha de pago de ${p.length} comisión(es) (${pesos(p.reduce((t,x)=>t+x.monto,0))}):`,hoy());if(!f)return;
-   for(const x of p)DB.save('COMISIONES',{id_poliza:x.id,vendedor:x.ven,pct:String(x.pct),monto:String(x.monto),fecha_estimada:x.fp,estado:'pagada',fecha_pago:f,nota:x.nota,fecha_mod:hoy()})}
+  if(a==='pagar')return pagar152(S,this);
   if(a==='excl'){const p=S.filter(x=>/^(A pagar|En curso)$/.test(x.est));if(!p.length)return toast('Las elegidas ya están marcadas.');const m=await pTxt('Excluir',`¿Por qué no se paga la comisión de ${p.length} póliza(s)? (ej.: no pagó la 3ª cuota)`);if(!m)return;
-   for(const x of p)DB.save('COMISIONES',{id_poliza:x.id,vendedor:x.ven,pct:String(x.pct),monto:'0',fecha_estimada:x.fp,estado:'excluida',nota:m,fecha_mod:hoy()})}
-  if(a==='desh'){const p=S.filter(x=>DB.get('COMISIONES',x.id));if(!p.length)return toast('Las elegidas no tienen marca.');if(await ask(`¿Quitar la marca de ${p.length} póliza(s)?\nVuelven a quedar pendientes, con el % y las cuotas de hoy.`,['Quitar','No']))return;for(const x of p)DB.del('COMISIONES',x.id)}
-  CM.sel.clear();this.pinta()}})}
+   for(const x of p)DB.save('COMISIONES',{id_poliza:x.id,vendedor:x.ven,pct:String(x.pct),monto:'0',fecha_estimada:x.fp,estado:'excluida',nota:m,fecha_mod:hoy()}),CM.keep.add(String(x.id));return this.pinta()}
+  if(a==='desh'){const p=S.filter(x=>DB.get('COMISIONES',x.id));if(!p.length)return toast('Las elegidas no tienen marca.');if(await ask(`¿Quitar la marca de ${p.length} póliza(s)?\nVuelven a quedar pendientes, con el % y las cuotas de hoy.${p.some(x=>x.liq)?'\nTambién salen del pago guardado; si queda vacío, se borra y su comprobante va a la papelera del Drive.':''}`,['Quitar','No']))return;await desh152(p)}
+  CM.sel.clear();this.pinta()}});viejos152()}
 
 /* ---- Paso 9: Estadísticas (modEstad: mes actual + 12 anteriores) ---- */
 let ES={v:'pol',mes:null,cia:'',tipo:'',det:'cia'};
@@ -2714,9 +2715,9 @@ function xlsx(sheets){const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;
   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
   ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${nm.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
   ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>']];
- sheets.forEach((s,i)=>{const rows=s.rows.map((r,j)=>`<row r="${j+1}">${r.map((v,k)=>{const ref=colL(k)+(j+1),n=typeof v==='number'&&isFinite(v);return n?`<c r="${ref}"${j?'':' s="1"'}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${j?'':' s="1"'}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('');
-  f.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${rows}</sheetData></worksheet>`])});
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="4"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="4" applyNumberFormat="1"/><xf numFmtId="4" fontId="1" applyFont="1" applyNumberFormat="1"/></cellXfs></styleSheet>']];
+ sheets.forEach((s,i)=>{const rows=s.rows.map((r,j)=>`<row r="${j+1}">${r.map((v,k)=>{const ref=colL(k)+(j+1),n=typeof v==='number'&&isFinite(v),B=!j||s.w&&j===s.rows.length-1,st=n&&s.w&&!s.g?.includes(k)?(B?3:2):B?1:0,sa=st?` s="${st}"`:'';return n?`<c r="${ref}"${sa}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${sa}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('');
+  f.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${s.w?`<cols>${s.w.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:''}<sheetData>${rows}</sheetData></worksheet>`])});
  return new Blob([zip(f)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 
 /* ---- Compañías (F_COMPANIAS + CiaBeforeUpdate / CiaEliminar / CiaBorrarCoberturas) ---- */
@@ -2952,7 +2953,7 @@ $('#bCfgX').onclick=()=>dCfg.close();
 $('#bHer').onclick=()=>{dCfg.close();herAbrir()};$('#bMsj').onclick=()=>{dCfg.close();herCfg()};
 /* v15: Inicio (sin B2) como el Whiteboard de Florencia */
 function iniLay(){localStorage.removeItem('pas_b2');const hd=document.querySelector('header'),ic=document.createElement('span');ic.id='hIc';ic.className='hide';
- const L={iEst:['📈','Estadísticas'],iCom:['$','Comisiones de vendedores'],iCot:['🆚','Cotizaciones'],iHer:['⌛','Herramientas: respaldo, revisar, listas, compañías, coberturas, localidades']};for(const i in L){const b=$('#'+i);b.textContent=L[i][0];b.title=L[i][1];ic.append(b)}
+ const L={iEst:['📈','Estadísticas'],iCom:['$','Comisiones para dateros'],iCot:['🆚','Cotizaciones'],iHer:['⌛','Herramientas: respaldo, revisar, listas, compañías, coberturas, localidades']};for(const i in L){const b=$('#'+i);b.textContent=L[i][0];b.title=L[i][1];ic.append(b)}
  hd.insertBefore(ic,$('#bCfg'));const bi=$('#bIni');bi.textContent='🏠';bi.title='Ir al Inicio';bi.classList.add('ic');$('#bCfg').after(bi);$('#iCfg').classList.add('hide');
  const r1=$('#iq').closest('.tool'),r2=document.querySelector('#vInicio .tool.f2'),hint=document.querySelector('#vInicio .ihint');r1.prepend($('#iNuevo').parentElement);
  for(const e of [...r2.children])if(e.matches('label.chk')||e.matches('span.muted')&&/^(Compañía|Vendedor)$/.test(e.textContent.trim())||['iCia','iCiaV','iVen','iVenV'].includes(e.id))r1.append(e);
@@ -4258,7 +4259,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {e:q('.i5'),h:'Tus listas',x:'Tu cartera en 5 listas: Clientes, Objetos, Pólizas, Siniestros y Reclamos.'},
   {e:q('#hoy'),mk:q('#hTabs button'),mt:'esto es una pestaña',h:'Lo del día',x:'Lo que tenés que hacer hoy, separado en pestañas: renovaciones, refacturaciones, pólizas sin enviar, recordatorios y cumpleaños.'}]},
  enc:{t:'El encabezado',s:[
-  {e:q('#hIc'),h:'Informes',x:`Tocá ${ic('📈')} para ver tus estadísticas, ${ic('$')} para saber cuánto tenés que pagarles a tus vendedores (comisiones) o ${ic('🆚')} para ver y comparar cotizaciones.`},
+  {e:q('#hIc'),h:'Informes',x:`Tocá ${ic('📈')} para ver tus estadísticas, ${ic('$')} para saber cuánto tenés que pagarles a tus dateros (comisiones) o ${ic('🆚')} para ver y comparar cotizaciones.`},
   {e:q('#bBell'),opt:1,h:'Avisos',x:`La ${ic('🔔')} aparece cuando hay recordatorios vencidos o de hoy, o cumpleaños de hoy sin saludar. El número dice cuántos son: tocala para verlos.`},
   {e:q('#bCfg'),h:'Ajustes',x:'Explorá los Ajustes para configurar la app a tu gusto: activar el Modo simple, ver tus compañías, cargar tu manual de marca, pedir contraseña al abrir, editar las listas desplegables o las tarjetas de cumpleaños, entre otras cosas.'}]},
  bus:{t:'Buscar, filtrar y crear',s:[
@@ -6375,5 +6376,70 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="https
    fin();const d=E.d;
    const a=document.activeElement;if(!d&&a&&a!==document.body&&a!==h)return;
    const n=h.querySelector(q);if(!n)return;const x=d?sig(h,n,d):n;x.focus();if(x===n)cbHide();x.select?.()})()}}
+
+/* ==== v152: comisiones para dateros: Excel para mandar, pago con comprobante y pagos guardados.
+   Un pago guardado es una fila de COMISIONES con id_poliza «liq_…» y estado «liquidacion» (así no hace falta una pestaña nueva):
+   detalle = JSON [[id_poliza,tomador,objeto,compañía,inicio,forma,c1,c2,c3,%,comisión,se paga el]], adjunto = JSON {id,n,t}, conservar = TRUE si pidió no borrarlo. ==== */
+const pend152=x=>/^(A pagar|En curso)$/.test(x.est),J152=(s,d)=>{try{return JSON.parse(s)||d}catch{return d}};
+const liqs152=()=>DB.list('COMISIONES').filter(c=>c.estado==='liquidacion').sort((a,b)=>String(b.fecha_pago).localeCompare(a.fecha_pago));
+const link152=l=>{const f=J152(l?.adjunto,null);return f?`<a href="https://drive.google.com/file/d/${esc(f.id)}/view" target="_blank" rel="noopener" title="Abrir el comprobante">📎</a>`:''};
+const comp152=x=>esc(x.comp||'')+' '+(x.liq?link152(DB.get('COMISIONES',x.liq)):'');
+const sum152=S=>Math.round(S.reduce((t,x)=>t+x.monto,0)*100)/100;
+const tot152=()=>{const S=(CM.rows||[]).filter(x=>CM.sel.has(String(x.id)));return S.length?`${S.length} elegida(s) · ${pesos(sum152(S))}`:'Ninguna elegida'};
+const det152=x=>[String(x.id),pNom(x.p.id_tomador),objName(DB.get('OBJETOS',x.p.id_objeto)),ciaN(x.p.id_compania),x.p.inicio,x.p.forma_pago||'',...x.c.map(c=>Math.round(c)),x.pct,x.monto,x.fp];
+const uno152=S=>{const v=[...new Set(S.map(x=>x.ven))];if(v.length>1)toast('Hay más de un datero en la lista: elegí uno solo en el filtro.');return v.length===1?v[0]:''};
+/* Excel: mismas columnas que la pantalla + fecha de pago y Nº de comprobante */
+function excel152(ven,filas,f){const H=['Tomador','Objeto','Compañía','Inicio','Forma de pago','Cuota 1','Cuota 2','Cuota 3','%','Comisión','Se paga el','Estado','Fecha de pago','Nº de comprobante'];
+ const R=filas.map(({d,est,fp,n})=>[d[1],d[2],d[3],fmtD(d[4]),d[5],d[6],d[7],d[8],d[9],d[10],fmtD(d[11]),est,fp?fmtD(fp):'',n||'']);
+ const nom=`Comisiones ${ven} ${fmtD(f||hoy()).replace(/\//g,'-')}.xlsx`.replace(/[\\/:*?"<>|]+/g,' ');
+ return{nom,b:xlsx([{name:'Comisiones',w:[28,30,18,12,16,13,13,13,7,14,12,12,14,20],g:[8],rows:[H,...R,['TOTAL','','','','','','','','',Math.round(filas.reduce((t,x)=>t+x.d[10],0)*100)/100,'','','','']]}])}}
+async function manda152(ven,x){const tel=waTel(DB.list('VENDEDORES').find(y=>norm(y.nombre).trim()===norm(ven).trim())?.telefono),fl=new File([x.b],x.nom,{type:x.b.type});
+ if(!DESK()&&navigator.canShare?.({files:[fl]})){try{await navigator.share({files:[fl]});return}catch(e){if(e?.name==='AbortError')return}}
+ bajar(x.nom,x.b);if(!tel)return toast('Excel descargado.');if((await ask(`Excel descargado.\n¿Abro el WhatsApp de ${ven} para que lo adjuntes?`,['Abrir','No']))===0)window.open('https://wa.me/'+tel,'_blank')}
+const camp152=(f,n)=>fx('Fecha de pago',`<input type="date" data-v="f" value="${toIn(f)}">`)+fx('Nº de comprobante',`<input data-v="n" value="${esc(n||'')}">`);
+/* lo último exportado por datero: al volver a elegirlo quedan tildadas las mismas pólizas, con la fecha y el número */
+const BK152='pas_com152',borr152=()=>LS.get(BK152)||{};
+function bor152(){const b=borr152()[CM.ven];if(!b)return 0;for(const x of CM.rows)if(pend152(x)&&b.ids.includes(String(x.id)))CM.sel.add(String(x.id));if(CM.sel.size)toast('Dejé elegidas las del último Excel.');return CM.sel.size}
+async function xls152(S,V){if(!S.length)return toast('La lista está vacía.');const ven=uno152(S);if(!ven)return;const b=borr152()[ven]||{};
+ const r=await dlgX('Excel para '+ven,camp152(b.f||hoy(),b.n),{ok:'Crear Excel',info:`${S.length} póliza(s) · ${pesos(sum152(S))}. Si todavía no tenés el número, dejalo vacío.`});if(!r)return;
+ const P=S.filter(pend152),pag=x=>x.est.startsWith('Pagada');if(P.length){LS.set(BK152,{...borr152(),[ven]:{ids:P.map(x=>String(x.id)),f:r.v.f,n:r.v.n}});CM.sel=new Set(P.map(x=>String(x.id)))}
+ const x=excel152(ven,S.map(x=>({d:det152(x),est:x.est,fp:pag(x)?x.fp:pend152(x)?r.v.f:'',n:pag(x)?x.comp:pend152(x)?r.v.n:''})),r.v.f);V.pinta();await manda152(ven,x)}
+/* comprobante: APP PASAMELO › Comisiones */
+let CC152=0;async function carp152(){const w=(D.cfg.whatsapp??={});if(await vivo100(w.com_carpeta))return w.com_carpeta;w.com_carpeta=await dir100('Comisiones',await raiz100());cfgDirty();return w.com_carpeta}
+{const _c=carpeta85;carpeta85=async function(){return CC152?carp152():_c.apply(this,arguments)}}
+async function sube152(id,file){const l=DB.get('COMISIONES',id);if(!l||!file)return;if(!navigator.onLine)return ask('Sin conexión: el pago quedó guardado sin el comprobante. Adjuntalo después en 🧾 Pagos guardados.',['Aceptar']);
+ toast('Subiendo el comprobante…');CC152=1;try{const f=await subir85(file,`Comisión ${l.vendedor} ${fmtD(l.fecha_pago).replace(/\//g,'-')} ${l.comprobante||''}`.trim()),v=J152(l.adjunto,null);DB.save('COMISIONES',{id_poliza:id,adjunto:JSON.stringify({id:f.id,n:f.n,t:f.t})});if(v)await tr108(await token(),v.id);toast('Comprobante guardado ✓')}
+ catch(e){await ask('No pude subir el comprobante ('+errMsg(e)+'). El pago quedó guardado: adjuntalo después en 🧾 Pagos guardados.',['Aceptar'])}finally{CC152=0}}
+const ARCH152=t=>fx(t,'<input type="file" id="kf152" accept="image/*,application/pdf">');
+async function pagar152(S,V){const p=S.filter(x=>pend152(x)||x.est.startsWith('Pagada')&&!x.liq);if(!p.length)return toast('Las elegidas ya están marcadas.');const ven=uno152(p);if(!ven)return;
+ const det=JSON.stringify(p.map(det152));if(det.length>45000)return toast('Son demasiadas para un solo pago: elegí menos de 200.');
+ const b=borr152()[ven]||{},tot=sum152(p),ya=p.every(x=>!pend152(x));
+ const r=await dlgX('Marcar pagadas · '+ven,camp152(ya?p[0].fp:b.f||hoy(),ya?p[0].comp:b.n)+ARCH152('Comprobante (foto o PDF)'),{ok:'Guardar pago',info:`${p.length} póliza(s) · ${pesos(tot)}. El número y el archivo se pueden agregar después.`,chk:v=>v.f?'':'Falta la fecha de pago.'});if(!r)return;
+ const file=$('#kf152')?.files[0],id='liq_'+newId('COMISIONES').slice(3);
+ DB.save('COMISIONES',{id_poliza:id,vendedor:ven,monto:String(tot),estado:'liquidacion',fecha_pago:r.v.f,comprobante:r.v.n,detalle:det,fecha_mod:hoy()});
+ for(const x of p){DB.save('COMISIONES',{id_poliza:x.id,vendedor:x.ven,pct:String(x.pct),monto:String(x.monto),...(pend152(x)?{fecha_estimada:x.fp}:{}),estado:'pagada',fecha_pago:r.v.f,nota:x.nota,fecha_mod:hoy(),id_liquidacion:id,comprobante:r.v.n});CM.keep.add(String(x.id))}
+ const B=borr152();delete B[ven];LS.set(BK152,B);V.pinta();toast('Pago guardado ✓');if(file){await sube152(id,file);VW===V&&V.pinta()}}
+/* borrar un pago guardado: las pólizas siguen pagadas; el comprobante va a la papelera */
+async function borra152(l){const f=J152(l.adjunto,null);if(f&&(!navigator.onLine||!await tr108(await token(),f.id))){toast('No pude pasar el comprobante a la papelera: probá con conexión.');return false}
+ for(const c of DB.list('COMISIONES').filter(c=>c.id_liquidacion===l.id_poliza))DB.save('COMISIONES',{id_poliza:c.id_poliza,id_liquidacion:''});DB.del('COMISIONES',l.id_poliza);return true}
+async function desh152(p){const L=new Set(p.map(x=>x.liq).filter(Boolean)),ids=new Set(p.map(x=>String(x.id)));for(const x of p)DB.del('COMISIONES',x.id);
+ for(const id of L){const l=DB.get('COMISIONES',id);if(!l)continue;const d=J152(l.detalle,[]).filter(r=>!ids.has(r[0]));if(d.length)DB.save('COMISIONES',{id_poliza:id,detalle:JSON.stringify(d),monto:String(Math.round(d.reduce((t,r)=>t+r[10],0)*100)/100)});else await borra152(l)}}
+function hist152(){const all=liqs152(),vs=[...new Set(all.map(l=>l.vendedor))].sort((a,b)=>a.localeCompare(b,'es'));if(CM.ven&&!vs.includes(CM.ven))vs.push(CM.ven);const a=all.filter(l=>!CM.ven||l.vendedor===CM.ven),b=(v,i,t,id)=>gb('',i,t).replace('data-a=""',`data-v="h_${v}" data-id="${esc(id)}"`);
+ $('#vB').innerHTML=`<div class="bar c23"><button class="btn sec" data-v="hist">← Volver a la lista</button><label>Vendedor <select data-c="ven"><option value="">(Todos)</option>${vs.map(v=>`<option${v===CM.ven?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div>
+ ${a.length?`<div class="tw"><table class="tb c23t"><tr><th>Fecha de pago</th><th>Datero</th><th>Pólizas</th><th>Total</th><th>Nº de comprobante</th><th>Comprobante</th><th></th></tr>${a.map(l=>`<tr><td>${fmtD(l.fecha_pago)}</td><td>${esc(l.vendedor)}</td><td>${J152(l.detalle,[]).length}</td><td><b>${pesos(+numS(l.monto)||0)}</b></td><td>${esc(l.comprobante||'')}</td><td>${link152(l)||'Falta'}</td><td>${b('ver','👁','Ver qué se pagó',l.id_poliza)}${b('xls','📗','Descargar el Excel',l.id_poliza)}${b('edit','✏','Cambiar el número o el comprobante',l.id_poliza)}${b('del','🗑','Borrar este pago guardado',l.id_poliza)}</td></tr>`).join('')}</table></div>`:'<p class="muted">Todavía no hay pagos guardados. Se guardan solos al tocar «✓ Marcar pagadas».</p>'}
+ <p class="muted">Se guardan un año. Después te pregunto si los borro o los conservo.</p>`}
+async function hcl152(a,id,V){const l=DB.get('COMISIONES',id);if(!l)return;const d=J152(l.detalle,[]);
+ if(a==='h_ver')return dlgX(`${l.vendedor} · ${fmtD(l.fecha_pago)}`,`<div class="tw"><table class="tb"><tr><th>Tomador</th><th>Objeto</th><th>Comisión</th></tr>${d.map(r=>`<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r">${pesos(r[10])}</td></tr>`).join('')}</table></div>`,{ok:'Cerrar',no:'Volver',info:'Total: '+pesos(+numS(l.monto)||0)});
+ if(a==='h_xls')return manda152(l.vendedor,excel152(l.vendedor,d.map(r=>({d:r,est:'Pagada',fp:l.fecha_pago,n:l.comprobante})),l.fecha_pago));
+ if(a==='h_edit'){const r=await dlgX('Pago a '+l.vendedor,camp152(l.fecha_pago,l.comprobante)+ARCH152(l.adjunto?'Cambiar el comprobante':'Comprobante (foto o PDF)'),{ok:'Guardar',chk:v=>v.f?'':'Falta la fecha de pago.'});if(!r)return;const file=$('#kf152')?.files[0];
+  for(const c of DB.list('COMISIONES').filter(c=>c.id_poliza===id||c.id_liquidacion===id))DB.save('COMISIONES',{id_poliza:c.id_poliza,fecha_pago:r.v.f,comprobante:r.v.n});if(file)await sube152(id,file)}
+ if(a==='h_del'){if((await ask(`¿Borrar el pago guardado de ${l.vendedor} del ${fmtD(l.fecha_pago)}?\nLas pólizas siguen como pagadas.${l.adjunto?' El comprobante va a la papelera del Drive.':''}`,['Borrar','No'])))return;await borra152(l)}
+ if(VW===V)V.pinta()}
+/* al año: borrar o conservar (una vez por sesión; «Conservar» no vuelve a preguntar) */
+async function viejos152(){if(CM.preg)return;const lim=addM(hoy(),-12),L=liqs152().filter(l=>l.conservar!=='TRUE'&&String(l.fecha_pago)<=lim);if(!L.length)return;CM.preg=1;
+ const r=await ask(`Hay ${L.length} pago(s) guardado(s) de hace más de un año:\n${L.slice(0,6).map(l=>`• ${fmtD(l.fecha_pago)} · ${l.vendedor} · ${pesos(+numS(l.monto)||0)}`).join('\n')}${L.length>6?'\n…':''}\n\nSi los borrás, los comprobantes van a la papelera del Drive y las pólizas siguen como pagadas.`,['Borrar','Conservar','Después']);
+ if(r===1){for(const l of L)DB.save('COMISIONES',{id_poliza:l.id_poliza,conservar:'TRUE'});toast('Se conservan ✓')}
+ if(r===0){let n=0;for(const l of L){if(!await borra152(l))break;n++}if(n)toast(n+' pago(s) borrado(s).')}
+ if($('#dV').open&&/^Comisiones/.test($('#vT').textContent))VW?.pinta()}
 </script>
 </body></html>
