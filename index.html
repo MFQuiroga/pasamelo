@@ -738,7 +738,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='150', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='151', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6360,5 +6360,20 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="https
 {const _v=vista;vista=function(t,o){if(t==='Mensajes y ajustes'&&o&&!o._148){o._148=1;const p=o.pinta;o.pinta=function(){const r=p.apply(this,arguments);
  if(DESK()&&!$('#s148')){$('#vB').insertAdjacentHTML('beforeend',`<fieldset><legend>WhatsApp en esta compu</legend><label class="fld"><span>Abrir con</span><select id="s148">${LS.get('wa148')?'':'<option value="">Preguntar</option>'}${LK148.map(([v,l])=>`<option value="${v}"${LS.get('wa148')===v?' selected':''}>${l}</option>`).join('')}</select></label></fieldset>`);
   $('#s148').onchange=e=>{e.stopPropagation();e.target.value&&LS.set('wa148',e.target.value);toast('Guardado.')}}return r}}return _v.apply(this,arguments)}}
+
+/* ==== v151: elegir de una lista desplegable no pierde el cursor. Si al elegir se redibuja el formulario, el campo viejo desaparece y Tab se iba al encabezado:
+   acá se vuelve al mismo campo (o al siguiente, si se eligió con Tab). ==== */
+{const _p=cbPick,KS=['alt','cb141','g','k','q','e','p','c','v'];let esp=null;
+ const sig=(h,n,d)=>{const L=[...h.querySelectorAll('input,select,textarea,button,a[href]')].filter(x=>x===n||x.tabIndex>=0&&!x.disabled&&x.getClientRects().length);return L[L.indexOf(n)+d]||n};
+ /* Tab apretado antes de recuperar el cursor · cobertura escrita completa a mano */
+ addEventListener('keydown',e=>{if(e.key!=='Tab'||e.ctrlKey||e.altKey)return;const i=e.target;if(esp&&!esp.i.isConnected){e.preventDefault();e.stopPropagation();esp.d=e.shiftKey?-1:1;return}
+  if(i.classList?.contains('cb141')&&i.isConnected&&i.value.trim()!==i.title)cbPick(i,i.value)},true);
+ cbPick=function(i,v){const h=i.closest('dialog')||document.body,k=KS.find(k=>i.dataset[k]!=null),q=k&&`input[data-${k}="${CSS.escape(i.dataset[k])}"]`,ev=window.event,E={i,d:ev?.type==='keydown'&&ev.key==='Tab'?(ev.shiftKey?-1:1):0},t0=Date.now();
+  _p(i,v);if(!q)return;esp=E;const fin=()=>{if(esp===E)esp=null};
+  (function ver(){if(!h.isConnected||h.tagName==='DIALOG'&&!h.open)return fin();
+   if(i.isConnected){if(Date.now()-t0<600)setTimeout(ver,15);else fin();return}
+   fin();const d=E.d;
+   const a=document.activeElement;if(!d&&a&&a!==document.body&&a!==h)return;
+   const n=h.querySelector(q);if(!n)return;const x=d?sig(h,n,d):n;x.focus();if(x===n)cbHide();x.select?.()})()}}
 </script>
 </body></html>
