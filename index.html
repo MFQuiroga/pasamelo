@@ -749,7 +749,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='158', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='159', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1631,7 +1631,9 @@ async function guardarP0(force){leerP();const r=P.r;if(JSON.stringify([r,P.e0,P.
  if(r.inicio&&r.fin&&(r.fin<r.inicio||(r.fin===r.inicio&&norm(r.estado_manual)!=='anulada')))return no('La fecha de fin debe ser posterior al inicio.');
  if(r.id_cobertura&&(DB.get('COBERTURAS',r.id_cobertura)?.id_compania||'')!=(r.id_compania||''))return no('La cobertura elegida no pertenece a la compañía.');
  if(nroDup()&&await ask('Ya existe otra póliza con ese número en esa compañía. ¿Guardar igual?',['Guardar igual','No']))return false;
- const fa=unir(faltanP());if(fa&&await ask(`Falta completar: ${fa}.\n¿Querés guardar igual?`,['Guardar igual','No']))return false;
+ /* v159: póliza que viene de una cotización y sin Nº: frena siempre antes de crearla */
+ const sinN=!P.id&&P.deCot&&!String(r.nro_poliza||'').trim();if(sinN&&await ask('⚠ Falta indicar el Nº de póliza.',['Guardar sin número','Completar'])){$('#pB [data-p="nro_poliza"]')?.focus();return false}
+ const fa=unir(faltanP().filter(x=>!sinN||x!=='Nº de póliza'));if(fa&&await ask(`Falta completar: ${fa}.\n¿Querés guardar igual?`,['Guardar igual','No']))return false;
  if(!String(r.refacturacion||'').trim()){const d=refDef();if(d&&!P.id)r.refacturacion=d;else return no('Falta la REFACTURACIÓN (cada cuánto la compañía actualiza la suma asegurada y la cuota).\nEs obligatoria: elegila antes de guardar.')}
  if(!P.id&&!await avisosP())return false;
  r.enviar_refacturaciones=P.modo===MODOS[0]?'Sí':'No';r.informar_refacturaciones=P.modo!==MODOS[2]?'Sí':'No';r.estado_manual||='activa';
@@ -2180,8 +2182,10 @@ async function cotAPoliza(i){const a=G.x.alts[i],r=G.r;if(!a?.id_compania)return
  const pre={id_tomador:r.id_persona,id_objeto:r.id_objeto,id_compania:a.id_compania,id_cobertura:a.id_cobertura||'',refacturacion:refa,forma_pago:r.forma_pago||'Débito automático',seguro_tipo:st,inicio:ini,fin:addM(ini,12),tipo_emision:'Nueva',estado_manual:'activa',comentarios:`Desde la cotización ${G.id} (${ciaN(a.id_compania)})`};
  /* v47: se minimiza la cotización y se arma el tablero: persona y objeto de la cotización + la póliza nueva */
  if(DESK()&&W.cot?.el.open){W.cot.el.classList.add('min');cot44Ui();await abrirK('per',r.id_persona);await abrirK('obj',r.id_objeto)}
- if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');await abrirP(null,pre,{antM:true,finM:true,modo:modoDe(pre),e0:{e_sa:a.sa||'',e_cuota_monto:a.cuota||'',e_gnc_sa:'',e_vto_cuota:ini}});tbLay();useW('pol');
- await ask('La póliza quedó como borrador (todavía NO está guardada). Completá los datos de la persona y del objeto, revisá la póliza y tocá ✓ para crearla con su endoso 0.',['Aceptar'])}
+ if(W.pol?.el.open&&!await wAbrir('pol'))return;wDrop('pol');await abrirP(null,pre,{deCot:true,antM:true,finM:true,modo:modoDe(pre),e0:{e_sa:a.sa||'',e_cuota_monto:a.cuota||'',e_gnc_sa:'',e_vto_cuota:ini}});tbLay();useW('pol');
+ if(!P||P.id)return;/* v159: el Nº no se pregunta al venir de la cotización: se avisa acá */leerP();const fa=faltanP(),sinN=fa.includes('Nº de póliza'),ot=unir(fa.filter(x=>x!=='Nº de póliza'));
+ await ask(`${sinN?'⚠ Falta indicar el Nº de póliza antes de guardar.\n\n':''}La póliza todavía NO está guardada.${ot?` También falta: ${ot}.`:''} Revisala y tocá ✓ para crearla.`,['Aceptar']);
+ if(sinN&&DESK()&&P&&!P.id)$('#pB [data-p="nro_poliza"]')?.focus()}
 /* CotPreparar + reporte: comparativa A4 lista para imprimir o guardar como PDF */
 const CROD='#Cobertura incluida;Responsabilidad civil|RC|RC daños;Incendio total|Incendio total;Incendio parcial|Incendio parcial;Robo total|Robo total;Robo parcial|Robo parcial;Destrucción total|Daño total|Destrucción total;Destrucción parcial|Daño parcial|Destrucción parcial;#Adicionales;Países limítrofes|@LIM;Sistema CLEAS|@CLEAS;Grúa y asistencia|Grúa|Grúa y asistencia;DP al amparo de RT|DP al amparo de RT;Cristales laterales|Cristales laterales;Parabrisas y lunetas|Parabrisas y lunetas;Cerraduras|Cerraduras;Ruedas y cubiertas|Cubiertas|Ruedas y cubiertas;Granizo|Granizo;Hechos climáticos|Hechos climáticos;Otros|@OTROS';
 function cotComparativa(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.mostrar)).sort((a,b)=>(+a.cuota||9e15)-(+b.cuota||9e15)).slice(0,4);if(!A.length)return toast('Tildá al menos una alternativa en la columna Ver.');
@@ -6006,10 +6010,10 @@ async function alta131(){const p=P,r=P.r,vac=f=>!String(r[f]??'').trim(),inp=(k,
  if(vac('id_objeto'))S.push(()=>{const L={};if(r.id_tomador)for(const i of objsTom(r.id_tomador))if(PM.obj.R[i])L[PM.obj.R[i]]=i;const K=Object.keys(L).sort((a,b)=>a.localeCompare(b,'es'));if(!K.length)return null;
   return{t:'Objeto',h:fx('¿Qué se asegura?',`<select data-v="o"><option value="">(elegir después)</option>${K.map(k=>`<option value="${esc(L[k])}"${L[k]==r.id_objeto||(!r.id_objeto&&K.length===1)?' selected':''}>${esc(k)}</option>`).join('')}</select>`),
    ok(v){r.id_objeto=v.o;pone();autoAnt();refAuto();envRell()}}});
- if(vac('id_compania')||vac('nro_poliza')||(vac('seguro_tipo')&&!tipo()))S.push(()=>{dl('seguro_tipo');return{t:'Compañía y número',
-  h:g(fx('Compañía',inp('c',lblRef('cia',r.id_compania),'list="dlCiaP" placeholder="Elegir compañía"')),fx('Nº de póliza',inp('n',r.nro_poliza)),fx('Tipo de seguro',inp('s',r.seguro_tipo||tipo(),'list="dl_seguro_tipo"'))),
+ if(vac('id_compania')||(vac('nro_poliza')&&!p.deCot)||(vac('seguro_tipo')&&!tipo()))S.push(()=>{dl('seguro_tipo');return{t:p.deCot?'Compañía y tipo de seguro':'Compañía y número',
+  h:g(fx('Compañía',inp('c',lblRef('cia',r.id_compania),'list="dlCiaP" placeholder="Elegir compañía"')),p.deCot?'':fx('Nº de póliza',inp('n',r.nro_poliza)),fx('Tipo de seguro',inp('s',r.seguro_tipo||tipo(),'list="dl_seguro_tipo"'))),
   chk:v=>enL(v.c,PM.cia.L,'Compañía'),
-  async ok(v){const c=PM.cia.L[v.c]||'';if(c!=r.id_compania)r.id_cobertura='';Object.assign(r,{id_compania:c,nro_poliza:v.n,seguro_tipo:v.s});pone();refAuto();if(await revNro())return'fuera'}}});
+  async ok(v){const c=PM.cia.L[v.c]||'';if(c!=r.id_compania)r.id_cobertura='';Object.assign(r,{id_compania:c,nro_poliza:p.deCot?r.nro_poliza:v.n,seguro_tipo:v.s});pone();refAuto();if(await revNro())return'fuera'}}});
  else if(vac('seguro_tipo')){r.seguro_tipo=tipo();pone()}
  if(['inicio','fin','refacturacion','forma_pago'].some(vac))S.push(()=>{dl('forma_pago');const ini=r.inicio||hoy(),m=d=>(DUR.find(x=>x[0]===d)||[])[1];let cu=r.cuotas||cuoDef82(r),tag=cu;const key=v=>v.d+'|'+v.i;let ant=P.dur+'|'+ini;
   return{t:'Vigencia y pago',h:g(fx('Duración',`<select data-v="d">${[...DUR.map(d=>d[0]),'Por días'].map(x=>`<option${x===P.dur?' selected':''}>${x}</option>`).join('')}</select>`),fx('Vigencia del',fec('i',ini)),fx('al',fec('f',r.fin||(m(P.dur)?addM(ini,m(P.dur)):''))),
@@ -6026,7 +6030,7 @@ async function alta131(){const p=P,r=P.r,vac=f=>!String(r[f]??'').trim(),inp=(k,
   const x=await dlgX(`Póliza nueva · ${s.t} (${i+1} de ${S.length})`,s.h,{ok:i<S.length-1?'Siguiente':'Listo',extra:i?['Atrás']:[],no:'Completar después',chk:s.chk,on:s.on});
   if(P!==p)return algo;useW('pol');if(!x)break;if(x.b!=='ok'){dir=-1;i--;if(i<0){i=0;dir=1}continue}
   const q=await s.ok(x.v);if(q==='fuera'||P!==p)return algo;useW('pol');if(q===false)continue;algo=true;dir=1;i++}
- upP();const f=unir(faltanP());if(algo)toast(f?'Falta completar: '+f+'.':'Revisá los datos y guardá la póliza.');return algo}
+ upP();const f=unir(faltanP());if(algo&&!p.deCot)toast(f?'Falta completar: '+f+'.':'Revisá los datos y guardá la póliza.');return algo}
 const $$131=q=>[...document.querySelectorAll(q)];
 /* ===== v133 · Celular: revisión pantalla por pantalla (pedido de Florencia 19/12/2026) ===== */
 /* Los avisos quedaban tapados por el formulario abierto: en el celular van en la capa de arriba */
