@@ -749,7 +749,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='157', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='158', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6403,20 +6403,50 @@ const link152=l=>{const f=J152(l?.adjunto,null);return f?`<a href="https://drive
 const comp152=x=>esc(x.comp||'')+' '+(x.liq?link152(DB.get('COMISIONES',x.liq)):'');
 const sum152=S=>Math.round(S.reduce((t,x)=>t+x.monto,0)*100)/100;
 const tot152=()=>{const S=(CM.rows||[]).filter(x=>CM.sel.has(String(x.id)));return S.length?`${S.length} elegida(s) · ${pesos(sum152(S))}`:'Ninguna elegida'};
-const det152=x=>[String(x.id),pNom(x.p.id_tomador),objName(DB.get('OBJETOS',x.p.id_objeto)),ciaN(x.p.id_compania),x.p.inicio,x.p.forma_pago||'',...x.c.map(c=>Math.round(c)),x.pct,x.monto,x.fp];
+const det152=x=>[String(x.id),pNom(x.p.id_tomador),objName(DB.get('OBJETOS',x.p.id_objeto)),ciaN(x.p.id_compania),x.p.inicio,x.p.forma_pago||'',...x.c.map(c=>Math.round(c*100)/100),x.pct,x.monto,x.fp];
 const uno152=S=>{const v=[...new Set(S.map(x=>x.ven))];if(v.length>1)toast('Hay más de un datero en la lista: elegí uno solo en el filtro.');return v.length===1?v[0]:''};
-/* Excel en dos bloques: «COBRÁS AHORA» (verde, firme) y «COBRÁS MÁS ADELANTE» (amarillo, estimado, por fecha). d = fila de det152 */
-function excel152(ven,filas,f,fut=[]){const N=16,H=['Tomador','Objeto','Compañía','Inicio','Forma de pago','Cuota 1','Cuota 2','Cuota 3','%','Comisión','Se paga el','Estado','Fecha de pago','Nº de comprobante','Se paga a (alias o CBU)','Banco'];
- const rows=[],K=[],pon=(k,...v)=>{rows.push([...v,...Array(N-v.length).fill('')]);K.push(k)},sum=(k,t,L)=>pon(k,t,...Array(8).fill(''),Math.round(L.reduce((t,x)=>t+x.d[10],0)*100)/100);
- const fila=(k,{d,est,fp,n,cob,ban})=>pon(k,d[1],d[2],d[3],fmtD(d[4]),d[5],d[6],d[7],d[8],d[9],d[10],fmtD(d[11]),est,fp?fmtD(fp):'',n||'',cob||'',ban||'');
- pon('',`Comisiones de ${ven} · ${fmtD(f||hoy())}`);K[0]='b';pon('');
- if(filas.length){pon('T1','COBRÁS AHORA');pon('h1',...H);for(const x of filas)fila('f1',x);sum('h1','TOTAL QUE COBRÁS AHORA',filas);pon('')}
- if(fut.length){pon('T2','COBRÁS MÁS ADELANTE · montos estimados, no se pagan ahora');pon('h2',...H);
-  for(const q of[...new Set(fut.map(x=>x.d[11]))].sort()){const L=fut.filter(x=>x.d[11]===q);for(const x of L)fila('f2',x);sum('h2',`Estimado para el ${fmtD(q)}`,L)}
-  pon('i','El monto final se confirma en esa fecha, según lo que haya pagado el cliente en las 3 primeras cuotas.')}
- const S={'':[0,0],b:[1,1],T1:[4,4],f1:[5,6],h1:[7,8],T2:[9,9],f2:[10,11],h2:[12,13],i:[0,0]};
- const nom=`Comisiones ${ven} ${fmtD(f||hoy()).replace(/\//g,'-')}.xlsx`.replace(/[\\/:*?"<>|]+/g,' ');
- return{nom,b:xlsx([{name:'Comisiones',w:[30,30,20,12,16,13,13,13,7,15,13,12,14,20,27,20],sty:(j,k,n)=>S[K[j]][n&&k!==8?1:0],rows}])}}
+/* v158: Excel para el datero. Arriba «Cuándo cobrás» (fecha, situación, monto) y datos del pago una sola vez; abajo el detalle: COBRÁS AHORA (verde) y COBRÁS MÁS ADELANTE (ámbar, agrupado por fecha).
+   Fechas, importes y % son valores de Excel; subtotales y totales, fórmulas. filas/fut = {d: fila de det152, est, fp, n, cob, ban}. Con Nº de comprobante = Pagado. */
+function hoja158(name,W,R,M){const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''),reg=L=>x=>{let i=L.indexOf(x);if(i<0)i=L.push(x)-1;return i};
+ const F=[],B=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],O=['<border><left/><right/><top/><bottom/><diagonal/></border>'],N=[],Q=[],f=reg(F),b=reg(B),o=reg(O),n=reg(N),q=reg(Q);
+ const st=(t={})=>q(`<xf numFmtId="${t.fmt?164+n(t.fmt):0}" fontId="${f(`<font>${t.b?'<b/>':''}${t.i?'<i/>':''}<sz val="${t.sz||11}"/><color rgb="FF${t.c||'22302A'}"/><name val="Calibri"/><family val="2"/></font>`)}" fillId="${t.bg?b(`<fill><patternFill patternType="solid"><fgColor rgb="FF${t.bg}"/></patternFill></fill>`):0}" borderId="${t.bb?o(`<border><left/><right/><top/><bottom style="thin"><color rgb="FF${t.bb}"/></bottom><diagonal/></border>`):0}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"${t.al==='center'?' horizontal="center"':` horizontal="${t.al||'left'}" indent="1"`}${t.wr?' wrapText="1"':''}/></xf>`);st();
+ const rows=R.map((r,j)=>`<row r="${j+1}" ht="${r.h||20}" customHeight="1">${W.map((_,k)=>{const c=r.c[k]||(r.s?{s:r.s}:null);if(!c)return'';const ref=colL(k)+(j+1),a=` s="${st({...r.s,...c.s})}"`,v=c.v;
+  return c.f?`<c r="${ref}"${a}><f>${X(c.f())}</f><v>${v}</v></c>`:typeof v==='number'?`<c r="${ref}"${a}><v>${v}</v></c>`:v==null||v===''?`<c r="${ref}"${a}/>`:`<c r="${ref}" t="inlineStr"${a}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('');
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',m='http://schemas.openxmlformats.org/',ss=m+'spreadsheetml/2006/main',pk=m+'package/2006/',od=m+'officeDocument/2006/relationships',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ return new Blob([zip([['[Content_Types].xml',`${H}<Types xmlns="${pk}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/></Types>`],
+  ['_rels/.rels',`${H}<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${od}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`${H}<workbook xmlns="${ss}" xmlns:r="${od}"><sheets><sheet name="${X(name)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${od}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${od}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',`${H}<styleSheet xmlns="${ss}">${N.length?`<numFmts count="${N.length}">${N.map((x,i)=>`<numFmt numFmtId="${164+i}" formatCode="${X(x)}"/>`).join('')}</numFmts>`:''}<fonts count="${F.length}">${F.join('')}</fonts><fills count="${B.length}">${B.join('')}</fills><borders count="${O.length}">${O.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${Q.length}">${Q.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ['xl/worksheets/sheet1.xml',`${H}<worksheet xmlns="${ss}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="20"/><cols>${W.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData>${M.length?`<mergeCells count="${M.length}">${M.map(x=>`<mergeCell ref="${x}"/>`).join('')}</mergeCells>`:''}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.25" footer="0.25"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;R&amp;8Página &amp;P de &amp;N</oddFooter></headerFooter><ignoredErrors><ignoredError sqref="A1:${colL(W.length-1)}${R.length}" numberStoredAsText="1"/></ignoredErrors></worksheet>`]])],{type:ct+'sheet'})}
+function excel152(ven,filas,f,fut=[]){const VD='1F4D3A',VC='E3F0E8',AO='8A6100',AC='FFF6DF',GR='6B726D',LN='E3DDCC',$$='"$" #,##0.00',DF='dd\\/mm\\/yyyy',R=[],M=[],r2=n=>Math.round(n*100)/100,tot=L=>r2(L.reduce((t,x)=>t+x.d[10],0));
+ const c1=String(cfgV('marca_c1','#1F4D3A')).replace('#','').toUpperCase(),pr=/^[0-9A-F]{6}$/.test(c1)?c1:VD,mn=String(cfgV('marca_nombre','')||''),marca=mn&&mn!=='Marca'?mn:'',baj=marca?String(cfgV('marca_bajada','')||''):'';
+ const fe=t=>{const m=/^(\d{4})\D(\d{1,2})\D(\d{1,2})/.exec(t||'');return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5)+25569:''},nom=t=>{t=String(t||'').trim();return t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):t};
+ const fp0=t=>{const n=norm(t||'').trim();return!n?'—':/^(tj|tarj\w*)\.?( de)? cred/.test(n)?'Tarjeta de crédito':/^(tj|tarj\w*)\.?( de)? deb/.test(n)?'Tarjeta de débito':t};
+ const pag=x=>/^pagad/i.test(x.est)||!!x.n,row=(c,s,h)=>R.push({c,s,h}),pol=n=>`${n} póliza${n===1?'':'s'}`,mer=(a,b)=>M.push(`${a}${R.length}:${b}${R.length}`);
+ /* grupos: los de ahora por pago; los de más adelante por fecha */
+ const G=[];for(const x of filas){const k=[pag(x),x.fp,x.n,x.cob,x.ban].join('|');let g=G.find(g=>g.k===k);if(!g)G.push(g={k,a:1,pg:pag(x),f:x.fp,L:[]});g.L.push(x)}
+ G.sort((a,b)=>String(a.f).localeCompare(b.f));const A=[...G];for(const q of[...new Set(fut.map(x=>x.d[11]))].sort())G.push({f:q,L:fut.filter(x=>x.d[11]===q)});const E=G.filter(g=>!g.a);
+ row({0:{v:'Comisiones de '+nom(ven),s:{b:1,sz:18,c:pr}},9:{v:marca,s:{b:1,sz:13,c:pr,al:'right'}}},null,30);
+ row({0:{v:'Al '+fmtD(f||hoy()),s:{c:GR}},9:{v:baj,s:{c:GR,sz:10,al:'right'}}},null,18);row({},null,12);
+ /* resumen + datos del pago */
+ const u=(A.find(g=>!g.pg)||A[0])?.L[0]||fut[0]||{},D=[['Se paga a',u.cob||'—'],...(u.ban?[['Banco',u.ban]]:[]),...(A.length===1&&A[0].pg?[['Fecha de pago',fe(A[0].f)],...(u.n?[['Comprobante',String(u.n)]]:[])]:[])];
+ const hs={b:1,sz:10,c:GR,bb:'B9B3A0'};row({0:{v:'CUÁNDO COBRÁS',s:hs},1:{v:'SITUACIÓN',s:hs},2:{v:'PÓLIZAS',s:{...hs,al:'center'}},3:{v:'MONTO',s:{...hs,al:'right'}},4:{s:hs},6:{v:'DATOS DEL PAGO',s:hs},7:{s:hs},8:{s:hs},9:{s:hs}},null,20);mer('D','E');
+ for(let i=0;i<Math.max(G.length,D.length);i++){const g=G[i],d=D[i],c={},l={bb:LN};
+  if(g){const k={...l,c:g.a?VD:AO,b:1};c[0]={v:fe(g.f)||'A confirmar',s:{...l,b:1,sz:12,al:'left',fmt:DF}};c[1]={v:g.a?(g.pg?'Pagado':'Se paga ahora'):'Estimado',s:k};c[2]={v:g.L.length,s:{...l,al:'center'}};c[3]={v:tot(g.L),f:()=>'J'+g.r,s:{...k,sz:12,al:'right',fmt:$$}};c[4]={s:l}}
+  if(d){c[6]={v:d[0],s:{...l,c:GR}};c[7]={s:l};c[8]={s:l};c[9]={v:d[1],s:{...l,b:1,al:'right',fmt:DF}};c[7]={...c[9]};c[9]={s:l}}
+  row(c,null,22);if(g)mer('D','E');if(d)mer('H','J')}
+ /* detalle */
+ const cab=c=>row(Object.fromEntries(['Cliente','Bien asegurado','Compañía','Inicio','Forma de pago','Cuota 1','Cuota 2','Cuota 3','%','Comisión'].map((v,k)=>[k,{v,s:k===3||k===8?{al:'center'}:k>4?{al:'right'}:{}}])),{b:1,sz:10,c,bb:c},22);
+ const lin=(x,col)=>{const d=x.d,n=R.length+1,ok=r2((d[6]+d[7]+d[8])*d[9]/100)===r2(d[10]),lar=Math.max(String(d[1]).length/(W[0]-2),String(d[2]).length/(W[1]-2),String(d[3]).length/(W[2]-2))>1;
+  row({0:{v:d[1],s:{wr:1}},1:{v:d[2],s:{wr:1}},2:{v:d[3],s:{wr:1}},3:{v:fe(d[4]),s:{al:'center',fmt:DF}},4:{v:fp0(d[5])},...Object.fromEntries([6,7,8].map(k=>[k-1,{v:+d[k]||0,s:{al:'right',fmt:'#,##0.00'}}])),8:{v:d[9]/100,s:{al:'center',fmt:Number.isInteger(+d[9])?'0%':'0.0#%'}},9:{v:d[10],...(ok?{f:()=>`ROUND(SUM(F${n}:H${n})*I${n},2)`}:{}),s:{b:1,c:col,al:'right',fmt:$$}}},{bb:LN},lar?34:22)};
+ const mx=(k,a,b)=>Math.min(b,Math.max(a,...[...filas,...fut].map(x=>String(x.d[k]||'').length+3))),W=[mx(1,24,36),mx(2,22,34),mx(3,15,22),13,20,14,14,14,8,18];
+ const suma=g=>()=>`SUM(J${g.i}:J${g.j})`,sec=(t,bg,L,f)=>{row({},null,18);row({0:{v:t,s:{b:1,sz:13}},9:{v:tot(L),f,s:{b:1,sz:13,al:'right',fmt:$$}}},{bg,c:'FFFFFF'},26)},lins=(g,c)=>{g.i=R.length+1;for(const x of g.L)lin(x,c);g.j=R.length};
+ if(A.length){const una=A.length===1,g=A[0];sec('COBRÁS AHORA'+(una&&g.f?(g.pg?' · Pagado el ':' · Se paga el ')+fmtD(g.f):''),VD,filas,()=>una?suma(g)():A.map(g=>'J'+g.r).join('+'));if(una)g.r=R.length;cab(VD);
+  for(const g of A){if(!una){const p=[g.pg?'Pagado'+(g.f?' el '+fmtD(g.f):''):'Se paga'+(g.f?' el '+fmtD(g.f):' ahora'),g.L[0].n&&'comprobante '+g.L[0].n,g.L[0].cob&&'a '+g.L[0].cob].filter(Boolean).join(' · ');row({0:{v:p},9:{v:tot(g.L),f:suma(g),s:{al:'right',fmt:$$}}},{b:1,c:VD,bg:VC,bb:LN},22);g.r=R.length}lins(g,VD)}}
+ if(E.length){sec('COBRÁS MÁS ADELANTE · Estimado',AO,fut,()=>E.map(g=>'J'+g.r).join('+'));row({0:{v:'Montos estimados: falta corroborar el monto de las cuotas y si el cliente las pagó. Se confirman en cada fecha.',s:{i:1,sz:10,c:AO}}},null,20);cab(AO);
+  for(const g of E){row({0:{v:`Cobrás el ${fmtD(g.f)||'(a confirmar)'} · ${pol(g.L.length)}`},9:{v:tot(g.L),f:suma(g),s:{al:'right',fmt:$$}}},{b:1,c:AO,bg:AC,bb:LN},22);g.r=R.length;lins(g,AO)}}
+ return{nom:`Comisiones ${nom(ven)} ${fmtD(f||hoy()).replace(/\//g,'-')}.xlsx`.replace(/[\\/:*?"<>|]+/g,' '),b:hoja158('Comisiones',W,R,M)}}
 async function manda152(ven,x){const tel=waTel(DB.list('VENDEDORES').find(y=>norm(y.nombre).trim()===norm(ven).trim())?.telefono),fl=new File([x.b],x.nom,{type:x.b.type});
  if(!DESK()&&navigator.canShare?.({files:[fl]})){try{await navigator.share({files:[fl]});return}catch(e){if(e?.name==='AbortError')return}}
  bajar(x.nom,x.b);if(!tel)return toast('Excel descargado.');if((await ask(`Excel descargado.\n¿Abro el WhatsApp de ${ven} para que lo adjuntes?`,['Abrir','No']))===0)window.open('https://wa.me/'+tel,'_blank')}
