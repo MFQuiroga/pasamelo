@@ -738,7 +738,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='149', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='150', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6226,10 +6226,18 @@ let SH144=false;document.addEventListener('click',e=>{SH144=e.shiftKey},true);
 function com146(V){const K=new Map(),G=new Map();for(const r of V){let g=[r];for(const k of['m','w']){if(!r[k])continue;const o=K.get(k+r[k]);if(o){const h=G.get(o.id);if(h!==g){for(const x of g)h.includes(x)||h.push(x);g=h;for(const x of g)G.set(x.id,g)}}else K.set(k+r[k],r)}G.set(r.id,g)}
  for(const[i,g]of G)if(g.length<2)G.delete(i);return G}
 const vis144=()=>{const V=S140.R.filter(r=>S140.g[r.g]);if(!S140.pr)return V;const G=com146(V),L=[...new Set(V.map(r=>G.get(r.id)).filter(Boolean))].flatMap(g=>V.filter(r=>g.includes(r)));return[...L,...V.filter(r=>!G.has(r.id))]};
+/* v150: marcar a mano como ya enviado / volver a pendiente (solo el canal elegido en «Enviar por») */
+const hay150=r=>{const x=E140().t[S140.tid]?.[r.id];return!!(x?.m||x?.w)};
+async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el envío.');const S=vis144().filter(r=>S140.s.has(r.id)),L=v==='ya'?S.filter(r=>['m','w'].some(k=>r[k]&&can140(r).includes(k))):S.filter(hay150);if(!L.length)return toast('Nadie para marcar.');
+ const c=k=>L.filter(r=>r[k]&&can140(r).includes(k)).length;let ks=['m','w'];
+ if(v==='ya'){const O=[['m','✉ Mail'],['w','💬 WhatsApp']].filter(o=>c(o[0])),i=await ask('¿Por dónde ya se la enviaste? No se les va a mandar de nuevo.',[...O.map(o=>`${o[1]} (${c(o[0])})`),'Cancelar']);if(!O[i])return;ks=[O[i][0]]}
+ else if(await ask(`¿Volver ${L.length} a pendiente${L.length===1?'':'s'}? Se les va a mandar de nuevo.`,['↺ Pendiente','Cancelar'])!==0)return;
+ let q=0;const T=(E140().t[S140.tid]??={});for(const r of L){if(v!=='ya'){delete T[r.id];continue}for(const k of ks)if(r[k]&&can140(r).includes(k)){(T[r.id]??={})[k]??=hoy();q++}}
+ S140.s.clear();cfgDirty();VW?.pinta?.();toast(v==='ya'?`${q} marcado${q===1?'':'s'} como enviado${q===1?'':'s'}.`:`${L.length} pendientes.`)}
 function bar144(){const V=vis144(),n=V.filter(r=>S140.s.has(r.id)).length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=n>0&&n===V.length;a.indeterminate=n>0&&n<V.length;b.classList.toggle('on',n>0);
- b.firstElementChild.innerHTML=`<div class="x144">${n?`<b>${n} elegido${n===1?'':'s'}</b>${[['m','✉ Mail'],['w','💬 WhatsApp'],['mw','✉ + 💬 Los dos'],['x','— Esta vez no']].map(([v,l])=>`<button class="btn sec" data-v="set144" data-id="${v}">${l}</button>`).join('')}`:'Tildá contactos para cambiarles la forma de envío.'}</div>`;
+ b.firstElementChild.innerHTML=`<div class="x144">${n?`<b>${n} elegido${n===1?'':'s'}</b>${[['m','✉ Mail'],['w','💬 WhatsApp'],['mw','✉ + 💬 Los dos'],['x','— Esta vez no'],['ya','✓ Ya enviado'],...(V.some(r=>S140.s.has(r.id)&&hay150(r))?[['pend','↺ Pendiente']]:[])].map(([v,l])=>`<button class="btn sec" data-v="set144" data-id="${v}">${l}</button>`).join('')}`:'Tildá contactos para cambiarles la forma de envío.'}</div>`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
-function set144(v){const E=E140(),n={ok:0,no:0,b:0};for(const r of vis144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
+function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={ok:0,no:0,b:0};for(const r of vis144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
  S140.s.clear();gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
 async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
