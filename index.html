@@ -727,7 +727,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='142', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='143', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -804,12 +804,16 @@ async function wAbrir(k){const w=useW(k);if(w.el.open&&getS(w.e)){const ok=await
 function wShow(k){const w=useW(k),el=w.el,otro=[...document.querySelectorAll('dialog[open]')].some(d=>d!==el&&d.id!=='dTour'&&d.matches(':modal'));el.classList.remove('min');
  if(!DESK()||otro||!TBK.includes(k)){if(el.open)el.close();el.showModal()}else{if(el.open&&el.matches(':modal'))el.close();if(!el.open){el.show();wPos(w)}TB.ini=false;TB.last=k;TB.pop=null;const ab=tbAb(),i=ab.indexOf(k);if(i<TB.off)TB.off=i;if(i>=TB.off+TB.n)TB.off=i-TB.n+1}
  el.querySelector('.wk').textContent=WNOM[k];wFront(w)}
-function wDrop(k){const w=W[k];if(!w)return;if(w.el.open)w.el.close();w.st=null;if(CUR[w.e]===w)setS(w.e,null)}
+/* v143: primero se vacía el estado y DESPUÉS se cierra: al cerrar, el foco vuelve a la ventana de abajo (useW) y, si comparte motor, se borraba el estado de esa y quedaba trabada */
+function wDrop(k){const w=W[k];if(!w)return;w.st=null;if(CUR[w.e]===w)setS(w.e,null);if(w.el.open)w.el.close()}
+function cierraW(e){const w=CUR[e];if(w)wDrop(w.k);else setS(e,null)}
+/* guardar al cerrar: si algo falla, queda como borrador y la ventana se cierra igual (nunca trabada) */
+async function guardaC(e){try{return await(e==='F'?guardarF():e==='P'?guardarP():guardarG())}catch(x){console.error('guardar al cerrar',x);bor41();toast('No se pudo guardar: quedó como borrador.');return'dr'}}
 function wTask(){tbLay();const t=$('#wTask'),ws=Object.values(W).filter(w=>w.el.open&&!w.el.matches(':modal'));document.body.classList.toggle('wo',ws.length>0);t.classList.toggle('hide',!ws.length);if(!ws.length)return;
  const top=ws.reduce((a,b)=>(+b.el.style.zIndex||0)>(+a.el.style.zIndex||0)?b:a);
  t.innerHTML=ws.map(w=>`<button data-k="${w.k}" class="${w.el.classList.contains('min')?'mn':w===top?'on':''}" title="${esc(w.el.querySelector('h2')?.textContent||'')}">${WNOM[w.k]}: ${esc(w.el.querySelector('h2')?.textContent||'')}</button>`).join('')
   +'<span class="sp"></span><button data-k="_min" title="Minimizar todas las ventanas">Ver Inicio</button><button data-k="_ac" title="Volver a poner cada ventana en su columna">Acomodar</button><button data-k="_cer" title="Guardar y cerrar todas las ventanas">Cerrar todo</button>'}
-async function wTodas(cerrar){for(const w of Object.values(W)){if(!w.el.open)continue;useW(w.k);if(getS(w.e)){const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok)return false}if(cerrar){w.el.close();w.st=null;setS(w.e,null)}}if(cerrar)renderLista();return true}
+async function wTodas(cerrar){for(const w of Object.values(W)){if(!w.el.open)continue;useW(w.k);if(getS(w.e)){const ok=await guardaC(w.e);if(!ok&&!(cerrar&&w.e==='G'&&G?.tirar))return false}if(cerrar){wDrop(w.k)}}if(cerrar)renderLista();return true}
 function wmAviso(){setTimeout(()=>{const a=ACT;for(const w of Object.values(W)){if(w===a||!w.el.open||!(CUR[w.e]===w?getS(w.e):w.st))continue;useW(w.k);try{if(w.e==='P')pRefresh();else if(w.e==='G'&&G.wait){gLeer();volverG()}}catch(x){console.error(x)}}a&&useW(a.k);wTask()})}
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del:k=>localStorage.removeItem(k)};
@@ -1312,10 +1316,10 @@ async function guardarF0(force){leerF();const{t,r,s}=F;if(JSON.stringify([r,s])=
   if(nuevo)for(const rol of rs128())DB.save('OBJETO_PERSONA',{id_objeto:id,id_persona:F.per,rol,desde:hoy(),hasta:''});
   F.per='';descFor(id);if(F.s.id_flota)descFor(F.s.id_flota)}
  F.o=JSON.stringify([F.r,F.s]);$('#fDr').classList.add('hide');relSync();return true}
-async function cerrarF(){if(!F)return;if(!await guardarF())return;$('#dF').close();F=null;renderLista()}
+async function cerrarF(){if(!F)return cierraW('F');if(!await guardaC('F'))return;cierraW('F');renderLista()}
 WB('#fX').onclick=WB('#fOk').onclick=cerrarF;WB('#dF').oncancel=e=>{e.preventDefault();cerrarF()};
-WB('#fDesc').onclick=async()=>{leerF();if(JSON.stringify([F.r,F.s])!==F.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK(F.t,F.id));$('#dF').close();F=null};
-WB('#fDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const{t,id}=F;LS.del(drK(t,id));$('#dF').close();F=null;id&&abrirF(t,id)};
+WB('#fDesc').onclick=async()=>{leerF();if(JSON.stringify([F.r,F.s])!==F.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK(F.t,F.id));cierraW('F')};
+WB('#fDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const{t,id}=F;LS.del(drK(t,id));cierraW('F');id&&abrirF(t,id)};
 /* Listas dentro de la ficha */
 const fila=(txt,btns,cls='')=>`<div class="li${cls}"><span>${txt}</span>${btns}</div>`;
 const bt=(a,id,ic,ti,t='')=>`<button class="ib" data-a="${a}" data-id="${esc(id)}"${t?` data-t="${t}"`:''} title="${ti}">${ic}</button>`;
@@ -1450,7 +1454,7 @@ WB('#fDel').onclick=async()=>{const{t,id}=F,P=t==='PERSONAS',nom=P?perName(DB.ge
    cascada(J);hecho=true}
   else for(const x of u)DB.del(x.t,x.r[pk(x.t)])}
  if(!hecho){if(!P)for(const s of SUBS)DB.get(s,id)&&DB.del(s,id);DB.del(t,id)}
- LS.del(drK(t,id));$('#dF').close();F=null;relSync();renderLista();toast('Borrado')};
+ LS.del(drK(t,id));cierraW('F');relSync();renderLista();toast('Borrado')};
 
 /* ---- Paso 5a: Pólizas y endosos — clon de F_POLIZAS / F_ENDOSO (RecetaPolizas de modPolV3 + modPolizas) ---- */
 const ymd=d=>d.toLocaleDateString('sv').replace(/-/g,'/'),pd=s=>{const[y,m,d]=String(s).split('/').map(Number);return new Date(y,m-1,d)};
@@ -1541,7 +1545,7 @@ function alertEnv(){if(!P.id)return'';const r=P.r,a=[];let s=r.fecha_envio?'':'F
  if(a.length)s+=(s?' · ':'')+(a.length===1?`FALTA ENVIAR ESTE ENDOSO (Nº ${a[0]})`:'FALTA ENVIAR LOS ENDOSOS Nº '+a.join(', '));return s?'¡Atención! '+s:''}
 function alertDup(){const r=P.r;if(!r.id_objeto)return'';const a=DB.list('POLIZAS').filter(p=>p.id_objeto==r.id_objeto&&p.id_poliza!=P.id&&p.inicio&&p.fin&&activaHoy(vigPol(p))).map(p=>({n:`${p.nro_poliza||'s/n'} (${p.id_poliza})`,i:p.inicio,f:p.fin}));
  if(r.inicio&&r.fin&&activaHoy(vigPol(r)))a.push({n:'esta póliza',i:r.inicio,f:r.fin});if(a.length<2)return'';
- const s=a.filter((x,i)=>a.some((y,j)=>i!==j&&x.i<y.f&&y.i<x.f)).map(x=>x.n);return s.length>=2?'¡Atención! ESTE OBJETO TIENE MÁS DE UN SEGURO ACTIVO HOY: '+s.join(' · '):''}
+ /* vigencia de 12 a 12 h: si una termina el día que empieza la otra, no se superponen. v143: muestra las fechas para detectar un fin mal cargado */const s=a.filter((x,i)=>a.some((y,j)=>i!==j&&x.i<y.f&&y.i<x.f)).map(x=>`${x.n}, del ${fmtD(x.i)} al ${fmtD(x.f)}`);return s.length>=2?'¡Atención! ESTE OBJETO TIENE MÁS DE UN SEGURO ACTIVO HOY: '+s.join(' · '):''}
 const polSig=id=>DB.list('POLIZAS').filter(p=>p.id_poliza_anterior==id).sort((a,b)=>String(b.inicio||'').localeCompare(a.inicio||''))[0];
 function upP(){const r=P.r,sh=(f,on)=>$(`#pB [data-f="${f}"]`)?.classList.toggle('hide',!on),tom=r.id_tomador,cats=catsSeg(r.seguro_tipo),o=DB.get('OBJETOS',r.id_objeto),msg=(id,t)=>{const e=$(id);e.textContent=t;e.classList.toggle('hide',!t)};
  let ids=tom?[...objsTom(tom)].filter(i=>{const x=DB.get('OBJETOS',i);return x&&(!cats.length||cats.includes(TIPO(x.categoria)))}):[];
@@ -1569,7 +1573,7 @@ function refDef(){const r=P.r;if(!esRod(r.id_objeto))return'';return/zurich|sanc
 function refAuto(){if(P.id)return;const d=refDef(),r=P.r;if(d&&(!r.refacturacion||r.refacturacion===P.refTag)){setP('refacturacion',d);P.refTag=d;cuoAuto82()}}
 function nroDup(){const r=P.r,n=String(r.nro_poliza||'').trim();return n?DB.list('POLIZAS').find(p=>String(p.nro_poliza||'').trim()===n&&p.id_compania==r.id_compania&&p.id_poliza!=P.id&&p.id_poliza!=r.id_poliza_anterior)?.id_poliza:''}
 async function revNro(){const d=nroDup();if(!d)return false;if(await ask(`Ya existe una póliza con ese número en esa compañía: ${polN(DB.get('POLIZAS',d))}.\n\n¿Querés ir a ese registro? (lo que cargaste acá se descarta)`,['Ir','No']))return false;
- LS.del(drK('POLIZAS',P.id));$('#dP').close();P=null;abrirP(d);return true}
+ LS.del(drK('POLIZAS',P.id));cierraW('P');abrirP(d);return true}
 function reglaNo(){const r=P.r;if(!r.inicio||!r.fin)return false;const d=difD(r.inicio,r.fin),fp=norm(r.forma_pago).trim();
  return(P.dur==='Anual'||(d>=355&&d<=372))&&mesesR(r.refacturacion)===1&&(fp==='cbu'||fp==='tj credito'||/tarjeta.*cr.dito/.test(fp))}
 function reglaRef(){if(P.modoM||!reglaNo())return;P.modo=MODOS[2];$('#pB [data-x="modo"]').value=P.modo}
@@ -1612,15 +1616,15 @@ async function guardarP0(force){leerP();const r=P.r;if(JSON.stringify([r,P.e0,P.
  else{const e0=DB.list('ENDOSOS').find(x=>x.id_poliza==P.id&&+x.nro_endoso===0),u={};
   if(e0){if(P.iniV&&R.inicio&&P.iniV!==R.inicio)u.cubre_desde=R.inicio;if(P.envV!==(R.fecha_envio||''))u.fecha_envio=R.fecha_envio||'';Object.keys(u).length&&DB.save('ENDOSOS',{...e0,...u})}}
  Object.assign(P,{iniV:R.inicio||'',envV:R.fecha_envio||'',refV:R.refacturacion||'',e0:{}});if(nuevo){polMaps();renderP()}leerP();P.o=JSON.stringify([P.r,P.e0,P.modo]);$('#pDr').classList.add('hide');relSync();return true}
-async function cerrarP(){if(!P)return;if(!await guardarP())return;$('#dP').close();P=null;renderLista()}
-async function irPol(id){if(!await guardarP())return;$('#dP').close();P=null;abrirP(id)}
+async function cerrarP(){if(!P)return cierraW('P');if(!await guardaC('P'))return;cierraW('P');renderLista()}
+async function irPol(id){if(!await guardarP())return;cierraW('P');abrirP(id)}
 WB('#pX').onclick=WB('#pOk').onclick=cerrarP;WB('#dP').oncancel=e=>{e.preventDefault();cerrarP()};
-WB('#pDesc').onclick=async()=>{leerP();if(JSON.stringify([P.r,P.e0,P.modo])!==P.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK('POLIZAS',P.id));$('#dP').close();P=null};
-WB('#pDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const id=P.id;LS.del(drK('POLIZAS',id));$('#dP').close();P=null;id&&abrirP(id)};
+WB('#pDesc').onclick=async()=>{leerP();if(JSON.stringify([P.r,P.e0,P.modo])!==P.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK('POLIZAS',P.id));cierraW('P')};
+WB('#pDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const id=P.id;LS.del(drK('POLIZAS',id));cierraW('P');id&&abrirP(id)};
 WB('#pDel').onclick=async()=>{const id=P.id,S=new Set(DB.list('SINIESTROS').filter(s=>s.id_poliza==id).map(s=>String(s.id_siniestro))),ne=DB.list('ENDOSOS').filter(x=>x.id_poliza==id).length,
   nn=DB.list('SEGUIMIENTO').filter(x=>x.id_poliza==id||S.has(String(x.id_siniestro))).length;
  if(await ask(`¿Eliminar la póliza ${polN(P.r)}?\nTambién se borran: ${ne} endoso(s), ${S.size} siniestro(s) y ${nn} nota(s).\nNo se puede deshacer.`,['Eliminar','No']))return;
- cascada({pers:new Set(),objs:new Set(),pols:new Set([String(id)]),sins:S,recs:new Set()});LS.del(drK('POLIZAS',id));$('#dP').close();P=null;relSync();renderLista();toast('Póliza eliminada')};
+ cascada({pers:new Set(),objs:new Set(),pols:new Set([String(id)]),sins:S,recs:new Set()});LS.del(drK('POLIZAS',id));cierraW('P');relSync();renderLista();toast('Póliza eliminada')};
 async function envio(inp){const i=await ask(`¿Se envió hoy (${fmtD(hoy())})?`,['Sí, hoy','Otra fecha','Cancelar']);if(i===2)return;
  if(i===0)inp.value=toIn(hoy());else{inp.focus();try{inp.showPicker()}catch{}}inp.dispatchEvent(new Event('change',{bubbles:true}))}
 WB('#pB').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||!P)return;e.preventDefault();const a=b.dataset.a;if(await gHook(a,b.dataset.id,'P'))return;leerP();const r=P.r;
@@ -1909,11 +1913,11 @@ async function guardarG0(force){if(!G)return true;gLeer();const{t,S}=G,js=JSON.s
  const no=async m=>{if(await ask(m,['Dejar borrador','Corregir']))return false;LS.set(drK(t,G.id),{r:G.r,x:G.x});return'dr'};
  const m=await S.antes?.();if(m===false)return false;if(typeof m==='string')return no(m);
  LS.del(drK(t,G.id));const nuevo=!G.id;G.r={...DB.save(t,G.r)};G.id=G.r[pk(t)];await S.despues?.(nuevo);G.o=JSON.stringify([G.r,G.x]);$('#gDr').classList.add('hide');relSync();return true}
-async function cerrarG(){if(!G)return;const r=await guardarG();if(!r){if(G?.tirar){$('#dG').close();G=null}return}$('#dG').close();G=null;renderLista()}
+async function cerrarG(){if(!G)return cierraW('G');const r=await guardaC('G');if(!r){if(G?.tirar){cierraW('G')}return}cierraW('G');renderLista()}
 WB('#gX').onclick=WB('#gOk').onclick=cerrarG;WB('#dG').oncancel=e=>{e.preventDefault();cerrarG()};
-WB('#gDesc').onclick=async()=>{gLeer();if(JSON.stringify([G.r,G.x])!==G.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK(G.t,G.id));$('#dG').close();G=null;renderLista()};
-WB('#gDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const{t,id}=G;LS.del(drK(t,id));$('#dG').close();G=null;id&&abrirG(t,id)};
-WB('#gDel').onclick=async()=>{if(!G?.id)return;if(await G.S.borrar()){LS.del(drK(G.t,G.id));$('#dG').close();G=null;relSync();renderLista();toast('Borrado')}};
+WB('#gDesc').onclick=async()=>{gLeer();if(JSON.stringify([G.r,G.x])!==G.o&&await ask('¿Descartar los cambios?',['Descartar','No']))return;LS.del(drK(G.t,G.id));cierraW('G');renderLista()};
+WB('#gDrX').onclick=async()=>{if(await ask('¿Descartar el borrador?',['Descartar','No']))return;const{t,id}=G;LS.del(drK(t,id));cierraW('G');id&&abrirG(t,id)};
+WB('#gDel').onclick=async()=>{if(!G?.id)return;if(await G.S.borrar()){LS.del(drK(G.t,G.id));cierraW('G');relSync();renderLista();toast('Borrado')}};
 WB('#gCp').onclick=()=>{gLeer();copiar(G.S.copiar?.()||'')};WB('#gLu').onclick=async()=>{if(await guardarG(true)!==true)return;lupa(G.S.k,G.id)};
 const notasDe=(f,id)=>DB.list('SEGUIMIENTO').filter(n=>id&&n[f]==id).sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
 const secNotasG=(f,add)=>{const N=notasDe(f,G.id);return`<fieldset class="rl"><legend>Notas (${N.length})</legend>${N.slice(0,40).map(n=>fila(`${fmtD(n.fecha)} · ${esc(String(n.texto||'').slice(0,160))} <span class="muted">${segEst(n)}</span>`,gb('vernota','👁','Ver nota',n.id_seguimiento),sy(n.hecho)?' fin':'')).join('')||'<p class="muted">Ninguna.</p>'}<div class="add"><button class="btn sec" data-a="${add}" title="Agregar una nota">+ Nota</button></div></fieldset>`};
@@ -3609,7 +3613,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-h36]');if(
 /* ==== v44 (pedido de Florencia 01/12/2026): tablero cotizaciones · lista Cotizaciones del Inicio · requisitos para cotizar ==== */
 const cotVis=()=>!!(W.cot?.el.open&&!W.cot.el.classList.contains('min'));
 /* guarda y cierra los formularios del tablero (no los que están encima como modales) */
-async function cerrarTB44(){cie41();for(const k of TBK){const w=W[k];if(!w?.el.open||w.el.matches(':modal'))continue;useW(k);const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok&&!(w.e==='G'&&G?.tirar))return false;w.el.close();w.st=null;setS(w.e,null)}TB.ini=true;TB.pop=null;tbLay();return true}
+async function cerrarTB44(){cie41();for(const k of TBK){const w=W[k];if(!w?.el.open||w.el.matches(':modal'))continue;useW(k);const ok=getS(w.e)?await guardaC(w.e):true;if(!ok&&!(w.e==='G'&&G?.tirar))return false;wDrop(w.k)}TB.ini=true;TB.pop=null;tbLay();return true}
 async function cot44Abrir(id,pre){if(DESK()&&!await cerrarTB44())return;return abrirG18('COTIZACIONES',id||null,pre||{})}
 {const _g=abrirG;abrirG=async function(t){if(t==='COTIZACIONES'&&DESK()&&!cotVis()&&!await cerrarTB44())return;return _g.apply(this,arguments)}}
 function cot44Ui(){const op=!!W.cot?.el.open,b=document.getElementById('bCot44');document.body.classList.toggle('c44v',DESK()&&cotVis());b&&b.classList.toggle('hide',!(op&&!cotVis()));
@@ -3729,7 +3733,7 @@ document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.clo
 /* v46: el tablero de formularios es un filtro: al abrir un registro, se guardan y cierran los formularios abiertos que no tienen relación con él */
 {const _k=abrirK;abrirK=async function(k,id,pre){if(id&&DESK()&&TBK.includes(k)){let R=null;try{R=rel2(k,id)}catch(e){}
   if(R)for(const k2 of TBK){if(k2===k)continue;const w=W[k2];if(!w?.el.open)continue;const i2=tbId(k2);if(!i2||R[k2]?.has(String(i2)))continue;
-   cie41();useW(k2);if(getS(w.e)){const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok)continue}w.el.close();w.st=null;setS(w.e,null)}}
+   cie41();useW(k2);if(getS(w.e)){const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok)continue}wDrop(w.k)}}
  return _k.apply(this,arguments)}}
 /* v46: estados del siniestro en orden (de más incompleto a más resuelto) */
 const EST46=['Denuncia pendiente','Etapa de inspección/peritaje','Derivado a gestor','Derivado a taller/proveedor','Aguardando indemnización','Cerrado - Solucionado','Cerrado - Reclamo de 3','Cerrado - Rechazado'];
@@ -3787,7 +3791,7 @@ function alts46(){const r=G.r,x=G.x,cat=catCot46(r.id_objeto),cias=ciasOrd69();
  return`<fieldset class="c19a"><legend>Alternativas cotizadas ${gb('addalt','➕','Agregar una alternativa (también: Tab en «Otros» de la última)')}</legend><div class="c46w"><div class="c46t">${tbl}
   <div class="add"><button class="btn" data-a="vista" title="Ver la comparativa A4 para imprimir o guardar en PDF">Ver comparativa (${nV})</button><button class="btn sec" data-a="cimg" title="La misma comparativa, como imagen">🖼 Ver imagen</button><button class="btn sec" data-a="cwa46" title="Copia la imagen y abre el chat del cliente: pegala y tocá Enviar">✈ Enviar imagen al WhatsApp</button></div></div>${prev46()}</div></fieldset>`}
 /* conceptos de otros ramos (bien, hogar…): se traen solos los que cubren las coberturas elegidas, en el orden de la cobertura */
-function conc46(){const r=G.r,x=G.x;if(!r.id_objeto||DB.get('RODADOS',r.id_objeto))return;const del=x.del46||(x.del46=new Set()),ord=new Map();
+function conc46(){const r=G.r,x=G.x;if(!r.id_objeto||DB.get('RODADOS',r.id_objeto))return;const del=x.del46 instanceof Set?x.del46:(x.del46=new Set()),ord=new Map();
  for(const a of x.alts){if(!a.id_cobertura)continue;for(const i of cobItems(a.id_cobertura)){const ot=norm(i.concepto)==='otros';if(ot?!lnSafe(i.detalle):!(si(i.incluido)||lnSafe(i.detalle)))continue;
   const k=norm(i.concepto),o=ot?99999:(+i.orden||5000);if(!ord.has(k)||ord.get(k).o>o)ord.set(k,{n:i.concepto,o})}}
  let nu=0;for(const[k,v]of ord)if(!del.has(k)&&!x.conc.some(c=>norm(c.concepto)===k)){x.conc.push({id_concepto:newId('COT_CONCEPTOS'),concepto:v.n,orden:''});nu=1}
@@ -3796,7 +3800,7 @@ function conc46(){const r=G.r,x=G.x;if(!r.id_objeto||DB.get('RODADOS',r.id_objet
  S.render=function(){try{conc46()}catch(e){console.warn('conc46',e)}const h=_r.apply(this,arguments),k=h.indexOf('<fieldset class="c19a">');if(k<0)return h;const e=h.indexOf('</fieldset>',k)+11;return h.slice(0,k)+alts46()+h.slice(e)};
  S.click=async function(a,id){const x=G.x;
   if(a==='addalt'){const v=await _c.apply(this,arguments);const n=x.alts[x.alts.length-1];if(n&&n._n)n.mostrar='FALSE';F46=(x.alts.length-1)+':id_compania';return v}
-  if(a==='delc'){const c=x.conc[+id];c&&(x.del46||(x.del46=new Set())).add(norm(c.concepto))}
+  if(a==='delc'){const c=x.conc[+id];c&&(x.del46 instanceof Set?x.del46:(x.del46=new Set())).add(norm(c.concepto))}
   if(a==='cimg'||a==='cwa46'){if(!x.alts.some(b=>si(b.mostrar)))return toast('Tildá ✓ en al menos una alternativa.');if(await guardarG(true)!==true)return;return compImg46(a==='cwa46')}
   return _c.apply(this,arguments)};
  S.cambioX=async function(el){const x=G.x,k=el.dataset.alt,v=await _x.apply(this,arguments);if(!k)return v;const[i,f]=k.split(':'),a=x.alts[+i];if(!a)return v;
