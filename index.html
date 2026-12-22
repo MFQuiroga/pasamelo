@@ -736,7 +736,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='147', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='148', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6321,5 +6321,22 @@ document.addEventListener('focusout',e=>{const i=e.target;if(!i.classList?.conta
 /* orden al buscar: empieza con lo escrito › una palabra empieza así › lo contiene */
 {const _o=cbOpts;cbOpts=function(i){const r=_o(i);if(!i.classList?.contains('cb141')||!CBX.typed)return r;const q=norm(i.value).trim(),w=q.split(/\s+/).filter(Boolean);if(!q)return r;
  const sc=v=>{const n=norm(v);return n.startsWith(q)?0:w.some(p=>n.split(/[\s·(),.-]+/).some(x=>x.startsWith(p)))?1:2};return r.map((v,k)=>[sc(v),k,v]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}}
+
+/* ==== v148: WhatsApp en la compu sin dejar una página abierta. Todo lo que abre wa.me (window.open o enlace) pasa por acá.
+   LS 'wa148' (por dispositivo): 'app' = programa (whatsapp://, sin pestaña) · 'web' = WhatsApp Web (una sola pestaña). Se pregunta la primera vez; se cambia en Mensajes y ajustes. En el celular no cambia nada. ==== */
+const LK148=[['app','🖥 El programa de WhatsApp'],['web','🌐 WhatsApp Web']],op148=window.open.bind(window);
+function ir148(u){const x=new URL(u),n=x.pathname.replace(/\D/g,''),t=x.search.match(/[?&]text=([^&]*)/)?.[1],q=[n&&'phone='+n,t&&'text='+t].filter(Boolean).join('&');
+ if(LS.get('wa148')==='web')return op148('https://web.whatsapp.com/send?'+q,'pasamelo_wa');
+ let f=$('#fr148');if(!f){f=document.createElement('iframe');f.id='fr148';f.hidden=true;document.body.append(f)}f.src='whatsapp://send?'+q}
+function wa148(u){if(LS.get('wa148'))return ir148(u);
+ /* ventana propia: #dAsk puede estar en uso por quien llamó */
+ setTimeout(()=>{$('#d148')?.remove();const d=document.createElement('dialog');d.id='d148';d.innerHTML=`<p>¿Qué WhatsApp usás en esta compu?</p><div class="foot" style="flex-wrap:wrap">${LK148.map(([v,l])=>`<button class="btn" data-k="${v}">${l}</button>`).join('')}</div><p class="muted">Se pregunta una sola vez. Si el navegador pide permiso, tildá «Permitir siempre».</p>`;
+  d.onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;LS.set('wa148',k);d.close();d.remove();ir148(u)};document.body.append(d);d.showModal()},80)}
+const es148=u=>DESK()&&/^https:\/\/wa\.me\//.test(String(u||''));
+window.open=function(u,...a){if(es148(u)){wa148(u);return window}return op148(u,...a)};
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="https://wa.me/"]');if(a&&es148(a.href)){e.preventDefault();wa148(a.href)}},true);
+{const _v=vista;vista=function(t,o){if(t==='Mensajes y ajustes'&&o&&!o._148){o._148=1;const p=o.pinta;o.pinta=function(){const r=p.apply(this,arguments);
+ if(DESK()&&!$('#s148')){$('#vB').insertAdjacentHTML('beforeend',`<fieldset><legend>WhatsApp en esta compu</legend><label class="fld"><span>Abrir con</span><select id="s148">${LS.get('wa148')?'':'<option value="">Preguntar</option>'}${LK148.map(([v,l])=>`<option value="${v}"${LS.get('wa148')===v?' selected':''}>${l}</option>`).join('')}</select></label></fieldset>`);
+  $('#s148').onchange=e=>{e.stopPropagation();e.target.value&&LS.set('wa148',e.target.value);toast('Guardado.')}}return r}}return _v.apply(this,arguments)}}
 </script>
 </body></html>
