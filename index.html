@@ -749,7 +749,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='155', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='156', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3326,13 +3326,15 @@ cotComparativa=function(imprimir){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.most
  fila('Cuota mensual',A.map(a=>`<b>${pesos(a.cuota)}</b>`),'cuota');fila('Refacturación *',A.map(a=>esc(rf69(a.refacturacion))));A.some(a=>+a.sa)&&fila('Suma asegurada',A.map(a=>pesos(a.sa)));
  const cat=ro?'rodado':catObj(r.id_objeto);let items;
  if(cat==='rodado'||!cat)items=CROD.split(';');else{const C=x.conc.filter(c=>c.concepto);items=['#Coberturas',...(C.length?C.map(c=>c.concepto+'|@C'+c.id_concepto):DB.list('COB_CATALOGO').filter(c=>c.clase==='concepto'&&!/^(false|0)$/i.test(c.visible)&&c.nombre!=='Otros'&&norm(c.categoria)===cat).sort((a,b)=>(+a.orden||0)-(+b.orden||0)).map(c=>c.nombre+'|'+c.nombre)),'Otros|@OTROS']}
- for(const it of items){if(it[0]==='#'){rows.push(`<tr class="sec"><th colspan="${n+1}">${esc(it.slice(1).toUpperCase())}</th></tr>`);continue}
+ /* v156: «Adicionales»: la fila sale solo si alguna alternativa lo tiene; sin filas, tampoco sale el título */
+ let ad=0,nAd=0;for(const it of items){if(it[0]==='#'){ad=it==='#Adicionales';nAd=rows.length;rows.push(`<tr class="sec"><th colspan="${n+1}">${esc(it.slice(1).toUpperCase())}</th></tr>`);continue}
   const lab=it.split('|')[0],con=it.slice(lab.length+1),v=A.map(a=>{const c=DB.get('COMPANIAS',a.id_compania)||{},cb=DB.get('COBERTURAS',a.id_cobertura)||{};
    if(con==='@LIM')return celda(a.id_cobertura,'Países limítrofes|Limítrofes')||mk(si(cb.limitrofes));if(con==='@CLEAS')return mk(si(c.adherida_cleas));
    if(con==='@OTROS'){const s=[(IT[a.id_cobertura]||[]).find(i=>i.concepto==='Otros')?.detalle,a.otros].filter(Boolean).join(' · ');return s?`<small>${esc(s)}</small>`:''}
    if(con.startsWith('@C')){const w=String(x.cv[con.slice(2)+'|'+a.id]||'').trim(),l=norm(w);return['','no','no incluye','no incluido','no incluida','-','x'].includes(l)?mk(0):['si','incluye','incluido','incluida','ok'].includes(l)?mk(1):esc(cv141(w))}
    return celda(a.id_cobertura,con)||mk(0)});
-  if(con==='@OTROS'&&!v.some(Boolean))continue;fila(esc(lab),v.map(s=>s||mk(0)),n>1&&new Set(v.map(s=>s.replace(/<small>.*$/,''))).size===1?'ig':'')}
+  if(con==='@OTROS'?!v.some(Boolean):ad&&!v.some(s=>s.includes('class="si"')))continue;fila(esc(lab),v.map(s=>s||mk(0)),n>1&&new Set(v.map(s=>s.replace(/<small>.*$/,''))).size===1?'ig':'')}
+ if(ad&&rows.length===nAd+1)rows.pop();
  const pn=cfgV('pas_nombre',cfgV('nombre_pas')),lg=LS.get('pas_logo'),ini=String(pn||'PAS').split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase();
  const con2=[cfgV('pas_telefono'),cfgV('pas_mail'),cfgV('pas_web')].filter(Boolean),tt=`Comparativa ${perName(p).replace(',','')} ${ro?.patente||o&&objName(o)||''} ${hoy().replace(/\//g,'-')}`.replace(/[\\/:*?"<>|]/g,'-');
  const w=window.open('','_blank');if(!w)return toast('El navegador bloqueó la ventana nueva: permití las ventanas emergentes.');
@@ -3797,10 +3799,11 @@ function prev46(){const r=G.r,x=G.x,A=x.alts.filter(a=>si(a.mostrar)).sort((a,b)
  const ok=(cob,cs)=>(IT[cob]||[]).some(i=>si(i.incluido)&&cs.split('|').some(c=>norm(c)===norm(i.concepto)));
  const mk=v=>v?'<b class="si">✓</b>':'<span class="no">—</span>',ro=!r.id_objeto||DB.get('RODADOS',r.id_objeto);let items;
  if(ro)items=CROD.split(';');else{const C=x.conc.filter(c=>c.concepto).map(c=>c.concepto);items=['#Coberturas',...C.map(c=>c+'|'+c)]}
- const rows=[];for(const it of items){if(it[0]==='#'){rows.push(`<tr class="s"><th colspan="${A.length+1}">${esc(it.slice(1))}</th></tr>`);continue}
+ let ad=0,nAd=0;const rows=[];for(const it of items){if(it[0]==='#'){ad=it==='#Adicionales';nAd=rows.length;rows.push(`<tr class="s"><th colspan="${A.length+1}">${esc(it.slice(1))}</th></tr>`);continue}
   const lab=it.split('|')[0],con=it.slice(lab.length+1);if(con==='@OTROS')continue;
-  const v=A.map(a=>{const c=DB.get('COMPANIAS',a.id_compania)||{},cb=DB.get('COBERTURAS',a.id_cobertura)||{};if(con==='@LIM')return ok(a.id_cobertura,'Países limítrofes|Limítrofes')||si(cb.limitrofes);if(con==='@CLEAS')return si(c.adherida_cleas);return ok(a.id_cobertura,con)});
+  const v=A.map(a=>{const c=DB.get('COMPANIAS',a.id_compania)||{},cb=DB.get('COBERTURAS',a.id_cobertura)||{};if(con==='@LIM')return ok(a.id_cobertura,'Países limítrofes|Limítrofes')||si(cb.limitrofes);if(con==='@CLEAS')return si(c.adherida_cleas);return ok(a.id_cobertura,con)});if(ad&&!v.some(Boolean))continue;
   rows.push(`<tr${new Set(v).size===1&&A.length>1?' class="ig"':''}><th>${esc(lab)}</th>${v.map(b=>`<td>${mk(b)}</td>`).join('')}</tr>`)}
+ if(ad&&rows.length===nAd+1)rows.pop();
  return`<div class="c46p"><b>Vista previa de la comparativa</b><table><tr><th></th>${A.map(a=>`<th class="h">${esc(ciaN(a.id_compania)||'?')}<small>${esc(DB.get('COBERTURAS',a.id_cobertura)?.nombre||'—')}</small></th>`).join('')}</tr>${rows.join('')}</table></div>`}
 function alts46(){const r=G.r,x=G.x,cat=catCot46(r.id_objeto),cias=ciasOrd69();
  const RF=DB.list('LISTAS').filter(l=>l.lista==='refacturacion').sort((a,b)=>(+a.orden||0)-(+b.orden||0)).map(l=>l.valor);
