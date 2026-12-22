@@ -736,7 +736,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='146', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='147', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6241,14 +6241,14 @@ function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()
   $('#vB').innerHTML=`<div class="e140"><p class="muted">🧪 Prueba: si no te convence, se saca. Tarjeta: <b>${esc(nom139(t))}</b>.</p>
   <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label>${CO.size?`<label class="chk" title="Solo cambia el orden de la lista"><input type="checkbox" data-pr146${S140.pr?' checked':''}> 👥 Ver primero los que comparten mail o teléfono (${CO.size})</label>`:''}</div>
   <p class="c140">✉ <b>${gm.length}</b> mails por mandar · 💬 <b>${gw.length}</b> WhatsApp por mandar${sin?` · ${sin} sin contacto o sin enviar`:''}${hd?` · hoy ya salieron ${hd} mails`:''}</p>
-  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar</button><button class="btn sec" data-v="p140" title="Te llega a ${esc(user?.email||'tu mail')} para ver cómo queda">✉ Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
+  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar</button><button class="btn sec" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
   <div id="pr140"></div>
   <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="6"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
    <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144()},
  async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
-  if(a==='p140')return mails140(t,[{to:user?.email,n:'Juan',R:[]}],true);},
+  if(a==='p140')return prueba147(t);},
  change(el){if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
   if(el.id==='a144'){S140.s=new Set(el.checked?vis144().map(r=>r.id):[]);return bar144()}
   if(el.dataset.s144){const V=vis144().map(r=>r.id),i=el.dataset.s144,j=V.indexOf(S140.u),k=V.indexOf(i);for(const x of SH144&&j>=0?V.slice(Math.min(j,k),Math.max(j,k)+1):[i])el.checked?S140.s.add(x):S140.s.delete(x);S140.u=i;return bar144()}
@@ -6274,6 +6274,14 @@ async function mails140(t,G,prueba){if(!navigator.onLine)return toast('Necesitá
    if(i<G.length-1)await zz140(1500)}}
  catch(e){err=/gmail|popup/i.test(e.message)?'No tengo permiso de Gmail: tocá de nuevo y aceptá enviar mails.':'Se cortó: '+(e.message||e)+'. Tocá de nuevo para seguir (no se repite nadie).'}
  finally{S140.run=0;if(!prueba)cfgDirty();VW?.pinta?.();toast(prueba?(ok?'Listo: revisá tu mail.':err):(ok?`Salieron ${ok} mails.`:'')+(err?' '+err:''))}return!err&&!S140.stop}
+/* v147: prueba a una misma por mail, WhatsApp o los dos. Número: Ajustes › pas_telefono; si falta, se pide una vez y queda en env140.tel. No marca nada como enviado */
+async function prueba147(t){const E=E140(),i=await ask('¿Por dónde te mando la prueba?',['✉ Mail','💬 WhatsApp','✉ + 💬 Los dos','Cancelar']);if(!(i>=0&&i<3))return;
+ if(i!==1&&!await mails140(t,[{to:user?.email,n:'Juan',R:[]}],true))return;if(i===0)return;
+ let w=waTel(cfgV('pas_telefono'))||waTel(E.tel);if(!w){const v=await pick('¿Cuál es tu número de WhatsApp?','');if(v==null)return;w=waTel(v);if(!w)return toast('Ese número no parece válido.');E.tel=v.trim();cfgDirty()}
+ wait48(true);let b;try{b=await tjg140(t,'Juan')}finally{wait48(false)}
+ if(await ask(`💬 Prueba a tu WhatsApp (${w.slice(3)})\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.`,['💬 Abrir chat','Cancelar'])!==0)return;
+ let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+w,'_blank');if(cp)return toast('Pegá la tarjeta en tu chat y enviala.');
+ const f=[new File([b],'tarjeta.png',{type:'image/png'})];if(navigator.share){if(await ask('Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí tu chat.',['📤 Compartir','Cerrar'])===0)try{await navigator.share({files:f})}catch{}}else{bajar('tarjeta.png',b);toast('No se pudo copiar: la descargué para que la adjuntes.')}}
 async function wa140(t,G){for(let i=0;i<G.length;i++){const g=G[i];wait48(true);let b;try{b=await tjg140(t,g.n)}finally{wait48(false)}
   const r=await ask(`💬 ${i+1} de ${G.length} · ${g.q}\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.`,['💬 Abrir chat','Saltar','Terminar']);if(r===2||r<0||r==null)break;if(r===1)continue;
   let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+g.to,'_blank');
