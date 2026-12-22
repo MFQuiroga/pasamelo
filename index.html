@@ -655,6 +655,8 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 .e140 .tw{overflow:visible!important}.t140{border-collapse:separate!important;border-spacing:0}.t140 thead tr:first-child th{background:var(--papel)}.t140 thead{position:sticky;top:var(--t144,0px);z-index:4;background:var(--papel)}
 @media(max-width:899px){.t140 thead{display:block}.t140 thead tr{display:block;border:0;padding:.2rem 0}.t140 thead th{display:none}.t140 thead th.k144{display:block;width:auto;border:0;padding:.2rem .5rem}.t140 thead .k144 span{display:inline;margin-left:.5rem}.t140 tr.b144 td{display:block;height:auto;padding:.5rem}#vB .b144 .x144 .btn{flex:1 1 44%!important;justify-content:center}.b144 .x144 b{flex:1 0 100%}
 .t140 tbody tr{grid-template-columns:2rem 1fr 1fr!important;padding:.5rem!important}.t140 tbody td.k144{grid-row:1/span 3;position:static!important;width:auto}.t140 tbody td[data-l=Nombre],.t140 tbody td[data-l=Mail]{grid-column:2/-1!important}.t140 tbody td[data-l="Teléfono"]{grid-column:2}.t140 tbody td[data-l="Enviar por"]{grid-column:3}.t140 tbody td[data-l=Enviado]{grid-column:2/-1}}
+/* v149 */
+@media(max-width:899px){header #b149+#bSync{display:none!important}}header #b149{display:inline-flex!important;align-items:center;flex:0 0 auto;width:auto!important;min-height:0!important;padding:.2rem .6rem!important;font-size:.85rem!important;white-space:nowrap}#vB .p140{flex-wrap:wrap}#vB .p140 span{white-space:nowrap}#vB .p140 .btn{width:auto!important;flex:0 0 auto!important;margin:0!important}
 /* v146 */
 .t140 tbody tr.g146>td{border-top:2px solid var(--dorado)}@media(max-width:899px){.t140 tbody tr.g146>td{border-top:0}.t140 tbody tr.g146{border-top:2px solid var(--dorado)}}
 /* v141 */
@@ -736,7 +738,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='148', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='149', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6230,10 +6232,10 @@ function bar144(){const V=vis144(),n=V.filter(r=>S140.s.has(r.id)).length,a=$('#
 function set144(v){const E=E140(),n={ok:0,no:0,b:0};for(const r of vis144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
  S140.s.clear();gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
-async function enviar144(t){const gm=grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
+async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
  const i=await ask('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar']),k=O[i]?.[0];if(!k)return;
- if(k.includes('m')&&!await mails140(t,gm))return;if(k.includes('w'))return wa140(t,gw)}
-function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140(),run:0,stop:0};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
+ if(k.includes('m')&&!await mails140(t,gm))return;if(!k.includes('w'))return;if(!abierta149(t.id))return toast('Salieron los mails. Faltan los WhatsApp: volvé a «Enviar a clientes».');return wa140(t,gw)}
+function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
  pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(V);
   const co=(r,k)=>{const q=(CO.get(r.id)||[]).filter(x=>x!==r&&r[k]&&x[k]===r[k]);return q.length?` <small class="muted" title="${esc('Lo comparte con '+yja140(q.map(x=>nomPer(x.p)))+'. Si les mandás a más de uno, sale una sola tarjeta, sin nombre.')}">👥</small>`:''},sc=$('#vB').scrollTop,sd=$('#dV').scrollTop;
   const gm=grupos140('m'),gw=grupos140('w'),sin=V.filter(r=>can140(r)==='x'||(can140(r)==='m'&&!r.m)||(can140(r)==='w'&&!r.w)).length,hd=E.dia?.f===hoy()?E.dia.n:0;
@@ -6245,7 +6247,7 @@ function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()
   <div id="pr140"></div>
   <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="6"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
-   <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144()},
+   <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144();av149()},
  async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
   if(a==='p140')return prueba147(t);},
@@ -6262,18 +6264,30 @@ function mime140(to,as,tx,html,png){const r=Math.random().toString(36).slice(2),
   `--${a}`,'Content-Type: image/png; name="tarjeta.png"','Content-Transfer-Encoding: base64','Content-ID: <t140>','Content-Disposition: inline; filename="tarjeta.png"','',png.replace(/.{76}/g,'$&\r\n'),`--${a}--`,''].join('\r\n')}
 function txt140(t,n){const[a,b='']=String(t.sal||'').split('/').map(s=>s.trim()),cn=t.conNom!==false,fir=t.fir||firma48();
  return{as:cn&&n?`${a}, ${n}`:[a,b].filter(Boolean).join(' '),tx:`Hola${n?' '+n:''}:\n\n${t.msj||''}\n\n${fir}\n\nSi no querés recibir más saludos, respondé este mail con la palabra BAJA.`,
-  html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px"><p>Hola${n?' '+esc(n):''}:</p><img src="cid:t140" alt="${esc(a)}" width="540" style="max-width:100%;height:auto;border-radius:8px;display:block"><p>${esc(fir)}</p><p style="font-size:12px;color:#888">Si no querés recibir más saludos, respondé este mail con la palabra BAJA.</p></div>`}}
+  html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px"><img src="cid:t140" alt="${esc(`${a}${cn&&n?', '+n:''}. ${t.msj||''}`)}" width="540" style="max-width:100%;height:auto;border-radius:8px;display:block"><p>${esc(fir)}</p><p style="font-size:12px;color:#888">Si no querés recibir más saludos, respondé este mail con la palabra BAJA.</p></div>`}}
 const zz140=ms=>new Promise(r=>setTimeout(r,ms));
-async function mails140(t,G,prueba){if(!navigator.onLine)return toast('Necesitás conexión para enviar.');if(S140.run)return;S140.run=1;S140.stop=0;const E=E140(),P=$('#pr140');let ok=0,err='';
- const pinta=i=>P&&(P.innerHTML=`<div class="p140"><span>✉ ${prueba?'Prueba':`${i} de ${G.length}`}…</span>${prueba?'':'<button class="btn sec" data-p140s>⏸ Pausar</button>'}</div>`);
- P?.addEventListener('click',e=>{if(e.target.closest('[data-p140s]')){S140.stop=1;e.target.textContent='Pausando…'}});
- try{for(let i=0;i<G.length;i++){if(S140.stop)break;if(!prueba){E.dia=E.dia?.f===hoy()?E.dia:{f:hoy(),n:0};if(E.dia.n>=TOPE140){err=`Llegaste a ${TOPE140} mails hoy (Gmail permite pocos más). Seguí mañana: no se repite nadie.`;break}}
-   pinta(i+1);const g=G[i],b=await tjg140(t,g.n),x=txt140(t,g.n),gt=await gmTok85(),rs=await gmSend88(mime140(g.to,x.as,x.tx,x.html,await blob64(b)),gt),j=await rs.json().catch(()=>({}));
-   if(!(j.labelIds||[]).includes('SENT'))throw new Error(j.error?.message||'Gmail '+rs.status);ok++;
-   if(!prueba){E.dia.n++;const st=(E.t[t.id]??={});for(const r of g.R)(st[r.id]??={}).m=hoy();if(ok%10===0)cfgDirty()}
+/* v149: el envío sigue aunque se cierre la ventana. ENV149 = envío en curso (uno solo a la vez); avance en la ventana y en el botón #b149 del encabezado */
+let ENV149=null;
+const abierta149=tid=>$('#dV').open&&!!$('.e140')&&S140?.tid===tid;
+function av149(){const e=ENV149,P=$('#pr140');let b=$('#b149');
+ if(P)P.innerHTML=e?.run&&!e.prueba&&abierta149(e.tid)?`<div class="p140"><span>✉ ${e.i} de ${e.n}…</span><button class="btn sec" data-p140s${e.stop?' disabled':''}>${e.stop?'Pausando…':'⏸ Pausar'}</button><small class="muted">Podés cerrar esta ventana y seguir trabajando. No cierres PASamelo.</small></div>`:e?.run&&e.prueba?'<div class="p140">✉ Prueba…</div>':'';
+ if(!e||e.prueba||(!e.run&&abierta149(e.tid)))return b?.remove();
+ if(!b){b=document.createElement('button');b.id='b149';b.className='btn sec mini2';b.onclick=()=>{const x=ENV149;if(!x)return b.remove();if(!x.run)ENV149=null;env140(x.tid);av149();if(x.err)toast(x.err)};$('#bSync').before(b)}
+ b.textContent=e.run?`✉ ${e.i} de ${e.n}`:e.err||e.stop?`⚠ ${e.ok} de ${e.n}`:`✓ ${e.ok} mails`;b.title=e.run?'Enviando tarjetas. Tocá para ver o pausar':e.err||(e.stop?'Envío en pausa. Tocá para seguir':'Tarjetas enviadas. Tocá para ver')}
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-p140s]')&&ENV149){ENV149.stop=1;av149()}});
+addEventListener('beforeunload',e=>{if(ENV149?.run){e.preventDefault();e.returnValue=''}});
+async function mails140(t,G,prueba){if(!navigator.onLine)return toast('Necesitás conexión para enviar.');if(ENV149?.run)return toast('Ya hay un envío en curso.');
+ const e=ENV149={run:1,stop:0,i:0,n:G.length,ok:0,err:'',tid:t.id,prueba:!!prueba},hoja=sid;t={...t};
+ try{for(let i=0;i<G.length;i++){if(e.stop)break;if(sid!==hoja||!D){e.err='Se cortó porque cambiaste de cuenta.';break}
+   if(!prueba){const E=E140();E.dia=E.dia?.f===hoy()?E.dia:{f:hoy(),n:0};if(E.dia.n>=TOPE140){e.err=`Llegaste a ${TOPE140} mails hoy (Gmail permite pocos más). Seguí mañana: no se repite nadie.`;break}}
+   e.i=i+1;av149();const g=G[i],b=await tjg140(t,g.n),x=txt140(t,g.n),gt=await gmTok85(),rs=await gmSend88(mime140(g.to,x.as,x.tx,x.html,await blob64(b)),gt),j=await rs.json().catch(()=>({}));
+   if(!(j.labelIds||[]).includes('SENT'))throw new Error(j.error?.message||'Gmail '+rs.status);e.ok++;
+   /* E140() se pide de nuevo en cada vuelta: una sincronización puede reemplazar D.cfg. Se guarda cada mail para no repetir si se corta */
+   if(!prueba&&D&&sid===hoja){const E=E140(),st=(E.t[t.id]??={});if(E.dia?.f!==hoy())E.dia={f:hoy(),n:0};E.dia.n++;for(const r of g.R)(st[r.id]??={}).m=hoy();if(e.ok%10===0)cfgDirty();else{D.qc=++D.seq;persist()}}
    if(i<G.length-1)await zz140(1500)}}
- catch(e){err=/gmail|popup/i.test(e.message)?'No tengo permiso de Gmail: tocá de nuevo y aceptá enviar mails.':'Se cortó: '+(e.message||e)+'. Tocá de nuevo para seguir (no se repite nadie).'}
- finally{S140.run=0;if(!prueba)cfgDirty();VW?.pinta?.();toast(prueba?(ok?'Listo: revisá tu mail.':err):(ok?`Salieron ${ok} mails.`:'')+(err?' '+err:''))}return!err&&!S140.stop}
+ catch(x){e.err=/gmail|popup/i.test(x.message)?'No tengo permiso de Gmail: tocá de nuevo y aceptá enviar mails.':'Se cortó: '+(x.message||x)+'. Tocá Enviar para seguir (no se repite nadie).'}
+ e.run=0;const ab=abierta149(t.id);if(!prueba&&D&&sid===hoja)cfgDirty();if(ab)VW?.pinta?.();av149();if(ab||prueba)ENV149=null;
+ toast(prueba?(e.ok?'Listo: revisá tu mail.':e.err):(e.ok?`${e.ok===1?'Salió 1 mail':`Salieron ${e.ok} mails`}.`:'')+(e.err?' '+e.err:''));return!e.err&&!e.stop}
 /* v147: prueba a una misma por mail, WhatsApp o los dos. Número: Ajustes › pas_telefono; si falta, se pide una vez y queda en env140.tel. No marca nada como enviado */
 async function prueba147(t){const E=E140(),i=await ask('¿Por dónde te mando la prueba?',['✉ Mail','💬 WhatsApp','✉ + 💬 Los dos','Cancelar']);if(!(i>=0&&i<3))return;
  if(i!==1&&!await mails140(t,[{to:user?.email,n:'Juan',R:[]}],true))return;if(i===0)return;
@@ -6288,7 +6302,7 @@ async function wa140(t,G){for(let i=0;i<G.length;i++){const g=G[i];wait48(true);
   const k=await ask(cp?`Pegá la tarjeta en el chat de ${g.q} y enviala.`:`Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí el chat de ${g.q}.`,['✓ Enviada, siguiente',...(navigator.share?['📤 Compartir']:[]),'No la mandé','Terminar']);
   let ok=k===0;if(navigator.share&&k===1){try{await navigator.share({files:[new File([b],'tarjeta.png',{type:'image/png'})]})}catch{}ok=await yes('¿La enviaste?')}
   if(ok){const st=(E140().t[t.id]??={});for(const x of g.R)(st[x.id]??={}).w=hoy();cfgDirty()}if(k===(navigator.share?3:2))break}
- VW?.pinta?.()}
+ if($('.e140'))VW?.pinta?.()}
 
 /* ==== v141: cotizador — teléfono del tomador, refacturación por defecto de la compañía, buscar cobertura escribiendo, sin fila SA vacía, conceptos en $ ==== */
 const cv141=v=>{const t=String(v??'').trim();if(!/^\$?\s*(\d{1,3}(\.\d{3})+|\d+)$/.test(t))return t;const n=+t.replace(/[$\s.]/g,'');return'$'+n.toLocaleString('es-AR',{maximumFractionDigits:0})};
