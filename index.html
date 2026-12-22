@@ -734,7 +734,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='144', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='145', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1501,8 +1501,13 @@ function polMaps(){perMap();const mk=(rows,k,lab)=>{const L={},R={};for(const x 
  PM.pol=mk(DB.list('POLIZAS'),'id_poliza',x=>`${polN(x)} · ${objName(DB.get('OBJETOS',x.id_objeto))} · ${fmtD(x.inicio)}–${fmtD(x.fin)}`);
  dlx('dlCia').innerHTML=opts(Object.keys(PM.cia.L));const ab=DB.list('COMPANIAS').filter(c=>si(c.codigo_abierto));dlx('dlCiaP').innerHTML=opts((ab.length?ab:DB.list('COMPANIAS')).map(c=>PM.cia.R[c.id_compania]).filter(Boolean).sort((a,b)=>a.localeCompare(b,'es')))}
 function cobMap(cia){CB={L:{},R:{}};for(const c of DB.list('COBERTURAS'))if(c.id_compania==cia){let l=c.nombre||c.id_cobertura;if(CB.L[l])l+=' · '+String(c.id_cobertura).slice(-4);CB.L[l]=c.id_cobertura;CB.R[c.id_cobertura]=l}}
-const lblRef=(m,v)=>!v?'':m==='per'?PLR[v]||v:m==='cob'?CB.R[v]||DB.get('COBERTURAS',v)?.nombre||v:PM[m].R[v]||v;
-const readRef=(m,val,prev)=>(m==='per'?PL:m==='cob'?CB.L:PM[m].L)[val]??(val&&val===lblRef(m,prev)?prev:'');
+/* v145: «Póliza anterior» = solo las del mismo tomador y objeto, sin la actual, por fin de vigencia (más reciente primero). Etiqueta: Nº (Compañía) · fin dd/mm/aaaa */
+const ant145=(t,o,id)=>!t||!o?[]:DB.list('POLIZAS').filter(p=>p.id_tomador==t&&p.id_objeto==o&&p.id_poliza!=id).sort((a,b)=>String(b.fin||'').localeCompare(a.fin||'')||String(b.inicio||'').localeCompare(a.inicio||''));
+const antB145=p=>`${polN(p)} · ${p.fin?'fin '+fmtD(p.fin):'sin fecha de fin'}`;
+const antL145=v=>{const p=DB.get('POLIZAS',v);if(!p)return v;const l=antB145(p);return ant145(p.id_tomador,p.id_objeto,p.id_poliza).some(q=>antB145(q)===l)?l+' · '+String(v).slice(-4):l};
+const antI145=val=>P&&ant145(P.r.id_tomador,P.r.id_objeto,P.id).find(p=>antL145(p.id_poliza)===val)?.id_poliza;
+const lblRef=(m,v)=>!v?'':m==='polA'?antL145(v):m==='per'?PLR[v]||v:m==='cob'?CB.R[v]||DB.get('COBERTURAS',v)?.nombre||v:PM[m].R[v]||v;
+const readRef=(m,val,prev)=>(m==='polA'?val&&val===lblRef(m,prev)?prev:antI145(val):(m==='per'?PL:m==='cob'?CB.L:PM[m].L)[val])??(val&&val===lblRef(m,prev)?prev:'');
 function inferDur(r){if(!r.inicio||!r.fin)return['Anual',''];for(const[n,m]of DUR)if(addM(r.inicio,m)===r.fin)return[n,''];return['Por días',String(difD(r.inicio,r.fin))]}
 async function abrirP(id,pre={},ext=null){if(!await wAbrir('pol'))return;polMaps();const dr=LS.get(drK('POLIZAS',id));let r=id?{...DB.get('POLIZAS',id)}:{tipo_emision:'Nueva',...pre},e0={},modo;
  modo=id?(si(r.enviar_refacturaciones)?MODOS[0]:si(r.informar_refacturaciones)?MODOS[1]:MODOS[2]):MODOS[0];
@@ -1532,10 +1537,9 @@ function renderP(){const{r,id}=P;cobMap(r.id_compania);
   +L('e_vto_cuota','Vto. 1ª cuota',`<input type="date" data-e="e_vto_cuota" value="${toIn(P.e0.e_vto_cuota)}">`)+L('e_detalle','Detalle',`<input data-e="e_detalle" value="${esc(P.e0.e_detalle||'')}">`,' w'));
  else h+=`<fieldset><legend>Endosos <button class="ib mini" data-a="adde" title="Agregar un endoso">➕</button></legend><div id="pEnd" class="tw"></div></fieldset>`;
  h+=gb('Envío',L('id_enviar_a','Enviar a',rf('id_enviar_a','per','dlPer','Buscar persona'))+L('fecha_envio','Fecha de envío',dt('fecha_envio'),'',' '+b('env','✈','Marcar como enviada'))
-  +L('id_poliza_anterior','Póliza anterior',rf('id_poliza_anterior','pol','dlPol','Ninguna'),' w',' '+b('vant','👁','Abrir la póliza anterior'))+L('causa_fin','Causa de fin',tx('causa_fin','dl_causa_fin'))).replace(/<\/fieldset>$/,`<div class="add" id="pWa"><button class="btn sec" data-a="wa" data-t="nueva" title="WhatsApp: póliza nueva (endoso 0)">📄 Nueva</button><button class="btn sec" data-a="wa" data-t="docum" title="WhatsApp: refacturación con documentación (último endoso)">📑 Refacturación</button><button class="btn sec" data-a="wa" data-t="cupones" title="WhatsApp: refacturación con cupones (último endoso)">💵 Cupón</button><button class="btn sec" data-a="wa" data-t="notif" title="WhatsApp: aviso de refacturación (último endoso)">ℹ️ Notificar</button></div></fieldset>`);
+  +L('id_poliza_anterior','Póliza anterior',rf('id_poliza_anterior','polA','dlPol','Ninguna'),' w',' '+b('vant','👁','Abrir la póliza anterior'))+L('causa_fin','Causa de fin',tx('causa_fin','dl_causa_fin'))).replace(/<\/fieldset>$/,`<div class="add" id="pWa"><button class="btn sec" data-a="wa" data-t="nueva" title="WhatsApp: póliza nueva (endoso 0)">📄 Nueva</button><button class="btn sec" data-a="wa" data-t="docum" title="WhatsApp: refacturación con documentación (último endoso)">📑 Refacturación</button><button class="btn sec" data-a="wa" data-t="cupones" title="WhatsApp: refacturación con cupones (último endoso)">💵 Cupón</button><button class="btn sec" data-a="wa" data-t="notif" title="WhatsApp: aviso de refacturación (último endoso)">ℹ️ Notificar</button></div></fieldset>`);
  h+=`<fieldset><legend>Comentarios y notas</legend><div class="grid"><label class="fld w"><span>Comentarios</span><textarea data-p="comentarios" rows="3">${esc(r.comentarios||'')}</textarea></label></div>${id?'<div class="rl">'+secPolRel()+'</div>':''}</fieldset>`;
  $('#pB').innerHTML=h;for(const f of['seguro_tipo','vendedor','refacturacion','forma_pago','causa_fin'])dl(f);
- const ob=String(r.id_objeto||'');dlx('dlPol').innerHTML=opts(DB.list('POLIZAS').filter(p=>p.id_poliza!=id).sort((a,b)=>(String(b.id_objeto)===ob)-(String(a.id_objeto)===ob)||String(b.fin||'').localeCompare(a.fin||'')).map(p=>PM.pol.R[p.id_poliza]));
  $('#pDel').classList.toggle('hide',!id);if(id)renderEnd();upP()}
 function secPolRel(){const id=P.id,S=DB.list('SINIESTROS').filter(x=>x.id_poliza==id),N=DB.list('SEGUIMIENTO').filter(n=>n.id_poliza==id).sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
  return`<h3>Notas (${N.length})</h3>${N.map(n=>fila(`${fmtD(n.fecha)} · ${esc(n.texto||'')} <span class="muted">${segEst(n)}</span>`,bt('vernota',n.id_seguimiento,'👁','Ver nota'),sy(n.hecho)?' fin':'')).join('')||'<p class="muted">Ninguna.</p>'}${id?'<div class="add"><button class="btn sec" data-a="addnota" title="Agregar una nota">+ Nota</button></div>':''}
@@ -1560,6 +1564,7 @@ function upP(){const r=P.r,sh=(f,on)=>$(`#pB [data-f="${f}"]`)?.classList.toggle
  dlx('dlPO').innerHTML=opts(ids.map(i=>PM.obj.R[i]).filter(Boolean).sort((a,b)=>a.localeCompare(b,'es')));
  $('#pHO').textContent=!tom?'Elegí primero el tomador para ver sus objetos.':ids.length?`${ids.length} objeto(s) del tomador${cats.length?' ('+cats.join(',')+')':''}. Para uno nuevo: botón ➕.`:`Este tomador no tiene objetos${cats.length?' de ese tipo de seguro':''}. Usá ➕ para crear uno.`;
  const bo=$('#pBObj');bo.textContent=r.id_objeto?'👁':'➕';bo.title=r.id_objeto?'Ver / editar este objeto':'Agregar un objeto nuevo para este tomador';
+ dlx('dlPol').innerHTML=opts(ant145(tom,r.id_objeto,P.id).map(p=>antL145(p.id_poliza)));
  cobMap(r.id_compania);let cat=o?TIPO(o.categoria):'';if(cat==='flota')cat='rodado';const cs=DB.list('COBERTURAS').filter(c=>c.id_compania==r.id_compania),ok=cs.filter(c=>!cat||!c.categoria||TIPO(c.categoria)===cat||norm(c.categoria)===cat||c.id_cobertura==r.id_cobertura);
  dlx('dlCob').innerHTML=opts(ok.map(c=>CB.R[c.id_cobertura]).sort((a,b)=>a.localeCompare(b,'es')));
  $('#pHC').textContent=!r.id_compania?'Elegí primero la compañía.':!cs.length?'Esta compañía no tiene coberturas cargadas.':`${ok.length} de ${cs.length} coberturas de la compañía${cat?' (categoría '+cat+')':''}.`;
@@ -2971,7 +2976,7 @@ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')cbPrep(m.t
 cbScan(document.body);
 function cbOpts(i){const d=document.getElementById(i.dataset.dl);if(!d)return[];const w=CBX.typed?norm(i.value).split(/\s+/).filter(Boolean):[],r=[];
  for(const o of d.options){if(w.every(p=>norm(o.dataset.s||o.value).includes(p)))r.push(o.value);if(r.length>=400)break}
- /* v42: la opción ya elegida va primero */if(!CBX.typed&&i.value){const k=r.indexOf(i.value);if(k>0){r.splice(k,1);r.unshift(i.value)}}return r}
+ /* v42: la opción ya elegida va primero */if(!CBX.typed&&i.value&&i.dataset.dl!=='dlPol'){const k=r.indexOf(i.value);if(k>0){r.splice(k,1);r.unshift(i.value)}}return r}
 function cbHide(){CBX.el?.classList.add('hide');CBX.inp=null;CBX.i=-1}
 function cbShow(i){let el=CBX.el;if(!el){el=document.createElement('div');el.className='cbx hide';el.addEventListener('mousedown',e=>{e.preventDefault();const it=e.target.closest('[data-v]');if(it&&CBX.inp)cbPick(CBX.inp,it.dataset.v)});CBX.el=el}
  const host=i.closest('dialog')||document.body;if(el.parentNode!==host)host.append(el);CBX.inp=i;const a=cbOpts(i);if(!a.length){el.classList.add('hide');return}
