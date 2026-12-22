@@ -739,7 +739,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='153', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='154', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2975,9 +2975,12 @@ document.addEventListener('focusout',e=>{const i=e.target;if(i.matches?.(MONEY)&
 document.addEventListener('input',e=>{const i=e.target;if(i.type==='date')i.classList.toggle('vac',!i.value)},true);
 /* ---- Listas desplegables propias (sin el autocompletar del navegador): muestran todo al abrir; al escribir filtran por cualquier palabra ---- */
 const CBX={el:null,inp:null,i:-1,typed:false};
-function cbPrep(i){if(i.tagName!=='INPUT')return;if(i.hasAttribute('list')){i.dataset.dl=i.getAttribute('list');i.removeAttribute('list')}i.setAttribute('autocomplete','off');
+/* v154: Edge y Chrome ignoran «off» en datos personales (provincia, localidad…) y tapan la lista propia. «one-time-code» + un nombre al azar: no lo reconocen como dato guardado ni le guardan historial. Los que ya traen nombre y las contraseñas siguen con «off». */
+const NOA=Math.random().toString(36).slice(2,8);let noaN=0;
+function noAuto(i){const t=i.tagName==='TEXTAREA'||/^(text|search|tel|email|url|number)$/.test(i.type);if(i.name&&!i.name.startsWith('x'+NOA)||!t)return i.setAttribute('autocomplete','off');i.setAttribute('autocomplete','one-time-code');i.name||(i.name='x'+NOA+(++noaN))}
+function cbPrep(i){if(i.tagName==='TEXTAREA')return noAuto(i);if(i.tagName!=='INPUT')return;if(i.hasAttribute('list')){i.dataset.dl=i.getAttribute('list');i.removeAttribute('list')}noAuto(i);
  if(i.type==='date')i.classList.toggle('vac',!i.value);if(i.matches(MONEY)&&i.value.trim())i.value=m$(i.value)}
-function cbScan(n){if(n.nodeType!==1)return;if(n.tagName==='INPUT')cbPrep(n);else for(const i of n.querySelectorAll('input'))cbPrep(i)}
+function cbScan(n){if(n.nodeType!==1)return;if(/^(INPUT|TEXTAREA)$/.test(n.tagName))cbPrep(n);else for(const i of n.querySelectorAll('input,textarea'))cbPrep(i)}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')cbPrep(m.target);else for(const n of m.addedNodes)cbScan(n)}if(CBX.inp&&!CBX.inp.isConnected)cbHide()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['list']});
 cbScan(document.body);
 function cbOpts(i){const d=document.getElementById(i.dataset.dl);if(!d)return[];const w=CBX.typed?norm(i.value).split(/\s+/).filter(Boolean):[],r=[];
