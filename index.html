@@ -682,7 +682,7 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 body.m25 #gB .st24.s117 .b119{grid-template-columns:1fr 1fr}body.m25 #gB .st24.s117 .pe162{grid-column:1/-1}body.m25 #gB .st24.s117 .pill{max-width:8.5rem}
 .b160{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--verde,#1f4d3a)}.b160>span{flex:1;height:.5rem;border-radius:9px;background:var(--borde,#e3ddcc);overflow:hidden}.b160 i{display:block;height:100%;background:var(--verde2,#2e6b52)}
 #gB .rq160 label.fld:has(>[data-slot]){flex-wrap:wrap!important}#gB .rq160 label.fld:has(>[data-slot])>small{flex:0 0 100%!important;max-width:100%;padding-left:6.6rem;box-sizing:border-box}.rq160[data-k=ts]>.grid{grid-column:2/-1}
-body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
+body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem!important}body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -760,7 +760,7 @@ body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='162', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='163', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3186,7 +3186,7 @@ let PS={L:{},R:{}};
 {const _g=polMaps;polMaps=function(){_g();PS={L:{},R:{}};const o=[];for(const p of[...DB.list('POLIZAS')].sort((x,y)=>String(y.inicio||'').localeCompare(String(x.inicio||'')))){let l=polN(p);if(PS.L[l])l+=' · '+fmtC(p.inicio);if(PS.L[l])l+=' · '+String(p.id_poliza).slice(-4);
  PS.L[l]=p.id_poliza;PS.R[p.id_poliza]=l;PM.pol.L[l]??=p.id_poliza;o.push(`<option value="${esc(l)}" data-s="${esc([l,objName(DB.get('OBJETOS',p.id_objeto)),pNom(p.id_tomador)].join(' '))}">`)}dlx('dlPolS').innerHTML=o.join('')}}
 const titSin=r=>{const p=DB.get('POLIZAS',r.id_poliza);return p?titObj(p.id_objeto)||p.id_tomador||'':''};
-Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
+Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy(),estado:'Denuncia pendiente'}),
  tit(){const r=G.r;return String(r.siniestro_nro||r.denuncia_nro||'').trim()||(G.id?'Siniestro '+G.id:'Nuevo siniestro')},
  sub(){const r=G.r,e=String(r.estado||'').replace(/^\s*cerrado\s*[-–:·]?\s*/i,'').trim();return[G.id,e,r.fecha_siniestro&&fmtD(r.fecha_siniestro)].filter(Boolean).join(' · ')},
  render(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),x=G.x;if(String(r.entrecalle2||'').trim()){r.entrecalle1=[r.entrecalle1,r.entrecalle2].map(v=>String(v||'').trim()).filter(Boolean).join(' / ');r.entrecalle2=''}
@@ -3241,7 +3241,7 @@ Object.assign(GS.RECLAMOS,{tit(){const r=G.r;return r.compania_contraria?`Reclam
   h+=gset('Montos y cobro',gx('monto_reclamar','A reclamar',{t:'num'})+gx('monto_indemnizado','Ofrecido',{t:'num'})+gx('p_este','% ofrecido',{t:'ro'})+gx('p_cia','Suele pagar la cía.',{t:'ro'})+gx('d_este','Días envío → cobro',{t:'ro'})+gx('d_cia','Suele tardar',{t:'ro'})
    +gx('acepto','Cliente aceptó',{t:'bool'})+gx('fecha_aceptacion','Fecha de aceptación')+gx('fecha_pago','Cobro estimado')+'<p class="muted" id="gNPago"></p>'+gx('pagado','Cliente cobró',{t:'bool'})+gx('pas_cobro','PAS cobró',{t:'bool'})+gx('rechazado','Rechazado por la cía.',{t:'bool'})+gx('no_acepto','Cliente no acepta',{t:'bool'})+'<p class="ley" id="gCie"></p>'+gx('m_esp','Esperando PAS',{t:'ro'}));
   return h+secNotasG('id_reclamo','addnota')}});
-{const S=GS.RECLAMOS,_c=S.cambio,_u=S.up;S.cambio=async function(f,el,prev){const x=await _c.call(this,f,el,prev),R=G.r;if((f==='id_objeto_cliente'||f==='id_persona_cliente')&&!R.id_conductor){const c=titObj(R.id_objeto_cliente)||R.id_persona_cliente;if(c){R.id_conductor=c;return true}}return x};
+{const S=GS.RECLAMOS,_c=S.cambio,_u=S.up;S.cambio=async function(f,el,prev){const x=await _c.call(this,f,el,prev),R=G.r;if((f==='id_objeto_cliente'||f==='id_persona_cliente')&&R[f]&&!R.id_conductor){const c=titObj(R.id_objeto_cliente)||R.id_persona_cliente;if(c){R.id_conductor=c;return true}}return x};
  S.up=function(){_u.call(this);const e=$('#gr_m_esp');if(e&&e.value)e.value=m$(e.value)}}
 {const _l=gLeer;gLeer=function(){_l();if(G)for(const f of['monto_reclamar','monto_indemnizado'])if(G.r[f])G.r[f]=numS(G.r[f])}}
 {const _r=renderG;renderG=function(){_r();const B=$('#gB');pares(B,PAR[G.t]);locBtns(B);$('#gAdds').innerHTML=G.t==='SINIESTROS'&&G.id?'<button class="btn sec" data-a="addrec" title="Crear un reclamo para este siniestro">➕ Reclamo</button>':''}}
@@ -5659,7 +5659,7 @@ async function mandar117(t,tel,env){if(!env||!tel){copiar(t);return toast('Mensa
  const x=await dlgX('Pedir por WhatsApp',fx('Mensaje',`<textarea data-v="t" rows="15">${esc(t)}</textarea>`),{ok:'✈ Enviar',info:'Podés corregirlo antes de mandarlo.'});if(!x)return;window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
 async function pedirS117(){gLeer();const r=G.r,F=reqS117(r).filter(i=>!okS117(r,i));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
  const p=DB.get('PERSONAS',DB.get('POLIZAS',r.id_poliza)?.id_tomador),nom=nomCli117(p);let t=`Hola${nom?' '+nom:''}! 👋\nPara la denuncia del siniestro necesito:`;
- for(const g of['f','h','t']){const L=F.filter(i=>i.g===g);if(L.length)t+=`\n\n${GRP117[g].replace('Datos del tercero','Del otro vehículo').replace('Datos del hecho','Del hecho')}\n${L.map(i=>'• '+i.m).join('\n')}`}
+ for(const g of['f','h','t']){let L=F.filter(i=>i.g===g);if(g==='t'&&mot119(r)){const k=L.findIndex(i=>i.k==='ti'||i.k==='co');if(k>=0){L[k]={...L[k],k:'',m:'Datos de conductor y/o titular: nombre, apellido, domicilio, fecha de nacimiento, número, tipo y vto. de licencia de conducir'};L=L.filter(i=>i.k!=='ti'&&i.k!=='co')}}if(L.length)t+=`\n\n${GRP117[g].replace('Datos del tercero','Del otro vehículo').replace('Datos del hecho','Del hecho')}\n${L.map(i=>'• '+i.m).join('\n')}`}
  if(mot119(r)&&F.some(i=>['ve','ti','co','tc','tp'].includes(i.k)))t+='\n\nSi te es más fácil, mandame foto de la licencia, la tarjeta verde y la póliza del otro y saco los datos de ahí.';
  t+='\n\n¡Gracias! 🙌';const tel=telS117(),x=await dlgX('Pedir lo que falta',fx('Mensaje',`<textarea data-v="t" rows="15">${esc(t)}</textarea>`),tel?{ok:'✈ Enviar por WhatsApp',extra:['📋 Copiar'],info:'Podés corregirlo antes de mandarlo.'}:{ok:'📋 Copiar',info:'El cliente no tiene teléfono cargado: copialo y pegalo donde quieras.'});if(!x)return;
  if(!tel||x.b!=='ok'){copiar(x.v.t);return toast('Mensaje copiado.')}window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
@@ -6095,7 +6095,7 @@ function con135(d){if(d.dataset.k!=='per')return;let c=d.querySelector('.c135');
  c.innerHTML=(t?`<a href="tel:${esc(t)}">📞Llamar</a><button type="button" data-w135="1">💬WhatsApp</button>`:'')+(m?`<a href="mailto:${esc(encodeURI(m))}">✉Mail</a>`:'')}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-w135]');if(b)b.closest('dialog').querySelector('#fB [data-a=wsp]')?.click()});
 /* 👁 solo si hay algo elegido y ➕ solo si está vacío: el nombre entra completo */
-function ojo135(d){for(const l of d.querySelectorAll('.fld')){const i=l.querySelector('input[data-dl],input[list]');if(!i)continue;const N=l.querySelector('button[data-a^=new]'),V=[...l.querySelectorAll('button[data-a^=ver]')].find(b=>b.textContent.trim()==='👁');if(!N||!V)continue;const h=!!i.value.trim();N.classList.toggle('n135',h);V.classList.toggle('n135',!h)}}
+function ojo135(d){for(const l of d.querySelectorAll('.fld')){const i=l.querySelector('input[data-dl],input[list]');if(!i)continue;const N=l.querySelector('button[data-a^=new]'),V=[...l.querySelectorAll('button[data-a^=ver]')].find(b=>b.textContent.trim()==='👁');if(!N||!V)continue;const h=!!i.value.trim();N.classList.toggle('n135',h&&!N.dataset.va163);V.classList.toggle('n135',!h)}}
 const todo135=d=>{if(!MOB()||!d?.matches?.('dialog.fw'))return;pie135(d);con135(d);ojo135(d)};
 {const _a=arma133;arma133=function(R){const x=_a.apply(this,arguments);todo135(R);return x}}
 for(const t of['input','change'])document.addEventListener(t,e=>todo135(e.target.closest?.('dialog.fw')));
@@ -6602,7 +6602,7 @@ function dat160(k,all){const t=ppDe('tercero titular'),f=(o,L)=>o||all?L.filter(
  if(k==='ve')return f(DB.get('RODADOS',t?.id_objeto),[['patente','patente'],['marca','marca'],['modelo','modelo'],['anio','año'],['color','color']]);if(k!=='ti'&&k!=='co')return[];
  const p=DB.get('PERSONAS',(k==='ti'?t:ppDe('tercero conductor'))?.id_persona),dom=[['calle','domicilio'],['numero','altura'],['localidad','localidad']];
  if(/^jur/.test(norm(p?.tipo_persona||'')))return f(p,[['apellido','razón social'],['cuit','CUIT'],...dom]);
- return f(p,[['apellido','apellido'],['nombre','nombre'],['dni','DNI'],...(all&&!p?[['calle','domicilio']]:dom),['fecha_nacimiento','fecha de nacimiento'],...(k==='co'?[['licencia_vto','vto. de licencia']]:[])])}
+ return f(p,[['apellido','apellido'],['nombre','nombre'],['dni','DNI'],...(all&&!p?[['calle','domicilio']]:dom),['fecha_nacimiento','fecha de nacimiento'],...(k==='co'?[['licencia_tipo','tipo de licencia'],['licencia_vto','vto. de licencia']]:[])])}
 function per160(){return DB.get('PERSONAS',ppDe('tercero conductor')?.id_persona||ppDe('tercero titular')?.id_persona)}
 const arch161=x=>`<span class="f85">${/^image/.test(x.t)&&!x.b?`<img data-th="${x.id}" alt="">`:'📄'}${x.b?esc(x.n.replace(/^.* · /,'')):`<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener" title="Abrir ${esc(x.n)}">${esc(x.n.replace(/^.* · /,''))}</a><button type="button" class="ib mini" data-c117="del" data-id="${x.id}" title="Quitar este archivo">✕</button>`}</span>`;
 function pinta160(){const B=$('#gB'),bar=B?.querySelector('.p160');if(!CS117()||!bar)return;const r=G.r,u=u160(),R=reqS117(r),A=adj85(r),M=new Map(R.map(i=>[i.k,i])),n=R.filter(i=>okS117(r,i)).length,fal=R.length-n;
@@ -6634,5 +6634,24 @@ document.addEventListener('click',e=>{const d=e.target.closest?.('dialog[data-k=
  if(D.t160){const p=per160();return p?encima('PERSONAS',p.id_persona):toast('Elegí primero el conductor o el titular.')}
  const i=reqS117().find(x=>x.k===D.tk160);if(!i)return;if(i.au||adjS161(G.r,i))return toast('Se tilda solo: el dato o el archivo ya está.');const C=ck85(G.r);C.has(i.k)?C.delete(i.k):C.add(i.k);putS117('checklist',[...C].join('|'))},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.s160>legend')){e.preventDefault();e.stopPropagation();e.target.click()}},true);
+/* ==== v163 · 1) campos de lista con 👁 y ➕ (un solo valor): si ya tienen dato, ➕ pasa a 🗑 y vacía el campo (no borra la ficha) ==== */
+function vac163(){const B=$('#gB');if(!B||!G)return;for(const b of B.querySelectorAll('.fld [data-a^=new]')){const l=b.closest('.fld'),i=l.querySelector('[data-slot],[data-g]');if(!i)continue;const k=i.dataset.slot,row=k&&ppDe(SLOT[k==='tobj'?'ttit':k]),v=k?(k==='tobj'?row?.id_objeto:row?.id_persona):G.r[i.dataset.g];
+ if(!!v===!!b.dataset.va163)continue;if(v){b.dataset.t163=b.title;b.dataset.va163='1';b.textContent='🗑';b.title='Vaciar este campo (no borra la ficha)'}else{delete b.dataset.va163;b.textContent='➕';b.title=b.dataset.t163||'Agregar nuevo'}b.setAttribute('aria-label',b.title)}
+ const d=B.closest('dialog');if(MOB()&&d)ojo135(d)}
+{const _r=renderG;renderG=function(){const x=_r.apply(this,arguments);try{vac163()}catch(e){console.warn('v163',e)}return x}}
+{const _u=gUp;gUp=function(){_u.apply(this,arguments);try{vac163()}catch(e){console.warn('v163',e)}}}
+document.addEventListener('click',e=>{const b=e.target.closest?.('#gB [data-va163]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.closest('dialog')?.dataset.k;if(k)useW(k);const i=b.closest('.fld').querySelector('[data-slot],[data-g]');i.value='';i.dispatchEvent(new Event('change',{bubbles:true}))},true);
+/* ==== 2) siniestro nuevo con «Denuncia pendiente»: recordatorio a las 48 h; el texto lleva el vencimiento (72 h). Marca «av:<id nota>» o «av:0» (no recordar) en SINIESTROS.checklist ==== */
+const DEN163='Denuncia pendiente',DESDE163='2026/12/23';
+function pla163(r,hs){const m=String(r.fecha_siniestro||'').match(/^(\d{4})\/(\d\d?)\/(\d\d?)/);if(!m)return null;const h=String(r.hora||'').match(/^(\d{1,2}):(\d\d)/);return new Date(+m[1],m[2]-1,+m[3],h?+h[1]:0,(h?+h[2]:0)+hs*60)}
+function txt163(r){const d=pla163(r,72),p=n=>String(n).padStart(2,'0');return`${d<new Date()?'Venció':'Vence'} plazo para hacer denuncia el ${p(d.getDate())}/${p(d.getMonth()+1)}/${p(d.getFullYear()%100)}${/^\d{1,2}:\d\d/.test(r.hora||'')?` a las ${p(d.getHours())}:${p(d.getMinutes())}`:''}`}
+async function rec163(nuevo){const r=G.r,id=G.id,C=[...ck85(r)],mk=C.find(x=>x.startsWith('av:')),nid=mk?.slice(3),n=nid&&nid!=='0'&&DB.get('SEGUIMIENTO',nid),pend=norm(r.estado||'')===norm(DEN163);
+ if(n){if(sy(n.hecho))return;if(!pend){DB.save('SEGUIMIENTO',{...n,hecho:'Sí'});return toast('Denuncia hecha: cerré su recordatorio.')}
+  if(!pla163(r,72))return;const t=txt163(r),ant=String(n.texto||'');if(/^(Vence|Venció) plazo para hacer denuncia/.test(ant)&&ant.replace('Venció','Vence')!==t.replace('Venció','Vence')){const a=pla163(r,48);DB.save('SEGUIMIENTO',{...n,texto:t,...(a>new Date()?{fecha_aviso:ymd(a)}:{})});toast('Actualicé el recordatorio de la denuncia.')}return}
+ if(mk||!pend||!(nuevo||String(r.fecha_creacion||'')>=DESDE163))return;const a=pla163(r,48);if(!a)return;let f=ymd(a);
+ if(a<=new Date()){const t=txt163(r),o=await ask(`¿Cuándo querés recordar esto?\n${t}.`,['Hoy','Mañana','Elegir fecha','No recordar']);f=o===0?hoy():o===1?addD(hoy(),1):o===2?await pFec('Recordar la denuncia','Fecha',addD(hoy(),1)):'';useW('sin')}
+ let q='0';if(f){const p=DB.get('POLIZAS',r.id_poliza);q=DB.save('SEGUIMIENTO',{fecha:hoy(),id_persona:p?.id_tomador||'',id_poliza:r.id_poliza||'',id_siniestro:id,id_objeto:p?.id_objeto||r.id_objeto||'',texto:txt163(r),fecha_aviso:f,hecho:'No'}).id_seguimiento;toast(`Te lo recuerdo el ${fmtD(f)}.`)}
+ if(G?.id===id)putS117('checklist',[...C,'av:'+q].join('|'))}
+{const S=GS.SINIESTROS,D0=S.despues;S.despues=async function(n){const x=await D0?.apply(this,arguments);useW('sin');try{await rec163(n)}catch(e){console.warn('v163',e)}useW('sin');return x}}
 </script>
 </body></html>
