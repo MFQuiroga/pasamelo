@@ -760,7 +760,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='163', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='164', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6585,7 +6585,7 @@ function uni160(){const B=$('#gB');if(!CS117()||!B||B.querySelector('.p160'))ret
  /* secciones que se pliegan: el estado se decide al abrir y después lo maneja la usuaria */
  const R=reqS117(r),fal=x=>R.some(i=>i.g===x&&!okS117(r,i)),pp=n=>G.x.pp.some(p=>norm(p.rol)===n);
  for(const f of B.querySelectorAll(':scope>fieldset')){const l=f.querySelector(':scope>legend'),d=SEC160.find(([t])=>l?.textContent.trim().startsWith(t));if(!d)continue;const k=d[1];f.classList.add('s160');f.dataset.s160=k;
-  if(u.ab[k]===undefined)u.ab[k]=k==='pol'?!r.id_poliza:k==='con'?!pp('conductor asegurado'):'fht'.includes(k)?fal(k)||(k==='t'&&!mot119(r)&&!hayT119(r)):false;
+  if(u.ab[k]===undefined)u.ab[k]=true;/* v164: al abrir, todo expandido (Florencia) */
   l.setAttribute('role','button');l.tabIndex=0;l.title='Tocá para abrir o cerrar';if('fht'.includes(k))l.insertAdjacentHTML('beforeend',' <small class="c160"></small>');
   l.insertAdjacentHTML('afterend','<p class="r160 muted"></p>')}
  pinta160();if(u.sf)filtra160()}
