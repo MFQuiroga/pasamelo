@@ -1,7 +1,7 @@
 {
  "formato": 1,
- "version": 1,
- "fecha": "2026/12/05",
+ "version": 2,
+ "fecha": "2026/12/23",
  "aviso": "Datos referenciales. Verificá siempre con las condiciones vigentes de cada compañía.",
  "companias": [
   {
@@ -17,13 +17,37 @@
    "adherida_cleas": "TRUE"
   },
   {
-   "cat_id": "CIA-00020",
+   "cat_id": "CIA-00010",
    "cat_ver": 1,
+   "nombre": "Integrity",
+   "cuit": "30704961983",
+   "direccion": "",
+   "weblink": "",
+   "app_clientes": "",
+   "grua": "(empresa S.O.S.) 08002223700",
+   "emergencias": "",
+   "adherida_cleas": "FALSE"
+  },
+  {
+   "cat_id": "CIA-00031",
+   "cat_ver": 1,
+   "nombre": "MAWDY",
+   "cuit": "",
+   "direccion": "",
+   "weblink": "https://cloud.webflow.com.ar/mawdy/frontend/acceder.cgi/webflow",
+   "app_clientes": "",
+   "grua": "",
+   "emergencias": "",
+   "adherida_cleas": "FALSE"
+  },
+  {
+   "cat_id": "CIA-00020",
+   "cat_ver": 2,
    "nombre": "Rivadavia",
    "cuit": "30500050310",
    "direccion": "",
    "weblink": "https://autogestion.segurosrivadavia.com/",
-   "app_clientes": "",
+   "app_clientes": "https://autogestion.segurosrivadavia.com/",
    "grua": "(empresa S.O.S.) 08006666789",
    "emergencias": "Lesionados o Robo tot: 08108103200",
    "adherida_cleas": "TRUE"
@@ -68,7 +92,7 @@
  "coberturas": [
   {
    "cat_id": "cob_du91hvap",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "A",
@@ -94,6 +118,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -111,7 +142,7 @@
   },
   {
    "cat_id": "COB-00003",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "B",
@@ -165,6 +196,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -189,7 +227,7 @@
   },
   {
    "cat_id": "cob_jwn4bn64",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "B",
@@ -236,6 +274,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -253,7 +298,7 @@
   },
   {
    "cat_id": "COB-00004",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "C",
@@ -328,6 +373,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -352,7 +404,7 @@
   },
   {
    "cat_id": "COB-00005",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "C",
@@ -462,6 +514,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -500,7 +559,7 @@
   },
   {
    "cat_id": "cob_imgxj7bg",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "C",
@@ -596,6 +655,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -634,7 +700,7 @@
   },
   {
    "cat_id": "cob_8xi3bze5",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "C",
@@ -695,6 +761,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -712,7 +785,7 @@
   },
   {
    "cat_id": "cob_lcvc5jgh",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "C",
@@ -794,6 +867,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -811,7 +891,7 @@
   },
   {
    "cat_id": "COB-00006",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -928,6 +1008,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -966,7 +1053,7 @@
   },
   {
    "cat_id": "cob_ee6n46yb",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -1083,6 +1170,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -1114,7 +1208,7 @@
   },
   {
    "cat_id": "COB-00007",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -1231,6 +1325,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -1269,7 +1370,7 @@
   },
   {
    "cat_id": "cob_yx6f5exl",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -1386,6 +1487,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -1417,7 +1525,7 @@
   },
   {
    "cat_id": "cob_15pzmmco",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -1534,6 +1642,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -1565,7 +1680,7 @@
   },
   {
    "cat_id": "cob_p8t0f1nt",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00009",
    "categoria": "Rodado",
    "tipo": "D",
@@ -1682,6 +1797,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "Personas u$s 50.000 c/u (u$s 200.000 por evento) · daños materiales u$s 30.000",
@@ -1712,14 +1834,458 @@
    ]
   },
   {
-   "cat_id": "COB-00039",
+   "cat_id": "COB-00191",
    "cat_ver": 1,
+   "cia": "CIA-00031",
+   "categoria": "Mascotas",
+   "tipo": "Mascotas",
+   "nombre": "Plan Esencial",
+   "limitrofes": "FALSE",
+   "detalles": "$30.000 · Solo perros y gatos. Vigencia 12 meses con renovación automática. Se pide al 0800 888 8585 (24 h).",
+   "vigente_desde": "2000/01/01",
+   "vigente_hasta": "",
+   "reemplazo": "",
+   "items": [
+    {
+     "concepto": "Consulta Veterinaria ante Emergencias",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 - 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "1"
+    },
+    {
+     "concepto": "Consulta Veterinaria de Rutina",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "2"
+    },
+    {
+     "concepto": "Descuento en Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "4"
+    },
+    {
+     "concepto": "Transporte Veterinario",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "5"
+    },
+    {
+     "concepto": "Vacunas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 90 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Análisis de sangre - Ecografía - Radiografía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $45.000 · 2 eventos al año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "7"
+    },
+    {
+     "concepto": "Intervención Quirúrgica",
+     "incluido": "TRUE",
+     "detalle": "Hasta $500.000 - 1 evento por año",
+     "condiciones": "Carencia 180 días · deducible $75.000",
+     "orden": "8"
+    },
+    {
+     "concepto": "Internación Post Cirugía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $75.000 por día · hasta 2 días seguidos",
+     "condiciones": "Carencia 180 días",
+     "orden": "9"
+    },
+    {
+     "concepto": "Castración",
+     "incluido": "TRUE",
+     "detalle": "Hasta $200.000 · 1 evento",
+     "condiciones": "Carencia 180 días · excluye mascotas de más de 10 años",
+     "orden": "10"
+    },
+    {
+     "concepto": "Descuento en Pet Shop",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 4 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "11"
+    },
+    {
+     "concepto": "Baño para mascotas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Carencia 30 días",
+     "orden": "12"
+    },
+    {
+     "concepto": "Orientación Jurídica Telefónica (Mascota)",
+     "incluido": "TRUE",
+     "detalle": "Sin tope · Sin límites",
+     "condiciones": "Carencia 0 días",
+     "orden": "13"
+    },
+    {
+     "concepto": "Cremación",
+     "incluido": "TRUE",
+     "detalle": "Hasta $100.000 · 1 evento",
+     "condiciones": "Carencia 180 días",
+     "orden": "14"
+    }
+   ]
+  },
+  {
+   "cat_id": "COB-00192",
+   "cat_ver": 1,
+   "cia": "CIA-00031",
+   "categoria": "Mascotas",
+   "tipo": "Mascotas",
+   "nombre": "Plan PLUS",
+   "limitrofes": "FALSE",
+   "detalles": "$46.000 · Solo perros y gatos. Vigencia 12 meses con renovación automática. Se pide al 0800 888 8585 (24 h).",
+   "vigente_desde": "2000/01/01",
+   "vigente_hasta": "",
+   "reemplazo": "",
+   "items": [
+    {
+     "concepto": "Consulta Veterinaria ante Emergencias",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 - 4 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "1"
+    },
+    {
+     "concepto": "Consulta Veterinaria de Rutina",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "2"
+    },
+    {
+     "concepto": "Consulta Veterinaria a Domicilio",
+     "incluido": "TRUE",
+     "detalle": "Hasta $80.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "3"
+    },
+    {
+     "concepto": "Descuento en Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "Hasta $40.000 · 6 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "4"
+    },
+    {
+     "concepto": "Transporte Veterinario",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "5"
+    },
+    {
+     "concepto": "Desparasitación",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 90 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Limpieza de dientes",
+     "incluido": "TRUE",
+     "detalle": "Hasta $100.000 · 1 evento por año",
+     "condiciones": "Carencia 180 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Vacunas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 90 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Análisis de sangre - Ecografía - Radiografía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos al año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "7"
+    },
+    {
+     "concepto": "Intervención Quirúrgica",
+     "incluido": "TRUE",
+     "detalle": "Hasta $500.000 · 1 evento por año",
+     "condiciones": "Carencia 180 días · deducible $75.000",
+     "orden": "8"
+    },
+    {
+     "concepto": "Internación Post Cirugía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $75.000 por día · hasta 4 días seguidos",
+     "condiciones": "Carencia 180 días",
+     "orden": "9"
+    },
+    {
+     "concepto": "Castración",
+     "incluido": "TRUE",
+     "detalle": "Hasta $200.000 · 1 evento",
+     "condiciones": "Carencia 180 días · excluye mascotas de más de 10 años",
+     "orden": "10"
+    },
+    {
+     "concepto": "Descuento en Pet Shop",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 6 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "11"
+    },
+    {
+     "concepto": "Baño para mascotas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Carencia 30 días",
+     "orden": "12"
+    },
+    {
+     "concepto": "Paseador de Mascotas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 180 días",
+     "orden": "12"
+    },
+    {
+     "concepto": "Orientación Jurídica Telefónica (Mascota)",
+     "incluido": "TRUE",
+     "detalle": "Sin tope · Sin límites",
+     "condiciones": "Carencia 0 días",
+     "orden": "13"
+    },
+    {
+     "concepto": "Cremación",
+     "incluido": "TRUE",
+     "detalle": "Hasta $100.000 · 1 evento",
+     "condiciones": "Carencia 180 días",
+     "orden": "14"
+    },
+    {
+     "concepto": "NACIONAL Consulta Vet. Emergencias",
+     "incluido": "TRUE",
+     "detalle": "Hasta $72.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "20"
+    },
+    {
+     "concepto": "NACIONAL Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "Hasta $72.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "21"
+    },
+    {
+     "concepto": "NACIONAL Análisis en Viajes",
+     "incluido": "TRUE",
+     "detalle": "Sangre, eco y radiog Hasta  $72.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "22"
+    }
+   ]
+  },
+  {
+   "cat_id": "COB-00193",
+   "cat_ver": 1,
+   "cia": "CIA-00031",
+   "categoria": "Mascotas",
+   "tipo": "Mascotas",
+   "nombre": "Plan Premium",
+   "limitrofes": "FALSE",
+   "detalles": "$67.000 · Solo perros y gatos. Vigencia 12 meses con renovación automática. Se pide al 0800 888 8585 (24 h).",
+   "vigente_desde": "2000/01/01",
+   "vigente_hasta": "",
+   "reemplazo": "",
+   "items": [
+    {
+     "concepto": "Consulta Veterinaria ante Emergencias",
+     "incluido": "TRUE",
+     "detalle": "Hasta $80.000 · 6 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "1"
+    },
+    {
+     "concepto": "Consulta Veterinaria de Rutina",
+     "incluido": "TRUE",
+     "detalle": "Hasta $80.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "2"
+    },
+    {
+     "concepto": "Consulta Veterinaria a Domicilio",
+     "incluido": "TRUE",
+     "detalle": "Hasta $80.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "3"
+    },
+    {
+     "concepto": "Descuento en Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "Hasta $40.000 · 6 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 0 días",
+     "orden": "4"
+    },
+    {
+     "concepto": "Transporte Veterinario",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 4 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "5"
+    },
+    {
+     "concepto": "Desparasitación",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 90 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Limpieza de dientes",
+     "incluido": "TRUE",
+     "detalle": "Hasta $150.000 · 1 evento por año",
+     "condiciones": "Carencia 180 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Vacunas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 3 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 90 días",
+     "orden": "6"
+    },
+    {
+     "concepto": "Análisis de sangre - Ecografía - Radiografía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 4 eventos al año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "7"
+    },
+    {
+     "concepto": "Resonancia Magnetica",
+     "incluido": "TRUE",
+     "detalle": "Hasta $100.000 · 1 evento por año",
+     "condiciones": "Carencia 180 días",
+     "orden": "7"
+    },
+    {
+     "concepto": "Intervención Quirúrgica",
+     "incluido": "TRUE",
+     "detalle": "Hasta $600.000 · 1 evento por año",
+     "condiciones": "Carencia 180 días · deducible $90.000",
+     "orden": "8"
+    },
+    {
+     "concepto": "Internación Post Cirugía",
+     "incluido": "TRUE",
+     "detalle": "Hasta $75.000 por día · hasta 4 días seguidos",
+     "condiciones": "Carencia 180 días",
+     "orden": "9"
+    },
+    {
+     "concepto": "Castración",
+     "incluido": "TRUE",
+     "detalle": "Hasta $200.000 · 1 evento",
+     "condiciones": "Carencia 180 días · excluye mascotas de más de 10 años",
+     "orden": "10"
+    },
+    {
+     "concepto": "Descuento en Pet Shop",
+     "incluido": "TRUE",
+     "detalle": "Hasta $25.000 · 6 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 30 días",
+     "orden": "11"
+    },
+    {
+     "concepto": "Baño para mascotas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Carencia 30 días",
+     "orden": "12"
+    },
+    {
+     "concepto": "Paseador de Mascotas",
+     "incluido": "TRUE",
+     "detalle": "Hasta $60.000 · 2 eventos por año",
+     "condiciones": "Máx. 1 por mes · carencia 180 días",
+     "orden": "12"
+    },
+    {
+     "concepto": "Orientación Jurídica Telefónica (Mascota)",
+     "incluido": "TRUE",
+     "detalle": "Sin tope · Sin límites",
+     "condiciones": "Carencia 0 días",
+     "orden": "13"
+    },
+    {
+     "concepto": "Cremación",
+     "incluido": "TRUE",
+     "detalle": "Hasta $100.000 · 1 evento",
+     "condiciones": "Carencia 180 días",
+     "orden": "14"
+    },
+    {
+     "concepto": "NACIONAL Consulta Vet. Emergencias",
+     "incluido": "TRUE",
+     "detalle": "Hasta $75.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "20"
+    },
+    {
+     "concepto": "NACIONAL Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "Hasta $75.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "21"
+    },
+    {
+     "concepto": "NACIONAL Análisis en Viajes",
+     "incluido": "TRUE",
+     "detalle": "Sangre, eco y radiog Hasta $75.000 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "22"
+    },
+    {
+     "concepto": "INTERNACIONAL Consulta Vet. Emergencias",
+     "incluido": "TRUE",
+     "detalle": "(URU, BRA, CHI) H/USD 150 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "30"
+    },
+    {
+     "concepto": "INTERNACIONAL Medicamentos",
+     "incluido": "TRUE",
+     "detalle": "(URU, BRA, CHI) H/USD 150 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "31"
+    },
+    {
+     "concepto": "INTERNACIONAL Análisis en Viajes",
+     "incluido": "TRUE",
+     "detalle": "(URU, BRA, CHI) H/USD 150 · 1 evento al año",
+     "condiciones": "Carencia 30 días",
+     "orden": "32"
+    }
+   ]
+  },
+  {
+   "cat_id": "COB-00039",
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "A",
    "nombre": "A",
    "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil: h/160.000.000",
+   "detalles": "• Responsabilidad civil: h/208.000.000",
    "vigente_desde": "2000/01/01",
    "vigente_hasta": "",
    "reemplazo": "",
@@ -1727,7 +2293,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "h/160.000.000",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -1791,7 +2357,7 @@
   },
   {
    "cat_id": "COB-00040",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "B",
@@ -1805,7 +2371,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -1862,7 +2428,7 @@
   },
   {
    "cat_id": "COB-00041",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Moto",
    "tipo": "B",
@@ -1876,7 +2442,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "h/160.000.000",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -1933,7 +2499,7 @@
   },
   {
    "cat_id": "COB-00042",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "C",
@@ -1947,7 +2513,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2032,13 +2598,13 @@
   },
   {
    "cat_id": "COB-00043",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Moto",
    "tipo": "C",
    "nombre": "C moto",
    "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil: h/160.000.000\n• Destrucción total",
+   "detalles": "• Responsabilidad civil: h/208.000.000\n• Destrucción total",
    "vigente_desde": "",
    "vigente_hasta": "",
    "reemplazo": "",
@@ -2046,7 +2612,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "h/160.000.000",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2117,7 +2683,7 @@
   },
   {
    "cat_id": "COB-00044",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -2131,7 +2697,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2258,7 +2824,7 @@
   },
   {
    "cat_id": "COB-00045",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "B",
@@ -2298,6 +2864,13 @@
      "orden": "6"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Otros",
      "incluido": "TRUE",
      "detalle": "Sin RC. Cubre el casco hasta el plan G",
@@ -2308,13 +2881,13 @@
   },
   {
    "cat_id": "COB-00046",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "B",
    "nombre": "F",
    "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil: h/160.000.000",
+   "detalles": "• Responsabilidad civil: h/208.000.000",
    "vigente_desde": "2000/01/01",
    "vigente_hasta": "",
    "reemplazo": "",
@@ -2322,7 +2895,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2348,6 +2921,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "",
@@ -2365,13 +2945,13 @@
   },
   {
    "cat_id": "COB-00047",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Moto",
    "tipo": "B",
    "nombre": "F moto",
    "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil: h/160.000.000",
+   "detalles": "• Responsabilidad civil: h/208.000.000",
    "vigente_desde": "",
    "vigente_hasta": "",
    "reemplazo": "",
@@ -2379,7 +2959,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "h/160.000.000",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2422,7 +3002,7 @@
   },
   {
    "cat_id": "COB-00048",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "B",
@@ -2436,7 +3016,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "h/160.000.000",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2497,6 +3077,13 @@
      "orden": "16"
     },
     {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
      "detalle": "",
@@ -2541,128 +3128,8 @@
    "items": []
   },
   {
-   "cat_id": "COB-00049",
-   "cat_ver": 1,
-   "cia": "CIA-00020",
-   "categoria": "Rodado",
-   "tipo": "C",
-   "nombre": "M",
-   "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil: h/160.000.000\n• Destrucción total\n• Cubiertas\n• Grúa: h/300 km 1xmes \"S.O.S Red de Asistencia\"\nparabrizas y lunetas h/300.000 - polizas nuevas a partir de octubre/2026 $500.000",
-   "vigente_desde": "2000/01/01",
-   "vigente_hasta": "2026/09/30",
-   "reemplazo": "cob_xatty1jj",
-   "items": [
-    {
-     "concepto": "RC",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "1"
-    },
-    {
-     "concepto": "Robo total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "3"
-    },
-    {
-     "concepto": "Robo parcial",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "4"
-    },
-    {
-     "concepto": "Incendio total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "5"
-    },
-    {
-     "concepto": "Incendio parcial",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "6"
-    },
-    {
-     "concepto": "Daño total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "7"
-    },
-    {
-     "concepto": "Ruedas y Cubiertas",
-     "incluido": "TRUE",
-     "detalle": "Sin fq primer año",
-     "condiciones": "",
-     "orden": "10"
-    },
-    {
-     "concepto": "Cristales laterales",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "11"
-    },
-    {
-     "concepto": "Parabrisas y lunetas",
-     "incluido": "TRUE",
-     "detalle": "h/300.000",
-     "condiciones": "",
-     "orden": "12"
-    },
-    {
-     "concepto": "Cerraduras",
-     "incluido": "TRUE",
-     "detalle": "exteriores y de arranque",
-     "condiciones": "",
-     "orden": "13"
-    },
-    {
-     "concepto": "Grúa",
-     "incluido": "TRUE",
-     "detalle": "h/300km 1xmes \"S.O.S Red de Asistencia\"",
-     "condiciones": "",
-     "orden": "16"
-    },
-    {
-     "concepto": "Sistema CLEAS",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "17"
-    },
-    {
-     "concepto": "Países limítrofes",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "18"
-    },
-    {
-     "concepto": "AP conductor",
-     "incluido": "TRUE",
-     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
-     "condiciones": "",
-     "orden": "19"
-    },
-    {
-     "concepto": "Otros",
-     "incluido": "TRUE",
-     "detalle": "Crique, llave de rueda, Antena (ver limites) + Gestoria $15.000 // +Reposición de equipo GNC con fq x antigüedad",
-     "condiciones": "",
-     "orden": "9999"
-    }
-   ]
-  },
-  {
    "cat_id": "cob_xatty1jj",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "C",
@@ -2676,7 +3143,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2781,14 +3248,134 @@
    ]
   },
   {
+   "cat_id": "COB-00049",
+   "cat_ver": 2,
+   "cia": "CIA-00020",
+   "categoria": "Rodado",
+   "tipo": "C",
+   "nombre": "M",
+   "limitrofes": "TRUE",
+   "detalles": "• Responsabilidad civil: h/208.000.000\n• Destrucción total\n• Cubiertas\n• Grúa: h/300 km 1xmes \"S.O.S Red de Asistencia\"\nparabrizas y lunetas h/300.000 - polizas nuevas a partir de octubre/2026 $500.000",
+   "vigente_desde": "2000/01/01",
+   "vigente_hasta": "2026/09/30",
+   "reemplazo": "cob_xatty1jj",
+   "items": [
+    {
+     "concepto": "RC",
+     "incluido": "TRUE",
+     "detalle": "h/208.000.000",
+     "condiciones": "",
+     "orden": "1"
+    },
+    {
+     "concepto": "Robo total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "3"
+    },
+    {
+     "concepto": "Robo parcial",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "4"
+    },
+    {
+     "concepto": "Incendio total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "5"
+    },
+    {
+     "concepto": "Incendio parcial",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "6"
+    },
+    {
+     "concepto": "Daño total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "7"
+    },
+    {
+     "concepto": "Ruedas y Cubiertas",
+     "incluido": "TRUE",
+     "detalle": "Sin fq primer año",
+     "condiciones": "",
+     "orden": "10"
+    },
+    {
+     "concepto": "Cristales laterales",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "11"
+    },
+    {
+     "concepto": "Parabrisas y lunetas",
+     "incluido": "TRUE",
+     "detalle": "h/300.000",
+     "condiciones": "",
+     "orden": "12"
+    },
+    {
+     "concepto": "Cerraduras",
+     "incluido": "TRUE",
+     "detalle": "exteriores y de arranque",
+     "condiciones": "",
+     "orden": "13"
+    },
+    {
+     "concepto": "Grúa",
+     "incluido": "TRUE",
+     "detalle": "h/300km 1xmes \"S.O.S Red de Asistencia\"",
+     "condiciones": "",
+     "orden": "16"
+    },
+    {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
+     "concepto": "Países limítrofes",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "18"
+    },
+    {
+     "concepto": "AP conductor",
+     "incluido": "TRUE",
+     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
+     "condiciones": "",
+     "orden": "19"
+    },
+    {
+     "concepto": "Otros",
+     "incluido": "TRUE",
+     "detalle": "Crique, llave de rueda, Antena (ver limites) + Gestoria $15.000 // +Reposición de equipo GNC con fq x antigüedad",
+     "condiciones": "",
+     "orden": "9999"
+    }
+   ]
+  },
+  {
    "cat_id": "COB-00050",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "C",
    "nombre": "MX",
    "limitrofes": "TRUE",
-   "detalles": "• Responsabilidad civil\n• Destrucción total\n• Daño parcial al amparo de robo total\n• Cubiertas\n• Cerraduras: ext. Y de arranque\n• Grúa: h/300 km (150ida + 150 vuelta de la grua) con empresa \"S.O.S Red de Asistencia\"",
+   "detalles": "",
    "vigente_desde": "2000/01/01",
    "vigente_hasta": "",
    "reemplazo": "",
@@ -2796,7 +3383,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -2838,49 +3425,49 @@
     {
      "concepto": "DP amparo RT",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite (hasta la SA). Incluye incendio parcial",
      "condiciones": "",
      "orden": "9"
     },
     {
      "concepto": "Ruedas y Cubiertas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "1 rueda por año de vigencia",
      "condiciones": "",
      "orden": "10"
     },
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Laterales y de techo, sin fq, hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin fq, sin límite de eventos, hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Exteriores y de arranque, sin fq",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite de eventos, hasta la SA",
      "condiciones": "",
      "orden": "14"
     },
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "h/300km (150ida + 150 vuelta de la grua) con empresa \"S.O.S Red de Asistencia\"",
+     "detalle": "h/300 km (150 ida + 150 vuelta) con \"S.O.S Red de Asistencia\". 12 servicios por año, máx. 2 por mes",
      "condiciones": "",
      "orden": "16"
     },
@@ -2894,155 +3481,28 @@
     {
      "concepto": "Países limítrofes",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Uruguay, Paraguay, Brasil, Bolivia, Chile y también Perú",
      "condiciones": "",
      "orden": "18"
     },
     {
      "concepto": "AP conductor",
      "incluido": "TRUE",
-     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
+     "detalle": "Muerte e invalidez permanente (tope fijo en pesos). Incluye muerte de cónyuge y parientes hasta 3er grado",
      "condiciones": "",
      "orden": "19"
     },
     {
-     "concepto": "Otros",
+     "concepto": "Gestoría",
      "incluido": "TRUE",
-     "detalle": "Reposición de equipo GNC sin franquicia // Crique, llave de rueda, antena (sin límite) + gestoría · Cristales de techo sin límite",
+     "detalle": "Por robo, incendio o destrucción total",
      "condiciones": "",
-     "orden": "9999"
-    }
-   ]
-  },
-  {
-   "cat_id": "COB-00051",
-   "cat_ver": 1,
-   "cia": "CIA-00020",
-   "categoria": "Rodado",
-   "tipo": "C",
-   "nombre": "P",
-   "limitrofes": "TRUE",
-   "detalles": "Mega Premium. Antigüedad máx. 15 años.",
-   "vigente_desde": "2000/01/01",
-   "vigente_hasta": "2026/09/30",
-   "reemplazo": "cob_h14al165",
-   "items": [
-    {
-     "concepto": "RC",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "1"
-    },
-    {
-     "concepto": "Robo total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "3"
-    },
-    {
-     "concepto": "Robo parcial",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "4"
-    },
-    {
-     "concepto": "Incendio total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "5"
-    },
-    {
-     "concepto": "Incendio parcial",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "6"
-    },
-    {
-     "concepto": "Daño total",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "7"
-    },
-    {
-     "concepto": "DP amparo RT",
-     "incluido": "TRUE",
-     "detalle": "$300.000",
-     "condiciones": "",
-     "orden": "9"
-    },
-    {
-     "concepto": "Ruedas y Cubiertas",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "10"
-    },
-    {
-     "concepto": "Cristales laterales",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "11"
-    },
-    {
-     "concepto": "Parabrisas y lunetas",
-     "incluido": "TRUE",
-     "detalle": "h/500.000",
-     "condiciones": "",
-     "orden": "12"
-    },
-    {
-     "concepto": "Cerraduras",
-     "incluido": "TRUE",
-     "detalle": "ext. Y de arranque",
-     "condiciones": "",
-     "orden": "13"
-    },
-    {
-     "concepto": "Granizo",
-     "incluido": "TRUE",
-     "detalle": "h/10% de SA - máx 900.000",
-     "condiciones": "",
-     "orden": "14"
-    },
-    {
-     "concepto": "Grúa",
-     "incluido": "TRUE",
-     "detalle": "h/300 km (150ida + 150 vuelta de la grua) con empresa \"S.O.S Red de Asistencia\"",
-     "condiciones": "",
-     "orden": "16"
-    },
-    {
-     "concepto": "Sistema CLEAS",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "17"
-    },
-    {
-     "concepto": "Países limítrofes",
-     "incluido": "TRUE",
-     "detalle": "",
-     "condiciones": "",
-     "orden": "18"
-    },
-    {
-     "concepto": "AP conductor",
-     "incluido": "TRUE",
-     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
-     "condiciones": "",
-     "orden": "19"
+     "orden": "20"
     },
     {
      "concepto": "Otros",
      "incluido": "TRUE",
-     "detalle": "Crique, llave de rueda, Antena + Gestoria $15.000 +Reposición de equipo GNC con fq x antigüedad",
+     "detalle": "Reposición de equipo de GNC por robo o hurto, sin descuento por desgaste (si está declarado) / Crique, llave de rueda y antena a nuevo",
      "condiciones": "",
      "orden": "9999"
     }
@@ -3050,7 +3510,7 @@
   },
   {
    "cat_id": "cob_h14al165",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "C",
@@ -3064,7 +3524,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3142,6 +3602,140 @@
      "concepto": "Granizo",
      "incluido": "TRUE",
      "detalle": "h/10% de SA - máx $ $1.400.000",
+     "condiciones": "",
+     "orden": "14"
+    },
+    {
+     "concepto": "Grúa",
+     "incluido": "TRUE",
+     "detalle": "h/300 km (150ida + 150 vuelta de la grua) con empresa \"S.O.S Red de Asistencia\"",
+     "condiciones": "",
+     "orden": "16"
+    },
+    {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    },
+    {
+     "concepto": "Países limítrofes",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "18"
+    },
+    {
+     "concepto": "AP conductor",
+     "incluido": "TRUE",
+     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
+     "condiciones": "",
+     "orden": "19"
+    },
+    {
+     "concepto": "Otros",
+     "incluido": "TRUE",
+     "detalle": "Crique, llave de rueda, Antena + Gestoria $15.000 +Reposición de equipo GNC con fq x antigüedad",
+     "condiciones": "",
+     "orden": "9999"
+    }
+   ]
+  },
+  {
+   "cat_id": "COB-00051",
+   "cat_ver": 2,
+   "cia": "CIA-00020",
+   "categoria": "Rodado",
+   "tipo": "C",
+   "nombre": "P",
+   "limitrofes": "TRUE",
+   "detalles": "Mega Premium. Antigüedad máx. 15 años.",
+   "vigente_desde": "2000/01/01",
+   "vigente_hasta": "2026/09/30",
+   "reemplazo": "cob_h14al165",
+   "items": [
+    {
+     "concepto": "RC",
+     "incluido": "TRUE",
+     "detalle": "h/208.000.000",
+     "condiciones": "",
+     "orden": "1"
+    },
+    {
+     "concepto": "Robo total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "3"
+    },
+    {
+     "concepto": "Robo parcial",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "4"
+    },
+    {
+     "concepto": "Incendio total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "5"
+    },
+    {
+     "concepto": "Incendio parcial",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "6"
+    },
+    {
+     "concepto": "Daño total",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "7"
+    },
+    {
+     "concepto": "DP amparo RT",
+     "incluido": "TRUE",
+     "detalle": "$300.000",
+     "condiciones": "",
+     "orden": "9"
+    },
+    {
+     "concepto": "Ruedas y Cubiertas",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "10"
+    },
+    {
+     "concepto": "Cristales laterales",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "11"
+    },
+    {
+     "concepto": "Parabrisas y lunetas",
+     "incluido": "TRUE",
+     "detalle": "h/500.000",
+     "condiciones": "",
+     "orden": "12"
+    },
+    {
+     "concepto": "Cerraduras",
+     "incluido": "TRUE",
+     "detalle": "ext. Y de arranque",
+     "condiciones": "",
+     "orden": "13"
+    },
+    {
+     "concepto": "Granizo",
+     "incluido": "TRUE",
+     "detalle": "h/10% de SA - máx 900.000",
      "condiciones": "",
      "orden": "14"
     },
@@ -3283,7 +3877,7 @@
   },
   {
    "cat_id": "COB-00150",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3293,11 +3887,19 @@
    "vigente_desde": "2000/01/01",
    "vigente_hasta": "2023/02/17",
    "reemplazo": "",
-   "items": []
+   "items": [
+    {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    }
+   ]
   },
   {
    "cat_id": "COB-00152",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3307,11 +3909,19 @@
    "vigente_desde": "2000/01/01",
    "vigente_hasta": "2023/02/17",
    "reemplazo": "",
-   "items": []
+   "items": [
+    {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
+    }
+   ]
   },
   {
    "cat_id": "COB-00052",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3325,7 +3935,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3368,7 +3978,7 @@
      "concepto": "Daño parcial",
      "incluido": "TRUE",
      "detalle": "",
-     "condiciones": "Franquicia 1 % de la SA al momento del siniestro",
+     "condiciones": "FQ 1% de la SA al momento del siniestro",
      "orden": "8"
     },
     {
@@ -3452,7 +4062,7 @@
   },
   {
    "cat_id": "COB-00053",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3466,7 +4076,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3509,7 +4119,7 @@
      "concepto": "Daño parcial",
      "incluido": "TRUE",
      "detalle": "",
-     "condiciones": "Franquicia 2 % de la SA al momento del siniestro",
+     "condiciones": "FQ 2% de la SA al momento del siniestro",
      "orden": "8"
     },
     {
@@ -3593,7 +4203,7 @@
   },
   {
    "cat_id": "COB-00166",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3607,7 +4217,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3650,7 +4260,7 @@
      "concepto": "Daño parcial",
      "incluido": "TRUE",
      "detalle": "",
-     "condiciones": "Franquicia 3 % de la SA al momento del siniestro",
+     "condiciones": "FQ 3% de la SA al momento del siniestro",
      "orden": "8"
     },
     {
@@ -3734,7 +4344,7 @@
   },
   {
    "cat_id": "COB-00055",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3748,7 +4358,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3875,7 +4485,7 @@
   },
   {
    "cat_id": "COB-00056",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -3889,7 +4499,7 @@
     {
      "concepto": "RC",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "h/208.000.000",
      "condiciones": "",
      "orden": "1"
     },
@@ -3932,7 +4542,7 @@
      "concepto": "Daño parcial",
      "incluido": "TRUE",
      "detalle": "",
-     "condiciones": "Franquicia 5 % de la SA al momento del siniestro",
+     "condiciones": "FQ 5% de la SA al momento del siniestro",
      "orden": "8"
     },
     {
@@ -7357,7 +7967,7 @@
   },
   {
    "cat_id": "COB-00073",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00022",
    "categoria": "Moto",
    "tipo": "B",
@@ -7395,6 +8005,13 @@
      "detalle": "",
      "condiciones": "",
      "orden": "6"
+    },
+    {
+     "concepto": "Sistema CLEAS",
+     "incluido": "TRUE",
+     "detalle": "",
+     "condiciones": "",
+     "orden": "17"
     },
     {
      "concepto": "Países limítrofes",
@@ -11115,6 +11732,181 @@
    "clase": "tipo",
    "nombre": "Celular",
    "orden": "3",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Consulta Veterinaria ante Emergencias",
+   "orden": "1",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Consulta Veterinaria de Rutina",
+   "orden": "2",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Descuento en Medicamentos",
+   "orden": "4",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Transporte Veterinario",
+   "orden": "5",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Vacunas",
+   "orden": "6",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Análisis de sangre - Ecografía - Radiografía",
+   "orden": "7",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Intervención Quirúrgica",
+   "orden": "8",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Internación Post Cirugía",
+   "orden": "9",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Castración",
+   "orden": "10",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Descuento en Pet Shop",
+   "orden": "11",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Baño para mascotas",
+   "orden": "12",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Orientación Jurídica Telefónica (Mascota)",
+   "orden": "13",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Cremación",
+   "orden": "14",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "tipo",
+   "nombre": "Mascotas",
+   "orden": "1",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Consulta Veterinaria a Domicilio",
+   "orden": "3",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Desparasitación",
+   "orden": "6",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Limpieza de dientes",
+   "orden": "6",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "NACIONAL Consulta Vet. Emergencias",
+   "orden": "20",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "NACIONAL Medicamentos",
+   "orden": "21",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "NACIONAL Análisis en Viajes",
+   "orden": "22",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Paseador de Mascotas",
+   "orden": "12",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "Resonancia Magnetica",
+   "orden": "7",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "INTERNACIONAL Consulta Vet. Emergencias",
+   "orden": "30",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "INTERNACIONAL Medicamentos",
+   "orden": "31",
+   "visible": "TRUE"
+  },
+  {
+   "categoria": "Mascotas",
+   "clase": "concepto",
+   "nombre": "INTERNACIONAL Análisis en Viajes",
+   "orden": "32",
    "visible": "TRUE"
   },
   {
