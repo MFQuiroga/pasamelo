@@ -683,6 +683,8 @@ body.m25 #gB .st24.s117 .b119{grid-template-columns:1fr 1fr}body.m25 #gB .st24.s
 .b160{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--verde,#1f4d3a)}.b160>span{flex:1;height:.5rem;border-radius:9px;background:var(--borde,#e3ddcc);overflow:hidden}.b160 i{display:block;height:100%;background:var(--verde2,#2e6b52)}
 #gB .rq160 label.fld:has(>[data-slot]){flex-wrap:wrap!important}#gB .rq160 label.fld:has(>[data-slot])>small{flex:0 0 100%!important;max-width:100%;padding-left:6.6rem;box-sizing:border-box}.rq160[data-k=ts]>.grid{grid-column:2/-1}
 body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem!important}body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
+/* v165 */
+#gB .o165{display:none!important}.p165{margin:.2rem 0 .3rem}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -760,7 +762,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='164', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='165', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6653,5 +6655,33 @@ async function rec163(nuevo){const r=G.r,id=G.id,C=[...ck85(r)],mk=C.find(x=>x.s
  let q='0';if(f){const p=DB.get('POLIZAS',r.id_poliza);q=DB.save('SEGUIMIENTO',{fecha:hoy(),id_persona:p?.id_tomador||'',id_poliza:r.id_poliza||'',id_siniestro:id,id_objeto:p?.id_objeto||r.id_objeto||'',texto:txt163(r),fecha_aviso:f,hecho:'No'}).id_seguimiento;toast(`Te lo recuerdo el ${fmtD(f)}.`)}
  if(G?.id===id)putS117('checklist',[...C,'av:'+q].join('|'))}
 {const S=GS.SINIESTROS,D0=S.despues;S.despues=async function(n){const x=await D0?.apply(this,arguments);useW('sin');try{await rec163(n)}catch(e){console.warn('v163',e)}useW('sin');return x}}
+
+/* ==== v165: siniestros según el ramo — perfil «Hogar o comercio». Columnas nuevas: SINIESTROS.perfil (vacío = automático), tipo_hecho ==== */
+T.SINIESTROS+=',perfil,tipo_hecho';
+const TH165=['Daño eléctrico (sobretensión, tormenta, corte de luz)','Rotura de cristales','Robo o hurto','Incendio','Daño por agua','Tormenta o granizo','Daño a otra persona (responsabilidad civil)','Otro'];
+const PF165={veh:'Vehículo',hogar:'Hogar o comercio'};
+function auto165(r){const p=DB.get('POLIZAS',r?.id_poliza),o=DB.get('OBJETOS',p?.id_objeto||r?.id_objeto),cb=DB.get('COBERTURAS',p?.id_cobertura),s=norm([p?.seguro_tipo,cb?.categoria,o?.categoria].join(' '));
+ return TIPO(o?.categoria)==='edificio'||/hogar|comercio|consorcio|vivienda|integral|edificio/.test(s)?'hogar':'veh'}
+const perf165=r=>PF165[r?.perfil]?r.perfil:auto165(r);
+const th165=r=>{const n=norm(r?.tipo_hecho||'');return n.startsWith('dano elec')?'ele':n.startsWith('rotura')?'cri':n.startsWith('robo')?'rob':n.startsWith('incend')?'inc':n.startsWith('dano por agua')?'agu':n.startsWith('torm')?'tor':n.startsWith('dano a otra')?'rc':n?'otro':''};
+{const _q=reqS117;reqS117=function(r=G?.r){const h=perf165(r)==='hogar';GRP117.f='📸 Fotos y papeles';GRP117.t=h?'👤 De la otra persona':'🚗 Datos del tercero';if(!h)return _q(r);
+ const ok=(...a)=>a.every(v=>String(v??'').trim()),t=th165(r),B=_q(r),bt=k=>B.find(i=>i.k===k);
+ const L=[['f1','f','Fotos de los daños','Fotos de los daños'],['pr','f','Presupuesto y diagnóstico técnico (juntos o por separado)','Presupuesto de reparación o reposición, con el diagnóstico del técnico (puede ir aparte)'],
+  ...(t==='rob'?[['dp','f','Denuncia policial','Copia de la denuncia policial'],['lr','f','Lista de lo robado con valores (y facturas o fotos)','Lista de lo que te robaron, con el valor de cada cosa (y facturas o fotos si las tenés)']]:[]),
+  ...(t==='inc'?[['bo','f','Informe de bomberos (si fueron)','Informe de bomberos, si fueron']]:[]),
+  ['th','h','Qué pasó (tipo de hecho)','Qué pasó',ok(r.tipo_hecho)],['fh','h','Fecha y hora','Fecha y hora',ok(r.fecha_siniestro,r.hora)],['re','h','Relato','Cómo fue',ok(r.relato_cliente)],['da','h','Descripción del daño','Qué se dañó (si es un aparato: marca y modelo)',ok(r.danos_asegurado)]].map(([k,g,t,m,au])=>({k,g,t,m,au:!!au}));
+ if(t==='rc')for(const k of['ti','tt','td','tf']){const i=bt(k);i&&L.push(k==='ti'?{...i,t:'Datos de la persona dañada',m:'Nombre, apellido y DNI de la persona dañada'}:k==='tf'?{...i,t:'Fotos de sus daños',m:'Fotos de los daños de la otra persona'}:i)}
+ return L}}
+function aj165(){const B=$('#gB'),r=G.r;if(!B||!CS117())return;const p=perf165(r),h=p==='hogar',q=s=>B.querySelector(s),fh=q('.s160[data-s160="h"]');
+ const sel=`<label class="fld"><span>Tipo de siniestro</span><select data-g="perfil" data-p165="1"><option value="">Automático (${PF165[auto165(r)]})</option>${Object.entries(PF165).map(([k,l])=>`<option value="${k}"${r.perfil===k?' selected':''}>${l}</option>`).join('')}</select></label>`;
+ const th=h?`<div class="rq160 sc161" data-k="th">${tick160('th')}<div class="grid"><label class="fld"><span>Qué pasó</span><select data-g="tipo_hecho" data-p165="1"><option value=""></option>${[...new Set([...TH165,r.tipo_hecho].filter(Boolean))].map(v=>`<option${v===r.tipo_hecho?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div><div class="x160"></div></div>`:'';
+ fh?.querySelector(':scope>p.r160')?.insertAdjacentHTML('afterend',`<div class="grid p165">${sel}</div>${th}`);
+ if(!h)return;B.classList.add('h165');
+ const dl=q('[data-g="danos_asegurado"]')?.closest('label,.fld')?.querySelector('span');dl&&(dl.textContent='Descripción del daño');
+ for(const f of['quien_choco','circula','sentido'])q(`[data-g="${f}"]`)?.closest('.fld,label')?.classList.add('o165');
+ for(const k of['con','les'])q(`.s160[data-s160="${k}"]`)?.classList.add('o165');q('#gCleas')?.classList.add('o165');
+ if(th165(r)!=='rc'&&!hayT119(r))q('.s160[data-s160="t"]')?.classList.add('o165');pinta160()}
+{const _u=uni160;uni160=function(){const B=$('#gB'),nuevo=B&&!B.querySelector('.p160');const x=_u.apply(this,arguments);if(nuevo)try{aj165()}catch(e){console.warn('v165',e)}return x}}
+document.addEventListener('change',e=>{if(!e.target.dataset?.p165||!CS117())return;gLeer();renderG()},true);
 </script>
 </body></html>
