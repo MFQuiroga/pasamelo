@@ -771,7 +771,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='170', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='171', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5050,7 +5050,7 @@ function lado69(r){const hy=hoy(),n=nCub69(),L=DB.list('COBERTURAS').filter(c=>c
  document.getElementById('dV').addEventListener('close',()=>{HV=null;$('#vB')?.classList.remove('w69')})}
 /* v69: IMAGEN DE LA COBERTURA rediseñada: sin datos del PAS arriba ni abajo; título «Nombre (Compañía)»; barras COBERTURA y ADICIONALES (rodado/moto: núcleo de la comparativa `CROD`; en todas, lo «opcional» va a ADICIONALES); tilde y detalle en la misma fila; letra más grande */
 const CORE69=new Set(CROD.split('#Adicionales')[0].split(';').filter(x=>x&&x[0]!=='#').flatMap(x=>x.split('|')).map(norm));
-cobHtml46=function(id){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const all=cobItems(id).filter(i=>norm(i.concepto).trim()!=='otros'),ot=cobItems(id).find(i=>norm(i.concepto).trim()==='otros'),rod=/^(rodado|moto)$/i.test(norm(c.categoria||'')),det=lnSafe(c.detalles);
+cobHtml46=function(id){const c=DB.get('COBERTURAS',id);if(!c)return'';cobSync(id,c.categoria);const all=cobItems(id).filter(i=>norm(i.concepto).trim()!=='otros'),ot=cobItems(id).find(i=>norm(i.concepto).trim()==='otros'),rod=/^(rodado|moto)$/i.test(norm(c.categoria||'')),det=all.some(i=>si(i.incluido)&&!/cleas/i.test(i.concepto))||(ot&&itCond(ot))?'':lnSafe(c.detalles);/* v171: «Detalles» solo si la cobertura no tiene ítems cargados */
  const adic=i=>/opcional/i.test(i.condiciones||'')||(rod&&!CORE69.has(norm(i.concepto))),A=all.filter(i=>!adic(i)),B=all.filter(adic);if(ot&&itCond(ot))B.push({...ot,incluido:'TRUE'});
  const row=i=>{const v=si(i.incluido),d=v?itCond(i):(/opcional/i.test(i.condiciones||'')?'Opcional':'');return`<tr${v?'':' class="nc"'}><th>${esc(lnSafe(i.concepto))}</th><td><span class="mk">${v?'✓':'—'}</span>${d?`<span class="d">${esc(d)}</span>`:''}</td></tr>`};
  const sec=(t,L)=>L.length?`<tr class="sec"><th colspan="2">${t}</th></tr>`+L.map(row).join(''):'';
