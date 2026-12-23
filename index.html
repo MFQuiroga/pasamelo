@@ -678,7 +678,9 @@ body.m25 #dP.l137 .acts>#pSv{display:none!important}body.m25 #dP.l137 .acts>.ed1
 .s160>legend{cursor:pointer}.s160>legend::before{content:'▾';display:inline-block;width:1rem;font-family:sans-serif;font-size:.8rem}.s160.z160>legend::before{content:'▸'}.c160{font:600 .75rem sans-serif;border-radius:999px;padding:.05rem .45rem;background:#fbeeee;color:#8a2f28}.c160.on{background:#dcebe1;color:var(--verde,#1f4d3a)}.c160:empty{display:none}
 .s160.z160>:not(legend):not(.r160){display:none!important}.r160{margin:.1rem .2rem .2rem 1.2rem!important;font-size:.86rem;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r160:empty{display:none}
 .sf160>:not(.st24):not(.p160):not(.fa160){display:none!important}.sf160>.fa160>:not(legend):not(.grid):not(.rq160.fa160){display:none!important}.sf160>.fa160>.grid{display:grid!important}.sf160>.fa160>.grid>:not(.fa160){display:none!important}.sf160>.fa160>.rq160.fa160{display:grid!important}
-.p160{margin:.3rem 0 .5rem}.p160 .bar85{flex-wrap:wrap;margin:.4rem 0 0;gap:.4rem}.p160 .btn{flex:1 1 auto!important;white-space:nowrap}.p160 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.b160{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--verde,#1f4d3a)}.b160>span{flex:1;height:.5rem;border-radius:9px;background:var(--borde,#e3ddcc);overflow:hidden}.b160 i{display:block;height:100%;background:var(--verde2,#2e6b52)}
+#gB .st24.s117{display:grid;grid-template-columns:minmax(0,auto) minmax(4rem,1fr) auto;align-items:center;gap:.45rem .6rem;margin:.1rem 0 .55rem;text-align:left}.p160{display:contents}#gB .st24.s117 .pill{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.36rem .8rem;line-height:1.2;max-width:13rem}#gB .st24.s117 .b119{order:9;grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1.15fr .8fr;gap:.45rem;margin:0!important}#gB .st24.s117 .b119:has([data-c117d][hidden]){grid-template-columns:1.6fr 1.15fr}#gB .st24.s117 .btn{width:100%!important;margin:0!important;white-space:nowrap;justify-content:center;text-align:center;padding-left:.4rem!important;padding-right:.4rem!important}#gB .st24.s117 [data-f160]{padding:.36rem .7rem!important}#gB .st24.s117 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}#gB .pe162[disabled]{opacity:.6;cursor:default}
+body.m25 #gB .st24.s117 .b119{grid-template-columns:1fr 1fr}body.m25 #gB .st24.s117 .pe162{grid-column:1/-1}body.m25 #gB .st24.s117 .pill{max-width:8.5rem}
+.b160{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--verde,#1f4d3a)}.b160>span{flex:1;height:.5rem;border-radius:9px;background:var(--borde,#e3ddcc);overflow:hidden}.b160 i{display:block;height:100%;background:var(--verde2,#2e6b52)}
 #gB .rq160 label.fld:has(>[data-slot]){flex-wrap:wrap!important}#gB .rq160 label.fld:has(>[data-slot])>small{flex:0 0 100%!important;max-width:100%;padding-left:6.6rem;box-sizing:border-box}.rq160[data-k=ts]>.grid{grid-column:2/-1}
 body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
 </style></head><body>
@@ -758,7 +760,7 @@ body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='161', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='162', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1998,7 +2000,7 @@ GS.SINIESTROS={k:'sin',
   return slotSet(k,v)},
  async click(a,id,b){const x=G.x;
   if(a==='verpers'||a==='verobjs'){const k=b.dataset.s,row=ppDe(SLOT[k==='tobj'?'ttit':k]),v=k==='tobj'?row?.id_objeto:row?.id_persona;if(!v){toast('Elegí primero de la lista.');return}return encima(k==='tobj'?'OBJETOS':'PERSONAS',v)}
-  if(a==='newpers'||a==='newobjs'){const k=b.dataset.s;G.slotWait=k;return encima(k==='tobj'?'OBJETOS':'PERSONAS',null)}
+  if(a==='newpers'||a==='newobjs'){const k=b.dataset.s;G.slotWait=k;return encima(k==='tobj'?'OBJETOS':'PERSONAS',null,undefined,k==='tobj'?ppDe('tercero titular')?.id_persona||ppDe('tercero conductor')?.id_persona:undefined)}
   if(a==='delpp'){x.pp.splice(+id,1);return true}
   if(a==='addtes'||a==='addles'){const v=readG('per',$(a==='addtes'?'#gTes':'#gLes').value,'');if(!v){toast('Elegí la persona de la lista.');return}x.pp.push({rol:a==='addtes'?'testigo':'lesionado',id_persona:v,lesiones:a==='addles'?$('#gLesT').value.trim():''});return true}
   if(a==='addrec'){if(await guardarG(true)!==true)return;const s=G.id;return abrirG('RECLAMOS',null,{id_siniestro:s})}
@@ -3189,8 +3191,9 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
  sub(){const r=G.r,e=String(r.estado||'').replace(/^\s*cerrado\s*[-–:·]?\s*/i,'').trim();return[G.id,e,r.fecha_siniestro&&fmtD(r.fecha_siniestro)].filter(Boolean).join(' · ')},
  render(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),x=G.x;if(String(r.entrecalle2||'').trim()){r.entrecalle1=[r.entrecalle1,r.entrecalle2].map(v=>String(v||'').trim()).filter(Boolean).join(' / ');r.entrecalle2=''}
   const slot=(k,lab,obj)=>{const row=ppDe(SLOT[k==='tobj'?'ttit':k]),v=obj?row?.id_objeto:row?.id_persona;
-   return`<label class="fld"><span>${lab} ${gb(obj?'verobjs':'verpers','👁','Ver o editar').replace('data-a','data-s="'+k+'" data-a')}${gb(obj?'newobjs':'newpers','➕','Agregar nuevo').replace('data-a','data-s="'+k+'" data-a')}</span><input data-slot="${k}" list="${obj?'dlObjG':'dlPer'}" value="${esc(obj?lblG('obj',v):lblG('per',v))}" placeholder="${obj?'Patente o nombre…':'Buscar por nombre…'}"><small class="muted">${esc(v?(obj?fichaObj(v):fichaPer(v)):'')}</small></label>`};
-  let h='<p class="ley hide" id="gLey"></p><p class="cleas hide" id="gCl2"></p>'+`<div class="grid">${gx('fecha_denuncia','Fecha de la denuncia')}</div>`;
+   return`<label class="fld"><span>${lab} ${gb(obj?'verobjs':'verpers','👁','Ver o editar').replace('data-a','data-s="'+k+'" data-a')}${gb(obj?'newobjs':'newpers','➕','Agregar nuevo').replace('data-a','data-s="'+k+'" data-a')}</span><input data-slot="${k}" list="${obj?'dlObjT':'dlPer'}" value="${esc(obj?lblG('obj',v):lblG('per',v))}" placeholder="${obj?(objT162().length?'Elegí o escribí la patente…':'Primero el titular, o escribí la patente…'):'Buscar por nombre…'}"><small class="muted">${esc(v?(obj?fichaObj(v):fichaPer(v)):'')}</small></label>`};
+  dlx('dlObjT').innerHTML=opts(objT162().map(v=>PM.obj.R[v]).filter(Boolean).sort((a,b)=>a.localeCompare(b,'es')));
+  let h='<p class="cleas hide" id="gCl2"></p>'+`<div class="grid">${gx('fecha_denuncia','Fecha de la denuncia')}</div>`;
   h+=gset('Póliza',`<label class="fld"><span>Póliza *${gb('verpol','👁','Ver póliza','','id_poliza')}</span><input data-g="id_poliza" data-m="pol" list="dlPolS" value="${esc(PS.R[r.id_poliza]||'')}" placeholder="Nº, compañía, objeto o tomador"></label>`
    +gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador',{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
@@ -3200,7 +3203,7 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
   let ch=`<div class="add">${m!=='otro'?`<button class="btn sec${m==='tit'?' on':''}" data-a="condtit" title="${m==='tit'?'Tocá para cambiar':'El conductor es el titular'}">${m==='tit'?'✓ ':''}${esc(pNom(tit||cid)||'El titular')}</button>`:''}${m!=='tit'?`<button class="btn sec${m==='otro'?' on':''}" data-a="condotro" title="${m==='otro'?'Tocá para cambiar':'Cargar otro conductor'}">${m==='otro'?'✓ ':''}El conductor era otro</button>`:''}</div>`;
   if(m==='tit')ch+=`<p class="muted">${esc(pNom(cid||tit))} · ${esc(fichaPer(cid||tit))}</p>`;if(m==='otro')ch+=`<div class="grid">${slot('cond','Conductor')}</div>`;
   h+=`<fieldset><legend>Conductor</legend>${ch}</fieldset>`;
-  h+=`<fieldset><legend>Tercero</legend><div class="grid">${slot('tobj','Vehículo',1)}${slot('ttit','Titular')}${slot('tcon','Conductor')}${gx('tercero_compania','Compañía',{dl:'dlCia'})}${gx('tercero_poliza','Póliza')}${gx('tercero_siniestro','Nº de siniestro (opcional)')}${gx('tercero_danos','Daños',{t:'area'})}</div></fieldset>`;
+  h+=`<fieldset><legend>Tercero</legend><div class="grid">${slot('ttit','Titular')}${slot('tcon','Conductor')}${slot('tobj','Vehículo',1)}${gx('tercero_compania','Compañía',{dl:'dlCia'})}${gx('tercero_poliza','Póliza')}${gx('tercero_siniestro','Nº de siniestro (opcional)')}${gx('tercero_danos','Daños',{t:'area'})}</div></fieldset>`;
   const lst=(rol,les)=>x.pp.filter(q=>norm(q.rol)===rol).map(q=>fila(`${esc(pNom(q.id_persona))}${les?` · <input class="inl" data-les="${x.pp.indexOf(q)}" value="${esc(q.lesiones||'')}" placeholder="Lesión">`:''}`,gb('verper','👁','Ver persona',q.id_persona)+gb('delpp','×','Quitar',x.pp.indexOf(q)))).join('');
   const otros=x.pp.filter(q=>!['conductor asegurado','tercero titular','tercero conductor','testigo','lesionado'].includes(norm(q.rol)));
   h+=`<fieldset><legend>Testigos ${gb('addtes2','➕','Agregar testigo')}</legend>${lst('testigo')}</fieldset><fieldset><legend>Lesionados ${gb('addles2','➕','Agregar lesionado')}</legend>${lst('lesionado',1)}</fieldset>`
@@ -3214,7 +3217,7 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy()}),
   su=String(r.tercero_compania||'').trim()&&DB.list('COMPANIAS').find(x=>norm(x.nombre)===norm(r.tercero_compania)),ok=mi&&su&&si(mi.adherida_cleas)&&si(su.adherida_cleas);b.textContent=ok?`Tanto ${mi.nombre} como ${su.nombre} están adheridas a CLEAS`:'';b.classList.toggle('hide',!ok)};
  S.cambioX=async function(el){const k=el.dataset.slot;if(!k)return false;
   if(k==='tobj'&&el.value.trim()&&!readG('obj',el.value,'')){const pat=el.value.trim().toUpperCase().replace(/\s+/g,'');if(!await yes(`«${pat}» no está. ¿Agrego ese vehículo (patente ${pat})?`,['Agregar','No'])){useW('sin');el.value='';return true}useW('sin');
-   const o=DB.save('OBJETOS',{categoria:catVal('rodado')});DB.save('RODADOS',{id_objeto:o.id_objeto,patente:pat});descFor(o.id_objeto);gMaps();await slotSet('tobj',o.id_objeto);toast('Vehículo agregado. Completá marca y modelo con 👁.');return true}
+   const o=DB.save('OBJETOS',{categoria:catVal('rodado')});DB.save('RODADOS',{id_objeto:o.id_objeto,patente:pat,id_titular_registral:ppDe('tercero titular')?.id_persona||''});descFor(o.id_objeto);gMaps();await slotSet('tobj',o.id_objeto);toast('Vehículo agregado. Completá marca y modelo con 👁.');return true}
   const r=await _cx.call(this,el);if(k==='tobj'){const v=ppDe('tercero titular')?.id_objeto;if(v){const t=titObj(v),c=opsDe(v).find(n=>/conductor/i.test(n.rol||'')&&!n.hasta)?.id_persona;if(t&&!ppDe('tercero titular')?.id_persona)await slotSet('ttit',t);if(c&&!ppDe('tercero conductor')?.id_persona)await slotSet('tcon',c)}}return r};
  S.click=async function(a,id,b){const x=G.x,r=G.r;
   if(a==='condtit'){if(x.condM==='tit'||(!x.condM&&ppDe('conductor asegurado'))){x.condM='';const c=ppDe('conductor asegurado');c&&x.pp.splice(x.pp.indexOf(c),1);return true}const t=titSin(r);if(!t){toast('Elegí primero la póliza.');return}await slotSet('cond',t);useW('sin');G.x.condM='tit';return true}
@@ -4358,7 +4361,7 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   listo('sin','Se abrió el formulario del siniestro, con la póliza ya cargada.'),
   botonera('sin'),
   {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Con la póliza se completan solos el objeto y el tomador. «Pasos a seguir» te arma el mensaje para el cliente.'},
-  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('.p160'),h:'Qué falta',x:'Cada renglón se tilda solo cuando cargás el dato o, en las fotos, cuando las adjuntás con 📎. Si ya lo tenés, tocá el círculo. «Pedir lo que falta» arma el WhatsApp para tu cliente.'},
+  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('.st24.s117'),h:'Qué falta',x:'Cada renglón se tilda solo cuando cargás el dato o, en las fotos, cuando las adjuntás con 📎. Si ya lo tenés, tocá el círculo. «Pedir lo que falta» arma el WhatsApp para tu cliente.'},
   {f:1,e:leg('sin','Datos del hecho'),h:'Datos del hecho',x:'Cuándo, dónde y cómo pasó. Mirá:',demo:async tok=>T52.fecha(T52.inp('sin','fecha_siniestro'),'03/12/2026',tok)},
   {f:1,opt:1,e:leg('sin','Conductor'),h:'Conductor',x:'Quién manejaba tu vehículo: el titular u otra persona.'},
   {f:1,e:leg('sin','Tercero'),h:'Tercero',x:'El otro vehículo, su titular, su conductor y su compañía: después sirven para el reclamo.'},
@@ -5644,7 +5647,7 @@ async function carpS117(){const w=(D.cfg.whatsapp??={});let base=w.sin_carpeta;i
 function telS117(){return waTel(DB.get('PERSONAS',DB.get('POLIZAS',G.r.id_poliza)?.id_tomador)?.telefono)}
 let KS117='';
 async function ckClickS117(e){const b=e.target.closest('[data-c117]');if(!b)return;const a=b.dataset.c117;useW('sin');
- if(a==='wa')return pedirS117(1);if(a==='cp')return pedirS117(0);
+ if(a==='wa')return pedirS117();
  if(a==='del'){if(await ask('¿Quitar este archivo? Va a la papelera de tu Drive.',['Quitar','No']))return;useW('sin');try{await fetch(`${DV85}/${b.dataset.id}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({trashed:true})})}catch{}putS117('adjuntos',JSON.stringify(adj85(G.r).filter(x=>x.id!==b.dataset.id)));return ckPintaS117()}}
 async function ckSubirS117(fs){if(!fs.length)return;const it=reqS117().find(i=>i.k===KS117)||PAP161.find(i=>i.k===KS117);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
  for(const f of fs){try{const x=await subir85(f,`${GS.SINIESTROS.tit?.()||'Siniestro'} · ${it.k==='tf'?'Daños del tercero':it.t.split(':')[0]}${fs.length>1?' '+(++n):''}`);useW('sin');putS117('adjuntos',JSON.stringify([...adj85(G.r),{k:it.k,...x}]))}catch(e){toast('No pude subir «'+f.name+'»: '+errMsg(e))}}
@@ -5654,11 +5657,12 @@ function btnsWa117(fal,tel){return`<button class="btn" data-c117="wa" data-c85="
 function nomCli117(p){return String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim()}
 async function mandar117(t,tel,env){if(!env||!tel){copiar(t);return toast('Mensaje copiado.')}
  const x=await dlgX('Pedir por WhatsApp',fx('Mensaje',`<textarea data-v="t" rows="15">${esc(t)}</textarea>`),{ok:'✈ Enviar',info:'Podés corregirlo antes de mandarlo.'});if(!x)return;window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
-function pedirS117(env){gLeer();const r=G.r,F=reqS117(r).filter(i=>!okS117(r,i));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
+async function pedirS117(){gLeer();const r=G.r,F=reqS117(r).filter(i=>!okS117(r,i));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
  const p=DB.get('PERSONAS',DB.get('POLIZAS',r.id_poliza)?.id_tomador),nom=nomCli117(p);let t=`Hola${nom?' '+nom:''}! 👋\nPara la denuncia del siniestro necesito:`;
  for(const g of['f','h','t']){const L=F.filter(i=>i.g===g);if(L.length)t+=`\n\n${GRP117[g].replace('Datos del tercero','Del otro vehículo').replace('Datos del hecho','Del hecho')}\n${L.map(i=>'• '+i.m).join('\n')}`}
  if(mot119(r)&&F.some(i=>['ve','ti','co','tc','tp'].includes(i.k)))t+='\n\nSi te es más fácil, mandame foto de la licencia, la tarjeta verde y la póliza del otro y saco los datos de ahí.';
- return mandar117(t+'\n\n¡Gracias! 🙌',telS117(),env)}
+ t+='\n\n¡Gracias! 🙌';const tel=telS117(),x=await dlgX('Pedir lo que falta',fx('Mensaje',`<textarea data-v="t" rows="15">${esc(t)}</textarea>`),tel?{ok:'✈ Enviar por WhatsApp',extra:['📋 Copiar'],info:'Podés corregirlo antes de mandarlo.'}:{ok:'📋 Copiar',info:'El cliente no tiene teléfono cargado: copialo y pegalo donde quieras.'});if(!x)return;
+ if(!tel||x.b!=='ok'){copiar(x.v.t);return toast('Mensaje copiado.')}window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(x.v.t),'_blank','noopener')}
 /* reclamo: mismo formato y los dos botones */
 ckWa85=function(env=1){const r=G.r,F=req85(r).filter(i=>!ok85(r,i.k));if(!F.length)return ask('No falta nada. 🎉',['Aceptar']);
  const p=DB.get('PERSONAS',r.id_persona_cliente),nom=nomCli117(p),L=i=>'• '+(MSG86[i.k]||i.t),A=F.filter(i=>i.g==='c'||i.g==='a'),S=F.filter(i=>i.g==='s'||i.g==='t');
@@ -6568,11 +6572,11 @@ const PAP161=[{k:'pl',t:'Licencia del tercero',b:'Licencia'},{k:'pv',t:'Tarjeta 
 const SEC160=[['Póliza','pol'],['Fotos y papeles','f'],['Datos del hecho','h'],['Conductor','con'],['Tercero','t'],['Persona y objeto','t'],['Testigos','tes'],['Lesionados','les'],['Gestión','ges'],['Reclamos','rec'],['Notas','not']];
 const tick160=k=>`<button type="button" class="tk160" tabindex="-1" data-tk160="${k}"></button>`,clip160=k=>`<button type="button" class="ib mini cl160" tabindex="-1" data-c160="${k}" title="Adjuntar fotos o PDF">📎</button>`;
 function uni160(){const B=$('#gB');if(!CS117()||!B||B.querySelector('.p160'))return;const r=G.r,u=u160(),q=s=>B.querySelector(s),row=e=>e&&(e.closest('.par')||e.closest('.fld'));
- q('.st24')?.insertAdjacentHTML('afterend','<div class="p160"></div>');
+ q('.st24')?.insertAdjacentHTML('beforeend','<div class="p160"></div>');q('.st24 .b119')?.insertAdjacentHTML('afterbegin','<button type="button" class="btn pe162" data-c117="wa"></button>');
  const env=(k,...es)=>{es=es.filter(Boolean);if(!es.length)return;const w=document.createElement('div');w.className='rq160 sc161';w.dataset.k=k;w.innerHTML=(k==='ts'?'<span class="tk160"></span>':tick160(k))+'<div class="grid"></div>'+'<div class="x160"></div>';es[0].before(w);w.children[1].append(...es)};
  const g=f=>row(q(`[data-g="${f}"]`)),s=k=>q(`[data-slot="${k}"]`)?.closest('.fld');
  env('fh',g('fecha_siniestro'));env('ca',g('calle'));env('lo',g('provincia'),g('localidad'));env('re',g('relato_cliente'));env('da',g('danos_asegurado'));
- s('tcon')?.insertAdjacentHTML('afterend','<label class="fld"><span>Teléfono</span><input readonly tabindex="-1" id="gr_tel160" placeholder="Se carga en el conductor o titular"><button type="button" class="ib mini" data-t160="1" title="Abrir la persona para cargar el teléfono">✏️</button></label>');
+ s('tobj')?.insertAdjacentHTML('afterend','<label class="fld"><span>Teléfono</span><input readonly tabindex="-1" id="gr_tel160" placeholder="Se carga en el conductor o titular"><button type="button" class="ib mini" data-t160="1" title="Abrir la persona para cargar el teléfono">✏️</button></label>');
  env('ve',s('tobj'));env('ti',s('ttit'));env('co',s('tcon'));env('tt',q('#gr_tel160')?.closest('.fld'));env('tc',g('tercero_compania'));env('tp',g('tercero_poliza'));env('ts',g('tercero_siniestro'));env('td',g('tercero_danos'));
  const td=q('.rq160[data-k=td]');if(td)td.insertAdjacentHTML('afterend',`<div class="rq160" data-k="tf">${tick160('tf')}<span class="n160"></span>${clip160('tf')}<div class="x160"></div></div>${mot119(r)?`<div class="pa161"><span>Papeles (opcional)</span>${PAP161.map(i=>`<button type="button" class="btn sec" tabindex="-1" data-c160="${i.k}" title="Para sacar los datos de ahí y no perderlo. No es obligatorio">📎 ${i.b}</button>`).join('')}<div class="x160"></div></div>`:''}`);
  const fs=[...B.querySelectorAll(':scope>fieldset')],pol=fs.find(f=>f.contains(q('[data-g=id_poliza]')));
@@ -6591,6 +6595,8 @@ const set160=(e,h)=>{if(e&&e.h160!==h){e.h160=h;e.innerHTML=h}};
 function res160(k,r){const v=f=>String(r[f]??'').trim(),j=(a,s=' · ')=>a.filter(Boolean).join(s),P=n=>G.x.pp.filter(p=>norm(p.rol)===n).map(p=>pNom(p.id_persona)).filter(Boolean),po=DB.get('POLIZAS',r.id_poliza);
  return k==='pol'?(po?j([PS.R[r.id_poliza]||po.nro_poliza,objName(DB.get('OBJETOS',po.id_objeto)),pNom(po.id_tomador)]):'Sin elegir'):k==='f'?j(reqS117(r).filter(i=>i.g==='f'&&okS117(r,i)).map(i=>i.m),', '):k==='h'?j([fmtD(v('fecha_siniestro')),v('hora'),j([v('calle'),v('numero')],' '),v('localidad')]):k==='con'?P('conductor asegurado').join(', ')||'Sin cargar'
  :k==='t'?j([...new Set([...P('tercero titular'),...P('tercero conductor')]),v('tercero_compania')])||'Sin datos':k==='tes'?P('testigo').join(', ')||'Ninguno':k==='les'?P('lesionado').join(', ')||'Ninguno':k==='ges'?j([v('denuncia_nro')&&'Denuncia '+v('denuncia_nro'),v('siniestro_nro')&&'Siniestro '+v('siniestro_nro'),v('tramitador')])||'Sin números cargados':''}
+/* v162: vehículos (u objetos) del titular o del conductor del tercero, más el ya elegido */
+function objT162(){const t=ppDe('tercero titular'),c=ppDe('tercero conductor');return[...new Set([...objsDe(t?.id_persona),...objsDe(c?.id_persona),t?.id_objeto].filter(Boolean).map(String))]}
 /* qué dato falta en vehículo, titular y conductor del tercero */
 function dat160(k,all){const t=ppDe('tercero titular'),f=(o,L)=>o||all?L.filter(([c])=>!String(o?.[c]??'').trim()).map(x=>x[1]):[];
  if(k==='ve')return f(DB.get('RODADOS',t?.id_objeto),[['patente','patente'],['marca','marca'],['modelo','modelo'],['anio','año'],['color','color']]);if(k!=='ti'&&k!=='co')return[];
@@ -6600,7 +6606,8 @@ function dat160(k,all){const t=ppDe('tercero titular'),f=(o,L)=>o||all?L.filter(
 function per160(){return DB.get('PERSONAS',ppDe('tercero conductor')?.id_persona||ppDe('tercero titular')?.id_persona)}
 const arch161=x=>`<span class="f85">${/^image/.test(x.t)&&!x.b?`<img data-th="${x.id}" alt="">`:'📄'}${x.b?esc(x.n.replace(/^.* · /,'')):`<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener" title="Abrir ${esc(x.n)}">${esc(x.n.replace(/^.* · /,''))}</a><button type="button" class="ib mini" data-c117="del" data-id="${x.id}" title="Quitar este archivo">✕</button>`}</span>`;
 function pinta160(){const B=$('#gB'),bar=B?.querySelector('.p160');if(!CS117()||!bar)return;const r=G.r,u=u160(),R=reqS117(r),A=adj85(r),M=new Map(R.map(i=>[i.k,i])),n=R.filter(i=>okS117(r,i)).length,fal=R.length-n;
- set160(bar,`<div class="b160"><span><i style="width:${R.length?Math.round(n/R.length*100):100}%"></i></span><b>${n} de ${R.length}</b></div><div class="bar85">${btnsWa117(fal,telS117()).replace('Pedir por WhatsApp','Pedir lo que falta').replace('📋 Copiar lo que falta','📋 Copiar').replace('El cliente no tiene teléfono cargado','El cliente no tiene teléfono cargado: usá Copiar')}<button type="button" class="btn sec${u.sf?' on':''}" data-f160="1" aria-pressed="${!!u.sf}" title="Muestra solo los renglones pendientes">${u.sf?'Ver todo':'Solo lo que falta'}</button></div>`);
+ set160(bar,`<div class="b160" title="${n} de ${R.length} requisitos listos"><span><i style="width:${R.length?Math.round(n/R.length*100):100}%"></i></span><b>${n} de ${R.length}</b></div><button type="button" class="btn sec${u.sf?' on':''}" data-f160="1" aria-pressed="${!!u.sf}" title="Muestra solo los renglones pendientes">${u.sf?'Ver todo':'Ver faltantes'}</button>`);
+ const pe=B.querySelector('.pe162');if(pe){set160(pe,fal?`✈ Pedir lo que falta (${fal})`:'✓ No falta nada');pe.disabled=!fal;pe.title=fal?'Arma el mensaje para tu cliente: lo mandás por WhatsApp o lo copiás':''}
  const tel=B.querySelector('#gr_tel160');if(tel)tel.value=per160()?.telefono||'';
  for(const w of B.querySelectorAll('.rq160')){const k=w.dataset.k,i=M.get(k),a=A.filter(x=>x.k===k);if(k!=='ts'){w.classList.toggle('no160',!i);if(!i)continue;const on=okS117(r,i),b=w.firstChild,auto=i.au||adjS161(r,i);if(k==='tf')w.querySelector('.n160').textContent=i.t;w.classList.toggle('on',on);
    b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',i.t+(on?': listo':': falta'));b.title=on?(auto?'Listo: se tildó solo':'Lo marcaste como listo. Tocá para destildar'):'Falta. Si ya lo tenés, tocá para tildarlo'}
