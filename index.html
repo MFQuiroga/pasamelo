@@ -827,7 +827,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='174', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='175', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3254,6 +3254,10 @@ $('#eNot').onclick=async()=>{const id=E?.e.id_endoso;await okE();if(E||!id)retur
 let PS={L:{},R:{}};
 {const _g=polMaps;polMaps=function(){_g();PS={L:{},R:{}};const o=[];for(const p of[...DB.list('POLIZAS')].sort((x,y)=>String(y.inicio||'').localeCompare(String(x.inicio||'')))){let l=polN(p);if(PS.L[l])l+=' · '+fmtC(p.inicio);if(PS.L[l])l+=' · '+String(p.id_poliza).slice(-4);
  PS.L[l]=p.id_poliza;PS.R[p.id_poliza]=l;PM.pol.L[l]??=p.id_poliza;o.push(`<option value="${esc(l)}" data-s="${esc([l,objName(DB.get('OBJETOS',p.id_objeto)),pNom(p.id_tomador)].join(' '))}">`)}dlx('dlPolS').innerHTML=o.join('')}}
+/* v175: siniestro nuevo de un vehículo → el conductor es el titular, salvo que se elija «El conductor era otro» (x.condM). Sigue a la póliza si se cambia. Empresa o «Dato Faltante» no se cargan solos */
+const jur175=id=>{const p=DB.get('PERSONAS',id);return!!p&&esJur(p)};
+function cond175(){const x=G.x,r=G.r;if(G.id||x.condM==='otro')return;const c=ppDe('conductor asegurado'),t=perf165(r)==='veh'&&mot119(r)?titSin(r):'',ok=t&&!jur175(t)&&!DF173(t);if(c&&x.condM!=='tit')return;
+ if(ok){if(c)c.id_persona=t;else x.pp.push({rol:'conductor asegurado',id_persona:t,id_objeto:''});x.condM='tit'}else{if(c)x.pp.splice(x.pp.indexOf(c),1);x.condM=''}}
 const titSin=r=>{const p=DB.get('POLIZAS',r.id_poliza);return p?titObj(p.id_objeto)||p.id_tomador||'':''};
 Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy(),estado:'Denuncia pendiente'}),
  tit(){const r=G.r;return String(r.siniestro_nro||r.denuncia_nro||'').trim()||(G.id?'Siniestro '+G.id:'Nuevo siniestro')},
@@ -3268,9 +3272,9 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy(),estado:'Denuncia p
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
    +gx('provincia','Provincia',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
    +gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
-  const tit=titSin(r),cr=ppDe('conductor asegurado'),cid=cr?.id_persona,m=x.condM||(cid?(tit&&cid==tit?'tit':'otro'):'');
-  let ch=`<div class="add">${m!=='otro'?`<button class="btn sec${m==='tit'?' on':''}" data-a="condtit" title="${m==='tit'?'Tocá para cambiar':'El conductor es el titular'}">${m==='tit'?'✓ ':''}${esc(pNom(tit||cid)||'El titular')}</button>`:''}${m!=='tit'?`<button class="btn sec${m==='otro'?' on':''}" data-a="condotro" title="${m==='otro'?'Tocá para cambiar':'Cargar otro conductor'}">${m==='otro'?'✓ ':''}El conductor era otro</button>`:''}</div>`;
-  if(m==='tit')ch+=`<p class="muted">${esc(pNom(cid||tit))} · ${esc(fichaPer(cid||tit))}</p>`;if(m==='otro')ch+=`<div class="grid">${slot('cond','Conductor')}</div>`;
+  cond175();const tit=titSin(r),cid=ppDe('conductor asegurado')?.id_persona,m=x.condM||(cid?(tit&&cid==tit?'tit':'otro'):G.id?'':tit&&jur175(tit)?'otro':'tit');
+  let ch=`<div class="add">${[['tit','Conductor = titular'],['otro','El conductor era otro']].map(([k,t])=>`<button class="btn sec${m===k?' on':''}" data-a="cond${k}" aria-pressed="${m===k}">${m===k?'✓ ':''}${t}</button>`).join('')}</div>`;
+  if(m==='tit')ch+=`<p class="muted">${cid?`${esc(pNom(cid))} · ${esc(fichaPer(cid))}`:tit?'Falta identificar al titular.':'Se completa al elegir la póliza.'}</p>`;if(m==='otro')ch+=`<div class="grid">${slot('cond','Conductor')}</div>`;
   h+=`<fieldset><legend>Conductor</legend>${ch}</fieldset>`;
   h+=`<fieldset><legend>Tercero</legend><div class="grid">${slot('ttit','Titular')}${slot('tcon','Conductor')}${slot('tobj','Vehículo',1)}${gx('tercero_compania','Compañía',{dl:'dlCia'})}${gx('tercero_poliza','Póliza')}${gx('tercero_siniestro','Nº de siniestro (opcional)')}${gx('tercero_danos','Daños',{t:'area'})}</div></fieldset>`;
   const lst=(rol,les)=>x.pp.filter(q=>norm(q.rol)===rol).map(q=>fila(`${esc(pNom(q.id_persona))}${les?` · <input class="inl" data-les="${x.pp.indexOf(q)}" value="${esc(q.lesiones||'')}" placeholder="Lesión">`:''}`,gb('verper','👁','Ver persona',q.id_persona)+gb('delpp','×','Quitar',x.pp.indexOf(q)))).join('');
@@ -3289,8 +3293,8 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy(),estado:'Denuncia p
    const o=DB.save('OBJETOS',{categoria:catVal('rodado')});DB.save('RODADOS',{id_objeto:o.id_objeto,patente:pat,id_titular_registral:ppDe('tercero titular')?.id_persona||''});descFor(o.id_objeto);gMaps();await slotSet('tobj',o.id_objeto);toast('Vehículo agregado. Completá marca y modelo con 👁.');return true}
   const r=await _cx.call(this,el);if(k==='tobj'){const v=ppDe('tercero titular')?.id_objeto;if(v){const t=titObj(v),c=opsDe(v).find(n=>/conductor/i.test(n.rol||'')&&!n.hasta)?.id_persona;if(t&&!ppDe('tercero titular')?.id_persona)await slotSet('ttit',t);if(c&&!ppDe('tercero conductor')?.id_persona)await slotSet('tcon',c)}}return r};
  S.click=async function(a,id,b){const x=G.x,r=G.r;
-  if(a==='condtit'){if(x.condM==='tit'||(!x.condM&&ppDe('conductor asegurado'))){x.condM='';const c=ppDe('conductor asegurado');c&&x.pp.splice(x.pp.indexOf(c),1);return true}const t=titSin(r);if(!t){toast('Elegí primero la póliza.');return}await slotSet('cond',t);useW('sin');G.x.condM='tit';return true}
-  if(a==='condotro'){if(x.condM==='otro'){x.condM='';const c=ppDe('conductor asegurado');c&&x.pp.splice(x.pp.indexOf(c),1);return true}x.condM='otro';const c=ppDe('conductor asegurado');if(c&&c.id_persona==titSin(r))x.pp.splice(x.pp.indexOf(c),1);return true}
+  if(a==='condtit'){const t=titSin(r),c=ppDe('conductor asegurado');if(!t){if(c)x.pp.splice(x.pp.indexOf(c),1);x.condM='';if(G.id)toast('Elegí primero la póliza.');return true}if(jur175(t)){toast('El titular es una empresa: cargá quién manejaba.');return}if(c?.id_persona==t){x.condM='tit';return true}await slotSet('cond',t);useW('sin');G.x.condM=ppDe('conductor asegurado')?.id_persona==t?'tit':G.x.condM;return true}
+  if(a==='condotro'){const c=ppDe('conductor asegurado');if(c&&(x.condM==='tit'||c.id_persona==titSin(r)))x.pp.splice(x.pp.indexOf(c),1);x.condM='otro';setTimeout(()=>{const e=document.querySelector('#gB [data-slot="cond"]');if(e&&!e.value)e.focus()},60);return true}
   if(a==='addtes2')return ppAdd('testigo');if(a==='addles2')return ppAdd('lesionado');return _ck.call(this,a,id,b)}}
 async function ppAdd(rol){const les=rol==='lesionado',r=await dlgX(les?'Agregar lesionado':'Agregar testigo',fx('Persona',`<input data-v="p" list="dlPer" placeholder="Buscar por nombre…">`)+(les?fx('Lesión',`<input data-v="l">`):''));useW('sin');if(!r||!r.v.p)return;
  let id=PL[r.v.p];if(!id){if(!await yes(`«${r.v.p}» no está. ¿Creo la persona?`,['Crear','No']))return useW('sin');useW('sin');id=DB.save('PERSONAS',{apellido:nomPropio(r.v.p)}).id_persona;perMap()}

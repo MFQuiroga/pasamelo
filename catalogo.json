@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 3,
+ "version": 4,
  "fecha": "2026/12/23",
  "aviso": "Datos referenciales. Verificá siempre con las condiciones vigentes de cada compañía.",
  "companias": [
@@ -9975,7 +9975,7 @@
   },
   {
    "cat_id": "COB-00161",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "C",
@@ -10045,28 +10045,28 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "por robo o intento",
+     "detalle": "Sin límite por robo o intento (cerraduras, consola y cristales laterales)",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "(Zurich Weather)",
+     "detalle": "Sin límite (Zurich Weather)",
      "condiciones": "",
      "orden": "14"
     },
@@ -10208,7 +10208,7 @@
   },
   {
    "cat_id": "COB-00096",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "C",
@@ -10278,14 +10278,14 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
@@ -10328,7 +10328,7 @@
   },
   {
    "cat_id": "cob_p5fi3l6i",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "C",
@@ -10398,14 +10398,14 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
@@ -10448,7 +10448,7 @@
   },
   {
    "cat_id": "COB-00097",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "D",
@@ -10525,28 +10525,28 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "por robo o intento",
+     "detalle": "Sin límite por robo o intento (cerraduras, consola y cristales laterales)",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "(Zurich Weather)",
+     "detalle": "Sin límite ni franquicia (Zurich Weather)",
      "condiciones": "",
      "orden": "14"
     },
@@ -10560,7 +10560,7 @@
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "Zurihelp Go: 2000 km (1000 ida + 1000 vuelta), sin límite de eventos",
+     "detalle": "2000 km (1000 ida + 1000 vuelta) sin límite de eventos",
      "condiciones": "",
      "orden": "16"
     },
@@ -10589,7 +10589,7 @@
   },
   {
    "cat_id": "cob_x5fvht1t",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "D",
@@ -10666,28 +10666,28 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "por robo o intento",
+     "detalle": "Sin límite por robo o intento (cerraduras, consola y cristales laterales)",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "(Zurich Weather)",
+     "detalle": "Sin límite ni franquicia (Zurich Weather)",
      "condiciones": "",
      "orden": "14"
     },
@@ -10701,7 +10701,7 @@
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "Zurihelp Go: 2000 km (1000 ida + 1000 vuelta), sin límite de eventos",
+     "detalle": "2000 km (1000 ida + 1000 vuelta) sin límite de eventos",
      "condiciones": "",
      "orden": "16"
     },
@@ -10744,7 +10744,7 @@
   },
   {
    "cat_id": "cob_2hkyyt2f",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "D",
@@ -10821,28 +10821,28 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "por robo o intento",
+     "detalle": "Sin límite por robo o intento (cerraduras, consola y cristales laterales)",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "(Zurich Weather)",
+     "detalle": "Sin límite ni franquicia (Zurich Weather)",
      "condiciones": "",
      "orden": "14"
     },
@@ -10856,7 +10856,7 @@
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "Zurihelp Go: 2000 km (1000 ida + 1000 vuelta), sin límite de eventos",
+     "detalle": "2000 km (1000 ida + 1000 vuelta) sin límite de eventos",
      "condiciones": "",
      "orden": "16"
     },
@@ -10885,7 +10885,7 @@
   },
   {
    "cat_id": "cob_jkfsef14",
-   "cat_ver": 1,
+   "cat_ver": 2,
    "cia": "CIA-00029",
    "categoria": "Rodado",
    "tipo": "D",
@@ -10962,28 +10962,28 @@
     {
      "concepto": "Cristales laterales",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "11"
     },
     {
      "concepto": "Parabrisas y lunetas",
      "incluido": "TRUE",
-     "detalle": "",
+     "detalle": "Sin límite hasta la SA",
      "condiciones": "",
      "orden": "12"
     },
     {
      "concepto": "Cerraduras",
      "incluido": "TRUE",
-     "detalle": "por robo o intento",
+     "detalle": "Sin límite por robo o intento (cerraduras, consola y cristales laterales)",
      "condiciones": "",
      "orden": "13"
     },
     {
      "concepto": "Granizo",
      "incluido": "TRUE",
-     "detalle": "(Zurich Weather)",
+     "detalle": "Sin límite ni franquicia (Zurich Weather)",
      "condiciones": "",
      "orden": "14"
     },
@@ -10997,7 +10997,7 @@
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "Zurihelp Go: 2000 km (1000 ida + 1000 vuelta), sin límite de eventos",
+     "detalle": "2000 km (1000 ida + 1000 vuelta) sin límite de eventos",
      "condiciones": "",
      "orden": "16"
     },
