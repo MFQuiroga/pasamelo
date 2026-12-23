@@ -685,6 +685,12 @@ body.m25 #gB .st24.s117 .b119{grid-template-columns:1fr 1fr}body.m25 #gB .st24.s
 body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem!important}body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
 /* v165 */
 #gB .o165{display:none!important}.p165{margin:.2rem 0 .3rem}
+/* v168 */
+dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:58px!important;margin-top:12px!important;font-size:19px!important;font-weight:700;letter-spacing:.01em}
+.e140 .tw{overflow:visible!important}.t140 tr.b144 td{border-radius:0}.t140 tr.b144 td.b168a{border-radius:8px 0 0 8px}.t140 tr.b144 td.b168c{border-radius:0 8px 8px 0}
+.b144 .b168a{color:var(--gris);font-size:.9rem}.b144 .b168a b{margin-right:.6rem}.b144.on .b168a{color:#fff}.b144 select{width:100%;min-width:0;font-size:.9rem}
+#vB .b144 .e168b{width:auto!important;margin:0!important;background:#fff!important;color:var(--verde)!important;border:0!important;font-weight:600}
+@media(max-width:899px){.t140 tr.b144{display:grid!important;grid-template-columns:1fr 1fr;gap:.4rem;padding:.4rem;background:#f5f0e2;border-radius:8px}.t140 tr.b144.on{background:var(--verde)}.t140 tr.b144 td{display:block!important;padding:0!important;background:transparent!important}.t140 tr.b144 td.b168a{grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:.4rem;align-items:center}}
 </style></head><body>
 <header><h1 title="PASamelo"><span class="lgP">PAS</span><span class="lgA">ámelo</span></h1><span id="hFecha"></span><button class="btn sec mini2 hide" id="bIni" title="Ir al tablero de Inicio">⌂ Inicio</button><button class="btn sec mini2 hide" id="bForm" title="Volver a los formularios abiertos"></button><button class="btn sec mini2 hide" id="bCot44" title="Volver a la cotización que dejaste a medias">Cotización ›</button><button class="btn sec mini2 hide" id="bCerT" title="Guardar y cerrar todos los formularios">Cerrar todo</button><small id="who"></small><button class="ib hide" id="bSync" style="font-size:.95rem" title="Cambios sin subir: tocá para subirlos"></button><button class="ib" id="bCfg" title="Ajustes">⚙️</button></header>
 <nav id="nav" class="hide"><button data-t="INICIO" title="Inicio">Inicio</button><button data-t="PERSONAS" title="Personas">Personas</button><button data-t="OBJETOS" title="Objetos asegurables">Objetos</button><button data-t="POLIZAS" title="Pólizas">Pólizas</button><button data-t="SINIESTROS" title="Siniestros">Siniestros</button><button data-t="RECLAMOS" title="Reclamos">Reclamos</button><button data-t="SEGUIMIENTO" title="Notas y recordatorios">Notas</button><button data-t="COTIZACIONES" title="Cotizaciones">Cotizaciones</button></nav>
@@ -762,7 +768,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='167', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='168', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4083,21 +4089,22 @@ async function tarjeta48(nombre,dis,fecha){await fonts48();const c=document.crea
  const msjL=(w,max,n)=>{let s=max,L;do{x.font=FX(s);L=wrap48(x,msj,w);s--}while(L.length>n&&s>16);return[s+1,L.slice(0,n)]};
  if(dis==='3'){x.fillStyle=C('c2');x.fillRect(0,0,1080,1080);x.strokeStyle=C('c6');x.lineWidth=3;x.strokeRect(26,26,1028,1028);x.lineWidth=1.5;x.strokeRect(34,34,1012,1012);
   globo48(x,150,175,58,C('c6'));globo48(x,255,135,46,C('c3'));globo48(x,930,175,58,C('c3'));globo48(x,825,135,46,C('c6'));copas48(x,540,430,.8,C('c6'),C('c3'),C('c3'));
-  x.textAlign='center';x.fillStyle='#fff';const s=fitS48(x,sal,FT,100,880);x.fillText(sal,540,565);const sn=Math.min(s,fitS48(x,nombre,FT,100,880));x.font=FT(sn);x.fillText(nombre,540,565+sn*1.1);
-  const fy=565+sn*1.1+48;x.fillStyle=C('c3');x.fillRect(450,fy,70,2);x.fillRect(560,fy,70,2);x.beginPath();x.arc(540,fy+1,5,0,7);x.fill();
+  x.textAlign='center';x.fillStyle='#fff';const nn=!nombre,s=fitS48(x,sal,FT,nn?124:100,880),y3=nn?640:565;x.fillText(sal,540,y3);const sn=nn?0:Math.min(s,fitS48(x,nombre,FT,100,880));if(!nn){x.font=FT(sn);x.fillText(nombre,540,565+sn*1.1)}
+  const fy=nn?y3+56:565+sn*1.1+48;x.fillStyle=C('c3');x.fillRect(450,fy,70,2);x.fillRect(560,fy,70,2);x.beginPath();x.arc(540,fy+1,5,0,7);x.fill();
   const[ms,L]=msjL(760,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,540,fy+66+i*ms*1.5));
   x.textAlign='right';x.fillStyle='#fff';fir88(x,fir,s=>FX(s,500),30,640,1005,972);x.fillStyle=C('c3');x.font=FX(24,500);x.fillText(fe,1005,1012)}
  else if(dis==='4'){x.fillStyle=C('c4');x.fillRect(0,0,1080,1080);confeti48(x,30,30,1020,240,80,[C('c3'),C('c5'),C('c1'),C('c2')],11);
   globo48(x,850,245,55,C('c3'));globo48(x,965,290,62,C('c5'));globo48(x,900,380,66,C('c1'));copas48(x,190,545,.9,C('c1'),C('c3'),C('c5'));
   x.fillStyle=C('c3');x.fillRect(400,318,90,4);const[ms,L]=msjL(380,28,6);x.font=FX(ms);x.fillStyle=C('c7');L.forEach((l,i)=>x.fillText(l,400,370+i*ms*1.5));
-  x.fillStyle=C('c2');x.font=FT(90);x.fillText(s1,80,665);const s=fitS48(x,s2,FT,132,920),sn=Math.min(s,fitS48(x,nombre,FT,132,920));x.fillStyle=C('c1');x.font=FT(s);x.fillText(s2,80,665+s*1.05);
-  x.fillStyle=C('c5');x.font=FT(sn);x.fillText(nombre,80,665+s*1.05+sn*1.08);
+  const y4=nombre?665:735;x.fillStyle=C('c2');x.font=FT(nombre?90:104);x.fillText(s1,80,y4);const s=fitS48(x,s2,FT,nombre?132:150,920),sn=nombre?Math.min(s,fitS48(x,nombre,FT,132,920)):0;x.fillStyle=C('c1');x.font=FT(s);x.fillText(s2,80,y4+s*1.05);
+  if(nombre){x.fillStyle=C('c5');x.font=FT(sn);x.fillText(nombre,80,665+s*1.05+sn*1.08)}
   x.textAlign='right';x.fillStyle=C('c7');fir88(x,fir,s=>FX(s,500),28,700,1010,1000);x.fillStyle=C('c5');x.font=FX(23,500);x.fillText(fe,1010,1038)}
  else{x.fillStyle=C('c4');x.fillRect(0,0,360,1080);x.fillStyle=C('c2');x.fillRect(360,0,720,1080);confeti48(x,15,15,330,1050,70,[C('c3'),C('c5'),C('c1'),C('c6')],7);
   globo48(x,105,185,60,C('c1'));globo48(x,240,140,54,C('c3'));globo48(x,185,300,50,C('c5'));copas48(x,180,1010,1.3,C('c1'),C('c3'),C('c3'));
-  const X=420,W=600;x.fillStyle=C('c6');x.font=FT(80);x.fillText(s1,X,290);const s=Math.min(fitS48(x,s2,FT,122,W),fitS48(x,nombre,FT,122,W));x.font=FT(s);x.fillStyle='#fff';
-  x.fillText(s2,X,290+s*1.05);x.fillText(nombre,X,290+s*2.15);let y=290+s*2.15+42;x.fillStyle=C('c3');x.fillRect(X,y,90,4);
-  const[ms,L]=msjL(W,32,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,X,y+62+i*ms*1.5));
+  const X=420,W=600,[ms,L]=nombre?msjL(W,32,4):msjL(W,34,6);let y;
+  if(nombre){x.fillStyle=C('c6');x.font=FT(80);x.fillText(s1,X,290);const s=Math.min(fitS48(x,s2,FT,122,W),fitS48(x,nombre,FT,122,W));x.font=FT(s);x.fillStyle='#fff';x.fillText(s2,X,290+s*1.05);x.fillText(nombre,X,290+s*2.15);y=290+s*2.15+42}
+  else{/* v168: sin nombre, saludo en 2 renglones grandes y todo centrado */const s=Math.min(fitS48(x,s1,FT,134,W),fitS48(x,s2,FT,134,W)),h=s*2.1+104+(L.length-1)*ms*1.5,y0=Math.max(110,480-h/2)+s;x.font=FT(s);x.fillStyle=C('c6');x.fillText(s1,X,y0);x.fillStyle='#fff';x.fillText(s2,X,y0+s*1.1);y=y0+s*1.1+42}
+  x.fillStyle=C('c3');x.fillRect(X,y,90,4);x.font=FX(ms);x.fillStyle=C('c6');L.forEach((l,i)=>x.fillText(l,X,y+62+i*ms*1.5));
   let lw=0;const ly=900;if(lg){const h=66,w=Math.min(130,lg.naturalWidth*h/lg.naturalHeight);x.drawImage(lg,X,ly,w,w*lg.naturalHeight/lg.naturalWidth);lw=w}
   else{const ini=String(cfgV('marca_nombre','')||cfgV('pas_nombre','')||'PAS').split(/\s+/).slice(0,2).map(v=>v[0]).join('').toUpperCase();x.fillStyle=C('c6');x.beginPath();x.arc(X+33,ly+33,33,0,7);x.fill();x.fillStyle=C('c2');x.font=FT(28);x.textAlign='center';x.fillText(ini,X+33,ly+43);x.textAlign='left';lw=66}
   const fx0=X+lw+26;x.fillStyle='#fff';fir88(x,fir,s=>FX(s,500),28,W-lw-26,fx0,ly+30);x.fillStyle=C('c3');x.font=FX(23,500);x.fillText(fe,fx0,ly+66)}
@@ -6195,8 +6202,8 @@ function tarjetas139(){vista('Tarjetas para ocasiones',{pinta(){const L=L139();i
    <p class="muted">Colores, letras y logo: los de tu ${vb('man139','🎨 Manual de marca','Abrir el manual de marca')}</p></fieldset>
    <div class="add"><button class="btn sec" data-v="dup139">⧉ Duplicar</button><button class="btn sec warn2" data-v="del139">🗑 Borrar</button></div></div>
   <div class="t139p"><img id="t139p" class="t48p" alt="Tarjeta">${t.conNom!==false?fx('Ver con el nombre',`<input id="t139n" value="Juan">`):''}
-   <div class="add"><button class="btn" data-v="cp139">📋 Copiar imagen</button><button class="btn sec" data-v="dl139">⬇ Descargar</button>${navigator.share?'<button class="btn sec" data-v="sh139">📤 Compartir</button>':''}</div>
-   <button class="btn" data-v="env140">✈ Enviar a clientes</button></div>`:''}</div>`;prev139()},
+   <div class="add"><button class="btn" data-v="cp139">📋 Copiar imagen</button><button class="btn sec" data-v="dl139">⬇ Descargar</button></div>
+   <button class="btn e168" data-v="env140">✈ Enviar a clientes</button></div>`:''}</div>`;prev139()},
  async click(a,id){const L=L139(),t=L.find(x=>x.id===TS139);
   if(a==='new139')return nueva139();if(a==='env140'&&t)return env140(t.id);if(a==='sel139'){TS139=id;return this.pinta()}if(a==='man139')return manual48();if(!t)return;
   if(a==='dis139'){t.dis=id;cfgDirty();return this.pinta()}
@@ -6232,7 +6239,7 @@ const can140=r=>E140().no[r.id]?'b':S140.c[r.id]??(r.m?'m':r.w?'w':'x');
 function ya140(k){const t=E140().t[S140.tid]||{},Y=new Set();for(const id in t)if(t[id]?.[k]){const p=DB.get('PERSONAS',id),v=p&&(k==='m'?mail140(p):waTel(p.telefono));v&&Y.add(v)}return Y}
 /* un solo envío por mail/teléfono. Compartido por varias personas = tarjeta y saludo SIN nombre (n=''); q = nombres, solo para mostrarle a la usuaria */
 function grupos140(k){const Y=ya140(k),M=new Map();
- for(const r of S140.R){if(!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
+ for(const r of S140.R){if((S140.only&&!S140.only.has(r.id))||!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
  return[...M.values()].map(x=>{const q=yja140(x.R.map(r=>nom48(r.p)));return{...x,q,n:x.R.length>1?'':q}})}
 const tjg140=(t,n)=>n?tj139(t,n):tj139({...t,conNom:false},null);
 /* v144: la forma de envío elegida queda guardada en este dispositivo, por tarjeta (no en _cfg: es una sola celda con tope) */
@@ -6250,8 +6257,11 @@ async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el
  else if(await ask(`¿Volver ${L.length} a pendiente${L.length===1?'':'s'}? Se les va a mandar de nuevo.`,['↺ Pendiente','Cancelar'])!==0)return;
  let q=0;const T=(E140().t[S140.tid]??={});for(const r of L){if(v!=='ya'){delete T[r.id];continue}for(const k of ks)if(r[k]&&can140(r).includes(k)){(T[r.id]??={})[k]??=hoy();q++}}
  S140.s.clear();cfgDirty();VW?.pinta?.();toast(v==='ya'?`${q} marcado${q===1?'':'s'} como enviado${q===1?'':'s'}.`:`${L.length} pendientes.`)}
-function bar144(){const V=vis144(),n=V.filter(r=>S140.s.has(r.id)).length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=n>0&&n===V.length;a.indeterminate=n>0&&n<V.length;b.classList.toggle('on',n>0);
- b.firstElementChild.innerHTML=`<div class="x144">${n?`<b>${n} elegido${n===1?'':'s'}</b>${[['m','✉ Mail'],['w','💬 WhatsApp'],['mw','✉ + 💬 Los dos'],['x','— Esta vez no'],['ya','✓ Ya enviado'],...(V.some(r=>S140.s.has(r.id)&&hay150(r))?[['pend','↺ Pendiente']]:[])].map(([v,l])=>`<button class="btn sec" data-v="set144" data-id="${v}">${l}</button>`).join('')}`:'Tildá contactos para cambiarles la forma de envío.'}</div>`;
+function bar144(){const V=vis144(),S=V.filter(r=>S140.s.has(r.id)),n=S.length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=n>0&&n===V.length;a.indeterminate=n>0&&n<V.length;b.classList.toggle('on',n>0);
+ const q=n===1?'1 seleccionado':`${n} seleccionados`,est=n===1?'este':`estos ${n}`,pe=S.some(hay150);
+ b.querySelector('.b168a').innerHTML=n?`<b>${q}</b><button class="btn e168b" data-v="e168">✈ Enviar ahora a ${est}</button>`:'<span>Tildá contactos para cambiar varios juntos o enviarles ahora.</span>';
+ b.querySelector('.b168b').innerHTML=`<select data-b168="c"${n?'':' disabled'} title="Cambia «Enviar por» de los seleccionados (no envía nada)"><option value="">${n?'Cambiar a…':'—'}</option><option value="m">✉ Mail</option><option value="w">💬 WhatsApp</option><option value="mw">✉ + 💬 Los dos</option><option value="x">— Esta vez no</option></select>`;
+ b.querySelector('.b168c').innerHTML=`<select data-b168="e"${n?'':' disabled'} title="Corrige la columna «Enviado» sin mandar nada"><option value="">${n?'Marcar como…':'—'}</option><option value="ya">✓ Ya enviado</option>${pe?'<option value="pend">↺ Pendiente (se manda de nuevo)</option>':''}</select>`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
 function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={ok:0,no:0,b:0};for(const r of vis144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
@@ -6267,15 +6277,15 @@ function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()
   $('#vB').innerHTML=`<div class="e140"><p class="muted">🧪 Prueba: si no te convence, se saca. Tarjeta: <b>${esc(nom139(t))}</b>.</p>
   <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label>${CO.size?`<label class="chk" title="Solo cambia el orden de la lista"><input type="checkbox" data-pr146${S140.pr?' checked':''}> 👥 Ver primero los que comparten mail o teléfono (${CO.size})</label>`:''}</div>
   <p class="c140">✉ <b>${gm.length}</b> mails por mandar · 💬 <b>${gw.length}</b> WhatsApp por mandar${sin?` · ${sin} sin contacto o sin enviar`:''}${hd?` · hoy ya salieron ${hd} mails`:''}</p>
-  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar</button><button class="btn sec" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
+  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar a toda la lista</button><button class="btn sec" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
   <div id="pr140"></div>
-  <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="6"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
+  <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="4" class="b168a"></td><td class="b168b"></td><td class="b168c"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(nomPer(r.p))}${r.g==='ex'?' <small class="muted">ex</small>':''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
    <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144();av149()},
- async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e144')return enviar144(t);
+ async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e168'){if(!S140.s.size)return;S140.only=new Set(S140.s);try{return await enviar144(t)}finally{S140.only=null}}if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
   if(a==='p140')return prueba147(t);},
- change(el){if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
+ change(el){if(el.dataset.b168){const v=el.value;el.value='';if(!v)return;return el.dataset.b168==='c'?set144(v):marca150(v)}if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
   if(el.id==='a144'){S140.s=new Set(el.checked?vis144().map(r=>r.id):[]);return bar144()}
   if(el.dataset.s144){const V=vis144().map(r=>r.id),i=el.dataset.s144,j=V.indexOf(S140.u),k=V.indexOf(i);for(const x of SH144&&j>=0?V.slice(Math.min(j,k),Math.max(j,k)+1):[i])el.checked?S140.s.add(x):S140.s.delete(x);S140.u=i;return bar144()}
   const id=el.dataset.c140;if(!id)return;const E=E140();
@@ -6287,8 +6297,8 @@ function mime140(to,as,tx,html,png){const r=Math.random().toString(36).slice(2),
   `--${b}`,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',B(tx),`--${b}`,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',B(html),`--${b}--`,
   `--${a}`,'Content-Type: image/png; name="tarjeta.png"','Content-Transfer-Encoding: base64','Content-ID: <t140>','Content-Disposition: inline; filename="tarjeta.png"','',png.replace(/.{76}/g,'$&\r\n'),`--${a}--`,''].join('\r\n')}
 function txt140(t,n){const[a,b='']=String(t.sal||'').split('/').map(s=>s.trim()),cn=t.conNom!==false,fir=t.fir||firma48();
- return{as:cn&&n?`${a}, ${n}`:[a,b].filter(Boolean).join(' '),tx:`Hola${n?' '+n:''}:\n\n${t.msj||''}\n\n${fir}\n\nSi no querés recibir más saludos, respondé este mail con la palabra BAJA.`,
-  html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px"><img src="cid:t140" alt="${esc(`${a}${cn&&n?', '+n:''}. ${t.msj||''}`)}" width="540" style="max-width:100%;height:auto;border-radius:8px;display:block"><p>${esc(fir)}</p><p style="font-size:12px;color:#888">Si no querés recibir más saludos, respondé este mail con la palabra BAJA.</p></div>`}}
+ return{as:cn&&n?`${a}, ${n}`:[a,b].filter(Boolean).join(' '),tx:`Hola${n?' '+n:''}:\n\n${t.msj||''}\n\nSi no querés recibir más saludos, respondé este mail con la palabra BAJA.`,
+  html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:560px"><img src="cid:t140" alt="${esc(`${a}${cn&&n?', '+n:''}. ${t.msj||''}`)}" width="540" style="max-width:100%;height:auto;border-radius:8px;display:block"><p style="font-size:12px;color:#888">Si no querés recibir más saludos, respondé este mail con la palabra BAJA.</p></div>`}}
 const zz140=ms=>new Promise(r=>setTimeout(r,ms));
 /* v149: el envío sigue aunque se cierre la ventana. ENV149 = envío en curso (uno solo a la vez); avance en la ventana y en el botón #b149 del encabezado */
 let ENV149=null;
