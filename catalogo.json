@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 2,
+ "version": 3,
  "fecha": "2026/12/23",
  "aviso": "Datos referenciales. Verificá siempre con las condiciones vigentes de cada compañía.",
  "companias": [
@@ -3369,7 +3369,7 @@
   },
   {
    "cat_id": "COB-00050",
-   "cat_ver": 2,
+   "cat_ver": 3,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "C",
@@ -3488,21 +3488,21 @@
     {
      "concepto": "AP conductor",
      "incluido": "TRUE",
-     "detalle": "Muerte e invalidez permanente (tope fijo en pesos). Incluye muerte de cónyuge y parientes hasta 3er grado",
+     "detalle": "Muerte o invalidez permanente h/$100.000. Cónyuge y parientes hasta 3er grado: muerte $30.000 c/u (máx. $50.000 por evento)",
      "condiciones": "",
      "orden": "19"
     },
     {
      "concepto": "Gestoría",
      "incluido": "TRUE",
-     "detalle": "Por robo, incendio o destrucción total",
+     "detalle": "h/$10.000 por robo, incendio o destrucción total",
      "condiciones": "",
      "orden": "20"
     },
     {
      "concepto": "Otros",
      "incluido": "TRUE",
-     "detalle": "Reposición de equipo de GNC por robo o hurto, sin descuento por desgaste (si está declarado) / Crique, llave de rueda y antena a nuevo",
+     "detalle": "Equipo de GNC por robo o hurto, sin descuento por desgaste (si está declarado) / Antena por robo o rotura, sin límite / Crique y llave de rueda por robo",
      "condiciones": "",
      "orden": "9999"
     }
@@ -4344,7 +4344,7 @@
   },
   {
    "cat_id": "COB-00055",
-   "cat_ver": 2,
+   "cat_ver": 3,
    "cia": "CIA-00020",
    "categoria": "Rodado",
    "tipo": "D",
@@ -4401,7 +4401,7 @@
      "concepto": "Daño parcial",
      "incluido": "TRUE",
      "detalle": "",
-     "condiciones": "Franquicia 4 % de la SA al momento del siniestro",
+     "condiciones": "FQ 4% de la SA al momento del siniestro",
      "orden": "8"
     },
     {
@@ -4449,7 +4449,7 @@
     {
      "concepto": "Grúa",
      "incluido": "TRUE",
-     "detalle": "h/300 km (150 ida + 150 vuelta) con \"S.O.S Red de Asistencia\"",
+     "detalle": "h/300 km (150 ida + 150 vuelta) con \"S.O.S Red de Asistencia\". 12 servicios por año, máx. 2 por mes",
      "condiciones": "",
      "orden": "16"
     },
@@ -4470,7 +4470,7 @@
     {
      "concepto": "AP conductor",
      "incluido": "TRUE",
-     "detalle": "Muerte e invalidez permanente (tope fijo en pesos)",
+     "detalle": "Muerte o invalidez permanente h/$100.000. Familiares: muerte $30.000 c/u (máx. $50.000)",
      "condiciones": "",
      "orden": "19"
     },
