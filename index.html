@@ -762,7 +762,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='165', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='166', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6656,32 +6656,53 @@ async function rec163(nuevo){const r=G.r,id=G.id,C=[...ck85(r)],mk=C.find(x=>x.s
  if(G?.id===id)putS117('checklist',[...C,'av:'+q].join('|'))}
 {const S=GS.SINIESTROS,D0=S.despues;S.despues=async function(n){const x=await D0?.apply(this,arguments);useW('sin');try{await rec163(n)}catch(e){console.warn('v163',e)}useW('sin');return x}}
 
-/* ==== v165: siniestros según el ramo — perfil «Hogar o comercio». Columnas nuevas: SINIESTROS.perfil (vacío = automático), tipo_hecho ==== */
+/* ==== v165+v166: siniestros según el ramo (perfiles). Columnas: SINIESTROS.perfil (vacío = automático), tipo_hecho.
+   Perfiles: veh (lo de siempre) · hogar · bien (robo de bienes) · per (AP, vida, sepelio) · rc · cau (caución) · bas (otros). ==== */
 T.SINIESTROS+=',perfil,tipo_hecho';
-const TH165=['Daño eléctrico (sobretensión, tormenta, corte de luz)','Rotura de cristales','Robo o hurto','Incendio','Daño por agua','Tormenta o granizo','Daño a otra persona (responsabilidad civil)','Otro'];
-const PF165={veh:'Vehículo',hogar:'Hogar o comercio'};
-function auto165(r){const p=DB.get('POLIZAS',r?.id_poliza),o=DB.get('OBJETOS',p?.id_objeto||r?.id_objeto),cb=DB.get('COBERTURAS',p?.id_cobertura),s=norm([p?.seguro_tipo,cb?.categoria,o?.categoria].join(' '));
- return TIPO(o?.categoria)==='edificio'||/hogar|comercio|consorcio|vivienda|integral|edificio/.test(s)?'hogar':'veh'}
+const PF165={veh:'Vehículo',hogar:'Hogar o comercio',bien:'Robo o daño de un bien (bici, celular…)',per:'Personas (AP, vida, sepelio)',rc:'Responsabilidad civil',cau:'Caución',bas:'Otro (asistencia, ART…)'};
+const TH166={hogar:['Daño eléctrico (sobretensión, tormenta, corte de luz)','Rotura de cristales','Robo o hurto','Incendio','Daño por agua','Tormenta o granizo','Daño a otra persona (responsabilidad civil)','Otro'],
+ bien:['Robo (con violencia o amenaza)','Hurto (sin violencia)','Daño o rotura','Otro'],per:['Accidente (lesiones)','Gastos médicos','Invalidez','Muerte','Otro'],rc:['Daño a cosas','Lesiones a personas','Daño a cosas y lesiones']};
+const TH165=TH166.hogar;
+const LBD166={hogar:'Descripción del daño',bien:'Bien (marca, modelo y Nº de serie)',per:'Lesiones o qué le pasó',rc:'Qué reclama el tercero',cau:'Qué reclama y por cuánto',bas:'Qué se reclama'};
+function auto165(r){const p=DB.get('POLIZAS',r?.id_poliza),o=DB.get('OBJETOS',p?.id_objeto||r?.id_objeto),cb=DB.get('COBERTURAS',p?.id_cobertura),s=norm(p?.seguro_tipo||'').trim(),c=norm([cb?.categoria,o?.categoria].join(' '));
+ if(s){if(/cauci/.test(s))return'cau';if(/^ap\b|accident|vida|sepelio|personas/.test(s))return'per';if(/^rc\b|responsab/.test(s))return'rc';if(/bici|robo|tecno|bolso|cajero|celular|notebook/.test(s))return'bien';
+  if(/hogar|comercio|consorcio|vivienda|integral|incendio|edific/.test(s))return'hogar';if(/auto|moto|trail|camion|rodado|flota|utilit|cuatri/.test(s))return'veh';if(/asist|\bart\b|viaj/.test(s))return'bas'}
+ const t=TIPO(o?.categoria);if(/hogar|comercio|consorcio|vivienda/.test(c))return'hogar';return!o?'veh':t==='caucion'?'cau':t==='personas'?'per':t==='edificio'?'hogar':t==='bien'?'bien':t==='rodado'||t==='flota'?'veh':'bas'}
 const perf165=r=>PF165[r?.perfil]?r.perfil:auto165(r);
-const th165=r=>{const n=norm(r?.tipo_hecho||'');return n.startsWith('dano elec')?'ele':n.startsWith('rotura')?'cri':n.startsWith('robo')?'rob':n.startsWith('incend')?'inc':n.startsWith('dano por agua')?'agu':n.startsWith('torm')?'tor':n.startsWith('dano a otra')?'rc':n?'otro':''};
-{const _q=reqS117;reqS117=function(r=G?.r){const h=perf165(r)==='hogar';GRP117.f='📸 Fotos y papeles';GRP117.t=h?'👤 De la otra persona':'🚗 Datos del tercero';if(!h)return _q(r);
- const ok=(...a)=>a.every(v=>String(v??'').trim()),t=th165(r),B=_q(r),bt=k=>B.find(i=>i.k===k);
- const L=[['f1','f','Fotos de los daños','Fotos de los daños'],['pr','f','Presupuesto y diagnóstico técnico (juntos o por separado)','Presupuesto de reparación o reposición, con el diagnóstico del técnico (puede ir aparte)'],
-  ...(t==='rob'?[['dp','f','Denuncia policial','Copia de la denuncia policial'],['lr','f','Lista de lo robado con valores (y facturas o fotos)','Lista de lo que te robaron, con el valor de cada cosa (y facturas o fotos si las tenés)']]:[]),
-  ...(t==='inc'?[['bo','f','Informe de bomberos (si fueron)','Informe de bomberos, si fueron']]:[]),
-  ['th','h','Qué pasó (tipo de hecho)','Qué pasó',ok(r.tipo_hecho)],['fh','h','Fecha y hora','Fecha y hora',ok(r.fecha_siniestro,r.hora)],['re','h','Relato','Cómo fue',ok(r.relato_cliente)],['da','h','Descripción del daño','Qué se dañó (si es un aparato: marca y modelo)',ok(r.danos_asegurado)]].map(([k,g,t,m,au])=>({k,g,t,m,au:!!au}));
- if(t==='rc')for(const k of['ti','tt','td','tf']){const i=bt(k);i&&L.push(k==='ti'?{...i,t:'Datos de la persona dañada',m:'Nombre, apellido y DNI de la persona dañada'}:k==='tf'?{...i,t:'Fotos de sus daños',m:'Fotos de los daños de la otra persona'}:i)}
+const th165=r=>{const n=norm(r?.tipo_hecho||'');return n.startsWith('dano elec')?'ele':n.startsWith('rotura')?'cri':n.startsWith('robo')?'rob':n.startsWith('hurto')?'hur':n.startsWith('incend')?'inc':n.startsWith('dano por agua')?'agu':n.startsWith('torm')?'tor':n.startsWith('dano a otra')?'rc':n.startsWith('dano o rot')?'dan':n.startsWith('accid')?'acc':n.startsWith('gastos')?'gas':n.startsWith('invalid')?'inv':n.startsWith('muerte')?'mue':n?'otro':''};
+const les166=()=>(G?.x?.pp||[]).some(p=>norm(p.rol)==='lesionado'&&p.id_persona);
+{const _q=reqS117;reqS117=function(r=G?.r){const P=perf165(r);GRP117.f='📸 Fotos y papeles';GRP117.t=P==='veh'?'🚗 Datos del tercero':'👤 De la otra persona';if(P==='veh')return _q(r);
+ const ok=(...a)=>a.every(v=>String(v??'').trim()),t=th165(r),B=_q(r),bt=k=>B.find(i=>i.k===k),F=(k,tx,m)=>[k,'f',tx,m||tx],H=(k,tx,m,au)=>[k,'h',tx,m||tx,au];
+ const th=H('th','Qué pasó (tipo de hecho)','Qué pasó',ok(r.tipo_hecho)),fh=H('fh','Fecha y hora','Fecha y hora',ok(r.fecha_siniestro,r.hora)),re=H('re','Relato','Cómo fue',ok(r.relato_cliente)),da=H('da',LBD166[P],LBD166[P],ok(r.danos_asegurado)),
+  lug=[H('ca','Calle y altura','Calle y altura',ok(r.calle,r.numero)),H('lo','Provincia, localidad y CP','Localidad',ok(r.provincia,r.localidad,r.cp))];
+ let L,ter=false;
+ if(P==='hogar'){L=[F('f1','Fotos de los daños'),F('pr','Presupuesto y diagnóstico técnico (juntos o por separado)','Presupuesto de reparación o reposición, con el diagnóstico del técnico (puede ir aparte)'),
+  ...(t==='rob'?[F('dp','Denuncia policial','Copia de la denuncia policial'),F('lr','Lista de lo robado con valores (y facturas o fotos)','Lista de lo que te robaron, con el valor de cada cosa (y facturas o fotos si las tenés)')]:[]),
+  ...(t==='inc'?[F('bo','Informe de bomberos (si fueron)','Informe de bomberos, si fueron')]:[]),th,fh,re,da];ter=t==='rc'}
+ else if(P==='bien'){const rob=t==='rob'||t==='hur';L=[...(rob?[F('dp','Denuncia policial','Copia de la denuncia policial')]:[F('f1','Fotos de los daños'),F('pr','Presupuesto de reparación (con diagnóstico)')]),
+  F('fb','Factura de compra o fotos del bien','Factura de compra o fotos del bien (para probar que era tuyo)'),...(rob?[F('dn','DNI del asegurado (frente y dorso)','Foto del DNI (frente y dorso)')]:[]),th,fh,...lug,re,da]}
+ else if(P==='per'){const m=t==='mue';L=[...(m?[F('cd','Certificado y partida de defunción'),F('dx','DNI de la persona fallecida'),F('db','DNI de los beneficiarios'),F('vf','Vínculo de los beneficiarios (partidas, libreta)','Partidas o libreta que prueben el vínculo de los beneficiarios')]
+   :[F('cm','Certificado médico o epicrisis','Certificado médico o epicrisis'),F('hc','Historia clínica (si hubo internación o cirugía)','Historia clínica'),...(t==='gas'?[F('fg','Facturas de gastos médicos','Facturas de los gastos médicos')]:[]),...(t==='inv'?[F('in','Dictamen de invalidez','Dictamen o certificado de invalidez')]:[])]),
+  H('pa','Persona afectada','Persona afectada: nombre y DNI',les166()),th,fh,...lug,re,da]}
+ else if(P==='rc'){L=[F('rq','Reclamo recibido (carta documento, mail o mediación)','Copia del reclamo que te hicieron (carta documento, mail o mediación)'),F('f1','Fotos de los daños'),F('pr','Presupuesto o gastos que reclama el tercero'),th,fh,...lug,re,da];ter=true}
+ else if(P==='cau'){L=[F('rq','Intimación o reclamo del beneficiario'),F('ct','Contrato u obligación garantizada'),F('dc','Comprobantes de lo que reclama'),H('fh','Fecha del incumplimiento','Fecha del incumplimiento',ok(r.fecha_siniestro)),re,da]}
+ else L=[F('dc','Comprobantes (facturas, informes)'),fh,re,da];
+ L=L.map(([k,g,t,m,au])=>({k,g,t,m,au:!!au}));
+ if(ter)for(const k of['ti','tt','td','tf']){const i=bt(k);i&&L.push(k==='ti'?{...i,t:'Datos de la persona dañada',m:'Nombre, apellido y DNI de la persona dañada'}:k==='tf'?{...i,t:'Fotos de sus daños',m:'Fotos de los daños de la otra persona'}:i)}
  return L}}
-function aj165(){const B=$('#gB'),r=G.r;if(!B||!CS117())return;const p=perf165(r),h=p==='hogar',q=s=>B.querySelector(s),fh=q('.s160[data-s160="h"]');
+function aj165(){const B=$('#gB'),r=G.r;if(!B||!CS117())return;const P=perf165(r),q=s=>B.querySelector(s),fh=q('.s160[data-s160="h"]'),TH=TH166[P];
  const sel=`<label class="fld"><span>Tipo de siniestro</span><select data-g="perfil" data-p165="1"><option value="">Automático (${PF165[auto165(r)]})</option>${Object.entries(PF165).map(([k,l])=>`<option value="${k}"${r.perfil===k?' selected':''}>${l}</option>`).join('')}</select></label>`;
- const th=h?`<div class="rq160 sc161" data-k="th">${tick160('th')}<div class="grid"><label class="fld"><span>Qué pasó</span><select data-g="tipo_hecho" data-p165="1"><option value=""></option>${[...new Set([...TH165,r.tipo_hecho].filter(Boolean))].map(v=>`<option${v===r.tipo_hecho?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div><div class="x160"></div></div>`:'';
+ const th=TH?`<div class="rq160 sc161" data-k="th">${tick160('th')}<div class="grid"><label class="fld"><span>Qué pasó</span><select data-g="tipo_hecho" data-p165="1"><option value=""></option>${[...new Set([...TH,r.tipo_hecho].filter(Boolean))].map(v=>`<option${v===r.tipo_hecho?' selected':''}>${esc(v)}</option>`).join('')}</select></label></div><div class="x160"></div></div>`:'';
  fh?.querySelector(':scope>p.r160')?.insertAdjacentHTML('afterend',`<div class="grid p165">${sel}</div>${th}`);
- if(!h)return;B.classList.add('h165');
- const dl=q('[data-g="danos_asegurado"]')?.closest('label,.fld')?.querySelector('span');dl&&(dl.textContent='Descripción del daño');
+ if(P==='veh')return;B.classList.add('h165');const t=th165(r);
+ const dl=q('[data-g="danos_asegurado"]')?.closest('label,.fld')?.querySelector('span');dl&&(dl.textContent=LBD166[P]);
+ if(P==='cau'){const f=q('[data-g="fecha_siniestro"]')?.closest('.rq160,.fld')?.querySelector('span');f&&(f.textContent='Fecha del incumplimiento')}
  for(const f of['quien_choco','circula','sentido'])q(`[data-g="${f}"]`)?.closest('.fld,label')?.classList.add('o165');
- for(const k of['con','les'])q(`.s160[data-s160="${k}"]`)?.classList.add('o165');q('#gCleas')?.classList.add('o165');
- if(th165(r)!=='rc'&&!hayT119(r))q('.s160[data-s160="t"]')?.classList.add('o165');pinta160()}
-{const _u=uni160;uni160=function(){const B=$('#gB'),nuevo=B&&!B.querySelector('.p160');const x=_u.apply(this,arguments);if(nuevo)try{aj165()}catch(e){console.warn('v165',e)}return x}}
+ q('.s160[data-s160="con"]')?.classList.add('o165');q('#gCleas')?.classList.add('o165');
+ const les=q('.s160[data-s160="les"]');if(P==='per'||(P==='rc'&&t!=='rc'&&/lesion/.test(norm(r.tipo_hecho||'')))){const l=les?.querySelector(':scope>legend');if(l&&P==='per')l.firstChild.textContent='Persona afectada '}else les?.classList.add('o165');
+ if(P==='cau'||P==='bas')for(const f of['calle','numero','provincia','localidad','cp','entrecalle1','entrecalle2'])q(`[data-g="${f}"]`)?.closest('.rq160,.fld,label')?.classList.add('o165');
+ if(!(P==='rc'||(P==='hogar'&&t==='rc'))&&!hayT119(r))q('.s160[data-s160="t"]')?.classList.add('o165');pinta160()}
+{const _u=uni160;uni160=function(){const B=$('#gB'),nuevo=B&&!B.querySelector('.p160');const x=_u.apply(this,arguments);if(nuevo)try{aj165()}catch(e){console.warn('v166',e)}return x}}
 document.addEventListener('change',e=>{if(!e.target.dataset?.p165||!CS117())return;gLeer();renderG()},true);
 </script>
 </body></html>
