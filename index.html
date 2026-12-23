@@ -762,7 +762,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='166', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='167', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4356,19 +4356,24 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   ...forma2('pol','per',perId,'póliza','Para cargar una póliza nueva desde el tablero, abrí la ficha del cliente. A un costado está la pestaña «Pólizas».'),
   ayuda('per')]},
  sin:{t:'Cargar un siniestro',k:'sin',s:[
-  {h:'¿Qué es?',x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Primero marcás la póliza.'},
+  {h:'Tu asistente de siniestros',x:lista([['✓','Te dice <b>qué falta</b>'],['✈','<b>Escribe el mensaje</b> para tu cliente'],['📎','Guarda <b>fotos y papeles</b> en tu Drive'],['⏰','Te <b>recuerda el plazo</b> de la denuncia']])},
   {e:fila('pol'),h:'Marcá la póliza',x:'Tocá la póliza en la lista de Pólizas. Mirá:',acts:[fila('pol')]},
   nuevo('sin','Siniestro','Después tocá «+ Nuevo» y elegí «Siniestro».'),
   {pin:1,e:q('#dAsk[open]'),h:'Confirmar',x:'Te muestra la póliza que va a usar. Tocamos «Sí, usarlos».',skip:dX('dAsk'),acts:[dlgB('dAsk','Sí, usarlos')]},
   listo('sin','Se abrió el formulario del siniestro, con la póliza ya cargada.'),
   botonera('sin'),
-  {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Con la póliza se completan solos el objeto y el tomador. «Pasos a seguir» te arma el mensaje para el cliente.'},
-  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('.st24.s117'),h:'Qué falta',x:'Cada renglón se tilda solo cuando cargás el dato o, en las fotos, cuando las adjuntás con 📎. Si ya lo tenés, tocá el círculo. «Pedir lo que falta» arma el WhatsApp para tu cliente.'},
-  {f:1,e:leg('sin','Datos del hecho'),h:'Datos del hecho',x:'Cuándo, dónde y cómo pasó. Mirá:',demo:async tok=>T52.fecha(T52.inp('sin','fecha_siniestro'),'03/12/2026',tok)},
-  {f:1,opt:1,e:leg('sin','Conductor'),h:'Conductor',x:'Quién manejaba tu vehículo: el titular u otra persona.'},
-  {f:1,e:leg('sin','Tercero'),h:'Tercero',x:'El otro vehículo, su titular, su conductor y su compañía: después sirven para el reclamo.'},
-  {f:1,opt:1,e:()=>[T52.leg('sin','Testigos')(),T52.leg('sin','Lesionados')()].filter(Boolean),h:'Testigos y lesionados',x:'Si hubo, se agregan con ➕.'},
-  {f:1,opt:1,e:leg('sin','Gestión'),h:'Gestión',x:'Números de denuncia y de siniestro, tramitador, estado y pago.'},
+  {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Elegís la póliza y se completan el objeto y el tomador.'},
+  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('[data-s160=h]'),h:'Se adapta al seguro',x:'Auto, hogar, personas, RC… Cada tipo muestra <b>solo lo que necesita</b>.',demo:tok=>S167.perfil(tok),fin:()=>S167.limpia()},
+  {f:1,opt:1,e:leg('sin','Datos del hecho'),h:'Se tilda solo',x:'Cargás el dato y queda listo. <b>Rosa</b>: falta. <b>✓</b>: ya está.',demo:tok=>S167.datos(tok),fin:()=>S167.limpia()},
+  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('[data-s160=f]'),h:'Fotos y papeles',x:'Con 📎 quedan juntos en una carpeta de tu Drive. ¿Ya lo tenés por otro lado? Tocá el círculo.',demo:tok=>S167.fotos(tok),fin:()=>S167.limpia()},
+  {f:1,opt:1,e:leg('sin','Conductor'),h:'Conductor',x:'Un toque si manejaba el titular; si no, «El conductor era otro».'},
+  {f:1,opt:1,e:leg('sin','Tercero'),h:'Tercero',x:'Elegís al titular y ves <b>solo sus vehículos</b>. Te dice qué dato falta, y todo sirve para el reclamo.',demo:tok=>S167.tercero(tok),fin:()=>S167.limpia()},
+  {f:1,opt:1,e:()=>[T52.leg('sin','Testigos')(),T52.leg('sin','Lesionados')()].filter(Boolean),h:'Testigos y lesionados',x:'Si hubo, sumalos con ➕.'},
+  {f:1,opt:1,e:leg('sin','Gestión'),h:'Gestión',x:'Números de denuncia y siniestro, tramitador y pago.'},
+  {f:1,opt:1,e:()=>TR?.form?T52.W('sin')?.querySelector('.st24.s117'):T52.W('sin')?.querySelector('.wb'),h:'Ver faltantes',x:'Un toque y queda <b>solo lo pendiente</b>.',demo:tok=>S167.filtro(tok),fin:()=>S167.limpia()},
+  {f:1,opt:1,e:()=>document.querySelector('#dX[open]')||T52.W('sin')?.querySelector('.pe162'),h:'Pedir lo que falta',x:'Arma el mensaje con lo pendiente. Lo mandás por WhatsApp o lo copiás.',demo:tok=>S167.ventana('.pe162',tok),fin:()=>S167.cierra()},
+  {f:1,opt:1,e:()=>document.querySelector('#dX[open]')||T52.W('sin')?.querySelector('[data-a=pasos]'),h:'Pasos a seguir',x:'Qué tiene que hacer tu cliente, según su cobertura y quién chocó.',demo:tok=>S167.ventana('[data-a=pasos]',tok),fin:()=>S167.cierra()},
+  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('.st24.s117 .pill'),h:'No se te pasa el plazo',x:()=>'Mientras diga «Denuncia pendiente», te aviso a las 48 h del siniestro:'+ej('⏰ '+txt163({fecha_siniestro:addD(hoy(),-1),hora:'15:10'}))},
   guardar('sin','gSv'),
   ...forma2('sin','pol',polId,'siniestro','Para cargar un siniestro nuevo desde el tablero, abrí la póliza. A un costado está la pestaña «Siniestros».'),
   ayuda('pol')]},
@@ -4977,7 +4982,7 @@ const T67={mob:()=>MOB(),
    ...s.slice(s.indexOf(H('¿Es de esta persona?'))+1,c2>0?c2:s.length).filter(x=>!x.card),s.at(-1)])}
   case'pol':{const c2=C('Otra forma'),i0=s.indexOf(H('Vendedor'));return ok([X('¿Qué es?',{x:'La póliza une a un cliente (el <b>tomador</b>) con un <b>objeto asegurable</b> y una compañía. Se carga desde la ficha del cliente.'}),{card:'Desde la ficha del cliente'},
    abrPer('Buscalo arriba y tocalo. Mirá:'),T67.btn('per','+ Póliza','+ Póliza','Bajá hasta «Pólizas» y tocá «+ Póliza».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
-  case'sin':{const c2=C('Otra forma'),i0=s.indexOf(H('Se abrió el formulario'));return ok([X('¿Qué es?',{x:'Un siniestro es un choque, un robo, un incendio… de una póliza tuya. Se carga desde la póliza.'}),{card:'Desde la póliza'},
+  case'sin':{const c2=C('Otra forma'),i0=s.indexOf(H('Se abrió el formulario'));return ok([s[0],{card:'Desde la póliza'},
    T67.abr('pol',pol,polT,'Abrí la póliza','Buscala arriba (por número, patente o apellido) y tocala. Mirá:'),T67.btn('pol','+ Siniestro','+ Siniestro','Abajo de todo, tocá «+ Siniestro».'),...s.slice(i0,c2>0?c2:s.length),s.at(-1)])}
   case'rec':{const c2=C('Otra forma');return ok([...s.slice(0,c2>0?c2:s.length-1),s.at(-1)]);return ok([{card:'Los reclamos de un siniestro'},
    {opt:1,e:T52.leg('sin','Reclamos'),h:'Desde un siniestro',x:'Abajo de cada siniestro están sus reclamos: 👁 abre cada uno.',pre:async()=>{T52.cerrar();const i=DB.list('SINIESTROS')[0]?.id_siniestro;if(i){abrirK('sin',i);await T52.esp('sin')}},skip:()=>!DB.list('SINIESTROS').length},s.at(-1)])}
@@ -6704,5 +6709,25 @@ function aj165(){const B=$('#gB'),r=G.r;if(!B||!CS117())return;const P=perf165(r
  if(!(P==='rc'||(P==='hogar'&&t==='rc'))&&!hayT119(r))q('.s160[data-s160="t"]')?.classList.add('o165');pinta160()}
 {const _u=uni160;uni160=function(){const B=$('#gB'),nuevo=B&&!B.querySelector('.p160');const x=_u.apply(this,arguments);if(nuevo)try{aj165()}catch(e){console.warn('v166',e)}return x}}
 document.addEventListener('change',e=>{if(!e.target.dataset?.p165||!CS117())return;gLeer();renderG()},true);
+/* ==== v167: recorrido del siniestro — ejemplos animados sobre el formulario nuevo (nunca se guarda: limpia() deja todo como estaba) ==== */
+const S167={B:()=>T52.W('sin')?.querySelector('#gB'),ok:tok=>TR?.tok===tok&&!!T52.W('sin'),
+ set(el,v){if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))},
+ async toca(el,tok){if(!el)return;const vis=()=>{const r=el.getBoundingClientRect(),b=tourDlg().querySelector('.tBub').getBoundingClientRect(),x=r.left+Math.min(r.width/2,60);return r.top>90&&r.bottom<innerHeight-70&&!(x>b.left&&x<b.right&&r.bottom>b.top&&r.top<b.bottom)};if(!TR.fast)await T52.sl(500);if(!vis())el.scrollIntoView({block:'center'});if(this.ok(tok)&&!TR.fast){await T52.sl(300);if(vis()&&!MOB())tourPos(TR.L[TR.i])}await T52.raton(el,tok,undefined,true)},
+ async perfil(tok){useW('sin');const otro=perf165(G.r)==='hogar'?'veh':'hogar';await this.toca(this.B().querySelector('[data-g=perfil]'),tok);if(!this.ok(tok))return;this.set(this.B().querySelector('[data-g=perfil]'),otro);await T52.sl(2600);if(!this.ok(tok))return;this.set(this.B().querySelector('[data-g=perfil]'),'');await T52.sl(300)},
+ async datos(tok){useW('sin');const i=f=>T52.inp('sin',f);for(const f of['fecha_siniestro','hora'])this.set(i(f),'');await this.toca(i('fecha_siniestro'),tok);await T52.fecha(i('fecha_siniestro'),fmtD(addD(hoy(),-1)),tok);if(!this.ok(tok))return;await this.toca(i('hora'),tok);await T52.tipo(i('hora'),'15:10',tok);if(!this.ok(tok))return;
+  if(i('relato_cliente')){await this.toca(i('relato_cliente'),tok);await T52.tipo(i('relato_cliente'),'Me chocaron de atrás en el semáforo.',tok)}await T52.sl(1600);if(this.ok(tok))this.vacia()},
+ async fotos(tok){useW('sin');const F=reqS117().filter(i=>i.g==='f').slice(0,2);if(!F.length)return;putS117('adjuntos','');putS117('checklist','');const b=(k,c)=>this.B().querySelector(`.rq160[data-k="${k}"] ${c}`);
+  await this.toca(b(F[0].k,'.cl160'),tok);if(!this.ok(tok))return;putS117('adjuntos',JSON.stringify([{k:F[0].k,id:'ej',n:'Ejemplo · Foto del choque.jpg',t:'',b:1}]));await T52.sl(900);
+  if(F[1]){await this.toca(b(F[1].k,'.tk160'),tok);if(!this.ok(tok))return;putS117('checklist',F[1].k)}await T52.sl(1800);if(this.ok(tok))this.sinArch()},
+ async tercero(tok){useW('sin');const tm=DB.get('POLIZAS',G.r.id_poliza)?.id_tomador,o=DB.list('RODADOS').find(x=>x.patente&&x.id_titular_registral&&x.id_titular_registral!=tm&&DB.get('PERSONAS',x.id_titular_registral));if(!o||perf165(G.r)!=='veh')return;const q=k=>this.B().querySelector(`[data-slot=${k}]`);
+  await this.toca(q('ttit'),tok);if(!this.ok(tok))return;G.x.pp=[{rol:SLOT.ttit,id_persona:o.id_titular_registral,id_objeto:''}];renderG();await T52.sl(1100);if(!this.ok(tok))return;await this.toca(q('tobj'),tok);if(!this.ok(tok))return;G.x.pp[0].id_objeto=o.id_objeto;renderG();await T52.sl(2400);if(this.ok(tok)){G.x.pp=[];renderG()}},
+ async filtro(tok){useW('sin');this.set(T52.inp('sin','fecha_siniestro'),fmtD(addD(hoy(),-1)));this.set(T52.inp('sin','hora'),'15:10');putS117('checklist',reqS117().filter(i=>i.g==='f').slice(0,3).map(i=>i.k).join('|'));const w=this.B().closest('.wb')||T52.W('sin').querySelector('.wb');if(w)w.scrollTop=0;await T52.sl(900);const b=()=>this.B().querySelector('[data-f160]');await this.toca(b(),tok);if(!this.ok(tok))return;b().click();await T52.sl(2300);if(this.ok(tok)&&u160().sf){b().click();await T52.sl(300)}},
+ async ventana(sel,tok){useW('sin');const b=this.B()?.querySelector(sel);if(!b||b.disabled)return;await this.toca(b,tok);if(!this.ok(tok))return;b.click();for(let t=0;t<20&&!document.querySelector('#dX[open]');t++)await T52.sl(100);await T52.sl(3200);this.cierra()},
+ cierra(){document.querySelector('#dX[open] #xF button')?.click()},
+ vacia(){for(const f of['fecha_siniestro','hora','relato_cliente'])this.set(T52.inp('sin',f),'')},
+ sinArch(){putS117('adjuntos','');putS117('checklist','')},
+ver(st){const e=[st.e?.()].flat().filter(Boolean);if(e.length&&!e[0].matches('.wb'))e.at(-1).scrollIntoView({block:e.at(-1).offsetHeight>innerHeight*.6?'start':'center'})},
+ limpia(){if(!TR||TR.form||!T52.W('sin'))return;useW('sin');if(G.id)return;G.x.pp=[];this.sinArch();this.vacia();G.r.perfil='';if(u160().sf)u160().sf=false;renderG()}};
+for(const st of TOUR.sin.s)if(st.f&&st.e&&!st.ayu&&!st.pre)st.pre=()=>S167.ver(st);
 </script>
 </body></html>
