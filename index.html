@@ -827,7 +827,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='175', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='176', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6298,7 +6298,7 @@ function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
  S140.s.clear();gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
 async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
- const i=await ask('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar']),k=O[i]?.[0];if(!k)return;
+ const i=await ask176('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar'],gm.length?O.length:0),k=O[i]?.[0];KB176=null;if(!k)return;
  if(k.includes('m')&&!await mails140(t,gm))return;if(!k.includes('w'))return;if(!abierta149(t.id))return toast('Salieron los mails. Faltan los WhatsApp: volvé a «Enviar a clientes».');return wa140(t,gw)}
 function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
  pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(V);
@@ -6361,12 +6361,38 @@ async function prueba147(t){const E=E140(),i=await ask('¿Por dónde te mando la
  if(await ask(`💬 Prueba a tu WhatsApp (${w.slice(3)})\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.`,['💬 Abrir chat','Cancelar'])!==0)return;
  let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+w,'_blank');if(cp)return toast('Pegá la tarjeta en tu chat y enviala.');
  const f=[new File([b],'tarjeta.png',{type:'image/png'})];if(navigator.share){if(await ask('Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí tu chat.',['📤 Compartir','Cerrar'])===0)try{await navigator.share({files:f})}catch{}}else{bajar('tarjeta.png',b);toast('No se pudo copiar: la descargué para que la adjuntes.')}}
-async function wa140(t,G){for(let i=0;i<G.length;i++){const g=G[i];wait48(true);let b;try{b=await tjg140(t,g.n)}finally{wait48(false)}
-  const r=await ask(`💬 ${i+1} de ${G.length} · ${g.q}\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.`,['💬 Abrir chat','Saltar','Terminar']);if(r===2||r<0||r==null)break;if(r===1)continue;
-  let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+g.to,'_blank');
-  const k=await ask(cp?`Pegá la tarjeta en el chat de ${g.q} y enviala.`:`Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí el chat de ${g.q}.`,['✓ Enviada, siguiente',...(navigator.share?['📤 Compartir']:[]),'No la mandé','Terminar']);
-  let ok=k===0;if(navigator.share&&k===1){try{await navigator.share({files:[new File([b],'tarjeta.png',{type:'image/png'})]})}catch{}ok=await yes('¿La enviaste?')}
-  if(ok){const st=(E140().t[t.id]??={});for(const x of g.R)(st[x.id]??={}).w=hoy();cfgDirty()}if(k===(navigator.share?3:2))break}
+/* v176: preguntas del envío con teclado: Enter = botón resaltado (o el primero), flechas = cambiar, Esc = último botón */
+let KB176=null;
+function ask176(m,b,f=0,ms=0){const p=ask(m,b),B=[...$('#askB').children];B[f]?.focus();KB176={B,f,t:Date.now()+ms,run:1};return p}
+addEventListener('keydown',e=>{if(!KB176)return;if(document.querySelector('#d176[open],#d148[open]')){if(e.key==='Enter'&&e.repeat){e.preventDefault();e.stopImmediatePropagation()}return}const d=$('#dAsk'),K=KB176,vivo=d.open&&K.B[0]?.isConnected;
+ if(!vivo){if(K.run&&!document.querySelector('dialog#dAsk[open]')&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation()}return}
+ const i=K.B.indexOf(document.activeElement),n=K.B.length,mv={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(mv){e.preventDefault();e.stopImmediatePropagation();K.B[i<0?K.f:(i+mv+n)%n].focus()}
+ else if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&Date.now()>=K.t)K.B[i<0?K.f:i].click()}},true);
+async function wa140(t,G){try{return await waK176(t,G)}finally{KB176=null}}
+/* corregir el nombre de la tarjeta; devuelve el envío corregido o null. Si es una sola persona de PERSONAS, ofrece guardarlo como apodo */
+function nom176(g){return new Promise(res=>{const p=g.R.length===1&&DB.get('PERSONAS',g.R[0].id),d=document.createElement('dialog');d.id='d176';
+ d.innerHTML=`<form><label class="fld"><span>Nombre en la tarjeta</span><input maxlength="40" autocomplete="off" value="${esc(g.n)}"></label>${p?'<label style="display:block;margin:.6rem 0"><input type="checkbox" checked> Guardar como apodo en su ficha</label>':g.R.length>1?'<p class="muted">Contacto compartido: vacío = tarjeta sin nombre.</p>':''}<div class="foot"><button type="button" class="btn sec">Cancelar</button><button class="btn">Aceptar</button></div></form>`;
+ const f=d.firstChild,i=f.querySelector('input'),c=f.querySelector('[type=checkbox]'),fin=v=>{d.close();d.remove();res(v)};
+ f.querySelector('[type=button]').onclick=()=>fin(null);d.oncancel=e=>{e.preventDefault();fin(null)};
+ f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v&&g.R.length<2)return toast('Escribí un nombre.');if(v===g.n)return fin(null);
+  if(p&&c.checked){DB.save('PERSONAS',{...DB.get('PERSONAS',p.id_persona),apodo:v});g.R[0].p=DB.get('PERSONAS',p.id_persona)}fin({...g,n:v,q:v||g.q})};
+ document.body.append(d);d.showModal();i.focus();i.select()})}
+async function waK176(t,G){const tec=MOB()?'':'\n⌨ Enter: ',edi=t.conNom!==false?[['ed','✏️ Corregir nombre']]:[];
+ const mk=async g=>{KB176={B:[],run:1};wait48(true);try{return await tjg140(t,g.n)}finally{wait48(false)}};
+ const preg=async(m,O,f,ms)=>O[await ask176(m,O.map(o=>o[1]),f,ms)]?.[0]??'fin';
+ for(let i=0;i<G.length;i++){let g=G[i],b=await mk(g),abrir=false,k;
+  for(;;){
+   if(!abrir){k=await preg(`💬 ${i+1} de ${G.length} · ${g.q}${edi.length&&!g.n?' (tarjeta sin nombre)':''}\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.${tec&&tec+'abrir chat · Flechas: otro botón · Esc: terminar'}`,[['ok','💬 Abrir chat'],...edi,['no','Saltar'],['fin','Terminar']]);
+    if(k==='ed'){const n=await nom176(g);if(n){g=n;b=await mk(g)}continue}if(k!=='ok')break}
+   let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+g.to,'_blank');abrir=false;
+   const sh=!cp&&navigator.share;
+   for(;;){k=await preg(cp?`Pegá la tarjeta en el chat de ${g.q} y enviala.${tec&&tec+'enviada, siguiente'}`:`No se pudo copiar la imagen${sh?`: usá «Compartir» y elegí el chat de ${g.q}`:''}.`,[['ok','✓ Enviada, siguiente'],...(sh?[['sh','📤 Compartir']]:[]),...edi,['no','No la mandé'],['fin','Terminar']],sh?1:0,700);
+    if(k!=='ed')break;const n=await nom176(g);if(n){g=n;b=await mk(g);abrir=true;break}}
+   if(abrir)continue;
+   if(k==='sh'){try{await navigator.share({files:[new File([b],'tarjeta.png',{type:'image/png'})]})}catch{}k=await yes('¿La enviaste?')?'ok':'no'}
+   if(k==='ok'){const st=(E140().t[t.id]??={});for(const x of g.R)(st[x.id]??={}).w=hoy();cfgDirty()}break}
+  if(k==='fin')break}
  if($('.e140'))VW?.pinta?.()}
 
 /* ==== v141: cotizador — teléfono del tomador, refacturación por defecto de la compañía, buscar cobertura escribiendo, sin fila SA vacía, conceptos en $ ==== */
