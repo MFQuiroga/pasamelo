@@ -53,7 +53,7 @@ dialog .add .btn,dialog .foot .btn{display:inline-block;width:auto;margin:0}
 .draft{background:#b8954a22;border:1px solid #b8954a;border-radius:7px;padding:.4rem .6rem}
 .lnk{background:none;border:0;color:var(--verde2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .pill{display:inline-block;padding:.1rem .65rem;border-radius:99px;font-weight:600;font-size:.85rem;background:#d3e8da;color:var(--verde)}.pill.off{background:#f3e3de;color:#8a3b2b}.pill.fut{background:#f5ecd6;color:#7a5a12}.ok{color:#2e6b52;font-weight:700}.warn{color:#b8954a}h3{font-size:.9rem;margin:.6rem 0 .2rem;color:var(--gris)}
-.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}.q178{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}.q178 input{flex:1 1 16rem;max-width:28rem}/* v177 */.k177:focus::after{content:'Enter ↵';margin-left:.6rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:5px;font-size:.78em;font-weight:500;opacity:.9}.fld input[readonly]{background:transparent;border-style:dashed}
+.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}.q178{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}.q178 input{flex:1 1 16rem;max-width:28rem}/* v180 */.l180{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid #e3ddcc}.l180 input{width:auto;margin:.25rem 0 0;flex:none}.l180 small{display:block}.f180 .chk{font-weight:600}/* v177 */.k177:focus::after{content:'Enter ↵';margin-left:.6rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:5px;font-size:.78em;font-weight:500;opacity:.9}.fld input[readonly]{background:transparent;border-style:dashed}
 .lst{max-height:46vh;overflow:auto;margin-top:.4rem}.it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--borde);padding:.45rem .3rem;cursor:pointer;font:inherit;color:inherit}.it:hover{background:#1f4d3a0f}#xB span{white-space:pre-line}dialog#dX{width:460px}
 .err{color:#9b2c2c;font-size:.9rem;min-height:1.2em}
 dialog h3{font:600 1rem Georgia,serif;color:var(--verde);margin:1rem 0 .2rem}
@@ -827,7 +827,7 @@ dialog#dV .b144 .b168a [data-v=ns179]{background:transparent!important;color:#ff
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='179', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='180', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -835,7 +835,7 @@ const APP_VERSION='179', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
 
 /* Pestañas y campos (PASAMELO_heredado §1). Orden = orden de columnas. */
 const T={
-PERSONAS:'id_persona,fecha_creacion,estado_relacion,apellido,nombre,apodo,tutear,dni,cuit,fecha_nacimiento,calle,numero,dto,barrio,cp,localidad,provincia,actividad,email,telefono,id_enviar_a,estado_civil,licencia_tipo,licencia_vto,saludar_cumple,ultimo_saludo_anio,historial,fecha_modificacion,tomador,hijos,condicion_fiscal,ultimo_saludo_fecha,tipo_persona,tipo_societario',
+PERSONAS:'id_persona,fecha_creacion,estado_relacion,apellido,nombre,apodo,tutear,dni,cuit,fecha_nacimiento,calle,numero,dto,barrio,cp,localidad,provincia,actividad,email,telefono,id_enviar_a,estado_civil,licencia_tipo,licencia_vto,saludar_cumple,ultimo_saludo_anio,historial,fecha_modificacion,tomador,hijos,condicion_fiscal,ultimo_saludo_fecha,tipo_persona,tipo_societario,fallecido',
 VINCULOS:'id_vinculo,id_persona,id_vinculado,vinculo',
 OBJETOS:'id_objeto,fecha_creacion,categoria,descripcion,actividad,uso_moto,detalles,nombre_referencia,fecha_modificacion,id_enviar_a',
 OBJETO_PERSONA:'id,id_objeto,id_persona,rol,desde,hasta,uso_moto,beneficiario,beneficiario_dni,id_beneficiario',
@@ -1195,6 +1195,7 @@ $('#bBio').onclick=async()=>{if(LS.get(bk())){LS.del(bk());toast('Huella desacti
 /* ==== Paso 4: Personas · Vínculos · Objetos ==== */
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fa180=p=>si(p?.fallecido);
 const si=v=>/^(true|1|-1|si|sí|verdadero|x)$/i.test(String(v??'').trim());
 const toIn=v=>String(v||'').replace(/\//g,'-').slice(0,10),fromIn=v=>v.replace(/-/g,'/');
 const SUBS=['RODADOS','EDIFICIOS','BIENES','CAUCIONES'];
@@ -1249,7 +1250,7 @@ const CAP={rodado:['Datos del rodado','Personas asociadas'],edificio:['Datos del
  personas:['Nómina de personas','Personas','Nómina abajo. Los datos de cada persona se corrigen en su ficha (👁).'],flota:['Autos de la flota','Personas','Las flotas no llevan personas: cada auto tiene su titular.'],
  otro:['Datos','Personas vinculadas','','Esta categoría no lleva datos propios. Cargá las personas arriba y usá Detalles para el resto.'],'':['Datos','Personas','Elegí la categoría.','Elegí la categoría para ver los campos que corresponden.']};
 const ALQ=['tipo_alquiler','alquiler_monto','deposito_incluye','deposito_monto','contrato_anios','contrato_inicio','contrato_fin','inmueble_localidad','inmueble_cp'];
-const BOOL=sset('tutear,saludar_cumple,uso_moto,rastreo_satelital,rejas,cerradura_doble_paleta,linderos_riesgo,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,comunicacion_vivienda,deposito_incluye,doc_respaldo');
+const BOOL=sset('tutear,saludar_cumple,fallecido,uso_moto,rastreo_satelital,rejas,cerradura_doble_paleta,linderos_riesgo,deteccion_humo_calor,red_hidrantes,rociadores,alarma_monitoreo,comunicacion_vivienda,deposito_incluye,doc_respaldo');
 const LST=sset('estado_civil,condicion_fiscal,licencia_tipo,provincia,actividad,categoria,origen,uso,marca,combustible,color,tipo_construccion,tipo_caucion,moneda,documento_origen,tipo_alquiler,vigencia_requerida,vinculo,rol,barrio,denominacion');
 const PER=sset('id_enviar_a,id_titular_registral'),LOC=sset('localidad,inmueble_localidad'),AREA=sset('historial,detalles,objeto_contrato');
 const REQ={PERSONAS:sset('apellido,dni,localidad,cp'),OBJETOS:sset('categoria'),RODADOS:sset('marca,modelo,anio,combustible'),EDIFICIOS:sset('id_titular_registral,localidad,m2_cubiertos,cantidad_pisos'),BIENES:sset('denominacion'),CAUCIONES:sset('tipo_caucion,monto')};
@@ -1264,7 +1265,7 @@ const esJur=r=>tp130(r)===TP130[1];
 function pon130(r){r.tipo_persona=tp130(r);if(esJur(r)){if(r.nombre){r.apellido=perName(r);r.nombre=''}r.tipo_societario||=soc130(r.apellido)}return r}
 const tit130=id=>{if(!id)return'';for(const v of DB.list('VINCULOS')){const b=vBase(v.vinculo);if(b==='titular'&&v.id_persona==id)return v.id_vinculado;if(b==='empresa'&&v.id_vinculado==id)return v.id_persona}return''};
 const isDate=f=>/^fecha_|_vto$|^contrato_(inicio|fin)$|^flota_/.test(f);
-const LBL={tipo_persona:'Persona',tipo_societario:'Sociedad',categoria:'Categoría',dni:'DNI',cuit:'CUIT',cp:'CP',dto:'Dto / Piso',barrio:'Barrio',hijos:'Hijos',anio:'Año',anio_fabricacion:'Año fabric.',telefono:'Teléfono',id_enviar_a:'Enviar docum. a',id_titular_registral:'Titular registral',numero:'Altura',m2_cubiertos:'m² cubiertos',km:'Km',uso_moto:'Usa moto',denominacion:'Denominación',condicion_fiscal:'Condición fiscal',licencia_tipo:'Tipo de licencia',licencia_vto:'Vto. licencia',fecha_nacimiento:'Nacimiento',estado_relacion:'Relación (auto)',saludar_cumple:'Saludar en el cumpleaños',nombre_referencia:'Nombre de ref.',rastreo_satelital:'Rastreo satelital',cerradura_doble_paleta:'Cerradura doble paleta',deteccion_humo_calor:'Detección de humo/calor',comunicacion_vivienda:'Comunica con vivienda',linderos_riesgo:'Linderos de riesgo',red_hidrantes:'Red de hidrantes',alarma_monitoreo:'Alarma con monitoreo',tipo_construccion:'Construcción',cantidad_pisos:'Pisos',serie:'N° de serie',doc_respaldo:'Docum. respaldatoria',inmueble_cp:'CP del inmueble',inmueble_localidad:'Localidad del inmueble',tipo_caucion:'Tipo',nro_documento:'Nº / expediente',fecha_documento:'Fecha del doc.',documento_origen:'Doc. origen',objeto_contrato:'Objeto contrato',domicilio_riesgo:'Dom. del riesgo',alquiler_monto:'Alquiler',deposito_incluye:'Incluye depósito',deposito_monto:'Depósito',contrato_anios:'Años de contrato',contrato_inicio:'Inicio del contrato',contrato_fin:'Fin del contrato',vigencia_requerida:'Vigencia requerida',tipo_alquiler:'Tipo de alquiler',suma_asegurada:'Suma asegurada',estado_civil:'Estado civil',id_flota:'Flota',flota_desde:'En la flota desde',flota_hasta:'En la flota hasta'};
+const LBL={fallecido:'FALLECIDO/A · no se le envía nada',tipo_persona:'Persona',tipo_societario:'Sociedad',categoria:'Categoría',dni:'DNI',cuit:'CUIT',cp:'CP',dto:'Dto / Piso',barrio:'Barrio',hijos:'Hijos',anio:'Año',anio_fabricacion:'Año fabric.',telefono:'Teléfono',id_enviar_a:'Enviar docum. a',id_titular_registral:'Titular registral',numero:'Altura',m2_cubiertos:'m² cubiertos',km:'Km',uso_moto:'Usa moto',denominacion:'Denominación',condicion_fiscal:'Condición fiscal',licencia_tipo:'Tipo de licencia',licencia_vto:'Vto. licencia',fecha_nacimiento:'Nacimiento',estado_relacion:'Relación (auto)',saludar_cumple:'Saludar en el cumpleaños',nombre_referencia:'Nombre de ref.',rastreo_satelital:'Rastreo satelital',cerradura_doble_paleta:'Cerradura doble paleta',deteccion_humo_calor:'Detección de humo/calor',comunicacion_vivienda:'Comunica con vivienda',linderos_riesgo:'Linderos de riesgo',red_hidrantes:'Red de hidrantes',alarma_monitoreo:'Alarma con monitoreo',tipo_construccion:'Construcción',cantidad_pisos:'Pisos',serie:'N° de serie',doc_respaldo:'Docum. respaldatoria',inmueble_cp:'CP del inmueble',inmueble_localidad:'Localidad del inmueble',tipo_caucion:'Tipo',nro_documento:'Nº / expediente',fecha_documento:'Fecha del doc.',documento_origen:'Doc. origen',objeto_contrato:'Objeto contrato',domicilio_riesgo:'Dom. del riesgo',alquiler_monto:'Alquiler',deposito_incluye:'Incluye depósito',deposito_monto:'Depósito',contrato_anios:'Años de contrato',contrato_inicio:'Inicio del contrato',contrato_fin:'Fin del contrato',vigencia_requerida:'Vigencia requerida',tipo_alquiler:'Tipo de alquiler',suma_asegurada:'Suma asegurada',estado_civil:'Estado civil',id_flota:'Flota',flota_desde:'En la flota desde',flota_hasta:'En la flota hasta'};
 const lbl=f=>LBL[f]||(f[0].toUpperCase()+f.slice(1)).replace(/_/g,' ');
 const dig=s=>String(s??'').replace(/\D/g,''),fmtD=v=>v?String(v).slice(0,10).split('/').reverse().join('/'):'';
 const edad=f=>{if(!f)return'';const[y,m,d]=String(f).split('/').map(Number),n=new Date(),e=n.getFullYear()-y-((n.getMonth()+1)*100+n.getDate()<m*100+d?1:0);return e>=0&&e<150?e+' años':''};
@@ -1366,7 +1367,7 @@ function renderF(){const{t,r,st}=F,P=t==='PERSONAS',tp=TIPO(r.categoria);REL=P?r
  $('#fT').textContent=P?(F.id?perName(r):'Nueva persona'):(F.id?objName(r):'Nuevo objeto');
  $('#fS').textContent=[F.id||'Nuevo',P?REL.get(String(F.id)):r.categoria].filter(Boolean).join(' · ');{const a=$('#fAdd');a.dataset.a=P?'addobj':'addpol';a.textContent='+';a.title=P?'Agregar un objeto para esta persona':'Agregar una póliza para este objeto';$('#fDel').title=P?'Eliminar la persona':'Eliminar';$('#fLu').classList.toggle('hide',!F.id)}
  const jf=P&&esJur(r);let h=FORM[t].map(([g,fs])=>grupo(g,'m',P?fs.split(',').filter(f=>jf?!NOJ.has(f):f!=='tipo_societario').join():fs,r)).join('');
- if(P)h+=secVinc()+secPerObj()+(F.id?relList(perObjs(F.id),F.id)+secNotas('id_persona'):'')+area('Historial','historial',r);
+ if(P)h+=secVinc()+secPerObj()+(F.id?relList(perObjs(F.id),F.id)+secNotas('id_persona'):'')+area('Historial','historial',r)+(jf?'':`<fieldset class="f180">${inp('m','fallecido',r.fallecido)}</fieldset>`);
  else{const C=CAP[tp]||CAP[''];if(st==='RODADOS')flotas();
   {const a=secPer(tp,C),b=secFic(tp,C),txt=x=>/^<p class="muted">[^<]*<\/p>$/.test(x.trim());h+=(txt(a)?'':`<fieldset><legend>${C[1]}</legend>${a}</fieldset>`)+(txt(b)&&tp!=='personas'?'':`<fieldset><legend>${tp==='personas'?'Nómina <button class="ib mini" data-a="nomadd" title="Agregar una persona a la nómina">➕</button>':C[0]}</legend>${b}</fieldset>`)}+area('Detalles','detalles',r)+(F.id?relList([F.id])+secNotas('id_objeto'):'')}
  $('#fB').innerHTML=h;for(const e of $('#fB').querySelectorAll('[list^="dl_"]'))dl(e.getAttribute('list').slice(3));
@@ -1403,7 +1404,7 @@ function valPer(r){if(!(r.apellido||r.nombre||r.dni))return'Escribí al menos el
 async function guardarF(f){const r=await guardarF0(f);if(r===true)wmAviso();return r}
 async function guardarF0(force){leerF();const{t,r,s}=F;if(JSON.stringify([r,s])===F.o&&!F.delSub&&(F.id||!force)){LS.del(drK(t,F.id));return true}
  const no=async m=>{if(await ask(m,['Dejar borrador','Corregir']))return false;LS.set(drK(t,F.id),{r,s,st:F.st,per:F.per,rs:F.rs,rtp:F.rtp,ben:F.ben});return'dr'};
- if(t==='PERSONAS'){if(!r.tipo_persona)return no('Elegí el tipo de persona: física o jurídica.');if(esJur(r)){for(const f of NOJ)if(f!=='edad')r[f]=f==='saludar_cumple'?'FALSE':''}else r.tipo_societario='';npAplicar(r);const m=valPer(r);if(m)return no(m)}
+ if(t==='PERSONAS'){if(!r.tipo_persona)return no('Elegí el tipo de persona: física o jurídica.');if(esJur(r)){for(const f of NOJ)if(f!=='edad')r[f]=f==='saludar_cumple'?'FALSE':'';r.fallecido=''}else r.tipo_societario='';npAplicar(r);const m=valPer(r);if(m)return no(m)}
  else{if(!r.categoria)return no('Falta el campo obligatorio: Categoría.');
   if(TIPO(r.categoria)!=='personas'){r.actividad='';if(si(r.uso_moto))r.uso_moto='FALSE'}
   if(F.st==='RODADOS'){if(s.id_flota&&s.id_flota==F.id)return no('Un rodado no puede ser su propia flota.');if(!s.id_flota)s.flota_desde=s.flota_hasta=''}}
@@ -1477,7 +1478,7 @@ WB('#dF').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.
   if(o){if(await ask(`«${perName(o)}» ya está en Personas. ¿Lo marco como referido de ${perName(F.r)}?`,['Marcar','No']))return;pid=o.id_persona}
   else{const[ap,...no]=nm.split(' ');pid=DB.save('PERSONAS',{apellido:nomPropio(ap||''),nombre:nomPropio(no.join(' ')),dni:d.length>=7?d:'',tutear:'TRUE',saludar_cumple:'TRUE'}).id_persona;toast('Se agregó a Personas como referido. Completá sus datos desde su ficha.')}
   DB.save('VINCULOS',{id_persona:F.id,id_vinculado:pid,vinculo:'Referido/a'});relSync();return renderF()}
- if(a==='wsp'){let t=dig($('#fB [data-k="m:telefono"]')?.value);if(t.length<8)return toast('No hay un teléfono válido.');if(t.length<=8)t='351'+t;if(!t.startsWith('54'))t='549'+t;return window.open('https://wa.me/'+t,'_blank')}
+ if(a==='wsp'){if($('#fB [data-k="m:fallecido"]')?.checked)return toast('Figura como fallecido/a: no se le envían mensajes.');let t=dig($('#fB [data-k="m:telefono"]')?.value);if(t.length<8)return toast('No hay un teléfono válido.');if(t.length<=8)t='351'+t;if(!t.startsWith('54'))t='549'+t;return window.open('https://wa.me/'+t,'_blank')}
  if(a==='ver'){if(!await guardarF())return;return abrirF(b.dataset.t,id)}
  if(a==='verpol'||a==='addpol'){if(!(a==='addpol'?await guardarF(true)===true:await guardarF()))return;const t=F.t,fid=F.id;
   return a==='verpol'?abrirP(id):abrirP(null,t==='PERSONAS'?{id_tomador:fid}:{id_objeto:fid,id_tomador:tomDe(fid)})}
@@ -1906,7 +1907,7 @@ async function wa138(id0,fill){const S={L:id0?[{id:id0}]:[{id:''}],c:0,tx:{},ed:
     +(S.pk==null?'<button type="button" class="btn sec mini2" data-w8="add">➕ Enviar también a…</button>':`<input id="w138p" list="dlPer" placeholder="${S.pk<0?'Enviar también a…':'Cambiar por…'}">`);
    const ok=$('#xF').lastChild,f=S.L.filter(q=>!q.ok).length;if(ok)ok.textContent='Abrir WhatsApp'+(n>1?` (${n-f+1} de ${n})`:'')},
   ir=i=>{S.c=i;$('#xB [data-v=t]').value=txt(S.L[i].id);ver()},
-  elige=()=>{if(S.pk==null)return;const x=$('#w138p'),id=x&&PL[x.value.trim()];if(!id)return;const i=S.pk;S.pk=null;const ya=S.L.findIndex(q=>q.id==id);if(ya>=0)return S.L[ya].ok?ver():ir(ya);if(i<0){S.L.push({id});return ver()}S.L[i]={id};ir(i)};
+  elige=()=>{if(S.pk==null)return;const x=$('#w138p'),id=x&&PL[x.value.trim()];if(!id)return;if(fa180(DB.get('PERSONAS',id))){x.value='';return toast('Figura como fallecido/a: elegí a otra persona.')}const i=S.pk;S.pk=null;const ya=S.L.findIndex(q=>q.id==id);if(ya>=0)return S.L[ya].ok?ver():ir(ya);if(i<0){S.L.push({id});return ver()}S.L[i]={id};ir(i)};
  for(;;){const hubo=S.L.some(q=>q.ok);S.pk=null;
   const r=await dlgX('Mensaje de WhatsApp','<div id="w138" class="w138"></div>'+fx('Vista previa · podés corregir el texto antes de enviarlo',`<textarea data-v="t" rows="12">${esc(txt(S.L[S.c].id))}</textarea>`),{no:hubo?'Terminar':'Cerrar',extra:['Copiar','✓ Marcar como enviado'],ok:'Abrir WhatsApp',init(){ver();
    $('#xB [data-v=t]').oninput=e=>{const id=S.L[S.c].id;S.tx[id]=e.target.value;S.ed=id};const w=$('#w138');w.oninput=w.onchange=elige;w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();elige()}};
@@ -2423,7 +2424,7 @@ function rel2(k,x){x=String(x);const R={per:new Map,obj:new Map,pol:new Map,sin:
   if(s?.id_poliza)A('pol',s.id_poliza);else for(const p of L('POLIZAS'))p.id_objeto&&rx(p.id_objeto)===rx(r.id_objeto_cliente)&&r.fecha_hecho&&p.inicio<=r.fecha_hecho&&p.fin>=r.fecha_hecho&&A('pol',p.id_poliza)}
  return R}
 /* v138: a quién se manda cada póliza (póliza › objeto › tomador › el propio tomador) y buscar por esa persona */
-function dst138(p){const t=rx(p?.id_tomador),ok=v=>(v=rx(v),v&&v!==t&&DB.get('PERSONAS',v)?v:'');return ok(p?.id_enviar_a)||ok(DB.get('OBJETOS',p?.id_objeto)?.id_enviar_a)||ok(DB.get('PERSONAS',t)?.id_enviar_a)||t}
+function dst138(p){const t=rx(p?.id_tomador),ok=v=>(v=rx(v),v&&v!==t&&DB.get('PERSONAS',v)&&!fa180(DB.get('PERSONAS',v))?v:'');return ok(p?.id_enviar_a)||ok(DB.get('OBJETOS',p?.id_objeto)?.id_enviar_a)||ok(DB.get('PERSONAS',t)?.id_enviar_a)||(fa180(DB.get('PERSONAS',t))?'':t)}
 const env138=x=>DB.list('POLIZAS').filter(p=>rx(p.id_tomador)!==String(x)&&dst138(p)===String(x)),cor138=x=>{const p=DB.get('PERSONAS',x)||{};return String(p.apodo||p.nombre||'').trim()||perName(p)};
 function ctc138(k,id){if(ctc138.v!==ixv){const m=ctc138.m={per:new Map,obj:new Map,pol:new Map},A=(t,i,c)=>{i=rx(i);if(i&&c&&c!==i)(m[t].get(i)||m[t].set(i,new Set).get(i)).add(c)};
   for(const p of DB.list('PERSONAS'))DB.get('PERSONAS',p.id_enviar_a)&&A('per',p.id_persona,rx(p.id_enviar_a));
@@ -2498,13 +2499,13 @@ $('#bForm').onclick=()=>{TB.ini=false;tbLay()};
 $('#bCerT').onclick=async()=>{await wTodas(true);wTask()};
 
 /* Exportar (T5Exportar): Excel con todas las columnas de lo que muestra cada lista */
-const EXH={per:['Nombre','Apodo / rol','Situación','DNI','CUIT','Condición fiscal','Nacimiento','Teléfono','Email','Calle','Número','Dto','Barrio','Localidad','CP','Provincia','Actividad','Estado civil','Licencia','Vto. licencia','Historial','Tipo de persona','Sociedad'],
+const EXH={per:['Nombre','Apodo / rol','Situación','DNI','CUIT','Condición fiscal','Nacimiento','Teléfono','Email','Calle','Número','Dto','Barrio','Localidad','CP','Provincia','Actividad','Estado civil','Licencia','Vto. licencia','Historial','Tipo de persona','Sociedad','Fallecido/a'],
  obj:['Denominación','Tipo','Categoría','Patente','Marca','Modelo','Año','Combustible','Uso','Color','Motor','Chasis','Titular registral','Detalles'],
  pol:['Compañía','Nº de póliza','Tipo de seguro','Tomador','DNI tomador','Objeto','Cobertura','Inicio','Fin','Vigencia','Refacturación','Forma de pago','Vendedor','Emisión','Suma asegurada','Cuota'],
  sin:['Denuncia','Nº siniestro','Fecha','Hora','Póliza','Tomador','Objeto','Calle','Número','Localidad','Estado','Tramitador','¿Cerrado?'],
  rec:['Reclamo','Reclamante','Tercero','Compañía del tercero','Póliza del tercero','Gestor','A reclamar','Ofrecido','Ingreso','Fecha de pago','¿Cerrado?']};
 const ultE=id=>DB.list('ENDOSOS').filter(e=>e.id_poliza==id).sort((a,b)=>b.nro_endoso-a.nro_endoso)[0]||{},nN=v=>{const n=numS(v);return n!==''&&!isNaN(n)?+n:v||''};
-const EXF={per:p=>[nomPer(p),p.apodo||IL.M?.get(String(p.id_persona))||'',p.estado_relacion,p.dni,p.cuit,p.condicion_fiscal,fmtD(p.fecha_nacimiento),p.telefono,p.email,p.calle,p.numero,p.dto,p.barrio,p.localidad,p.cp,p.provincia,p.actividad,p.estado_civil,p.licencia_tipo,fmtD(p.licencia_vto),p.historial,tp130(p),p.tipo_societario],
+const EXF={per:p=>[nomPer(p),p.apodo||IL.M?.get(String(p.id_persona))||'',p.estado_relacion,p.dni,p.cuit,p.condicion_fiscal,fmtD(p.fecha_nacimiento),p.telefono,p.email,p.calle,p.numero,p.dto,p.barrio,p.localidad,p.cp,p.provincia,p.actividad,p.estado_civil,p.licencia_tipo,fmtD(p.licencia_vto),p.historial,tp130(p),p.tipo_societario,fa180(p)?'Sí':''],
  obj:o=>{const r=DB.get('RODADOS',o.id_objeto)||{},e=DB.get('EDIFICIOS',o.id_objeto)||{};return[objName(o),iniCol('obj',o,new Map)[1],o.categoria,r.patente,r.marca,r.modelo,r.anio,r.combustible,r.uso,r.color,r.motor,r.chasis,pNom(r.id_titular_registral||e.id_titular_registral),o.detalles]},
  pol:p=>{const e=ultE(p.id_poliza);return[ciaN(p.id_compania),p.nro_poliza,p.seguro_tipo,pNom(p.id_tomador),DB.get('PERSONAS',p.id_tomador)?.dni,objName(DB.get('OBJETOS',p.id_objeto)),DB.get('COBERTURAS',p.id_cobertura)?.nombre,fmtD(p.inicio),fmtD(p.fin),vigL(p),p.refacturacion,p.forma_pago,p.vendedor,p.tipo_emision,nN(e.sa),nN(e.cuota_monto)]},
  sin:s=>[s.denuncia_nro,s.siniestro_nro,fmtD(s.fecha_siniestro),s.hora,polN(DB.get('POLIZAS',s.id_poliza)),pNom(tomPol(s.id_poliza)),objName(DB.get('OBJETOS',s.id_objeto)),s.calle,s.numero,s.localidad,s.estado,s.tramitador,sinC(s)?'Sí':'No'],
@@ -2544,12 +2545,12 @@ function hoyListas(){const h=hoy(),P=DB.list('POLIZAS'),sig=new Set(P.map(p=>Str
  const dr=cfgN('dias_refacturacion',12),ref=[];for(const p of P){if(!(p.inicio<=h&&p.fin>=h&&!anul(p)&&(sy(p.enviar_refacturaciones)||sy(p.informar_refacturaciones))&&okP(p)))continue;const u=(E[p.id_poliza]||[]).sort((a,b)=>b.nro_endoso-a.nro_endoso)[0];
   if(u?.cubre_hasta&&u.cubre_hasta<=addD(h,dr)&&u.cubre_hasta<addD(p.fin,-2))ref.push({id:p.id_poliza,k:'pol',s:u.cubre_hasta,c:[fmtC(u.cubre_hasta),refPlazo(u.cubre_hasta),pNom(p.id_tomador),objName(DB.get('OBJETOS',p.id_objeto)),ciaN(p.id_compania),p.nro_poliza,'End. '+u.nro_endoso]})}
  ref.sort((a,b)=>a.s.localeCompare(b.s));
- const env=P.filter(p=>p.fin>=h&&!anul(p)&&okP(p)&&(!p.fecha_envio||(E[p.id_poliza]||[]).some(e=>+e.nro_endoso>0&&!e.fecha_envio))).sort((a,b)=>String(a.inicio).localeCompare(b.inicio)).map(p=>{const S=(E[p.id_poliza]||[]).filter(e=>+e.nro_endoso>0&&!e.fecha_envio).sort((a,b)=>a.nro_endoso-b.nro_endoso);
+ const env=P.filter(p=>p.fin>=h&&!anul(p)&&okP(p)&&(!fa180(DB.get('PERSONAS',p.id_tomador))||dst138(p))&&(!p.fecha_envio||(E[p.id_poliza]||[]).some(e=>+e.nro_endoso>0&&!e.fecha_envio))).sort((a,b)=>String(a.inicio).localeCompare(b.inicio)).map(p=>{const S=(E[p.id_poliza]||[]).filter(e=>+e.nro_endoso>0&&!e.fecha_envio).sort((a,b)=>a.nro_endoso-b.nro_endoso);
   const f=[!p.fecha_envio&&'Póliza',S.length===1?'endoso '+S[0].nro_endoso:S.length>1?`${S.length} endosos (${S[0].nro_endoso} a ${S.at(-1).nro_endoso})`:''].filter(Boolean).join(' + ');return{id:p.id_poliza,k:'pol',c:[fmtC(p.inicio),f,pNom(p.id_tomador),ciaN(p.id_compania),p.nro_poliza,objName(DB.get('OBJETOS',p.id_objeto))]}});
   let N;if(man)N=notasDe(NF[man],IS.m.get(man)).sort((a,b)=>String(b.fecha||'').localeCompare(a.fecha||''))
  else N=DB.list('SEGUIMIENTO').filter(n=>!sy(n.hecho)&&n.fecha_aviso&&n.fecha_aviso<addD(h,cfgN('dias_semana',7))).sort((a,b)=>a.fecha_aviso.localeCompare(b.fecha_aviso));
  const not=N.map(n=>({id:n.id_seguimiento,k:'nota',c:[segEst(n),pNom(n.id_persona)||'(sin persona)',notaA(n),String(n.texto||'').slice(0,150)],fin:sy(n.hecho)}));
- const ds=cfgN('dias_semana',7),cum=DB.list('PERSONAS').filter(p=>p.fecha_nacimiento&&si(p.saludar_cumple)&&okPer(p.id_persona)).map(p=>({p,f:prox(p.fecha_nacimiento)})).filter(x=>x.f<addD(h,ds))
+ const ds=cfgN('dias_semana',7),cum=DB.list('PERSONAS').filter(p=>p.fecha_nacimiento&&si(p.saludar_cumple)&&!fa180(p)&&okPer(p.id_persona)).map(p=>({p,f:prox(p.fecha_nacimiento)})).filter(x=>x.f<addD(h,ds))
   .map(({p,f})=>{const ok=+p.ultimo_saludo_anio===+f.slice(0,4);return{id:p.id_persona,k:'per',ok,f,c:[diaL(f),nomPer(p),+f.slice(0,4)-+p.fecha_nacimiento.slice(0,4),p.telefono||'',si(p.tutear)?'Informal':'Formal',ok?'✓ Saludado':'✈ Saludar']}}).sort((a,b)=>a.ok-b.ok||a.f.localeCompare(b.f)||a.c[1].localeCompare(b.c[1],'es'));
  return{ren,ref,env,not,cum}}
 const HAY={ren:`Vencen en los próximos días o vencieron sin renovar.`,ref:'Refacturan pronto, o ya refacturaron y falta cargar el endoso nuevo.',env:'Pólizas activas sin fecha de envío, o con endosos sin enviar.',not:'Vencidas, de hoy y de los próximos días.',cum:'De hoy, de los próximos días y de los últimos 5.'};
@@ -3005,11 +3006,11 @@ async function notasImportar(){const r=await dlgX('Importar notas',`<p class="mu
  renderLista();ask(`Importadas: ${ok}.${rep?` Repetidas (salteadas): ${rep}.`:''}${vac?` Sin texto: ${vac}.`:''}${mal?` Con fecha ilegible (quedó en el texto): ${mal}.`:''}`,['Listo'])}
 
 /* ---- Plantilla para cargar datos (modPlantilla) y datos de prueba (HerCargarPrueba / HerBorrarPrueba) ---- */
-const PLA={PERSONAS:'id_persona,apellido,nombre,dni,cuit,fecha_nacimiento,telefono,email,calle,numero,localidad,cp,provincia,condicion_fiscal,tipo_persona,tipo_societario',VINCULOS:'id_persona,id_vinculado,vinculo',OBJETOS:'id_objeto,categoria,nombre_referencia,detalles',RODADOS:'id_objeto,denominacion,marca,modelo,anio,patente,combustible,uso,color,motor,chasis,id_titular_registral',
+const PLA={PERSONAS:'id_persona,apellido,nombre,dni,cuit,fecha_nacimiento,telefono,email,calle,numero,localidad,cp,provincia,condicion_fiscal,tipo_persona,tipo_societario,fallecido',VINCULOS:'id_persona,id_vinculado,vinculo',OBJETOS:'id_objeto,categoria,nombre_referencia,detalles',RODADOS:'id_objeto,denominacion,marca,modelo,anio,patente,combustible,uso,color,motor,chasis,id_titular_registral',
  OBJETO_PERSONA:'id_objeto,id_persona,rol,desde,hasta,uso_moto,id_beneficiario',POLIZAS:'id_poliza,id_compania,nro_poliza,seguro_tipo,id_tomador,id_objeto,id_cobertura,inicio,fin,refacturacion,forma_pago,vendedor,tipo_emision',ENDOSOS:'id_endoso,id_poliza,nro_endoso,cubre_desde,cubre_hasta,sa,cuota_monto,vto_cuota'};
-function plantilla(){const ej={PERSONAS:['per_ej1','Pérez','Juan Carlos','30111222','','1985/03/14','3515551234','juan@correo.com','San Martín','123','Córdoba Capital','5000','Córdoba','Consumidor final','Física',''],VINCULOS:['per_2','per_ej1','Titular responsable'],OBJETOS:['obj_ej1','Rodado','',''],RODADOS:['obj_ej1','auto','Fiat','Cronos 1.3','2022','AB123CD','SIN GNC','Particular','Gris','','','per_ej1'],
+function plantilla(){const ej={PERSONAS:['per_ej1','Pérez','Juan Carlos','30111222','','1985/03/14','3515551234','juan@correo.com','San Martín','123','Córdoba Capital','5000','Córdoba','Consumidor final','Física','',''],VINCULOS:['per_2','per_ej1','Titular responsable'],OBJETOS:['obj_ej1','Rodado','',''],RODADOS:['obj_ej1','auto','Fiat','Cronos 1.3','2022','AB123CD','SIN GNC','Particular','Gris','','','per_ej1'],
   OBJETO_PERSONA:['obj_ej1','per_ej1','Titular','2024/01/10','','',''],POLIZAS:['pol_ej1',DB.list('COMPANIAS')[0]?.id_compania||'CIA-00001','123456','AUTO','per_ej1','obj_ej1','','2026/01/10','2027/01/10','3 - trimestral','Tj Credito','','Nueva'],ENDOSOS:['pol_ej1-0','pol_ej1','0','2026/01/10','2026/04/10','15000000','45000','2026/01/10']};
- const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. En OBJETO_PERSONA va una fila por persona asegurada (vida, accidentes personales): desde = fecha de ingreso, hasta = fecha de egreso, uso_moto = TRUE o FALSE; el beneficiario designado también va en PERSONAS (con DNI y teléfono) y su código en id_beneficiario (vacío = herederos legales). En PERSONAS, tipo_persona es Física o Jurídica. Jurídica (empresas, CUIT 30/33/34): la razón social completa va en apellido; nombre, dni y fecha_nacimiento vacíos; cuit y condicion_fiscal son obligatorios y tipo_societario es uno de: ${SOC130.join(', ')}. El titular responsable de la empresa va como otra persona (Física) y en VINCULOS: id_persona = la empresa, id_vinculado = el titular, vinculo = Titular responsable (los empleados igual, con vinculo = Empleado/a). Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
+ const pr=`Sos un asistente que carga datos para PASamelo (CRM de un Productor Asesor de Seguros). Te paso documentos (pólizas, DNI, cédulas verdes, planillas). Devolveme UN archivo CSV por tabla, con exactamente estas columnas y en este orden (fila 1 = títulos):\n${Object.entries(PLA).map(([t,c])=>`- ${t}.csv: ${c}`).join('\n')}\nReglas: fechas como aaaa/mm/dd; números sin puntos ni signo $; el DNI y el CUIT solo con números; en id_persona poné un código inventado (per_1, per_2…) y usá esos códigos en las otras tablas; lo mismo con id_objeto (obj_1…) e id_poliza (pol_1…); el endoso 0 de cada póliza se llama <id_poliza>-0. En OBJETO_PERSONA va una fila por persona asegurada (vida, accidentes personales): desde = fecha de ingreso, hasta = fecha de egreso, uso_moto = TRUE o FALSE; el beneficiario designado también va en PERSONAS (con DNI y teléfono) y su código en id_beneficiario (vacío = herederos legales). En PERSONAS, tipo_persona es Física o Jurídica; fallecido = TRUE solo si el documento lo dice, si no vacío. Jurídica (empresas, CUIT 30/33/34): la razón social completa va en apellido; nombre, dni y fecha_nacimiento vacíos; cuit y condicion_fiscal son obligatorios y tipo_societario es uno de: ${SOC130.join(', ')}. El titular responsable de la empresa va como otra persona (Física) y en VINCULOS: id_persona = la empresa, id_vinculado = el titular, vinculo = Titular responsable (los empleados igual, con vinculo = Empleado/a). Compañías posibles (id_compania · nombre): ${DB.list('COMPANIAS').map(c=>c.id_compania+' · '+c.nombre).join('; ')}. Si un dato no está, dejá la celda vacía; no inventes.`;
  bajar('PASamelo plantilla.zip',new Blob([zip([...Object.entries(PLA).map(([t,c])=>[t+'.csv',csvDe([c.split(','),ej[t]])]),['LEEME - instrucciones para la IA.txt',pr]])],{type:'application/zip'}));
  pla119(pr)}
 const PRUEBA='DATO DE PRUEBA';
@@ -4230,7 +4231,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-ok48]');if
 
 /* 🔔 Alertas en el encabezado (también en el celular): recordatorios vencidos o de hoy + cumpleaños de hoy sin saludar */
 function alertas48(){if(!D)return{not:[],cum:[]};const h=hoy();
- return{not:DB.list('SEGUIMIENTO').filter(n=>!sy(n.hecho)&&n.fecha_aviso&&n.fecha_aviso<=h),cum:DB.list('PERSONAS').filter(p=>p.fecha_nacimiento&&si(p.saludar_cumple)&&prox(p.fecha_nacimiento)<=h&&+p.ultimo_saludo_anio!==+h.slice(0,4)&&prox(p.fecha_nacimiento)>=addD(h,-1))}}
+ return{not:DB.list('SEGUIMIENTO').filter(n=>!sy(n.hecho)&&n.fecha_aviso&&n.fecha_aviso<=h),cum:DB.list('PERSONAS').filter(p=>p.fecha_nacimiento&&si(p.saludar_cumple)&&!fa180(p)&&prox(p.fecha_nacimiento)<=h&&+p.ultimo_saludo_anio!==+h.slice(0,4)&&prox(p.fecha_nacimiento)>=addD(h,-1))}}
 function bell48(){let b=$('#bBell');if(!b){b=document.createElement('button');b.id='bBell';b.className='ib b48';$('#bCfg').before(b)}
  const A=alertas48(),n=A.not.length+A.cum.length;
  b.classList.toggle('hide',!n||!D);b.innerHTML=`🔔<span>${n}</span>`;b.title=[A.not.length&&`${A.not.length} recordatorio(s) vencido(s) o de hoy`,A.cum.length&&`${A.cum.length} cumpleaños de hoy sin saludar`].filter(Boolean).join(' · ')}
@@ -4794,7 +4795,7 @@ async function esp88(){const e=$('#esp88');if(!e)return;if(!navigator.onLine){e.
 {const _a=herAbrir;herAbrir=function(){_a.apply(this,arguments);const p=VW.pinta,ad=()=>{if(!$('#esp88'))$('#vB').insertAdjacentHTML('beforeend','<p class="muted" id="esp88">💾 Calculando el espacio en tu Drive…</p>');esp88()};ad();VW.pinta=function(){p.apply(this,arguments);ad()}}}
 
 /* ==== v91: aviso de cumpleaños al abrir (una vez por día) · preparar los cumpleaños de la semana (tarjeta + texto para programar en WhatsApp) ==== */
-const cumPend91=(dias=0)=>{const h=hoy(),z=addD(h,dias);return DB.list('PERSONAS').filter(p=>{const f=prox(p.fecha_nacimiento);return f&&si(p.saludar_cumple)&&f<=z&&f>=(dias?h:addD(h,-1))&&+p.ultimo_saludo_anio!==+f.slice(0,4)}).sort((a,b)=>prox(a.fecha_nacimiento).localeCompare(prox(b.fecha_nacimiento)))};
+const cumPend91=(dias=0)=>{const h=hoy(),z=addD(h,dias);return DB.list('PERSONAS').filter(p=>{const f=prox(p.fecha_nacimiento);return f&&si(p.saludar_cumple)&&!fa180(p)&&f<=z&&f>=(dias?h:addD(h,-1))&&+p.ultimo_saludo_anio!==+f.slice(0,4)}).sort((a,b)=>prox(a.fecha_nacimiento).localeCompare(prox(b.fecha_nacimiento)))};
 async function cumAviso91(){const k='pas_cumav_'+(user?.email||'');if(!D||LS.get(k)===hoy())return;const A=cumPend91(0);if(!A.length)return;LS.set(k,hoy());
  const L=A.slice(0,4),i=await ask(`🎂 ${A.length===1?'Cumple':'Cumplen'} años:\n${A.map(p=>`• ${nomPer(p)}${prox(p.fecha_nacimiento)<hoy()?' (fue ayer)':''}`).join('\n')}`,[...L.map(p=>'✈ Saludar a '+nom48(p)),'📅 Preparar los de la semana','Después']);
  if(i<L.length)return cumSend48(L[i].id,MOB());if(i===L.length)return cumSemana91()}
@@ -6824,7 +6825,7 @@ function otros169(){const R=[],act=x=>!/^(false|0|no)$/i.test(String(x?.activo??
  /* v178: «Otras personas» = PERSONAS con mail o teléfono que no entraron en ningún grupo. Si es la misma que un contacto de compañía, vendedor o gestor (mismo mail o teléfono), no se repite */
  const en=new Set(L.map(r=>r.id)),C=new Set(L.filter(r=>String(r.id).includes(':')).flatMap(r=>[r.m,r.w]).filter(Boolean)),O=[];
  for(const p of DB.list('PERSONAS')){if(en.has(p.id_persona))continue;const m=mail140(p),w=waTel(p.telefono);if((m||w)&&!C.has(m)&&!C.has(w))O.push({id:p.id_persona,p,g:'otr',m,w})}
- return[...L,...O.sort((a,b)=>nomPer(a.p).localeCompare(nomPer(b.p)))]}}
+ return[...L,...O.sort((a,b)=>nomPer(a.p).localeCompare(nomPer(b.p)))].filter(r=>!fa180(r.p))}}
 
 /* ==== v170 · 1) reclamo: el checklist va adentro del formulario, igual que el siniestro (v160/v162). No rehace campos: envuelve los que ya dibuja S.render.
    Requisitos = req170: los de req85 (mismas claves en RECLAMOS.checklist y .adjuntos) + los obligatorios del formulario. p:1 = se le pide al cliente (cuenta en «Pedir lo que falta»). ==== */
@@ -6949,5 +6950,25 @@ window.addEventListener('click',e=>{const b=e.target.closest?.('dialog #gB [data
  const h=GS.RECLAMOS.faltan;GS.RECLAMOS.faltan=function(){const a=h.apply(this,arguments);if(DF173(G.r.id_persona_contraria))a.push('Tercero a reclamar (hoy: Dato Faltante)');return a}}
 {const _dl=dl;dl=function(f){_dl(f);if(f!=='vinculo')return;const e=document.getElementById('dl_vinculo'),L=new Set(DB.list('LISTAS').filter(r=>r.lista===f&&!/^(false|0)$/i.test(r.activo)).map(r=>String(r.valor))),B=new Set([...L].map(vBase).filter(Boolean));
  for(const o of[...e.options]){if(L.has(o.value))continue;const b=vBase(o.value);if(!b)continue;if(B.has(b))o.remove();else B.add(b)}}}
+
+/* ==== v180: PERSONAS.fallecido. REGLA de Florencia: a quien está marcado no se le envía nada y no aparece en ninguna lista de envíos.
+   Todo envío o lista nueva tiene que pasar por fa180(p). waTel no devuelve los números que son solo de fallecidos (si lo comparte alguien vivo, sigue andando para esa persona). ==== */
+{const _w=waTel;let v=-1,M=new Set();const mu=()=>{if(v===ixv)return M;v=ixv;M=new Set();const P=DB.list('PERSONAS'),F=P.filter(fa180);if(F.length){for(const p of F){const t=_w(p.telefono);t&&M.add(t)}
+  for(const x of[...P.filter(p=>!fa180(p)),...DB.list('VENDEDORES'),...DB.list('GESTORES')])M.delete(_w(x.telefono))}return M};
+ waTel=function(t){const n=_w(t);return n&&D&&mu().has(n)?'':n}}
+/* una sola vez por cuenta: personas cuyos datos hablan de un fallecimiento. Tilda solo si lo dice de ella; si puede ser de un familiar, la muestra sin tildar. No marca nada sin confirmar */
+function cand180(){const RX=/falleci|difunt|q\.?\s?e\.?\s?p\.?\s?d|occis[oa]/i,PR=/\bfalleci[oó](?![\p{L}])(?!\s+(el|la|su|mi)\s)/iu,CL=/fallecimiento del? (cliente|asegurad[oa]|tomador|titular)/i,M=new Map(),
+  add=(id,t,rx)=>{t=String(t||'');const m=t.match(rx),p=m&&DB.get('PERSONAS',id);if(!p||fa180(p)||esJur(p))return;const s=(CL.test(t)||rx===RX&&PR.test(t)),i=m.index,x=t.slice(Math.max(0,i-40),i+60).replace(/\s+/g,' ').replace(/\d{9,}/g,'•••').trim(),a=M.get(p.id_persona);if(!a||s&&!a.s)M.set(p.id_persona,{p,s,x})};
+ for(const p of DB.list('PERSONAS'))add(p.id_persona,p.historial,RX);
+ for(const p of DB.list('POLIZAS'))add(p.id_tomador,p.comentarios,CL);
+ for(const s of DB.list('SINIESTROS'))add(DB.get('POLIZAS',s.id_poliza)?.id_tomador,s.relato_cliente,CL);
+ return[...M.values()].sort((a,b)=>b.s-a.s||nomPer(a.p).localeCompare(nomPer(b.p)))}
+let RV180=0;async function rev180(){if(RV180||!D||D.cfg?.whatsapp?.fall180)return;RV180=1;let L=cand180();if(!L.length)return;const h=sid;
+ for(let i=0;document.querySelector('dialog[open]');i++){if(i>1200)return;await new Promise(r=>setTimeout(r,500))}if(sid!==h||!D)return;
+ const r=await dlgX('¿Fallecieron?',`<p class="muted">Sus datos lo mencionan. A quien dejes tildado no se le envía nada más.</p>${L.map(x=>`<label class="l180"><input type="checkbox" data-f180="${esc(x.p.id_persona)}"${x.s?' checked':''}><span><b>${esc(nomPer(x.p))}</b><small class="muted">«…${esc(x.x)}…»</small></span></label>`).join('')}`,{no:'Después',ok:'Guardar'});
+ if(!r||!D||sid!==h)return;const S=[...$('#xB').querySelectorAll('[data-f180]:checked')].map(i=>i.dataset.f180);
+ for(const id of S){const p=DB.get('PERSONAS',id);p&&DB.save('PERSONAS',{...p,fallecido:'TRUE'})}
+ (D.cfg.whatsapp??={}).fall180='1';cfgDirty();if($('.e140')&&S140){S140.R=dest140();VW?.pinta?.()}try{renderIni()}catch{}toast(S.length?`${S.length} marcado${S.length===1?'':'s'} como fallecido${S.length===1?'':'s'}.`:'Listo.')}
+{const _c=cumAviso91;cumAviso91=async function(){try{await rev180()}catch(e){console.warn('rev180',e)}return _c.apply(this,arguments)}}
 </script>
 </body></html>
