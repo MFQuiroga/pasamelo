@@ -53,7 +53,7 @@ dialog .add .btn,dialog .foot .btn{display:inline-block;width:auto;margin:0}
 .draft{background:#b8954a22;border:1px solid #b8954a;border-radius:7px;padding:.4rem .6rem}
 .lnk{background:none;border:0;color:var(--verde2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .pill{display:inline-block;padding:.1rem .65rem;border-radius:99px;font-weight:600;font-size:.85rem;background:#d3e8da;color:var(--verde)}.pill.off{background:#f3e3de;color:#8a3b2b}.pill.fut{background:#f5ecd6;color:#7a5a12}.ok{color:#2e6b52;font-weight:700}.warn{color:#b8954a}h3{font-size:.9rem;margin:.6rem 0 .2rem;color:var(--gris)}
-.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}/* v177 */.k177:focus::after{content:'Enter ↵';margin-left:.6rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:5px;font-size:.78em;font-weight:500;opacity:.9}.fld input[readonly]{background:transparent;border-style:dashed}
+.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}.q178{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}.q178 input{flex:1 1 16rem;max-width:28rem}/* v177 */.k177:focus::after{content:'Enter ↵';margin-left:.6rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:5px;font-size:.78em;font-weight:500;opacity:.9}.fld input[readonly]{background:transparent;border-style:dashed}
 .lst{max-height:46vh;overflow:auto;margin-top:.4rem}.it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--borde);padding:.45rem .3rem;cursor:pointer;font:inherit;color:inherit}.it:hover{background:#1f4d3a0f}#xB span{white-space:pre-line}dialog#dX{width:460px}
 .err{color:#9b2c2c;font-size:.9rem;min-height:1.2em}
 dialog h3{font:600 1rem Georgia,serif;color:var(--verde);margin:1rem 0 .2rem}
@@ -827,7 +827,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='177', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='178', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6273,7 +6273,7 @@ const can140=r=>E140().no[r.id]?'b':S140.c[r.id]??(r.m?'m':r.w?'w':'x');
 function ya140(k){const t=E140().t[S140.tid]||{},Y=new Set();for(const id in t)if(t[id]?.[k]){const p=DB.get('PERSONAS',id)||S140.R.find(r=>r.id===id)?.p,v=p&&(k==='m'?mail140(p):waTel(p.telefono));v&&Y.add(v)}return Y}
 /* un solo envío por mail/teléfono. Compartido por varias personas = tarjeta y saludo SIN nombre (n=''); q = nombres, solo para mostrarle a la usuaria */
 function grupos140(k){const Y=ya140(k),M=new Map();
- for(const r of S140.R){if((S140.only&&!S140.only.has(r.id))||!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
+ for(const r of S140.R){if((S140.only?!S140.only.has(r.id):!hit178(r))||!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
  return[...M.values()].map(x=>{const q=yja140(x.R.map(r=>r.nn??nom48(r.p)));return{...x,q,n:x.R.length>1?'':q}})}
 const tjg140=(t,n)=>n?tj139(t,n):tj139({...t,conNom:false},null);
 /* v144: la forma de envío elegida queda guardada en este dispositivo, por tarjeta (no en _cfg: es una sola celda con tope) */
@@ -6282,45 +6282,51 @@ let SH144=false;document.addEventListener('click',e=>{SH144=e.shiftKey},true);
 /* v146: quiénes comparten mail o teléfono. com146 → Map id → grupo (array); vis144 los pone primero y juntos si S140.pr. Solo cambia el orden: no filtra ni cambia a quién se envía */
 function com146(V){const K=new Map(),G=new Map();for(const r of V){let g=[r];for(const k of['m','w']){if(!r[k])continue;const o=K.get(k+r[k]);if(o){const h=G.get(o.id);if(h!==g){for(const x of g)h.includes(x)||h.push(x);g=h;for(const x of g)G.set(x.id,g)}}else K.set(k+r[k],r)}G.set(r.id,g)}
  for(const[i,g]of G)if(g.length<2)G.delete(i);return G}
-const vis144=()=>{const V=S140.R.filter(r=>S140.g[r.g]);if(!S140.pr)return V;const G=com146(V),L=[...new Set(V.map(r=>G.get(r.id)).filter(Boolean))].flatMap(g=>V.filter(r=>g.includes(r)));return[...L,...V.filter(r=>!G.has(r.id))]};
+/* v178: bas144 = toda la lista de los grupos tildados (lo tildado vale aunque el buscador lo esconda); vis144 = lo que se ve con el buscador */
+const hit178=r=>{const q=norm(S140.q).trim();if(!q)return true;const p=r.p||{};if(/^[\d\s+()-]+$/.test(q))return String(p.telefono||'').replace(/\D/g,'').includes(q.replace(/\D/g,''));
+ const h=norm([r.d,nomPer(p),p.nombre,p.apellido,p.apodo,r.m,p.telefono].filter(Boolean).join(' '));return q.split(/\s+/).every(w=>h.includes(w))};
+const vis144=()=>bas144().filter(hit178);
+let T178=0;$('#vB').addEventListener('input',e=>{if(e.target.id!=='q178')return;S140.q=e.target.value;clearTimeout(T178);T178=setTimeout(()=>{const i=$('#q178');if(!i)return;const f=document.activeElement===i,a=i.selectionStart;VW?.pinta?.();const n=$('#q178');if(f&&n){n.focus({preventScroll:true});n.setSelectionRange(a,a)}},200)});
+const bas144=()=>{const V=S140.R.filter(r=>S140.g[r.g]);if(!S140.pr)return V;const G=com146(V),L=[...new Set(V.map(r=>G.get(r.id)).filter(Boolean))].flatMap(g=>V.filter(r=>g.includes(r)));return[...L,...V.filter(r=>!G.has(r.id))]};
 /* v150: marcar a mano como ya enviado / volver a pendiente (solo el canal elegido en «Enviar por») */
 const hay150=r=>{const x=E140().t[S140.tid]?.[r.id];return!!(x?.m||x?.w)};
-async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el envío.');const S=vis144().filter(r=>S140.s.has(r.id)),L=v==='ya'?S.filter(r=>['m','w'].some(k=>r[k]&&can140(r).includes(k))):S.filter(hay150);if(!L.length)return toast('Nadie para marcar.');
+async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el envío.');const S=bas144().filter(r=>S140.s.has(r.id)),L=v==='ya'?S.filter(r=>['m','w'].some(k=>r[k]&&can140(r).includes(k))):S.filter(hay150);if(!L.length)return toast('Nadie para marcar.');
  const c=k=>L.filter(r=>r[k]&&can140(r).includes(k)).length;let ks=['m','w'];
  if(v==='ya'){const O=[['m','✉ Mail'],['w','💬 WhatsApp']].filter(o=>c(o[0])),i=await ask('¿Por dónde ya se la enviaste? No se les va a mandar de nuevo.',[...O.map(o=>`${o[1]} (${c(o[0])})`),'Cancelar']);if(!O[i])return;ks=[O[i][0]]}
  else if(await ask(`¿Volver ${L.length} a pendiente${L.length===1?'':'s'}? Se les va a mandar de nuevo.`,['↺ Pendiente','Cancelar'])!==0)return;
  let q=0;const T=(E140().t[S140.tid]??={});for(const r of L){if(v!=='ya'){delete T[r.id];continue}for(const k of ks)if(r[k]&&can140(r).includes(k)){(T[r.id]??={})[k]??=hoy();q++}}
  S140.s.clear();cfgDirty();VW?.pinta?.();toast(v==='ya'?`${q} marcado${q===1?'':'s'} como enviado${q===1?'':'s'}.`:`${L.length} pendientes.`)}
-function bar144(){const V=vis144(),S=V.filter(r=>S140.s.has(r.id)),n=S.length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=n>0&&n===V.length;a.indeterminate=n>0&&n<V.length;b.classList.toggle('on',n>0);
+function bar144(){const V=vis144(),S=bas144().filter(r=>S140.s.has(r.id)),n=S.length,nv=V.filter(r=>S140.s.has(r.id)).length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=nv>0&&nv===V.length;a.indeterminate=nv>0&&nv<V.length;b.classList.toggle('on',n>0);
  const q=n===1?'1 seleccionado':`${n} seleccionados`,est=n===1?'este':`estos ${n}`,pe=S.some(hay150);
  b.querySelector('.b168a').innerHTML=n?`<b>${q}</b><button class="btn e168b" data-v="e168">✈ Enviar ahora a ${est}</button>`:'<span>Tildá contactos para cambiar varios juntos o enviarles ahora.</span>';
  b.querySelector('.b168b').innerHTML=`<select data-b168="c"${n?'':' disabled'} title="Cambia «Enviar por» de los seleccionados (no envía nada)"><option value="">${n?'Cambiar a…':'—'}</option><option value="m">✉ Mail</option><option value="w">💬 WhatsApp</option><option value="mw">✉ + 💬 Los dos</option><option value="x">— Esta vez no</option></select>`;
  b.querySelector('.b168c').innerHTML=`<select data-b168="e"${n?'':' disabled'} title="Corrige la columna «Enviado» sin mandar nada"><option value="">${n?'Marcar como…':'—'}</option><option value="ya">✓ Ya enviado</option>${pe?'<option value="pend">↺ Pendiente (se manda de nuevo)</option>':''}</select>`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
-function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={ok:0,no:0,b:0};for(const r of vis144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
+function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={ok:0,no:0,b:0};for(const r of bas144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
  S140.s.clear();gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
 async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
  const i=await ask176('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar'],gm.length?O.length:0),k=O[i]?.[0];KB176=null;if(!k)return;
  if(k.includes('m')&&!await mails140(t,gm))return;if(!k.includes('w'))return;if(!abierta149(t.id))return toast('Salieron los mails. Faltan los WhatsApp: volvé a «Enviar a clientes».');return wa140(t,gw)}
 function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
- pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(V);
+ pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(bas144()),hay=norm(S140.q).trim(),fu=hay?[['vig','Con póliza vigente'],['ex','Ex-clientes'],...GR169].filter(([k])=>!S140.g[k]).map(([k,l])=>[l,R.filter(r=>r.g===k&&hit178(r)).length]).filter(x=>x[1]):[];
   const co=(r,k)=>{const q=(CO.get(r.id)||[]).filter(x=>x!==r&&r[k]&&x[k]===r[k]);return q.length?` <small class="muted" title="${esc('Lo comparte con '+yja140(q.map(x=>nomPer(x.p)))+'. Si les mandás a más de uno, sale una sola tarjeta, sin nombre.')}">👥</small>`:''},sc=$('#vB').scrollTop,sd=$('#dV').scrollTop;
   const gm=grupos140('m'),gw=grupos140('w'),sin=V.filter(r=>can140(r)==='x'||(can140(r)==='m'&&!r.m)||(can140(r)==='w'&&!r.w)).length,hd=E.dia?.f===hoy()?E.dia.n:0;
   const o=(r,v,l)=>`<option value="${v}"${can140(r)===v?' selected':''}${(v.includes('m')&&!r.m)||(v.includes('w')&&!r.w)?' disabled':''}>${l}</option>`;
   $('#vB').innerHTML=`<div class="e140"><p class="muted">🧪 Prueba: si no te convence, se saca. Tarjeta: <b>${esc(nom139(t))}</b>.</p>
   <div class="r139"><label class="chk"><input type="checkbox" data-g140="vig"${S140.g.vig?' checked':''}> Con póliza vigente (${n('vig')})</label><label class="chk"><input type="checkbox" data-g140="ex"${S140.g.ex?' checked':''}> Ex-clientes del último año (${n('ex')})</label>${GR169.map(([k,l])=>`<label class="chk"${n(k)?'':' title="No hay datos cargados con mail o teléfono"'}><input type="checkbox" data-g140="${k}"${S140.g[k]?' checked':''}${n(k)?'':' disabled'}> ${l} (${n(k)})</label>`).join('')}${CO.size?`<label class="chk" title="Solo cambia el orden de la lista"><input type="checkbox" data-pr146${S140.pr?' checked':''}> 👥 Ver primero los que comparten mail o teléfono (${CO.size})</label>`:''}</div>
   <p class="c140">✉ <b>${gm.length}</b> mails por mandar · 💬 <b>${gw.length}</b> WhatsApp por mandar${sin?` · ${sin} sin contacto o sin enviar`:''}${hd?` · hoy ya salieron ${hd} mails`:''}</p>
-  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ Enviar a toda la lista</button><button class="btn sec" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
+  <div class="add"><button class="btn" data-v="e144"${gm.length+gw.length?'':' disabled'}>✈ ${hay?'Enviar a los encontrados':'Enviar a toda la lista'}</button><button class="btn sec" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Mandarme una prueba</button><button class="btn sec" data-v="d140" title="Para lista de difusión o estado de WhatsApp">🖼 Descargar sin nombre</button></div>
   <div id="pr140"></div>
+  <div class="q178"><input id="q178" type="search" value="${esc(S140.q||'')}" placeholder="🔎 Buscar por nombre, apodo, mail o teléfono" aria-label="Buscar persona" autocomplete="off">${hay?`<small class="muted">${V.length} encontrado${V.length===1?'':'s'}${fu.length?` · Sin tildar arriba: ${fu.map(x=>`${x[0]} (${x[1]})`).join(', ')}`:''}</small>`:''}</div>
   <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="4" class="b168a"></td><td class="b168b"></td><td class="b168c"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(r.d||nomPer(r.p))}${TAG169[r.g]?` <small class="muted">${TAG169[r.g]}</small>`:''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
    <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144();av149()},
  async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e168'){if(!S140.s.size)return;S140.only=new Set(S140.s);try{return await enviar144(t)}finally{S140.only=null}}if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
   if(a==='p140')return prueba147(t);},
- change(el){if(el.dataset.b168){const v=el.value;el.value='';if(!v)return;return el.dataset.b168==='c'?set144(v):marca150(v)}if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(vis144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
-  if(el.id==='a144'){S140.s=new Set(el.checked?vis144().map(r=>r.id):[]);return bar144()}
+ change(el){if(el.dataset.b168){const v=el.value;el.value='';if(!v)return;return el.dataset.b168==='c'?set144(v):marca150(v)}if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(bas144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
+  if(el.id==='a144'){for(const r of vis144())S140.s[el.checked?'add':'delete'](r.id);return bar144()}
   if(el.dataset.s144){const V=vis144().map(r=>r.id),i=el.dataset.s144,j=V.indexOf(S140.u),k=V.indexOf(i);for(const x of SH144&&j>=0?V.slice(Math.min(j,k),Math.max(j,k)+1):[i])el.checked?S140.s.add(x):S140.s.delete(x);S140.u=i;return bar144()}
   const id=el.dataset.c140;if(!id)return;const E=E140();
   if(el.value==='b')E.no[id]=1;else{delete E.no[id];S140.c[id]=el.value;gc144()}cfgDirty();this.pinta()}})}
@@ -6804,8 +6810,8 @@ for(const st of TOUR.sin.s)if(st.f&&st.e&&!st.ayu&&!st.pre)st.pre=()=>S167.ver(s
    Grupos nuevos (destildados al abrir): cia = contactos de las compañías (COMPANIAS.contactos), ven = vendedores y dateros (VENDEDORES),
    per = peritos (GESTORES con tipo «perito»), col = otros colaboradores (resto de GESTORES), pro = prospectos (PERSONAS sin pólizas marcadas como Prospecto).
    REGLA de Florencia: toda forma nueva de guardar contactos a los que corresponda saludar se suma acá (otros169). ==== */
-const GR169=[['cia','Compañías de seguros'],['ven','Vendedores y dateros'],['per','Peritos'],['col','Otros colaboradores (gestores…)'],['pro','Prospectos']];
-const TAG169={ex:'ex',cia:'compañía',ven:'vendedor',per:'perito',col:'colaborador',pro:'prospecto'};
+const GR169=[['cia','Compañías de seguros'],['ven','Vendedores y dateros'],['per','Peritos'],['col','Otros colaboradores (gestores…)'],['pro','Prospectos'],['otr','Otras personas']];
+const TAG169={ex:'ex',cia:'compañía',ven:'vendedor',per:'perito',col:'colaborador',pro:'prospecto',otr:'otra persona'};
 function otros169(){const R=[],act=x=>!/^(false|0|no)$/i.test(String(x?.activo??'').trim()),mk=(id,g,nom,tel,mail,d)=>{const p={nombre:nom||'',apellido:'',telefono:tel||'',email:mail||''};return{id,g,p,d,nn:nom?nom48(p):'',m:mail140(p),w:waTel(p.telefono)}};
  for(const c of DB.list('COMPANIAS')){let L=[];try{L=JSON.parse(c.contactos||'[]')}catch{}for(const k of L||[]){if(!k||!(k.mail||k.tel))continue;R.push(mk(`cia:${c.id_compania}:${k.id||k.mail||k.tel}`,'cia',String(k.nombre||'').trim(),k.tel,k.mail,[String(k.nombre||'').trim()||k.area,`(${[k.nombre&&k.area,c.nombre].filter(Boolean).join(' · ')})`].filter(Boolean).join(' ')))}}
  for(const v of DB.list('VENDEDORES'))if(act(v)&&(v.email||v.telefono))R.push(mk('ven:'+v.id_vendedor,'ven',v.nombre,v.telefono,v.email,v.nombre));
@@ -6813,7 +6819,11 @@ function otros169(){const R=[],act=x=>!/^(false|0|no)$/i.test(String(x?.activo??
  const conPol=new Set(DB.list('POLIZAS').map(p=>p.id_tomador));
  for(const p of DB.list('PERSONAS'))if(/prospecto/i.test(p.estado_relacion||'')&&!conPol.has(p.id_persona)&&(p.email||p.telefono))R.push({id:p.id_persona,p,g:'pro',m:mail140(p),w:waTel(p.telefono)});
  return R.sort((a,b)=>(a.d||nomPer(a.p)).localeCompare(b.d||nomPer(b.p)))}
-{const _d=dest140;dest140=function(){const A=_d(),ya=new Set(A.map(r=>r.id));return[...A,...otros169().filter(r=>!ya.has(r.id))]}}
+{const _d=dest140;dest140=function(){const A=_d(),ya=new Set(A.map(r=>r.id)),L=[...A,...otros169().filter(r=>!ya.has(r.id))];
+ /* v178: «Otras personas» = PERSONAS con mail o teléfono que no entraron en ningún grupo. Si es la misma que un contacto de compañía, vendedor o gestor (mismo mail o teléfono), no se repite */
+ const en=new Set(L.map(r=>r.id)),C=new Set(L.filter(r=>String(r.id).includes(':')).flatMap(r=>[r.m,r.w]).filter(Boolean)),O=[];
+ for(const p of DB.list('PERSONAS')){if(en.has(p.id_persona))continue;const m=mail140(p),w=waTel(p.telefono);if((m||w)&&!C.has(m)&&!C.has(w))O.push({id:p.id_persona,p,g:'otr',m,w})}
+ return[...L,...O.sort((a,b)=>nomPer(a.p).localeCompare(nomPer(b.p)))]}}
 
 /* ==== v170 · 1) reclamo: el checklist va adentro del formulario, igual que el siniestro (v160/v162). No rehace campos: envuelve los que ya dibuja S.render.
    Requisitos = req170: los de req85 (mismas claves en RECLAMOS.checklist y .adjuntos) + los obligatorios del formulario. p:1 = se le pide al cliente (cuenta en «Pedir lo que falta»). ==== */
