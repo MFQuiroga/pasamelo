@@ -747,7 +747,7 @@ body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem
 /* v168 */
 dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:58px!important;margin-top:12px!important;font-size:19px!important;font-weight:700;letter-spacing:.01em}
 .e140 .tw{overflow:visible!important}.t140 tr.b144 td{border-radius:0}.t140 tr.b144 td.b168a{border-radius:8px 0 0 8px}.t140 tr.b144 td.b168c{border-radius:0 8px 8px 0}
-.b144 .b168a{color:var(--gris);font-size:.9rem}.b144 .b168a b{margin-right:.6rem}.b144.on .b168a{color:#fff}.b144 select{width:100%;min-width:0;font-size:.9rem}
+dialog#dV .b144 .b168a [data-v=ns179]{background:transparent!important;color:#fff!important;border:0!important;width:auto!important;display:inline-flex;margin:0 0 0 .3rem;padding:.3rem .5rem}.b144 .b168a{color:var(--gris);font-size:.9rem}.b144 .b168a b{margin-right:.6rem}.b144.on .b168a{color:#fff}.b144 select{width:100%;min-width:0;font-size:.9rem}
 #vB .b144 .e168b{width:auto!important;margin:0!important;background:#fff!important;color:var(--verde)!important;border:0!important;font-weight:600}
 @media(max-width:899px){.t140 tr.b144{display:grid!important;grid-template-columns:1fr 1fr;gap:.4rem;padding:.4rem;background:#f5f0e2;border-radius:8px}.t140 tr.b144.on{background:var(--verde)}.t140 tr.b144 td{display:block!important;padding:0!important;background:transparent!important}.t140 tr.b144 td.b168a{grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:.4rem;align-items:center}}
 </style></head><body>
@@ -827,7 +827,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='178', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='179', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6295,20 +6295,21 @@ async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el
  if(v==='ya'){const O=[['m','✉ Mail'],['w','💬 WhatsApp']].filter(o=>c(o[0])),i=await ask('¿Por dónde ya se la enviaste? No se les va a mandar de nuevo.',[...O.map(o=>`${o[1]} (${c(o[0])})`),'Cancelar']);if(!O[i])return;ks=[O[i][0]]}
  else if(await ask(`¿Volver ${L.length} a pendiente${L.length===1?'':'s'}? Se les va a mandar de nuevo.`,['↺ Pendiente','Cancelar'])!==0)return;
  let q=0;const T=(E140().t[S140.tid]??={});for(const r of L){if(v!=='ya'){delete T[r.id];continue}for(const k of ks)if(r[k]&&can140(r).includes(k)){(T[r.id]??={})[k]??=hoy();q++}}
- S140.s.clear();cfgDirty();VW?.pinta?.();toast(v==='ya'?`${q} marcado${q===1?'':'s'} como enviado${q===1?'':'s'}.`:`${L.length} pendientes.`)}
+ cfgDirty();VW?.pinta?.();toast(v==='ya'?`${q} marcado${q===1?'':'s'} como enviado${q===1?'':'s'}.`:`${L.length} pendientes.`)}
 function bar144(){const V=vis144(),S=bas144().filter(r=>S140.s.has(r.id)),n=S.length,nv=V.filter(r=>S140.s.has(r.id)).length,a=$('#a144'),b=$('.b144');if(!a||!b)return;a.checked=nv>0&&nv===V.length;a.indeterminate=nv>0&&nv<V.length;b.classList.toggle('on',n>0);
  const q=n===1?'1 seleccionado':`${n} seleccionados`,est=n===1?'este':`estos ${n}`,pe=S.some(hay150);
- b.querySelector('.b168a').innerHTML=n?`<b>${q}</b><button class="btn e168b" data-v="e168">✈ Enviar ahora a ${est}</button>`:'<span>Tildá contactos para cambiar varios juntos o enviarles ahora.</span>';
+ b.querySelector('.b168a').innerHTML=n?`<b>${q}</b><button class="btn e168b" data-v="e168">✈ Enviar ahora a ${est}</button><button class="btn sec" data-v="ns179">✕ Quitar selección</button>`:'<span>Tildá contactos para cambiar varios juntos o enviarles ahora.</span>';
  b.querySelector('.b168b').innerHTML=`<select data-b168="c"${n?'':' disabled'} title="Cambia «Enviar por» de los seleccionados (no envía nada)"><option value="">${n?'Cambiar a…':'—'}</option><option value="m">✉ Mail</option><option value="w">💬 WhatsApp</option><option value="mw">✉ + 💬 Los dos</option><option value="x">— Esta vez no</option></select>`;
  b.querySelector('.b168c').innerHTML=`<select data-b168="e"${n?'':' disabled'} title="Corrige la columna «Enviado» sin mandar nada"><option value="">${n?'Marcar como…':'—'}</option><option value="ya">✓ Ya enviado</option>${pe?'<option value="pend">↺ Pendiente (se manda de nuevo)</option>':''}</select>`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
 function set144(v){if(v==='ya'||v==='pend')return marca150(v);const E=E140(),n={ok:0,no:0,b:0};for(const r of bas144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
- S140.s.clear();gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
-async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return;
+ gc144();VW.pinta();toast([`${n.ok} cambiado${n.ok===1?'':'s'}`,n.no&&`${n.no} sin ${v==='m'?'mail':v==='w'?'teléfono':'contacto'}: igual que antes`,n.b&&`${n.b} en «Nunca más»`].filter(Boolean).join(' · '))}
+async function enviar144(t){if(ENV149?.run&&!grupos140('w').length)return toast('Los mails ya se están enviando.');const gm=ENV149?.run?[]:grupos140('m'),gw=grupos140('w'),O=[];if(gm.length)O.push(['m',`✉ Mails (${gm.length})`]);if(gw.length)O.push(['w',`💬 WhatsApp (${gw.length})`]);if(O.length>1)O.push(['mw','✉ + 💬 Ambos']);if(!O.length)return toast('No queda nadie pendiente: ya se les envió o están en «Esta vez no».');
  const i=await ask176('¿Qué enviamos?'+(gm.length?`\n✉ Salen solos desde ${user?.email||'tu Gmail'}.`:'')+(gw.length?'\n💬 Se abren de a uno para pegar la tarjeta.':''),[...O.map(o=>o[1]),'Cancelar'],gm.length?O.length:0),k=O[i]?.[0];KB176=null;if(!k)return;
  if(k.includes('m')&&!await mails140(t,gm))return;if(!k.includes('w'))return;if(!abierta149(t.id))return toast('Salieron los mails. Faltan los WhatsApp: volvé a «Enviar a clientes».');return wa140(t,gw)}
-function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
+/* v179: lo tildado (y los grupos) sigue hasta que la usuaria lo quite, aunque cierre y vuelva a abrir la misma tarjeta */
+function env140(tid){const a=S140?.tid===tid&&S140.h===sid?S140:null;S140={tid,h:sid,g:a?.g||{vig:true,ex:true},c:{},s:a?.s||new Set(),R:dest140()};S140.c=LS.get(kc144())||{};vista('Enviar tarjeta',{
  pinta(){const t=L139().find(x=>x.id===S140.tid);if(!t)return;const E=E140(),st=E.t[t.id]||{},R=S140.R,n=g=>R.filter(r=>r.g===g).length,V=vis144(),ym=ya140('m'),yw=ya140('w'),CO=com146(bas144()),hay=norm(S140.q).trim(),fu=hay?[['vig','Con póliza vigente'],['ex','Ex-clientes'],...GR169].filter(([k])=>!S140.g[k]).map(([k,l])=>[l,R.filter(r=>r.g===k&&hit178(r)).length]).filter(x=>x[1]):[];
   const co=(r,k)=>{const q=(CO.get(r.id)||[]).filter(x=>x!==r&&r[k]&&x[k]===r[k]);return q.length?` <small class="muted" title="${esc('Lo comparte con '+yja140(q.map(x=>nomPer(x.p)))+'. Si les mandás a más de uno, sale una sola tarjeta, sin nombre.')}">👥</small>`:''},sc=$('#vB').scrollTop,sd=$('#dV').scrollTop;
   const gm=grupos140('m'),gw=grupos140('w'),sin=V.filter(r=>can140(r)==='x'||(can140(r)==='m'&&!r.m)||(can140(r)==='w'&&!r.w)).length,hd=E.dia?.f===hoy()?E.dia.n:0;
@@ -6322,10 +6323,10 @@ function env140(tid){S140={tid,g:{vig:true,ex:true},c:{},s:new Set(),R:dest140()
   <div class="tw"><table class="t140"><thead><tr><th class="k144"><label><input type="checkbox" id="a144" title="Elegir todos / ninguno" aria-label="Elegir todos"><span>Elegir todos</span></label></th><th>Nombre</th><th>Mail</th><th>Teléfono</th><th>Enviar por</th><th>Enviado</th></tr><tr class="b144"><td colspan="4" class="b168a"></td><td class="b168b"></td><td class="b168c"></td></tr></thead><tbody>${V.map((r,i)=>{const s=st[r.id]||{},c=can140(r);return`<tr class="${S140.pr&&i&&CO.get(r.id)!==CO.get(V[i-1].id)?'g146 ':''}${c==='b'||c==='x'?'off':''}"><td class="k144"><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nomPer(r.p))}"></td><td data-l="Nombre">${esc(r.d||nomPer(r.p))}${TAG169[r.g]?` <small class="muted">${TAG169[r.g]}</small>`:''}</td><td data-l="Mail">${esc(r.m||'—')}${co(r,'m')}</td><td data-l="Teléfono">${esc(r.p.telefono||'—')}${co(r,'w')}</td>
    <td data-l="Enviar por"><select data-c140="${esc(r.id)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td>
    <td data-l="Enviado">${[s.m?'✉ '+fmtD(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ ya salió a ese mail',s.w?'💬 '+fmtD(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 ya salió a ese número'].filter(Boolean).join(' · ')||'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;bar144();$('#vB').scrollTop=sc;$('#dV').scrollTop=sd;top144();av149()},
- async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='e168'){if(!S140.s.size)return;S140.only=new Set(S140.s);try{return await enviar144(t)}finally{S140.only=null}}if(a==='e144')return enviar144(t);
+ async click(a,id){const t=L139().find(x=>x.id===S140.tid);if(!t)return;if(a==='set144')return set144(id);if(a==='ns179'){S140.s.clear();return bar144()}if(a==='e168'){if(!S140.s.size)return;S140.only=new Set(S140.s);try{return await enviar144(t)}finally{S140.only=null}}if(a==='e144')return enviar144(t);
   if(a==='d140')return bajar(nom139(t).replace(/[^\p{L}\p{N} _-]/gu,'')+'.png',await tj139({...t,conNom:false},null));
   if(a==='p140')return prueba147(t);},
- change(el){if(el.dataset.b168){const v=el.value;el.value='';if(!v)return;return el.dataset.b168==='c'?set144(v):marca150(v)}if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;const V=new Set(bas144().map(r=>r.id));for(const i of S140.s)V.has(i)||S140.s.delete(i);return this.pinta()}
+ change(el){if(el.dataset.b168){const v=el.value;el.value='';if(!v)return;return el.dataset.b168==='c'?set144(v):marca150(v)}if('pr146'in el.dataset){S140.pr=el.checked;return this.pinta()}if(el.dataset.g140){S140.g[el.dataset.g140]=el.checked;return this.pinta()}
   if(el.id==='a144'){for(const r of vis144())S140.s[el.checked?'add':'delete'](r.id);return bar144()}
   if(el.dataset.s144){const V=vis144().map(r=>r.id),i=el.dataset.s144,j=V.indexOf(S140.u),k=V.indexOf(i);for(const x of SH144&&j>=0?V.slice(Math.min(j,k),Math.max(j,k)+1):[i])el.checked?S140.s.add(x):S140.s.delete(x);S140.u=i;return bar144()}
   const id=el.dataset.c140;if(!id)return;const E=E140();
