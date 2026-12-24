@@ -839,7 +839,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='182', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='183', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6285,8 +6285,8 @@ const can140=r=>E140().no[r.id]?'b':S140.c[r.id]??(r.m?'m':r.w?'w':'x');
 /* mails (k='m') o teléfonos (k='w') que ya recibieron esta tarjeta, sea quien sea la persona */
 function ya140(k){const t=E140().t[S140.tid]||{},Y=new Set();for(const id in t)if(t[id]?.[k]){const p=DB.get('PERSONAS',id)||S140.R.find(r=>r.id===id)?.p,v=p&&(k==='m'?mail140(p):waTel(p.telefono));v&&Y.add(v)}return Y}
 /* un solo envío por mail/teléfono. Compartido por varias personas = tarjeta y saludo SIN nombre (n=''); q = nombres, solo para mostrarle a la usuaria */
-function grupos140(k){const Y=ya140(k),M=new Map();
- for(const r of S140.R){if((S140.only?!S140.only.has(r.id):!hit178(r)||S140.f&&S140.f!=='env')||!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
+function grupos140(k){const Y=ya140(k),M=new Map(),fe=!S140.only&&S140.f&&est182();
+ for(const r of S140.R){if((S140.only?!S140.only.has(r.id):!hit178(r)||fe&&fe(r)!==S140.f)||!S140.g[r.g]||!r[k]||!can140(r).includes(k)||Y.has(r[k]))continue;const x=M.get(r[k])||{to:r[k],R:[]};x.R.push(r);M.set(r[k],x)}
  return[...M.values()].map(x=>{const q=yja140(x.R.map(r=>r.nn??nom48(r.p)));return{...x,q,n:x.R.length>1?'':q}})}
 const tjg140=(t,n)=>n?tj139(t,n):tj139({...t,conNom:false},null);
 /* v144: la forma de envío elegida queda guardada en este dispositivo, por tarjeta (no en _cfg: es una sola celda con tope) */
@@ -6299,9 +6299,10 @@ function com146(V){const K=new Map(),G=new Map();for(const r of V){let g=[r];for
 const hit178=r=>{const q=norm(S140.q).trim();if(!q)return true;const p=r.p||{};if(/^[\d\s+()-]+$/.test(q))return String(p.telefono||'').replace(/\D/g,'').includes(q.replace(/\D/g,''));
  const h=norm([r.d,nomPer(p),p.nombre,p.apellido,p.apodo,r.m,p.telefono].filter(Boolean).join(' '));return q.split(/\s+/).every(w=>h.includes(w))};
 /* v182: estado de cada uno. env = falta enviarle · ok = ya la recibió · no = «Esta vez no» · sin = sin mail ni teléfono útil · nun = «Nunca más». La lista va siempre en ese orden */
-const ES182=[['env','Para enviar','#2e6b52'],['ok','Enviados','#b8954a'],['no','Esta vez no','#a9aea9'],['sin','Sin contacto','#a9aea9'],['nun','Nunca más','#b0503f']];
+/* v183: med = ya la recibió por un medio y falta el otro (antes se mezclaba con «Para enviar») */
+const ES182=[['env','Para enviar','#2e6b52'],['med','Falta un medio','#d08a2e'],['ok','Enviados','#b8954a'],['no','Esta vez no','#a9aea9'],['sin','Sin contacto','#a9aea9'],['nun','Nunca más','#b0503f']];
 function est182(){const Y={m:ya140('m'),w:ya140('w')},t=E140().t[S140.tid]||{};return r=>{const c=can140(r);if(c==='b')return'nun';if(!r.m&&!r.w)return'sin';if(c==='x')return'no';const K=['m','w'].filter(k=>c.includes(k)&&r[k]);
- return K.some(k=>!Y[k].has(r[k]))?'env':K.length?'ok':'sin'}}
+ return K.some(k=>!Y[k].has(r[k]))?(t[r.id]?.m||t[r.id]?.w||K.some(k=>Y[k].has(r[k]))?'med':'env'):K.length?'ok':'sin'}}
 const ord182=V=>{const f=est182(),I=ES182.map(x=>x[0]);return V.map((r,i)=>[I.indexOf(f(r)),i,r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>(x[2].e182=I[x[0]],x[2]))};
 const vis144=()=>ord182(bas144().filter(hit178)).filter(r=>!S140.f||r.e182===S140.f);
 let T178=0;$('#vB').addEventListener('input',e=>{if(e.target.id!=='q178')return;S140.q=e.target.value;clearTimeout(T178);T178=setTimeout(()=>{const i=$('#q178');if(!i)return;const f=document.activeElement===i,a=i.selectionStart;VW?.pinta?.();const n=$('#q178');if(f&&n){n.focus({preventScroll:true});n.setSelectionRange(a,a)}},200)});
@@ -6317,12 +6318,21 @@ async function marca150(v){if(ENV149?.run)return toast('Esperá a que termine el
 function bar144(){const V=vis144(),B=bas144(),S=B.filter(r=>S140.s.has(r.id)),n=S.length,a=$('#a144'),b=$('.p182');if(!a||!b)return;const nv=V.filter(r=>S140.s.has(r.id)).length;a.checked=nv>0&&nv===V.length;a.indeterminate=nv>0&&nv<V.length;b.classList.toggle('on',n>0);
  if(n)S140.only=new Set(S140.s);const gm=grupos140('m'),gw=grupos140('w');S140.only=null;const p=new Set([...gm,...gw].flatMap(g=>g.R.map(r=>r.id))).size,det=[gm.length&&`✉ ${gm.length}`,gw.length&&`💬 ${gw.length}`].filter(Boolean).join(' · '),hd=E140().dia?.f===hoy()?E140().dia.n:0,bt=v=>`<button class="btn" data-v="${v}"${p?'':' disabled'}>${p?`✈ Enviar a ${p} ${p===1?'persona':'personas'}`:'Nadie para enviar'}</button>`;
  b.innerHTML=n?`<span class="i182"><b>${n} ${n===1?'elegido':'elegidos'}</b><small>${det||'ya la recibieron o no corresponde'}</small></span><button class="btn l182" data-v="in181" title="Elige a los que no estaban elegidos y suelta a los demás (de los que ves)">⇄ Invertir</button><button class="btn l182" data-v="ns179" title="Suelta a todos">✕ Quitar</button><select data-b168="c" title="Cambia «Enviar por» de los elegidos (no envía nada)"><option value="">Enviar por…</option><option value="m">✉ Mail</option><option value="w">💬 WhatsApp</option><option value="mw">✉ + 💬 Los dos</option><option value="x">— Esta vez no</option><option value="b">🚫 Nunca más</option></select><select data-b168="e" title="Corrige «Enviado» sin mandar nada"><option value="">Marcar como…</option><option value="ya">✓ Ya enviado</option>${S.some(hay150)?'<option value="pend">↺ Pendiente (se manda de nuevo)</option>':''}</select>${bt('e168')}`
-  :`<span class="i182">${p?`<b>${det}</b> por mandar`:S140.f&&S140.f!=='env'?'A estos no se les envía':'<b>No queda nadie pendiente</b>'}<small>${hd?`Hoy salieron ${hd} mails`:p?'Tildá si querés elegir solo a algunos':''}</small></span><button class="btn l182" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Prueba a mí</button><button class="btn l182" data-v="d140" title="Descarga la tarjeta sin nombre, para lista de difusión o estado de WhatsApp">🖼 Descargar</button>${bt('e144')}`;
+  :`<span class="i182">${p?`<b>${det}</b> por mandar`:S140.f&&!/env|med/.test(S140.f)?'A estos no se les envía':'<b>No queda nadie pendiente</b>'}<small>${hd?`Hoy salieron ${hd} mails`:p?'Tildá si querés elegir solo a algunos':''}</small></span><button class="btn l182" data-v="p140" title="Te llega a vos, por mail o WhatsApp, para ver cómo queda">🧪 Prueba a mí</button><button class="btn l182" data-v="d140" title="Descarga la tarjeta sin nombre, para lista de difusión o estado de WhatsApp">🖼 Descargar</button>${bt('e144')}`;
  document.querySelectorAll('#vB [data-s144]').forEach(i=>{const o=S140.s.has(i.dataset.s144);i.checked=o;i.closest('tr').classList.toggle('sel',o)})}
+/* v183: tarjetas en las que esa persona recibió algo este año (k = 'w' solo WhatsApp) */
+const rec183=(id,k)=>{const a=hoy().slice(0,4),T=E140().t,L=Object.keys(T).filter(x=>{const e=T[x]?.[id];return e&&(String(e.w||'').startsWith(a)||!k&&String(e.m||'').startsWith(a))});return L.length?L:null};
+/* corrección pedida por Florencia (24/12/2026): quien recibió WhatsApp este año y quedó en «Nunca más» por error pasa a «Los dos». Se ofrece una sola vez por cuenta */
+async function fix183(){const E=E140();if(E.fix183)return;const L=dest140().filter(r=>E.no[r.id]&&rec183(r.id,'w'));if(!L.length)return;const n=L.length,h=sid;
+ const i=await ask(`${n} ${n===1?'persona está':'personas están'} en «Nunca más», pero este año ya les mandaste WhatsApp:\n${L.slice(0,12).map(r=>r.d||nomPer(r.p)).join(', ')}${n>12?` y ${n-12} más`:''}`,['✓ Pasar a «Los dos»','Dejar en «Nunca más»','Después']);
+ if(!D||sid!==h||i===2||!(i>=0))return;const E2=E140();E2.fix183=1;
+ if(i===0){for(const r of L){delete E2.no[r.id];for(const tid of rec183(r.id,'w')){const k='e144:'+sid+':'+tid,C=S140?.tid===tid?S140.c:LS.get(k)||{};C[r.id]=(r.m?'m':'')+(r.w?'w':'')||'w';LS.set(k,C)}}toast(`${n} ${n===1?'corregida':'corregidas'}.`)}
+ cfgDirty();if($('.e140'))VW?.pinta?.()}
+{const _e=env140;env140=function(){const x=_e.apply(this,arguments);setTimeout(()=>fix183().catch(e=>console.warn('fix183',e)),300);return x}}
 /* v181: los que la usuaria puso «Esta vez no» (de los que se ven) → «Nunca más» (vale para todas las tarjetas) */
 const nx181=()=>vis144().filter(r=>!E140().no[r.id]&&S140.c[r.id]==='x');
 async function nunca181(L){const n=L.length;if(!n)return;const N=L.slice(0,8).map(r=>r.d||nomPer(r.p)).join(', ')+(n>8?` y ${n-8} más`:'');
- if(await ask(`¿No enviarle${n===1?'':'s'} nunca más tarjetas?\n${N}\n\nLo podés cambiar después en «Enviar por».`,['🚫 Nunca más','Cancelar'])!==0)return;
+ if(await ask(`¿No enviarle${n===1?'':'s'} nunca más tarjetas?\n${N}${(q=>q?`\n\n⚠️ ${q===n?(n===1?'Ya recibió':'Todos ya recibieron'):`${q} ya ${q===1?'recibió':'recibieron'}`} una tarjeta este año.`:'')(L.filter(r=>rec183(r.id)).length)}\n\nLo podés cambiar después en «Enviar por».`,['🚫 Nunca más','Cancelar'])!==0)return;
  const E=E140();for(const r of L)E.no[r.id]=1;cfgDirty();VW?.pinta?.();toast(`${n} en «Nunca más».`)}
 function set144(v){if(v==='ya'||v==='pend')return marca150(v);if(v==='b')return nunca181(bas144().filter(r=>S140.s.has(r.id)&&!E140().no[r.id]));const E=E140(),n={ok:0,no:0,b:0};for(const r of bas144()){if(!S140.s.has(r.id))continue;if(E.no[r.id]){n.b++;continue}
   const z=v==='mw'?(r.m?'m':'')+(r.w?'w':''):v==='x'||r[v]?v:'';if(z){S140.c[r.id]=z;n.ok++}else n.no++}
@@ -6336,10 +6346,10 @@ function env140(tid){const a=S140?.tid===tid&&S140.h===sid?S140:null;S140={tid,h
   const co=(r,k)=>{const q=(CO.get(r.id)||[]).filter(x=>x!==r&&r[k]&&x[k]===r[k]);return q.length?` <small class="muted" title="${esc('Lo comparte con '+yja140(q.map(x=>nomPer(x.p)))+'. Si les mandás a más de uno, sale una sola tarjeta, sin nombre.')}">👥</small>`:''},sc=$('.w182')?.scrollTop||0;$('#vT').textContent='Enviar tarjeta · '+nom139(t);
   const o=(r,v,l)=>`<option value="${v}"${can140(r)===v?' selected':''}${(v.includes('m')&&!r.m)||(v.includes('w')&&!r.w)?' disabled':''}>${l}</option>`;
   const co2=(r,k)=>r[k]?co(r,k):'',d=f=>fmtD(f).slice(0,5),fila182=(r,i)=>{const s=st[r.id]||{},c=can140(r),nm=r.d||nomPer(r.p),tg=TAG169[r.g],tel=String(r.p.telefono||'').trim();
-   const ev=[s.m?'✉ '+d(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ compartido',s.w?'💬 '+d(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 compartido'].filter(Boolean).join(' · '),x=V[i-1];
+   const ev=[s.m?'✉ '+d(s.m):r.m&&ym.has(r.m)&&c.includes('m')&&'✉ compartido',s.w?'💬 '+d(s.w):r.w&&yw.has(r.w)&&c.includes('w')&&'💬 compartido'].filter(Boolean).concat(r.e182==='med'?'falta '+['m','w'].filter(k=>c.includes(k)&&r[k]&&!(k==='m'?ym:yw).has(r[k])).map(k=>k==='m'?'✉':'💬').join(' '):[]).join(' · '),x=V[i-1];
    return`<tr class="${S140.pr&&x&&x.e182===r.e182&&CO.get(r.id)!==CO.get(x.id)?'g146 ':''}${/no|sin|nun/.test(r.e182)?'off':''}"><td><input type="checkbox" data-s144="${esc(r.id)}" aria-label="Elegir a ${esc(nm)}"></td><td title="${esc(nm)}"><span class="n182">${esc(nm)}</span>${tg?` <small class="muted">${tg}</small>`:''}<span class="m182">${esc([ev,r.m,tel].filter(Boolean).join(' · ')||'Sin mail ni teléfono')}</span></td><td title="${esc(r.m||'')}">${esc(r.m||'')}${co2(r,'m')}</td><td title="${esc(tel)}">${esc(tel)}${co2(r,'w')}</td>
     <td><select data-c140="${esc(r.id)}" aria-label="Enviar por, ${esc(nm)}">${o(r,'m','✉ Mail')}${o(r,'w','💬 WhatsApp')}${o(r,'mw','✉ + 💬 Los dos')}${o(r,'x','— Esta vez no')}${o(r,'b','🚫 Nunca más')}</select></td><td${/compartido/.test(ev)?' title="Ya salió a ese mail o número, que comparte con otra persona"':''}>${ev}</td></tr>`};
-  const cab=k=>{const e=ES182.find(x=>x[0]===k);return`<tr class="s182"><td colspan="6"><div><i style="--c:${e[2]}"></i>${e[1]} <small>${V.filter(r=>r.e182===k).length}</small>${k==='no'?'<button class="btn l182" data-v="nx181" title="No reciben más ninguna tarjeta">🚫 Pasar todos a «Nunca más»</button>':''}</div></td></tr>`};
+  const cab=k=>{const e=ES182.find(x=>x[0]===k);return`<tr class="s182"><td colspan="6"><div><i style="--c:${e[2]}"></i>${e[1]} <small>${V.filter(r=>r.e182===k).length}</small>${k==='med'?'<small>· ya la recibieron por uno</small>':''}${k==='no'?'<button class="btn l182" data-v="nx181" title="No reciben más ninguna tarjeta">🚫 Pasar todos a «Nunca más»</button>':''}</div></td></tr>`};
   $('#vB').innerHTML=`<div class="e140"><div class="f182">${[['vig','Con póliza vigente'],['ex','Ex-clientes del último año'],...GR169].filter(([k])=>k==='vig'||k==='ex'||n(k)).map(([k,l])=>`<label class="h181"><input type="checkbox" data-g140="${k}"${S140.g[k]?' checked':''}>${l} <b>${n(k)}</b></label>`).join('')}${CO.size?`<label class="h181" title="Pone juntos a los que comparten mail o teléfono. Solo cambia el orden"><input type="checkbox" data-pr146${S140.pr?' checked':''}>👥 Juntar compartidos</label>`:''}</div>
   <div class="t182"><nav>${[['','Todos'],...ES182].filter(([k])=>!k||k==='env'||ne(k)||S140.f===k).map(([k,l])=>`<button data-v="f182" data-id="${k}" class="${(S140.f||'')===k?'on':''}">${l}<small>${k?ne(k):T.length}</small></button>`).join('')}</nav><input id="q178" type="search" value="${esc(S140.q||'')}" placeholder="🔎 Nombre, apodo, mail o teléfono" aria-label="Buscar persona" autocomplete="off"></div>
   <div id="pr140"></div>
