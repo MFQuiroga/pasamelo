@@ -53,7 +53,7 @@ dialog .add .btn,dialog .foot .btn{display:inline-block;width:auto;margin:0}
 .draft{background:#b8954a22;border:1px solid #b8954a;border-radius:7px;padding:.4rem .6rem}
 .lnk{background:none;border:0;color:var(--verde2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .pill{display:inline-block;padding:.1rem .65rem;border-radius:99px;font-weight:600;font-size:.85rem;background:#d3e8da;color:var(--verde)}.pill.off{background:#f3e3de;color:#8a3b2b}.pill.fut{background:#f5ecd6;color:#7a5a12}.ok{color:#2e6b52;font-weight:700}.warn{color:#b8954a}h3{font-size:.9rem;margin:.6rem 0 .2rem;color:var(--gris)}
-.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}.fld input[readonly]{background:transparent;border-style:dashed}
+.ley{grid-column:1/-1;margin:0;color:#7a4a08;font-weight:600}.mini{font-size:.95rem;padding:0 .2rem}.sub{margin:-.5rem 0 .6rem}#askT{white-space:pre-line}/* v177 */.k177:focus::after{content:'Enter ↵';margin-left:.6rem;padding:.05rem .45rem;border:1px solid currentColor;border-radius:5px;font-size:.78em;font-weight:500;opacity:.9}.fld input[readonly]{background:transparent;border-style:dashed}
 .lst{max-height:46vh;overflow:auto;margin-top:.4rem}.it{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--borde);padding:.45rem .3rem;cursor:pointer;font:inherit;color:inherit}.it:hover{background:#1f4d3a0f}#xB span{white-space:pre-line}dialog#dX{width:460px}
 .err{color:#9b2c2c;font-size:.9rem;min-height:1.2em}
 dialog h3{font:600 1rem Georgia,serif;color:var(--verde);margin:1rem 0 .2rem}
@@ -827,7 +827,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='176', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='177', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -6211,7 +6211,9 @@ const PL139=()=>{const y=new Date().getFullYear(),n=ANIO139();return[
 const L139=()=>{const w=(D.cfg.whatsapp??={});if(!Array.isArray(w.tj139))w.tj139=[];return w.tj139};
 const nom139=t=>t.nom||t.sal||'Tarjeta';
 /* dibuja la tarjeta t; persona = apodo/nombre del cliente (null = vista previa) */
-function tj139(t,persona){const[a,b='']=String(t.sal||'').split('/').map(s=>s.trim()),cn=t.conNom!==false,nombre=cn?(persona??'Juan'):b,ad=AD139[t.ad]||{};
+function tj139(t,persona){let[a,b='']=String(t.sal||'').split('/').map(s=>s.trim());const cn=t.conNom!==false;let nombre=cn?(persona??'Juan'):b;
+ /* v177: ¡saludo nombre! (opcional) */if(t.exc&&a){const q=s=>s.replace(/^¡+|!+$/g,'').trim();a='¡'+q(a);if(nombre)nombre=q(nombre)+'!';else a+='!'}
+ const ad=AD139[t.ad]||{};
  const r=Q139.p.then(async()=>{const o={globo48,copas48,confeti48};X139={sal:a,sc:!cn,msj:t.msj||'',fir:t.fir||firma48(),nofe:!t.fe,inv:t.inv?'1':''};
   if(ad.globo)globo48=ad.globo;if(ad.copas)copas48=ad.copas;if(ad.confeti)confeti48=ad.confeti;
   try{return await T139(nombre,t.dis||'5',t.fecha||hoy())}finally{X139=null;({globo48,copas48,confeti48}=o)}});Q139.p=r.catch(()=>{});return r}
@@ -6227,6 +6229,7 @@ function tarjetas139(){vista('Tarjetas para ocasiones',{pinta(){const L=L139();i
    ${fx('Adornos',`<select data-k139="ad">${ADL139.map(([k,l])=>`<option value="${k}"${(t.ad||'cumple')===k?' selected':''}>${l}</option>`).join('')}</select>`)}
    <div class="p48">${DIS48.map(([k,l])=>`<button type="button" class="${(t.dis||'5')===k?'on':''}" data-v="dis139" data-id="${k}" title="${l}"><img data-t139="${k}" alt=""><span>${l}</span></button>`).join('')}</div></fieldset>
    <fieldset><legend>Textos</legend>${fx('Saludo',`<input data-k139="sal" value="${esc(t.sal||'')}" title="Con «/» agregás un renglón más (se usa cuando la tarjeta no lleva nombre)">`)}
+   ${c('exc',!!t.exc,'Con ¡!','¡Feliz Navidad Juan!')}
    ${c('conNom',t.conNom!==false,'Con el nombre de cada cliente','Saluda por el apodo; si no tiene, por el primer nombre')}
    ${fx('Mensaje',`<textarea data-k139="msj" rows="3">${esc(t.msj||'')}</textarea>`)}${fx('Firma',`<input data-k139="fir" value="${esc(t.fir||'')}" placeholder="${esc(firma48())}">`)}
    <div class="r139">${c('fe',!!t.fe,'Fecha')}<input type="date" data-k139="fecha" value="${esc(String(t.fecha||hoy()).replace(/\//g,'-'))}"${t.fe?'':' disabled'}>${c('inv',!!t.inv,'Invertir colores','Claros ↔ oscuros (útil si el logo no se ve)')}</div>
@@ -6363,7 +6366,7 @@ async function prueba147(t){const E=E140(),i=await ask('¿Por dónde te mando la
  const f=[new File([b],'tarjeta.png',{type:'image/png'})];if(navigator.share){if(await ask('Tu teléfono no deja copiar imágenes: usá «Compartir» y elegí tu chat.',['📤 Compartir','Cerrar'])===0)try{await navigator.share({files:f})}catch{}}else{bajar('tarjeta.png',b);toast('No se pudo copiar: la descargué para que la adjuntes.')}}
 /* v176: preguntas del envío con teclado: Enter = botón resaltado (o el primero), flechas = cambiar, Esc = último botón */
 let KB176=null;
-function ask176(m,b,f=0,ms=0){const p=ask(m,b),B=[...$('#askB').children];B[f]?.focus();KB176={B,f,t:Date.now()+ms,run:1};return p}
+function ask176(m,b,f=0,ms=0){const p=ask(m,b),B=[...$('#askB').children];if(!MOB())B.forEach(b=>b.classList.add('k177'));B[f]?.focus();KB176={B,f,t:Date.now()+ms,run:1};return p}
 addEventListener('keydown',e=>{if(!KB176)return;if(document.querySelector('#d176[open],#d148[open]')){if(e.key==='Enter'&&e.repeat){e.preventDefault();e.stopImmediatePropagation()}return}const d=$('#dAsk'),K=KB176,vivo=d.open&&K.B[0]?.isConnected;
  if(!vivo){if(K.run&&!document.querySelector('dialog#dAsk[open]')&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation()}return}
  const i=K.B.indexOf(document.activeElement),n=K.B.length,mv={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
@@ -6378,16 +6381,16 @@ function nom176(g){return new Promise(res=>{const p=g.R.length===1&&DB.get('PERS
  f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v&&g.R.length<2)return toast('Escribí un nombre.');if(v===g.n)return fin(null);
   if(p&&c.checked){DB.save('PERSONAS',{...DB.get('PERSONAS',p.id_persona),apodo:v});g.R[0].p=DB.get('PERSONAS',p.id_persona)}fin({...g,n:v,q:v||g.q})};
  document.body.append(d);d.showModal();i.focus();i.select()})}
-async function waK176(t,G){const tec=MOB()?'':'\n⌨ Enter: ',edi=t.conNom!==false?[['ed','✏️ Corregir nombre']]:[];
+async function waK176(t,G){const edi=t.conNom!==false?[['ed','✏️ Corregir nombre']]:[];
  const mk=async g=>{KB176={B:[],run:1};wait48(true);try{return await tjg140(t,g.n)}finally{wait48(false)}};
  const preg=async(m,O,f,ms)=>O[await ask176(m,O.map(o=>o[1]),f,ms)]?.[0]??'fin';
  for(let i=0;i<G.length;i++){let g=G[i],b=await mk(g),abrir=false,k;
   for(;;){
-   if(!abrir){k=await preg(`💬 ${i+1} de ${G.length} · ${g.q}${edi.length&&!g.n?' (tarjeta sin nombre)':''}\nTocá «Abrir chat»: la tarjeta queda copiada para pegarla.${tec&&tec+'abrir chat · Flechas: otro botón · Esc: terminar'}`,[['ok','💬 Abrir chat'],...edi,['no','Saltar'],['fin','Terminar']]);
+   if(!abrir){k=await preg(`💬 ${i+1} de ${G.length} · ${g.q}${edi.length&&!g.n?' (tarjeta sin nombre)':''}`,[['ok','💬 Abrir chat'],...edi,['no','Saltar'],['fin','Terminar']]);
     if(k==='ed'){const n=await nom176(g);if(n){g=n;b=await mk(g)}continue}if(k!=='ok')break}
    let cp=false;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);cp=true}catch{}window.open('https://wa.me/'+g.to,'_blank');abrir=false;
    const sh=!cp&&navigator.share;
-   for(;;){k=await preg(cp?`Pegá la tarjeta en el chat de ${g.q} y enviala.${tec&&tec+'enviada, siguiente'}`:`No se pudo copiar la imagen${sh?`: usá «Compartir» y elegí el chat de ${g.q}`:''}.`,[['ok','✓ Enviada, siguiente'],...(sh?[['sh','📤 Compartir']]:[]),...edi,['no','No la mandé'],['fin','Terminar']],sh?1:0,700);
+   for(;;){k=await preg(cp?`Pegá la tarjeta en el chat de ${g.q} y enviala.`:`No se pudo copiar la imagen${sh?`: usá «Compartir» y elegí el chat de ${g.q}`:''}.`,[['ok','✓ Enviada, siguiente'],...(sh?[['sh','📤 Compartir']]:[]),...edi,['no','No la mandé'],['fin','Terminar']],sh?1:0,700);
     if(k!=='ed')break;const n=await nom176(g);if(n){g=n;b=await mk(g);abrir=true;break}}
    if(abrir)continue;
    if(k==='sh'){try{await navigator.share({files:[new File([b],'tarjeta.png',{type:'image/png'})]})}catch{}k=await yes('¿La enviaste?')?'ok':'no'}
