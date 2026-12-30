@@ -845,7 +845,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='186', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='187', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5738,7 +5738,7 @@ let KS117='';
 async function ckClickS117(e){const b=e.target.closest('[data-c117]');if(!b)return;const a=b.dataset.c117;useW('sin');
  if(a==='wa')return pedirS117();
  if(a==='del'){if(await ask('¿Quitar este archivo? Va a la papelera de tu Drive.',['Quitar','No']))return;useW('sin');try{await fetch(`${DV85}/${b.dataset.id}`,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({trashed:true})})}catch{}putS117('adjuntos',JSON.stringify(adj85(G.r).filter(x=>x.id!==b.dataset.id)));return ckPintaS117()}}
-async function ckSubirS117(fs){if(!fs.length)return;const it=reqS117().find(i=>i.k===KS117)||PAP161.find(i=>i.k===KS117);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
+async function ckSubirS117(fs){if(!fs.length)return;const it=reqS117().find(i=>i.k===KS117)||PAP161.find(i=>i.k===KS117)||OP187.find(i=>i.k===KS117);if(!it)return;let n=0;toast(`Subiendo ${fs.length} archivo(s)…`);
  for(const f of fs){try{const x=await subir85(f,`${GS.SINIESTROS.tit?.()||'Siniestro'} · ${it.k==='tf'?'Daños del tercero':it.t.split(':')[0]}${fs.length>1?' '+(++n):''}`);useW('sin');putS117('adjuntos',JSON.stringify([...adj85(G.r),{k:it.k,...x}]))}catch(e){toast('No pude subir «'+f.name+'»: '+errMsg(e))}}
  ckPintaS117();toast('Guardado en tu Drive.')}
 function nomCli117(p){return String(p?.apodo||String(p?.nombre||'').split(/\s+/)[0]||'').trim()}
@@ -6749,7 +6749,7 @@ function pinta160(){const B=$('#gB'),bar=B?.querySelector('.p160');if(!CS117()||
    b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',i.t+(on?': listo':': falta'));b.title=on?(auto?'Listo: se tildó solo':'Lo marcaste como listo. Tocá para destildar'):'Falta. Si ya lo tenés, tocá para tildarlo'}
   const d=i&&!okS117(r,i)?dat160(k):[];
   set160(w.querySelector('.x160'),(d.length?`<small class="d160">Falta: ${esc(d.join(', '))}</small>`:'')+a.map(arch161).join(''))}
- const pa=B.querySelector('.pa161 .x160');if(pa)set160(pa,A.filter(x=>PAP161.some(i=>i.k===x.k)).map(arch161).join(''));
+ const pa=B.querySelector('.pa161:not(.op187) .x160');if(pa)set160(pa,A.filter(x=>PAP161.some(i=>i.k===x.k)).map(arch161).join(''));
  for(const im of B.querySelectorAll('.x160 img[data-th]:not([src])')){const id=im.dataset.th;(TH85[id]??=bajar85(id).then(b=>URL.createObjectURL(b)).catch(()=>'')).then(x=>x&&(im.src=x))}
  for(const f of B.querySelectorAll('.s160')){const k=f.dataset.s160,l=f.querySelector(':scope>legend'),ab=!!u.ab[k],L=R.filter(i=>i.g===k),o=L.filter(i=>okS117(r,i)).length,c=l.querySelector('.c160');f.classList.toggle('z160',!ab);l.setAttribute('aria-expanded',ab);
   if(c){c.textContent=L.length?`${o}/${L.length}`:'';c.classList.toggle('on',o===L.length)}f.querySelector(':scope>.r160').textContent=ab?'':res160(k,r)}}
@@ -7051,5 +7051,12 @@ window.addEventListener('click',async e=>{const b=e.target.closest?.('dialog[dat
    G.x.pp=G.x.pp.filter(p=>!['tercero titular','tercero conductor'].includes(norm(p.rol)));for(const f of['tercero_compania','tercero_poliza','tercero_siniestro','tercero_danos'])G.r[f]=''}
   C.add('sint')}
  G.r.checklist=[...C].join('|');const w=$('#gB').closest('.wb')||$('#gB'),y=w.scrollTop;renderG();w.scrollTop=y},true);
+
+/* ==== v187: denuncia de automotor · Título y DNI del titular son opcionales: se pueden adjuntar, pero no cuentan ni se piden ==== */
+const OP187=[{k:'f5',t:'Título del vehículo',b:'Título'},{k:'f6',t:'DNI del titular',b:'DNI del titular'}],es187=r=>perf165(r)==='veh'&&mot119(r);
+{const _q=reqS117;reqS117=function(r=G?.r){const L=_q(r);return r&&es187(r)?L.filter(i=>i.k!=='f5'&&i.k!=='f6'):L}}
+{const _p=pinta160;pinta160=function(){const x=_p.apply(this,arguments);const f=$('#gB')?.querySelector('.s160[data-s160="f"]');if(!f||!CS117())return x;let d=f.querySelector('.op187');if(!es187(G.r)){d?.remove();return x}
+ if(!d){f.insertAdjacentHTML('beforeend',`<div class="pa161 op187"><span>Opcional</span>${OP187.map(i=>`<button type="button" class="btn sec" tabindex="-1" data-c160="${i.k}" title="Por si la compañía lo pide. No es obligatorio">📎 ${i.b}</button>`).join('')}<div class="x160"></div></div>`);d=f.querySelector('.op187')}
+ set160(d.querySelector('.x160'),adj85(G.r).filter(a=>a.k==='f5'||a.k==='f6').map(arch161).join(''));return x}}
 </script>
 </body></html>
