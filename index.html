@@ -842,7 +842,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='184', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='185', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -1081,7 +1081,9 @@ const meta=async()=>{const m=await api(`${SH}/${sid}?fields=sheets.properties(sh
 const rng=ts=>ts.map(t=>'ranges='+encodeURIComponent(t)).join('&');
 async function push(){
  const snap=Object.entries(D.q),qc=D.qc;
- if(qc){await putCfg(D.cfg);if(D.qc===qc)delete D.qc;persist()}
+ /* v185: la contraseña solo la cambia quien la tocó (D.vc). Un equipo con ajustes viejos sin subir ya no la revive */
+ if(qc){if(!D.vc){let c=null;const g=await api(`${SH}/${sid}/values/${encodeURIComponent("'_cfg'!A1")}`);try{c=JSON.parse(g.values?.[0]?.[0]||'null')}catch{}if(c&&D.cfg)D.cfg.verificador=c.verificador||null}
+  await putCfg(D.cfg);if(D.vc<=qc)delete D.vc;if(D.qc===qc)delete D.qc;persist()}
  if(!snap.length)return;
  const por={};for(const[k,v]of snap){const[t,id]=k.split('|');(por[t]??={})[id]=v.op}
  const tabs=Object.keys(por),M=await meta();
@@ -1194,7 +1196,7 @@ $('#fPw').onsubmit=async e=>{e.preventDefault();const err=m=>$('#pwErr').textCon
  if(pwMode==='quitar'){D.cfg.verificador=null;olvidarKey()}
  else{const a=$('#pw1').value;if(a.length<6)return err('Mínimo 6 caracteres');if(a!==$('#pw2').value)return err('Las dos no coinciden');
   const n={salt:b64(rnd(16)),iter:310000},d=await derive(a,n);n.hash=d.hash;await useKey(d.raw,n);D.cfg.verificador=n}
- cfgDirty();$('#dPw').close();toast(pwMode==='quitar'?'Contraseña quitada':'Contraseña guardada ✓')};
+ cfgDirty();D.vc=D.qc;$('#dPw').close();toast(pwMode==='quitar'?'Contraseña quitada':'Contraseña guardada ✓')};
 $('#bLock').onclick=()=>{olvidarKey();location.reload()};
 $('#cKeep').onchange=e=>LS.set('pas_prefs',{...prefs(),mantener_sesion:e.target.checked});
 $('#cPedir').onchange=e=>{LS.set('pas_prefs',{...prefs(),pedir_clave:e.target.checked});const s=ss.get(kk());e.target.checked?LS.del(kk()):s&&LS.set(kk(),s)};
@@ -4731,7 +4733,9 @@ function marca61(){return new Promise(res=>{const w=D?.cfg?.whatsapp||{};if(dato
 /* v116: el recorrido se ofrece UNA sola vez: la primera vez que se abre una cuenta sin datos propios. Queda anotado en la hoja (cfg tour_ofrecido) y en el dispositivo (pas_tour); con datos propios nunca se ofrece. Siempre está en ⚙️ › «🧭 Ver recorrido». */
 const tourYa116=()=>!!(localStorage.getItem('pas_tour')||D?.cfg?.whatsapp?.tour_ofrecido||datos61());
 const tourMarca116=()=>{localStorage.setItem('pas_tour','1');if(D?.cfg&&!D.cfg.whatsapp?.tour_ofrecido){(D.cfg.whatsapp??={}).tour_ofrecido='1';cfgDirty()}};
-{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio'&&!TOUROF&&D){TOUROF=1;setTimeout(()=>{if(document.querySelector('dialog[open]'))return;if(datos61()){if(D.cfg)tourMarca116();return}marca61().then(()=>{if(tourYa116()||document.querySelector('dialog[open]'))return;tourMarca116();tourMenu()})},1600)}return r}}
+{const _sh=show;show=function(v){const r=_sh.apply(this,arguments);if(v==='vInicio')bienv185();return r}}
+/* v185: recién cuando la hoja ya bajó (D.sync): en un equipo nuevo la cuenta parecía vacía y daba la bienvenida */
+function bienv185(){if(!TOUROF&&D?.sync&&!$('#vInicio').classList.contains('hide')){TOUROF=1;setTimeout(()=>{if(!D||document.querySelector('dialog[open]'))return;if(datos61()){if(D.cfg)tourMarca116();return}marca61().then(()=>{if(tourYa116()||document.querySelector('dialog[open]'))return;tourMarca116();tourMenu()})},1600)}}
 /* mensajes: ejemplos y botones con las variables */
 const WAEJ={wa_msj_nueva:'¡Hola {nombre}! Te paso tu póliza {poliza} de {compania} para {objeto}.\nCobertura: {cobertura}\nVigencia: del {desde} al {hasta}\nCuota: {cuota}\nGrúa: {grua}\nEmergencias: {emergencias}\nCualquier duda, escribime. {PAS}',
  wa_msj_ref_docum:'¡Hola {nombre}! Te paso la refacturación de tu póliza {poliza} de {compania} ({objeto}), del {desde} al {hasta}.\nCuota: {cuota}\n{PAS}',
@@ -4813,7 +4817,7 @@ function esc88(id){const g=DB.get('GESTORES',id);if(!g)return;let E=escG88(g).ma
 /* Contraseña: destildar «Pedir contraseña al abrir» = quitarla (para no olvidarla). «Mantener sesión» explica que es solo de este equipo */
 $('#cPedir').onchange=async e=>{const el=e.target;if(el.checked){LS.set('pas_prefs',{...prefs(),pedir_clave:true});LS.del(kk());return}
  el.checked=true;if(await ask('Si no la pide al abrir, la contraseña se QUITA (así no te la olvidás).\nSe quita en todos tus dispositivos: la contraseña es una sola para tu cuenta. La podés volver a poner cuando quieras.',['Quitar contraseña','Cancelar']))return;
- D.cfg??=cfgDef();D.cfg.verificador=null;olvidarKey();LS.del(bk());LS.set('pas_prefs',{...prefs(),pedir_clave:false});cfgDirty();cfgUI();toast('Contraseña quitada')};
+ quita185()};
 $('#cKeep').onchange=async e=>{LS.set('pas_prefs',{...prefs(),mantener_sesion:e.target.checked});if(e.target.checked)ask('Sesión iniciada solo en ESTE equipo.\nEn tus otros dispositivos se sigue pidiendo (Google y, si tenés, la contraseña).\nLa contraseña es una sola para tu cuenta: la misma en todos los equipos.',['Entendido'])};
 /* Espacio que ocupa la app en tu Drive (hoja + archivos de reclamos) */
 async function esp88(){const e=$('#esp88');if(!e)return;if(!navigator.onLine){e.textContent='Sin conexión: no puedo ver el espacio en el Drive.';return}
@@ -5521,7 +5525,7 @@ function esp102(m){let o=$('#esp102');if(!m){o?.remove();return}if(!o){o=documen
 /* v104: «Olvidé la contraseña» = código por mail (al Gmail de la cuenta) + contraseña nueva */
 $('#bOlvido').title='Te mando un código a tu Gmail para poner una contraseña nueva';
 $('#bOlvido').onclick=async()=>{if(!navigator.onLine)return toast('Necesitás conexión.');
- if(await ask(`Te mando un código a ${user?.email||'tu Gmail'} para poner una contraseña nueva.`,['Mandar código','Cancelar']))return;
+ if(await ask(`Te mando un código a ${user?.email||'tu Gmail'} para cambiar o quitar la contraseña.`,['Mandar código','Cancelar']))return;
  let u,c,gt;try{gt=await gmTok85();const F=async x=>{const r=await fetch(x,{headers:{Authorization:'Bearer '+gt}});if(!r.ok)throw new Error('Google '+r.status);return r.json()};
   u=await F('https://www.googleapis.com/oauth2/v3/userinfo');const g=await F(`${SH}/${sid}/values/${encodeURIComponent("'_cfg'!A1")}`);c=JSON.parse(g.values?.[0]?.[0]||'null')||cfgDef()}
  catch(e){return ask(/gmail/.test(e.message)?'Tildá el permiso de «enviar correo» y probá de nuevo.':/popup/.test(e.message)?'El navegador no abrió la ventana de Google. Probá de nuevo.':'No pude entrar a la hoja con esa cuenta. '+errMsg(e),['Aceptar'])}
@@ -5529,14 +5533,14 @@ $('#bOlvido').onclick=async()=>{if(!navigator.onLine)return toast('Necesitás co
  try{const raw=[`To: ${u.email}`,`Subject: ${hdr85('PASamelo · código '+cod)}`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',b64u85(`Tu código para cambiar la contraseña de PASamelo: ${cod}\n\nVence en 15 minutos. Si no lo pediste vos, ignoralo.`)].join('\r\n');
   const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:'Bearer '+gt,'Content-Type':'application/json'},body:JSON.stringify({raw:b64u85(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')})});if(!r.ok)throw new Error('Gmail '+r.status)}
  catch(e){return ask('No pude mandar el mail. '+(/gmail/.test(e.message)?'Tildá el permiso de «enviar correo» y probá de nuevo.':errMsg(e)),['Aceptar'])}
- const d=document.createElement('dialog');d.innerHTML=`<form method="dialog" style="display:grid;gap:.5rem;min-width:260px"><b>Te mandé un código a ${esc(u.email)}</b><input id="c104" name="c104_${Date.now()}" inputmode="numeric" maxlength="6" placeholder="Código" autocomplete="off" spellcheck="false"><input id="p104a" type="password" placeholder="Contraseña nueva (mín. 6)" autocomplete="new-password"><input id="p104b" type="password" placeholder="Repetila" autocomplete="new-password"><p class="err" id="e104"></p><div class="bar"><button class="btn" value="ok">Guardar</button><button class="btn sec" value="x" formnovalidate>Cancelar</button></div></form>`;
+ const d=document.createElement('dialog');d.innerHTML=`<form method="dialog" style="display:grid;gap:.5rem;min-width:260px"><b>Te mandé un código a ${esc(u.email)}</b><input id="c104" name="c104_${Date.now()}" inputmode="numeric" maxlength="6" placeholder="Código" autocomplete="off" spellcheck="false"><input id="p104a" type="password" placeholder="Contraseña nueva (mín. 6)" autocomplete="new-password"><input id="p104b" type="password" placeholder="Repetila" autocomplete="new-password"><p class="err" id="e104"></p><div class="bar"><button class="btn" value="ok">Guardar</button><button class="btn sec" value="q" title="Entrar sin contraseña, en todos tus equipos">Quitar contraseña</button><button class="btn sec" value="x" formnovalidate>Cancelar</button></div></form>`;
  document.body.append(d);d.showModal();const E=m=>d.querySelector('#e104').textContent=m;
  d.querySelector('form').onsubmit=async ev=>{if(ev.submitter?.value==='x')return d.remove();ev.preventDefault();
   if(Date.now()>vence||tries>=5){d.remove();return ask('El código venció. Pedí otro.',['Aceptar'])}
   if(d.querySelector('#c104').value.trim()!==cod){tries++;return E('Código incorrecto')}
-  const a=d.querySelector('#p104a').value;if(a.length<6)return E('Mínimo 6 caracteres');if(a!==d.querySelector('#p104b').value)return E('Las dos no coinciden');
-  try{const n={salt:b64(rnd(16)),iter:310000};n.hash=(await derive(a,n)).hash;c.verificador=n;await putCfg(c);
-   await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());ss.set('pas_msg','Contraseña nueva guardada ✓');location.reload()}catch(e){E(errMsg(e))}}};
+  const q=ev.submitter?.value==='q',a=d.querySelector('#p104a').value;if(!q){if(a.length<6)return E('Mínimo 6 caracteres');if(a!==d.querySelector('#p104b').value)return E('Las dos no coinciden')}
+  try{let n=null;if(!q){n={salt:b64(rnd(16)),iter:310000};n.hash=(await derive(a,n)).hash}c.verificador=n;await putCfg(c);
+   await idb.set('d:'+sid,null);olvidarKey();LS.del(bk());ss.set('pas_msg',q?'Contraseña quitada ✓':'Contraseña nueva guardada ✓');location.reload()}catch(e){E(errMsg(e))}}};
 
 /* v105: desde Desbloquear, entrar con otra cuenta (no borra nada) */
 $('#bOtra105').onclick=()=>{tok=null;user=null;LS.del('pas_tok');LS.del('pas_user');ss.del('pas_on');location.reload()};
@@ -7014,5 +7018,16 @@ let RV180=0;async function rev180(){if(RV180||!D||D.cfg?.whatsapp?.fall180)retur
  for(const id of S){const p=DB.get('PERSONAS',id);p&&DB.save('PERSONAS',{...p,fallecido:'TRUE'})}
  (D.cfg.whatsapp??={}).fall180='1';cfgDirty();if($('.e140')&&S140){S140.R=dest140();VW?.pinta?.()}try{renderIni()}catch{}toast(S.length?`${S.length} marcado${S.length===1?'':'s'} como fallecido${S.length===1?'':'s'}.`:'Listo.')}
 {const _c=cumAviso91;cumAviso91=async function(){try{await rev180()}catch(e){console.warn('rev180',e)}return _c.apply(this,arguments)}}
+
+/* ==== v185: contraseña que se quita de verdad · equipo nuevo sin bienvenida ==== */
+async function quita185(){D.cfg??=cfgDef();D.cfg.verificador=null;olvidarKey();LS.del(bk());LS.set('pas_prefs',{...prefs(),pedir_clave:false});cfgDirty();D.vc=D.qc;cfgUI();
+ for(let i=0;syncing&&i<60;i++)await new Promise(r=>setTimeout(r,300));if(D.vc)await sync(true);
+ toast(D.vc?'Quitada en este equipo. Falta subirla: tocá ⟳':'Contraseña quitada en todos tus equipos ✓')}
+$('#bPwQ').onclick=async()=>{if(!D?.sync)return toast('Primero sincronizá con la hoja');if(await ask('Se quita en todos tus equipos. La podés volver a poner cuando quieras.',['Quitar contraseña','Cancelar']))return;quita185()};
+/* si este equipo la recuerda, decirlo: parecía que no había contraseña y los demás la pedían */
+{const _c=cfgUI;cfgUI=function(){_c.apply(this,arguments);let p=$('#pw185');if(!p){p=document.createElement('p');p.id='pw185';p.className='muted';$('#bPw').before(p)}
+ p.textContent=!D?.cfg?.verificador?'Sin contraseña.':prefs().pedir_clave?'Tu cuenta tiene contraseña.':'Tu cuenta tiene contraseña. Este equipo la recuerda y no la pide; los demás sí.'}}
+{const _s=sync;sync=async function(){const n=D&&!D.sync&&navigator.onLine&&tokOk();if(n)toast('Bajando tus datos…');const r=await _s.apply(this,arguments);bienv185();return r}}
+{const _b=boot;boot=function(){try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}return _b.apply(this,arguments)}}
 </script>
 </body></html>
