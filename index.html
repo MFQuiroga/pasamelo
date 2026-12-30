@@ -678,6 +678,9 @@ body.m25 #gB .st24.s117 .b119{grid-template-columns:1fr 1fr}body.m25 #gB .st24.s
 .b160{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--verde,#1f4d3a)}.b160>span{flex:1;height:.5rem;border-radius:9px;background:var(--borde,#e3ddcc);overflow:hidden}.b160 i{display:block;height:100%;background:var(--verde2,#2e6b52)}
 #gB .rq160 label.fld:has(>[data-slot]){flex-wrap:wrap!important}#gB .rq160 label.fld:has(>[data-slot])>small{flex:0 0 100%!important;max-width:100%;padding-left:6.6rem;box-sizing:border-box}.rq160[data-k=ts]>.grid{grid-column:2/-1}
 body.m25 #gB .rq160 label.fld>[data-slot]{flex:1 1 5rem!important;min-width:5rem!important}body.m25 #gB .rq160 :is(.d160,label.fld:has(>[data-slot])>small){padding-left:6.3rem}.rq160.sc161>.grid{grid-column:2/-1}.rq160.sc161{padding-right:.35rem}.pa161{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0 .1rem 1.95rem;font-size:.86rem;color:var(--gris,#6b726d)}.pa161>span{flex:0 0 100%}.pa161>.x160{flex:0 0 100%}#gB .pa161 .btn{margin:0!important;width:auto!important;flex:0 1 auto!important}
+/* v186 */
+body:not(.m25) .fw .par:has(>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp],[data-f=numero],[data-f=circula])){flex-wrap:nowrap}body:not(.m25) .fw .par:has(>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp],[data-f=numero],[data-f=circula]))>.fld:first-child>:is(input,select){min-width:3rem}body:not(.m25) .fw .par:has(>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp]))>.fld:first-child>span{flex:0 1 6.2rem!important;min-width:4.9rem!important}body:not(.m25) .fw .par>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp])>span{white-space:nowrap}body:not(.m25) .fw .par>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp])>input{flex:0 1 4.2rem!important;min-width:3.4rem}
+.s160.st186>:not(legend){display:none!important}.s160.st186>legend::before{display:none}.s160.st186{padding-bottom:.35rem}#gB .s160>legend:has(.b186){white-space:nowrap}#gB .b186{display:inline-block!important;vertical-align:middle;margin:0 0 0 .5rem!important;width:auto!important;padding:.12rem .6rem!important;font:600 .8rem system-ui,sans-serif;min-height:0}#gB .b186.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}body.m25 #gB .b186{padding:.4rem .7rem!important}
 /* v165 */
 #gB .o165{display:none!important}.p165{margin:.2rem 0 .3rem}
 /* v172 Coberturas */
@@ -842,7 +845,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='185', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='186', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -4468,10 +4471,10 @@ const TOUR=(()=>{const{q,qs,leg,bt,btT,fila,tit,dlgB}=T52,ic=t=>`<span class="tI
   {f:1,e:leg('sin','Póliza'),h:'Póliza',x:'Elegís la póliza y se completan el objeto y el tomador.'},
   {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('[data-s160=h]'),h:'Se adapta al seguro',x:'Auto, hogar, personas, RC… Cada tipo muestra <b>solo lo que necesita</b>.',demo:tok=>S167.perfil(tok),fin:()=>S167.limpia()},
   {f:1,opt:1,e:leg('sin','Datos del hecho'),h:'Se tilda solo',x:'Cargás el dato y queda listo. <b>Rosa</b>: falta. <b>✓</b>: ya está.',demo:tok=>S167.datos(tok),fin:()=>S167.limpia()},
-  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('[data-s160=f]'),h:'Fotos y papeles',x:'Con 📎 quedan juntos en una carpeta de tu Drive. ¿Ya lo tenés por otro lado? Tocá el círculo.',demo:tok=>S167.fotos(tok),fin:()=>S167.limpia()},
   {f:1,opt:1,e:leg('sin','Conductor'),h:'Conductor',x:'Un toque si manejaba el titular; si no, «El conductor era otro».'},
   {f:1,opt:1,e:leg('sin','Tercero'),h:'Tercero',x:'Elegís al titular y ves <b>solo sus vehículos</b>. Te dice qué dato falta, y todo sirve para el reclamo.',demo:tok=>S167.tercero(tok),fin:()=>S167.limpia()},
   {f:1,opt:1,e:()=>[T52.leg('sin','Testigos')(),T52.leg('sin','Lesionados')()].filter(Boolean),h:'Testigos y lesionados',x:'Si hubo, sumalos con ➕.'},
+  {f:1,opt:1,e:()=>T52.W('sin')?.querySelector('[data-s160=f]'),h:'Fotos y papeles',x:'Con 📎 quedan juntos en una carpeta de tu Drive. ¿Ya lo tenés por otro lado? Tocá el círculo.',demo:tok=>S167.fotos(tok),fin:()=>S167.limpia()},
   {f:1,opt:1,e:leg('sin','Gestión'),h:'Gestión',x:'Números de denuncia y siniestro, tramitador y pago.'},
   {f:1,opt:1,e:()=>TR?.form?T52.W('sin')?.querySelector('.st24.s117'):T52.W('sin')?.querySelector('.wb'),h:'Ver faltantes',x:'Un toque y queda <b>solo lo pendiente</b>.',demo:tok=>S167.filtro(tok),fin:()=>S167.limpia()},
   {f:1,opt:1,e:()=>document.querySelector('#dX[open]')||T52.W('sin')?.querySelector('.pe162'),h:'Pedir lo que falta',x:'Arma el mensaje con lo pendiente. Lo mandás por WhatsApp o lo copiás.',demo:tok=>S167.ventana('.pe162',tok),fin:()=>S167.cierra()},
@@ -7029,5 +7032,24 @@ $('#bPwQ').onclick=async()=>{if(!D?.sync)return toast('Primero sincronizá con l
  p.textContent=!D?.cfg?.verificador?'Sin contraseña.':prefs().pedir_clave?'Tu cuenta tiene contraseña.':'Tu cuenta tiene contraseña. Este equipo la recuerda y no la pide; los demás sí.'}}
 {const _s=sync;sync=async function(){const n=D&&!D.sync&&navigator.onLine&&tokOk();if(n)toast('Bajando tus datos…');const r=await _s.apply(this,arguments);bienv185();return r}}
 {const _b=boot;boot=function(){try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}return _b.apply(this,arguments)}}
+
+/* ==== v186: siniestro · orden de las secciones · «Sin tercero» oculta la sección y deja de pedir sus datos (marca «sint» en `checklist`; si hay datos del tercero no vale) ==== */
+const sinT186=r=>!!r&&ck85(r).has('sint')&&!hayT119(r);
+{const _q=reqS117;reqS117=function(r=G?.r){const L=_q(r);return sinT186(r)&&mot119(r)?L.filter(i=>i.g!=='t'):L}}
+function ord186(){const B=$('#gB');if(!CS117()||!B)return;const F=k=>B.querySelector(`:scope>.s160[data-s160="${k}"]`),ges=F('ges');if(!ges)return;
+ for(const k of['h','con','t','les','tes'])F(k)&&ges.before(F(k));
+ for(const f of B.querySelectorAll(':scope>fieldset:not(.s160)'))if(/^Otros/.test(f.querySelector(':scope>legend')?.textContent.trim()||''))ges.before(f);
+ F('f')&&ges.before(F('f'))}
+function pin186(){const B=$('#gB'),f=B?.querySelector('.s160[data-s160="t"]');if(!f||!CS117())return;const l=f.querySelector(':scope>legend'),m=mot119(G.r),on=m&&sinT186(G.r);let b=l.querySelector('.b186');f.classList.toggle('st186',on);
+ if(!m)return b?.remove();if(!b){b=document.createElement('button');b.type='button';b.className='btn sec b186';l.append(b)}
+ const t=on?'✓ Sin tercero':'Sin tercero';if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Tocá para volver a mostrar la sección':'Oculta la sección y no pide datos del tercero'}
+{const _u=uni160;uni160=function(){const x=_u.apply(this,arguments);try{ord186();pin186()}catch(e){console.warn('v186',e)}return x};
+ const _p=pinta160;pinta160=function(){const x=_p.apply(this,arguments);try{pin186()}catch(e){console.warn('v186',e)}return x}}
+window.addEventListener('click',async e=>{const b=e.target.closest?.('dialog[data-k=sin] #gB .b186');if(!b)return;e.preventDefault();e.stopImmediatePropagation();useW('sin');gLeer();const g=G,C=ck85(G.r);
+ if(sinT186(G.r)){C.delete('sint');u160().ab.t=true}
+ else{if(hayT119(G.r)){if(!await yes('Hay datos del tercero cargados. ¿Los quito del siniestro?',['Quitar','Cancelar']))return useW('sin');useW('sin');if(G!==g)return;
+   G.x.pp=G.x.pp.filter(p=>!['tercero titular','tercero conductor'].includes(norm(p.rol)));for(const f of['tercero_compania','tercero_poliza','tercero_siniestro','tercero_danos'])G.r[f]=''}
+  C.add('sint')}
+ G.r.checklist=[...C].join('|');const w=$('#gB').closest('.wb')||$('#gB'),y=w.scrollTop;renderG();w.scrollTop=y},true);
 </script>
 </body></html>
