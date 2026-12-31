@@ -848,7 +848,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='190', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='191', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3305,7 +3305,7 @@ Object.assign(GS.SINIESTROS,{nuevo:()=>({fecha_denuncia:hoy(),estado:'Denuncia p
   dlx('dlObjT').innerHTML=opts(objT162().map(v=>PM.obj.R[v]).filter(Boolean).sort((a,b)=>a.localeCompare(b,'es')));
   let h='<p class="cleas hide" id="gCl2"></p>'+`<div class="grid">${gx('fecha_denuncia','Fecha de la denuncia')}</div>`;
   h+=gset('Póliza',`<label class="fld"><span>Póliza *${gb('verpol','👁','Ver póliza','','id_poliza')}</span><input data-g="id_poliza" data-m="pol" list="dlPolS" value="${esc(PS.R[r.id_poliza]||'')}" placeholder="Nº, compañía, objeto o tomador"></label>`
-   +gx('obj_info','Objeto',{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador',{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p>');
+   +gx('obj_info','Objeto'+gb('verobj','👁','Ver objeto',p?.id_objeto||''),{t:'ro',v:p?objName(DB.get('OBJETOS',p.id_objeto)):''})+gx('tom_info','Tomador'+gb('verper','👁','Ver tomador',p?.id_tomador||''),{t:'ro',v:p?pNom(p.id_tomador):''})+'<p class="ley hide" id="gVig"></p><p class="ley hide" id="gCleas"></p>');
   h+=gset('Datos del hecho',gx('recordatorio','Recordatorio',{w:1})+gx('fecha_siniestro','Fecha',{req:1})+gx('hora','Hora',{t:'time',req:1})+gx('calle','Calle',{req:1})+gx('numero','Altura',{req:1})+gx('entrecalle1','Entre calles')
    +gx('provincia','Provincia',{l:1})+gx('localidad','Localidad',{req:1,l:1})+gx('cp','CP',{req:1})+gx('quien_choco','¿Quién chocó?',{l:1,b:gb('edlis','✏️','Editar la lista','','quien_choco')})+gx('circula','¿Circula?',{l:1})
    +gx('relato_cliente','Relato',{t:'area',req:1})+gx('danos_asegurado','Daños del asegurado',{t:'area',req:1}));
