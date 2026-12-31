@@ -848,7 +848,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='189', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='190', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -3883,7 +3883,7 @@ document.getElementById('tbB').addEventListener('click',e=>{const b=e.target.clo
    cie41();useW(k2);if(getS(w.e)){const ok=await(w.e==='F'?guardarF():w.e==='P'?guardarP():guardarG());if(!ok)continue}wDrop(w.k)}}
  return _k.apply(this,arguments)}}
 /* v46: estados del siniestro en orden (de más incompleto a más resuelto) */
-const EST46=['Denuncia pendiente','Etapa de inspección/peritaje','Derivado a gestor','Derivado a taller/proveedor','Aguardando indemnización','Cerrado - Solucionado','Cerrado - Reclamo de 3','Cerrado - Rechazado'];
+const EST46=['Denuncia pendiente','Etapa de inspección/peritaje','Derivado a gestor','Orden en licitación','Derivado a taller/proveedor','Aguardando indemnización','Cerrado - Solucionado','Cerrado - Reclamo de 3','Cerrado - Rechazado'];
 function dlEst46(){let e=document.getElementById('dlEst46');if(!e){e=document.createElement('datalist');e.id='dlEst46';$('#dls').append(e)}
  const k=new Set(EST46.map(norm)),x=[...new Set(DB.list('SINIESTROS').map(s=>String(s.estado||'').trim()).filter(v=>v&&!k.has(norm(v))))].sort();
  e.innerHTML=[...EST46,...x].map(v=>`<option value="${esc(v)}">`).join('')}
