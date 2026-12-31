@@ -742,6 +742,7 @@ body:not(.m25) .fw .par:has(>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp],[data
 #vB.c172.w69 .c20t tr:not(.c20no) textarea:not(:focus):not(:hover){border-color:#ece6d6}
 #vB.c172.w69:not(:has(>.sd69:not(.sc71))) .bar{left:calc(1.2rem + var(--p1) + .8rem)}
 /* v170 */
+/* v193: Recordatorios en un renglón */body:not(.m25) .n193{table-layout:fixed}body:not(.m25) .n193 td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body:not(.m25) .n193 th:nth-child(1){width:7rem}body:not(.m25) .n193 th:nth-child(2){width:16%}body:not(.m25) .n193 th:nth-child(3){width:27%}
 .i5 .ith>span{min-width:0;align-self:end}#i_per .ith>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(min-width:1101px) and (max-width:1500px){.i5{grid-template-columns:1fr .9fr 1.72fr .88fr 1.2fr}#i_rec .ir{font-size:.84rem}}
 #gB .st24.r170 .pill{white-space:normal;text-align:center;max-width:15rem}body.m25 #gB .st24.r170 .pill{max-width:9.5rem}#gB .st24.r170 .pill::after{content:none}#gB .rq160.lib170{background:none}.rq160.lib170>.tk160{visibility:hidden}.r170~.s160:is([data-s160=cli],[data-s160=ges])>.grid>:not(.rq160){margin-left:1.95rem!important}
 .sg170{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.1rem 0 .4rem;font-size:.9rem}body.m25 .sg170>b{flex:0 0 100%}.sg170[hidden],.en170:empty{display:none}#gB .sg170 .btn,#gB .en170 .btn{width:auto!important;margin:0!important;padding:.25rem .8rem!important}#gB .sg170 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.en170{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.4rem 0 .1rem;font-size:.86rem;color:var(--verde,#1f4d3a)}.no170{margin:.35rem 0 0;font-size:.8rem}
@@ -848,7 +849,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='192', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='193', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2594,7 +2595,7 @@ function renderHoy(){const L=hoyListas(),t=IS.tab,a=L[t],sel=IS.hs[t];HL=L;
  $('#hTabs').innerHTML=Object.keys(HT).map(k=>`<button class="${k===t?'on':''}" data-t="${k}" title="${HAY[k]}">${HT[k]} <b>${k==='cum'?L.cum.filter(x=>!x.ok).length:L[k].length}</b></button>`).join('');
  const H={ren:['Vence','Situación','Tomador','Compañía','Póliza','Objeto'],ref:['Refactura','Días','Tomador','Objeto','Compañía','Póliza','Endoso'],env:['Desde','Falta enviar','Tomador','Compañía','Póliza','Objeto'],not:['Aviso','Persona','Asociada a','Nota'],cum:['Día','Nombre','Cumple','Teléfono','Trato','Saludo']}[t];
  $('#hAyu').textContent=(a.length?'':'No hay nada pendiente. · ')+(t==='not'&&IS.m.size?'Las notas de lo marcado, la más reciente primero.':HAY[t])+' · Doble clic: abrir.'+(t==='cum'?' · ✈ Saludar: copia la tarjeta y abre WhatsApp (pegala con Ctrl+V).':'');
- $('#hL').innerHTML=`<table class="tb hl"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${a.slice(0,300).map(x=>`<tr data-id="${esc(x.id)}" class="${x.id==sel?'on':''}${x.fin||x.ok?' fin':''}">${x.c.map((c,i)=>`<td${t==='cum'&&i===5?' class="nw"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+ $('#hL').innerHTML=`<table class="tb hl${t==='not'?' n193':''}"><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>${a.slice(0,300).map(x=>`<tr data-id="${esc(x.id)}" class="${x.id==sel?'on':''}${x.fin||x.ok?' fin':''}">${x.c.map((c,i)=>`<td${t==='cum'&&i===5?' class="nw"':t==='not'?` title="${esc(c)}"`:''}>${esc(t==='not'&&!i?c.replace(/^Avis(o|ar) /,''):c)}</td>`).join('')}</tr>`).join('')}</table>`;
  const b={ren:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="tom">Ver tomador</button>',ref:'<button class="btn sec" data-h="abr">Abrir póliza</button>',env:'<button class="btn sec" data-h="abr">Abrir póliza</button><button class="btn sec" data-h="envh" title="Marcar la póliza y sus endosos como enviados hoy">✔ Enviado hoy</button>',
   not:'<button class="btn sec" data-h="abr">Abrir nota</button><button class="btn sec" data-h="hecho">✓ Hecho / Reabrir</button><div class="hPos"><input id="hDias" value="7" inputmode="numeric" title="Días" style="max-width:4rem"><span class="muted">días</span><button class="btn sec" data-h="posp">Posponer</button></div><button class="btn sec" data-h="nnota">+ Nota</button>',
   cum:'<button class="btn sec" data-h="tarj" title="Copia la tarjeta y abre el chat de WhatsApp: pegala con Ctrl+V">✈ Enviar tarjeta</button><button class="btn sec" data-h="sal" title="Marcar saludado / anular">✓ Saludado / anular</button><button class="btn sec" data-h="fic">Ver ficha</button><button class="btn sec" data-p91="1" title="Tarjeta y texto de los cumpleaños de los próximos 7 días, para programarlos en WhatsApp">📅 Preparar la semana</button>'}[t];
