@@ -848,7 +848,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='188', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='189', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -5786,26 +5786,27 @@ document.head.insertAdjacentHTML('beforeend',`<style>.st24.s117 .b119{flex:0 0 1
 .p119{position:relative}.p119 textarea{width:100%;font:inherit;font-size:.85rem;padding:.4rem 6.8rem .4rem .5rem;resize:vertical;box-sizing:border-box}.p119 .cp119{position:absolute;top:.35rem;right:1.1rem;width:auto!important;flex:none!important;margin:0!important;padding:.15rem .55rem;min-height:0}.o119{padding-left:1.2rem;margin:.5rem 0}
 #i115B .c119 label.chk{display:flex;gap:.3rem;align-items:flex-start;margin:0}#i115B .c119 table{margin-bottom:.5rem}#i115B .c119 th{font-weight:600}
 .t119{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.3rem}.t119 td,.t119 th{padding:.2rem .35rem;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}.t119 .btn,.t119 button{font-size:.78rem;padding:.05rem .4rem;margin-left:.3rem}</style>`);
-const QC0='0 - Tercero no identificado',QC4='4 - Sin responsables / Adicionales / Fast track';
-/* migración (idempotente): «0 - Sin responsable / Desconocido» → 4; la lista: 0 = tercero no identificado, 4 = sin responsables */
-let MIG119=false;function mig119(){if(MIG119||!D?.tabs||!DB.list('LISTAS').length)return;MIG119=true;
- for(const s of DB.list('SINIESTROS')){const v=String(s.quien_choco||'').trim();if((/^0\s*-\s*sin respons/i.test(v)||/^4\s*-/.test(v))&&v!==QC4){s.quien_choco=QC4;mark('SINIESTROS',s.id_siniestro,'up')}}
+/* v189 (orden de Florencia, 31/12/2026): 0 sin responsables · 1 propio asegurado · 2 mutua · 3 tercero · 4 tercero no identificado. Manda el TEXTO, no el número (hasta v188 el 0 y el 4 estaban al revés) */
+const QC0='0 - Sin responsables / Adicionales / Fast track',QC4='4 - Tercero no identificado';
+function resp119(r){const v=String(r?.quien_choco||'').trim();if(/sin respons|fast|adicional/i.test(v))return 0;if(/identific|descono|ignorad/i.test(v))return 4;if(/mutu/i.test(v))return 2;if(/tercer/i.test(v))return 3;if(/propio|asegurad/i.test(v))return 1;const m=/^(\d)/.exec(v);return m?+m[1]:-1}
+/* corrige solo el número y conserva el texto. Corre después de cada sincronización (con los datos recién bajados: no pisa cambios de otro equipo). Idempotente */
+const ren189=v=>{v=String(v||'').trim();const m=/^\d(\s*[-–]\s*\S.*)$/.exec(v);return m?resp119({quien_choco:v})+m[1]:v};
+function mig189(){if(!D?.tabs||!DB.list('LISTAS').length)return;
+ for(const s of DB.list('SINIESTROS')){const v=String(s.quien_choco||'').trim(),n=ren189(v);if(n!==v){s.quien_choco=n;mark('SINIESTROS',s.id_siniestro,'up')}}
  const L=DB.list('LISTAS').filter(l=>l.lista==='quien_choco');if(!L.length)return;
- for(const l of L){const v=String(l.valor||'').trim(),n=/^0\s*-/.test(v)?QC0:/^4\s*-/.test(v)?QC4:'';if(n&&v!==n){l.valor=n;mark('LISTAS',l[pk('LISTAS')],'up')}}
- if(!L.some(l=>/^0\s*-/.test(l.valor)))DB.save('LISTAS',{lista:'quien_choco',valor:QC0,orden:'0',activo:'1'});
- if(!L.some(l=>/^4\s*-/.test(l.valor)))DB.save('LISTAS',{lista:'quien_choco',valor:QC4,orden:'4',activo:'1'});ixv++}
-{const _r=renderIni;renderIni=function(){try{mig119()}catch(e){console.warn('v119',e)}return _r.apply(this,arguments)}}
-/* responsable: 0 no identificado · 1 propio asegurado · 2 mutua · 3 tercero · 4 sin responsables */
-function resp119(r){const v=String(r?.quien_choco||'').trim(),m=/^(\d)/.exec(v);if(m)return+m[1];if(/sin respons|fast|adicional/i.test(v))return 4;if(/tercer/i.test(v))return 3;if(/mutu/i.test(v))return 2;if(/propio|asegurad/i.test(v))return 1;if(/descono|identific|ignorad/i.test(v))return 0;return-1}
+ for(const l of L){const n=ren189(l.valor);if(n!==String(l.valor||'').trim()){l.valor=n;l.orden=n[0];mark('LISTAS',l[pk('LISTAS')],'up')}}
+ for(const[q,o]of[[QC0,'0'],[QC4,'4']])if(!L.some(l=>resp119({quien_choco:l.valor})===+o))DB.save('LISTAS',{lista:'quien_choco',valor:q,orden:o,activo:'1'})}
+{let ok=false;const _p=pull;pull=async function(){const x=await _p.apply(this,arguments);ok=true;return x};
+ const _s=sync;sync=async function(){const x=await _s.apply(this,arguments);if(ok&&D&&!syncing){ok=false;try{mig189()}catch(e){console.warn('v189',e)}}return x}}
 /* ¿el objeto del siniestro es un vehículo motorizado? (sin póliza todavía = sí) */
 function mot119(r){const p=DB.get('POLIZAS',r?.id_poliza),o=DB.get('OBJETOS',p?.id_objeto||r?.id_objeto);if(!o)return true;const tp=TIPO(o.categoria);if(tp!=='rodado'&&tp!=='flota')return false;
  return!/bici|monopat/i.test((DB.get('RODADOS',o.id_objeto)?.denominacion||'')+' '+(o.categoria||''))}
-const qc4V=()=>DB.list('LISTAS').find(l=>l.lista==='quien_choco'&&/^4\s*-/.test(l.valor))?.valor||QC4;
+const qc0V=()=>DB.list('LISTAS').find(l=>l.lista==='quien_choco'&&resp119({quien_choco:l.valor})===0)?.valor||QC0;
 const hayT119=r=>{let t=null;try{t=ppDe('tercero titular')||ppDe('tercero conductor')}catch{}return!!(t?.id_persona||t?.id_objeto||[r.tercero_compania,r.tercero_poliza,r.tercero_siniestro,r.tercero_danos].some(v=>String(v||'').trim()))};
 /* Pasos a seguir según el responsable */
 sinPasos=function(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),tp=String(DB.get('COBERTURAS',p?.id_cobertura)?.tipo||'').trim().toUpperCase(),rs=resp119(r),hayT=hayT119(r);
  const INS='@ Proceso de inspección/peritaje: estar atento a llamadas, wpp y correos',
-  NOID=rs===0?['> ~ No se identificó al responsable. Si aparece, deberá hacerse cargo de los daños (conductor y/o titular, por vía civil). Si no se lo encuentra, no hay a quién reclamar.']:[],
+  NOID=rs===4?['> ~ No se identificó al responsable. Si aparece, deberá hacerse cargo de los daños (conductor y/o titular, por vía civil). Si no se lo encuentra, no hay a quién reclamar.']:[],
   SUYO=(rs===1||rs===2)&&hayT?['@ El tercero debe iniciar un RECLAMO DE TERCERO para poder ser indemnizado por los daños que se le causaron.']:[],
   FIN=rs===3?'@ Aguardar la evaluación del reclamo. Si es aceptado, la compañía del tercero realizará un ofrecimiento de indemnización.':'@ Aguardar la determinación de la compañía.';let L;
  if(/^ESTE SINIESTRO VA POR CLEAS/.test(evalCleas()))L=['Siniestro Cleas - pasos a seguir:','# Tener pagos al día','# Realizar denuncia de siniestro dentro de las 72 hs','# Corroborar coberturas propias','# Este siniestro cumple condiciones de CLEAS: No es necesario iniciar un reclamo de tercero.','> Ambos asegurados deben denunciar en sus respectivas compañías. Una vez determinadas las responsabilidades, la compañía del damnificado gestionará la reparación de su vehículo. El responsable deberá cubrir sus propios daños, salvo que tenga una cobertura que los ampare.',INS,'@ Si corresponde, aguardar las indicaciones de la compañía para continuar con la reparación'];
@@ -5816,7 +5817,7 @@ sinPasos=function(){const r=G.r,p=DB.get('POLIZAS',r.id_poliza),tp=String(DB.get
  return L.join('|').replace(/#/g,'✅').replace(/@/g,'👉').replace(/~/g,'⚠️').replace(/\|/g,'\n')};
 /* Formulario: objeto NO motorizado → sin «¿Circula?» ni Conductor; Tercero = persona y objeto involucrados, cerrado con ➕ si está vacío */
 function sin119(){if(G?.t!=='SINIESTROS')return;const B=$('#gB');if(!B)return;const r=G.r,mot=mot119(r),hide=(e,h)=>e&&(h?e.style.setProperty('display','none','important'):e.style.removeProperty('display'));
- const qc=B.querySelector('[data-g=quien_choco]');if(!mot&&qc&&!String(qc.value||r.quien_choco||'').trim()){qc.value=qc4V();r.quien_choco=qc.value}
+ const qc=B.querySelector('[data-g=quien_choco]');if(!mot&&qc&&!String(qc.value||r.quien_choco||'').trim()){qc.value=qc0V();r.quien_choco=qc.value}
  hide(B.querySelector('[data-g=circula]')?.closest('.fld'),!mot);
  const fs=[...B.querySelectorAll('fieldset')],leg=t=>fs.find(f=>f.querySelector(':scope>legend')?.textContent.trim().startsWith(t));
  hide(leg('Conductor'),!mot);
