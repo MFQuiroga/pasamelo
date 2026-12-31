@@ -742,7 +742,7 @@ body:not(.m25) .fw .par:has(>.fld+.fld:is([data-f=cp],[data-f=inmueble_cp],[data
 #vB.c172.w69 .c20t tr:not(.c20no) textarea:not(:focus):not(:hover){border-color:#ece6d6}
 #vB.c172.w69:not(:has(>.sd69:not(.sc71))) .bar{left:calc(1.2rem + var(--p1) + .8rem)}
 /* v170 */
-.i5 .ith>span{min-width:0;align-self:end}#i_per .ith>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(min-width:1101px) and (max-width:1500px){#i_rec .ir{font-size:.84rem}}
+.i5 .ith>span{min-width:0;align-self:end}#i_per .ith>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(min-width:1101px) and (max-width:1500px){.i5{grid-template-columns:1fr .9fr 1.72fr .88fr 1.2fr}#i_rec .ir{font-size:.84rem}}
 #gB .st24.r170 .pill{white-space:normal;text-align:center;max-width:15rem}body.m25 #gB .st24.r170 .pill{max-width:9.5rem}#gB .st24.r170 .pill::after{content:none}#gB .rq160.lib170{background:none}.rq160.lib170>.tk160{visibility:hidden}.r170~.s160:is([data-s160=cli],[data-s160=ges])>.grid>:not(.rq160){margin-left:1.95rem!important}
 .sg170{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.1rem 0 .4rem;font-size:.9rem}body.m25 .sg170>b{flex:0 0 100%}.sg170[hidden],.en170:empty{display:none}#gB .sg170 .btn,#gB .en170 .btn{width:auto!important;margin:0!important;padding:.25rem .8rem!important}#gB .sg170 .btn.on{background:var(--verde,#1f4d3a)!important;color:#fff!important}.en170{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.4rem 0 .1rem;font-size:.86rem;color:var(--verde,#1f4d3a)}.no170{margin:.35rem 0 0;font-size:.8rem}
 /* v168 */
@@ -848,7 +848,7 @@ dialog #vB .t139p .e168{display:flex!important;align-items:center;justify-conten
 <div id="toast"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const APP_VERSION='191', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
+const APP_VERSION='192', APP_LBL='A'+(APP_VERSION-77), SCHEMA=1,
  CLIENT_ID='562982844201-hitbnj8r42hi7es2fvlthl07ukrbg5pc.apps.googleusercontent.com',
  API_KEY='AIzaSyDF84n7vqE1BTyi4cTsaK8gsfHDIqGAcwE', APP_ID='562982844201',
  DRIVE='https://www.googleapis.com/auth/drive.file', SCOPE='openid email profile '+DRIVE,
@@ -2406,7 +2406,7 @@ function iniOrd(k,a){const c=(x,y)=>String(y||'').localeCompare(String(x||''));a
  if(k==='sin')a.sort((x,y)=>sinC(x)-sinC(y)||c(x.fecha_siniestro,y.fecha_siniestro)||c(x.id_siniestro,y.id_siniestro));
  if(k==='rec')a.sort((x,y)=>recC(x)-recC(y)||c(x.fecha_ingreso||x.fecha_hecho,y.fecha_ingreso||y.fecha_hecho)||c(x.id_reclamo,y.id_reclamo));return a}
 const vigL=p=>anul(p)||(norm(p.estado_manual)==='solicitud de anulacion'&&p.fin<hoy())?'Anulada':!p.fin?'':p.fin<hoy()?'Vencida':p.inicio>hoy()?'Futura':'Vigente';
-const ICH={per:['Apellido, Nombre (Apodo) - DNI'],obj:['Objeto','Tipo'],pol:['Compañía','Póliza','Inicio','Fin','Vigencia'],sin:['Denuncia','Fecha','Estado'],rec:['Reclamante','Cía. a reclamar','Estado']},GC={per:'minmax(0,1fr) auto',obj:'minmax(0,1fr) auto auto',pol:'minmax(0,1fr) auto auto auto auto auto',sin:'minmax(0,1fr) auto minmax(0,1fr) auto',rec:'minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.15fr) auto'};
+const ICH={per:['Apellido, Nombre (Apodo) - DNI'],obj:['Objeto','Tipo'],pol:['Compañía','Póliza','Inicio','Fin','Vigencia'],sin:['Denuncia','Fecha','Estado'],rec:['Reclamante','Cía. a reclamar','Estado']},GC={per:'minmax(0,1fr) auto',obj:'minmax(0,1fr) auto auto',pol:'minmax(4.4rem,1fr) minmax(0,1fr) max-content max-content max-content auto',sin:'minmax(0,1fr) auto minmax(0,1fr) auto',rec:'minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.15fr) auto'};
 function iniCol(k,r){if(k==='per')return[perLin(r)];
  if(k==='obj'){const s=DB.get('RODADOS',r.id_objeto)||DB.get('EDIFICIOS',r.id_objeto)||DB.get('BIENES',r.id_objeto);return[objName(r),String(s?.denominacion||r.categoria||'').toLowerCase()]}
  if(k==='pol')return[ciaN(r.id_compania),r.nro_poliza||'s/n',fmtC(r.inicio),fmtC(r.fin),vigL(r)];
